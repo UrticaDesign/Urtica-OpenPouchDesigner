@@ -36,6 +36,7 @@ Listen ligger også i appen, med søk.
 | Lomme / innerlomme | Lomme / inderlomme | Ficka / innerficka | Tasche / Innentasche | Pocket / interior pocket |
 | Brettet lomme | Foldet lomme | Vikt ficka | Gefaltete Tasche | Folded pocket |
 | Påsatt lomme | Påsat lomme | Påsydd ficka | Aufgesetzte Tasche | Patch pocket |
+| Fjærbøyle | Fjederbøjle | Fjäderbygel | Schnappverschluss | Flex frame |
 | Hemmelig lomme | Hemmelig lomme | Hemlig ficka | Geheimfach | Secret pocket |
 | Passpolert lomme | Paspoleret lomme | Passpoalficka | Paspeltasche | Welt pocket |
 | Kortlomme / kortspor | Kortslidse | Kortfack | Kartenfach / Steckfach | Card slot |

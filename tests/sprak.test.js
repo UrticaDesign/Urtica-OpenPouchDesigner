@@ -18,6 +18,7 @@ test('språk: ingen norsk tekst står igjen i skjema, syveiledning, mønster og 
   for (const kode of koder) {
     k.settSpraak(kode);
     for (const n of Object.keys(k.MANGLER)) delete k.MANGLER[n];
+    Object.values(k.LOEPFORKLARING).concat(Object.values(k.SETTNAVN)).forEach((v) => k.t(v));
     Object.values(k.HEMFORKLARING).forEach((v) => k.t(v));
     for (const f of k.FELT) { k.t(f.navn); if (f.hint) k.t(f.hint); if (f.valg) Object.values(f.valg).forEach((v) => k.t(v)); }
     for (let i = 0; i < 56; i++) {
