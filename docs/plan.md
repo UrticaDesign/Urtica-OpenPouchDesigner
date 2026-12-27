@@ -35,6 +35,11 @@ Tallene er erfaringer fra enkeltpersoner, ikke målinger, og er ikke prøvesydd 
 Motivene er linjer i syrekkefølge og tegnes av `sashikoLinjer`. De holder avstand til sømlinjen, går opp i bredden og står riktig vei på den ferdige lommeboken.
 
 - [Treasurie](https://blog.treasurie.com/sashiko-embroidery/): sting på retten mot vrangen er 3 : 2, et sting begynner eller slutter i hvert hjørne, kryss holdes åpne. Også navnene på motivene.
+- [Setsu Pickett, Bridges 2006](https://archive.bridgesmathart.org/2006/bridges2006-211.pdf): oppbygningen av fundo.
+- [Made Good Designs](https://madegooddesigns.com/tools/sashiko-patterns/): fundo, tatewaku, uroko, yamagata, hishi og masu, og at av/på i starten av hver rad gir mønsteret i hitomezashi.
+- [Wikipedia](https://en.wikipedia.org/wiki/Sashiko): navnene, og forskjellen på hitomezashi og lange linjer. [Nippon.com](https://www.nippon.com/en/japan-data/h00478/traditional-japanese-patterns.html): yabane.
+- [Itoma](https://itoma.ca/blogs/itoma-journal/july-free-pattern-kaki-no-hana-persimmon-flower-sashiko-coaster): hitomezashi sys med de vannrette radene først.
+- Eget: målene, de ferdige linjemønstrene og rekken 011 i kaki no hana. Sayagata er utelatt fordi det er satt sammen av hakekors, og nowaki og higaki fordi vi ikke fant en kilde til oppbygningen.
 - [Gathered](https://www.gathered.how/sewing-and-quilting/quilting/5-top-tips-for-sashiko-stitching): hjørner, kryss og løs tråd på vrangen når du snur.
 - [Seamwork](https://www.seamwork.com/articles/sashiko): shippo sys som bølgelinjer, ikke som sirkler.
 - Eget forslag: 5 mm lange sting.

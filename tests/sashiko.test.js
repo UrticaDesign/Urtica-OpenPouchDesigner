@@ -14,7 +14,8 @@ test('symaskin: alle linjer sys én gang, i sammenhengende løp og med få start
     const d = k.bygg(sa('maskin', motiv)).deler[0], graf = k.redworkGraf(d.sashiko);
     const odde = graf.noder.filter((n) => n.k.length % 2).length;
     assert.ok(Math.abs(total(d.sashikoSoem) - total(graf.kanter.map((e) => e.p))) < 1, motiv);
-    assert.ok(d.sashikoSoem.length <= odde / 2 + 6, motiv + ' ' + d.sashikoSoem.length + ' av ' + odde);
+    const ringer = d.sashikoSoem.filter((l) => avst(l[0], l.at(-1)) < 0.01).length;
+    assert.ok(d.sashikoSoem.length - ringer <= odde / 2 + 6, motiv + ' ' + d.sashikoSoem.length + ' av ' + odde);
     for (const l of d.sashikoSoem) for (let i = 1; i < l.length; i++) assert.ok(avst(l[i], l[i - 1]) < 60, motiv);
   }
 });
@@ -88,4 +89,28 @@ test('Sashikoark: samme sting som på mønsteret, i full størrelse og uten noe 
   const bare = k.genererSVGFraTegning(k.sashikoTegning(s, { bareSting: true }), {});
   assert.ok(!/<text/.test(bare) && bare.match(/<path/g).length === a.sashikoSoem.length);
   const plan = k.sashikoPlan(s, true); assert.match(plan.steg[0], /speilvendt/); assert.match(plan.deler[0], /\d+ sting og \d+ m tråd/);
+});
+test('Linjer: retning, avstand, grupper og tilfeldig fordeling', () => {
+  const ln = (o, ...e) => sa('haand', 'linjer', ...Object.entries(Object.assign({ form: 'rett' }, o)).map(([n, v]) => ['details.sashiko.linjer.' + n, v]), ['base.bredde', 200], ['details.sashiko.rundt', false], ...e);
+  const rader = (s) => [...new Set(k.bygg(s).deler[0].sashiko.map((l) => Math.round(l[0][1] * 100) / 100))].sort((a, b) => a - b), mellom = (l) => l.slice(1).map((v, i) => Math.round((v - l[i]) * 10) / 10);
+  assert.ok(mellom(rader(ln({ avstand: 14 }))).every((v) => v === 14));
+  assert.deepEqual([...new Set(mellom(rader(ln({ avstand: 14, gruppe: 2, tett: 3 }))))].sort((a, b) => a - b), [3, 14]);
+  const ulik = ln({ fordeling: 'tilfeldig', avstand: 12 }), a = rader(ulik);
+  assert.ok(new Set(mellom(a)).size > 5 && Math.min(...mellom(a)) > 4.5);
+  assert.deepEqual(rader(k.rensState(JSON.parse(JSON.stringify(ulik)))), a);
+  assert.notDeepEqual(rader(ln({ fordeling: 'tilfeldig', avstand: 12, froe: 2 })), a);
+  const oek = mellom(rader(ln({ fordeling: 'oekende' }))); assert.ok(oek.at(-1) > oek[0] * 1.8 && oek.every((v, i) => !i || v >= oek[i - 1] - 0.11));
+  for (const l of k.bygg(ln({ retning: 90 })).deler[0].sashiko) assert.ok(Math.abs(l[0][0] - l.at(-1)[0]) < 0.01);
+  /* forskjøvne sting: naboradene begynner en halv lengde fra hverandre */
+  const st = k.bygg(ln({ forskyv: true })).deler[0].sashikoSoem, x = (y) => st.filter((l) => Math.abs(l[0][1] - y) < 0.01).map((l) => l[0][0])[4], r = [...new Set(st.map((l) => l[0][1]))].sort((p, q) => p - q);
+  const P = 25 / 3, f = ((((x(r[20]) - x(r[21])) % P) + P) % P); assert.ok(Math.abs(f - P / 2) < 0.1, f);
+});
+test('Hitomezashi: hvert punkt inne på delen har ett vannrett og ett loddrett sting', () => {
+  for (const n of Object.keys(k.HITOFERDIG)) {
+    const l = k.hitoSting(Object.assign({ rute: 6 }, k.HITOFERDIG[n]), 60, 60), ant = {};
+    l.forEach((q) => q.forEach((p) => { const v = p.join(), h = q[0][1] === q[1][1] ? 0 : 1; (ant[v] = ant[v] || [0, 0])[h]++; }));
+    Object.entries(ant).filter(([p]) => p.split(',').every((v) => Math.abs(v) < 60)).forEach(([p, a]) => assert.deepEqual(a, [1, 1], n + p));
+  }
+  assert.equal(k.rensState({ details: { sashiko: { hito: { rader: 'abc', kolonner: '000011110000' } } } }).details.sashiko.hito.kolonner, '000011110000');
+  assert.equal(k.rensState({ details: { sashiko: { hito: { rader: 'abc' } } } }).details.sashiko.hito.rader.length, 12);
 });
