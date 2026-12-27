@@ -168,10 +168,10 @@ test('snorepose: løpegangen følger høyden, kan ligge øverst eller i eget sto
   /* fire sømmer, og et merke i hver sidekant foran og bak */
   assert.equal(m.deler[0].loepStreker.length, 4 + 4 * 3); assert.equal(m.deler[0].soemStreker.length, 0);
   m = alleTing(pose(['base.snorepose.loep', 'topp'])); assert.equal(m.deler[0].loepStreker.length, 2 + 4 * 3);
-  /* kontrollmål: pose på 13 × 14 cm med 2 cm kanal og 1 cm sømrom gir kanalstoff på 15 × 6 cm */
+  /* kontrollmål: pose på 13 × 14 cm med 2 cm kanal og 1 cm sømrom gir 6 cm høyt kanalstoff. Kanalen er 2 cm smalere enn posen. */
   m = alleTing(pose(['base.bredde', 130], ['base.hoyde', 140], ['base.snorepose.loep', 'kanal']));
-  const d = m.deler.find((x) => x.id === 'kanal'); assert.deepEqual([Math.round(d.b.w), Math.round(d.b.h), d.antall.ytter, d.antall.for], [150, 60, 2, 0]);
-  assert.equal(m.deler[0].loepStreker.length, 0);
+  const d = m.deler.find((x) => x.id === 'kanal'); assert.deepEqual([Math.round(d.b.w), Math.round(d.b.h), d.antall.ytter, d.antall.for], [130, 60, 2, 0]);
+  assert.equal(m.deler[0].loepStreker.length, 4); /* merker for endene av kanalen */
   assert.equal(k.rensState({ base: { type: 'snorepose', snorepose: { topp: 35 } }, details: {} }).base.snorepose.toppAuto, false);
 });
 
@@ -226,4 +226,18 @@ test('azuma-bukuro: stripen er 1:3, og posen fra Kokka blir 51 cm', () => {
   /* de seks trekantene i 3D dekker hele stripen på begge sider av bunnen */
   const f = k.figur3D(s, 0).flater, areal = f.reduce((sum, x) => { const [a, b, c] = x.p, u = b.map((v, i) => v - a[i]), w = c.map((v, i) => v - a[i]); return sum + Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]) / 2; }, 0);
   assert.equal(f.length, 6); assert.ok(Math.abs(areal / (3 * 360 * 360) - 1) < 0.01);
+});
+test('løpegang: kanaler og bånd får alltid plass, med likt mellomrom hele veien rundt', () => {
+  for (const loep of ['kanal', 'baand']) for (const W of [60, 100, 150, 300]) for (const n of [1, 2, 3, 4]) for (const b of [0, 25, 90, 390]) for (const snorer of [1, 2]) {
+    const s = k.lag(['nivaa', 'erfaren'], ['base.type', 'snorepose'], ['base.bredde', W], ['base.hoyde', 200], ['base.snorepose.loep', loep], ['base.snorepose.kanalAntall', n], ['base.snorepose.kanalAuto', !b], ['base.snorepose.kanalBredde', b || 130], ['base.snorepose.snorer', snorer]);
+    const q = k.kanalMaal(s), m = k.bygg(s), hva = [loep, W, n, b].join();
+    assert.ok(q.x[0][0] >= 3.99 && Math.abs(q.x[0][0] - (W - q.x.at(-1)[1])) < 1e-9, hva);
+    q.x.forEach((x, i) => { if (i) assert.ok(Math.abs(x[0] - q.x[i - 1][1] - 2 * q.x[0][0]) < 1e-9 && q.luft >= 8 - 1e-9, hva); });
+    if (loep === 'kanal') { const d = m.deler.find((x) => x.id === 'kanal'); assert.equal(d.antall.ytter, 2 * q.n); assert.ok(Math.abs(d.soem.w - q.b) < 1e-6, hva); }
+    else { const i = m.info.find((x) => /^Bånd til/.test(x[0])); assert.equal(i[0], `Bånd til løpegangen, ${2 * q.n} stk`); assert.equal(i[1][0], q.b + 20); assert.equal(m.deler.length, 1); }
+    assert.equal(k.ferdigFigur(s).flater.length, 1 + q.n, hva);
+    m.deler[0].symboler.forEach((y) => assert.ok(y.p.every(Number.isFinite) && typeof y.tekst === 'string', hva));
+  }
+  const s = k.lag(['base.type', 'snorepose'], ['base.snorepose.loep', 'kanal']); assert.ok(k.trengerErfaren(s));
+  s.base.snorepose.loep = 'baand'; assert.ok(!k.trengerErfaren(s));
 });

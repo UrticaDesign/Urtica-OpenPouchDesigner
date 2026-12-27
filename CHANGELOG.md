@@ -1,5 +1,11 @@
 # Endringer
 
+## v0.21.0 (2026-12-27)
+
+- Snorepose, kanal i eget stoff: velg antall kanaler (1 til 4 på hver side) og bredden på dem. Mellomrommet blir likt hele veien rundt, og standard er 2 cm smalere enn posen. Antall i «Klipp», stofflisten, figuren, 3D og syveiledningen følger med.
+- Snorepose, bånd som kanal: et vevd bånd sys på utsiden, og snoren går under det. Finnes også i Nybegynner.
+- Løpegangene vises som små figurer med forklaring.
+
 ## v0.20.0 (2026-12-27)
 
 - Modellene i Base står i avdelinger: Lommebøker, Poser, Etuier og bokser, Sy og reparere, og Japanske modeller. Avdelingen vises bare når den har noe som passer nivået, og «Japanske modeller» finnes bare i Erfaren.
