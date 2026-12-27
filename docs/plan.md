@@ -90,6 +90,9 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Stoffliste: minste stoffstykke til hver mønsterdel
 - [x] Dele en mønsterdel i flere stoffbiter. ¼ tomme (6 mm) sømrom i lappeteknikk: https://www.favequilts.com/Beginner-Basics/What-Seam-Allowance-is-Used-in-Quilting
 - [x] Flere språk: dansk, svensk, tysk og engelsk. Bør leses av en som syr på språket
-- [ ] Lommer etter Urticas beskrivelse: brettede, passpolerte, påsatte med valgfri form, glidelåslommer og løse skillevegger
+- [x] Lommer etter Urticas beskrivelse: brettede, passpolerte, påsatte med valgfri form, glidelåslommer og løse skillevegger. Bredden på åpningen (10 mm), trinnet mellom brettede lommer (15 mm), lengden på snoren og luften rundt skilleveggene (2 mm) er egne forslag
+- [ ] Fra samme beskrivelse: merkelapp i sidesømmen, stropp i fôret til nøkler, side bare på den ene siden, valg av plass for vrengeåpningen
+- [ ] Mål en gjenstand, og få et etui som passer
+- [ ] Verktøysrulle (lommer, bånd eller gjenbrukt gardinbånd), hussif, syskrin til trådrulle, komebukuro, boks med glidelås, lommetørkleetui, passetui, trekantpose, trekkspillommebok og snoreposer med figur
 - [x] Ny base: brettet kortlommebok
 - [x] Flere baser: snorepose og bøylelommebok (bøylen i Erfaren)

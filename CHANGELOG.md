@@ -1,5 +1,16 @@
 # Endringer
 
+## v0.14.0 (2026-12-27)
+
+- Lommer etter Urticas beskrivelse, hver for seg på fôret og på ytterstoffet, og på baksiden, forsiden eller klaffen: påsatt i dobbelt eller ett lag stoff, kortlommer, brettet og passpolert.
+- Påsatte lommer kan være rette, runde, spisse eller ha skrå åpning. Lommene lukkes med trykknapp, knapp, løkke rundt en knapp, borrelås eller glidelås, og kan flyttes til siden og opp og ned.
+- Brettede lommer forlenger stoffstykket med to ganger høyden. Ytterstoff og fôr får da hver sin mønsterdel med to dalbrett og et fjellbrett per lomme, og klaffens form speiles i folden.
+- Passpolerte lommer med eller uten lommepose, vannrett eller loddrett.
+- Løse skillevegger i trekkspillsidene, med egne lommer. Trekkspillsiden kan være vifteformet, og brettene stopper 1 cm over bunnen.
+- Snoren på klaffen kan gå rundt hele lommeboken eller rundt en knapp, og lengden regnes ut.
+- Snoreposen har firkanter i bunnen som standard i Erfaren. Ny mal: liten snorepose med bunn.
+- Lommene er med i syveiledningen, stofflisten og 3D-visningen, på alle fem språk.
+
 ## v0.13.0 (2026-12-27)
 
 - Fire nye språk: dansk, svensk, tysk og engelsk, også på mønster, syveiledning og broderifiler. Fagordene er kontrollert mot kilder, resten bør leses av en som syr på språket.
