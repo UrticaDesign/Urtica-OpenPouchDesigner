@@ -1,5 +1,13 @@
 # Endringer
 
+## v0.43.0 (2026-12-27)
+
+- «Overrask meg» gir en tilfeldig modell som lar seg sy, på nivået du har valgt.
+- Broderimotiver kan lages som applikasjon, med egne mønsterdeler (Erfaren).
+- Stoffbiter kan ligge forskjøvet som murstein og fordeles på opptil fire stoffer.
+- Sashiko kan sys bare over skjøtene mellom bitene.
+- Passpoal langs åpningen på skrå lommer (Erfaren), og hempe til oppheng på snoreposen.
+
 ## v0.42.0 (2026-12-27)
 
 - Nye figurposer (Erfaren): hval, fisk, fugl, kylling, sitron, appelsin og onigiri.

@@ -130,7 +130,8 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [ ] Fra tavlen, resten av den første delen (tre av dem er laget, se over): to klaffer som krysser hverandre, halvmåne med glidelås, rund myntlommebok med smal klaff, liten boks med klaff, stoffender på glidelåsen, nøkkelring, håndleddsrem og kantbånd
 - [ ] Fra tavlen, etter snoreposene: mandelform uten glidelås, etui av et parallellogram, trekkspill av én strimmel, skål som knappes sammen, mini uten søm, etui av trekant eller bukselomme, halvkule med glidelås, pennebånd og etui til perm, stoffboks med klaff, tannbørsteetui, lommeorganiser, toalettmappe, håndleddslomme, lommebok av baklomme, glidelås i spiral, overkant som slås ned, lomme med klart vindu, glidelås rundt hjørnet, blonder og merkelapper
 - [ ] Figurer fra tavlen: ugle, katt, fugl, fisk, blad, hjerte, tekopp og monster med glidelås som munn
-- [ ] Snoreposer med figur
+- [x] Snoreposer med figur
+- [x] «Overrask meg», applikasjon, forskjøvne biter i flere stoffer, sashiko over skjøtene, passpoal på skrå lomme og hempe til oppheng. Mål er egne
 - [ ] Rulletopp og fjærbøyle, sammen med snoreposene
 - [x] Hemmelige lommer, seks slag. Byggemåtene og målene er egne forslag
 - [x] Snorepose med skjult bunnfold og lommer rundt innsiden. Kontroll: 13 × 14 cm med 6 cm fold gir 36 × 15 cm ytterstoff

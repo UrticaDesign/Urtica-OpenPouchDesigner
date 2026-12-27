@@ -34,6 +34,10 @@ Under **Symetode** velger du håndsøm, symaskin eller broderimaskin, hver for s
 
 Motivene og målene er egne forslag, og er ikke prøvesydd.
 
+## Applikasjon (Erfaren)
+
+Velg «Lag motivet som applikasjon», så får hver lukkede form sin egen mønsterdel, speilvendt og uten sømrom. Formene festes med limvev, og du syr rundt kanten for hånd eller med sikksakk. Valget finnes når motivet sys for hånd eller med symaskin.
+
 ## Broderimaskin
 
 Sashiko, pyntesøm, broderimotiv og quilting kan sys i broderimaskin.

@@ -34,6 +34,8 @@ Snoren kan komme ut i sidene eller gjennom hull midt på. Endene kan ha knute, p
 - **Kurv med pose inni:** en stiv kurv av stoff med to hanker, og en snorepose nedi. Kurven er 4 mm bredere enn posen.
 - **Pose med fjærbøyle:** har en metallbøyle i overkanten i stedet for snor. Velg bøylen først, og gjør posen like bred som bøylen er lang.
 
+Posen kan ha en hempe til oppheng midt bak i overkanten.
+
 De japanske posene, komebukuro og shingen-bukuro, står på siden [Boks, komebukuro og etuier](Boks-komebukuro-og-etuier).
 
 ## Kilder

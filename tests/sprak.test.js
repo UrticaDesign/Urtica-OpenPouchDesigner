@@ -28,6 +28,8 @@ test('språk: ingen norsk tekst står igjen i skjema, syveiledning, mønster og 
       k.settSti(s, 'base.kome.bunn', ['firkant', 'kryss', 'rund', 'kiler', 'sirkel', 'brettet'][i % 6]); k.settSti(s, 'base.kome.topp', i % 4 < 2 ? 'loep' : 'hemper');
       k.settSti(s, 'base.snorepose.pynt', ['ingen', 'opp', 'ned', 'kanin', 'katt', 'bjoern'][(i >> 1) % 6]);
       k.settSti(s, 'base.snorepose.bunn', ['rund', 'spiss', 'sirkel', 'fold', 'stykke', 'fisk', 'skraa', 'firkant'][(i >> 2) % 8]); k.settSti(s, 'base.snorepose.sidepynt', ['ingen', 'fugl', 'vinger', 'hval', 'finner'][i % 5]); k.settSti(s, 'base.snorepose.kurv', i % 5 === 0); k.settSti(s, 'base.snorepose.ut', i % 3 ? 'foran' : 'side'); k.settSti(s, 'base.snorepose.snorer', 1 + i % 2); k.settSti(s, 'base.snorepose.ende', ['knute', 'perle', 'dusk', 'kule'][(i >> 2) % 4]);
+      if (i % 3 === 0) { k.settSti(s, 'details.biter.type', 'antall'); k.settSti(s, 'details.biter.oppsett', i % 2 ? 'ruter' : 'forskjoevet'); k.settSti(s, 'details.biter.stoffer', 1 + i % 4); k.settSti(s, 'details.sashiko.skjoet', i % 2 === 0); }
+      k.settSti(s, 'base.snorepose.oppheng', i % 3 === 1); k.settSti(s, 'details.motiv.applikasjon', i % 2 === 1); if (i % 7 === 2) { k.settSti(s, 'details.utelomme.type', 'innerlomme'); k.settSti(s, 'details.utelomme.form', 'skraa'); k.settSti(s, 'details.utelomme.passpoal', true); }
       k.settSti(s, 'details.hemmelig.type', ['ingen', 'bak', 'soem', 'klaff', 'klaffinn', 'bunn', 'glidelaas'][i % 7]); k.settSti(s, 'details.hemmelig.lukking', ['ingen', 'trykknapp', 'borrelaas'][i % 3]); k.t(k.hemRaad(s));
       s = k.rensState(s); s.designNavn = 'X';
       const m = k.bygg(s), g = k.byggTegning(s, m.deler, { papir: { w: 190, h: 277 }, kontrollrute: true });

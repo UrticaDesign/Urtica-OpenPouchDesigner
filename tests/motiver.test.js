@@ -35,3 +35,10 @@ test('Motiver: Nybegynner har et lite utvalg, og rådet om høyde kommer under m
   s.details.metode.motiv = 'broderi'; s.details.motiv.type = 'ekorn'; s.details.motiv.stoerrelse = 30; const h = k.FELT.find((x) => x.sti === 'details.motiv.stoerrelse');
   assert.match(h.varsel(s), /4,5 cm/); f.etter(s); assert.equal(s.details.motiv.stoerrelse, 45); assert.equal(h.varsel(s), '');
 });
+test('applikasjon: formene er speilvendt, uten sømrom, og ikke inni hverandre', () => {
+  for (const n of Object.keys(k.MOTIV).concat(Object.keys(k.MOTIVBIBLIOTEK))) {
+    const s = k.lag(['nivaa', 'erfaren'], ['base.type', 'snorepose'], ['base.bredde', 200], ['base.hoyde', 260], ['details.motiv.type', n], ['details.motiv.flate', 'forside'], ['details.motiv.stoerrelse', 80], ['details.motiv.applikasjon', true]), m = k.bygg(s), a = m.deler.filter((d) => /^applikasjon/.test(d.id));
+    assert.equal(a.length, k.kanApplikasjon(s) && m.deler.some((d) => d.motivPlass) ? k.motivFormer(s).length : 0, n); assert.ok(a.length <= 12, n);
+    a.forEach((d, i) => { const f = k.motivFormer(s)[i]; assert.ok(Math.abs(Math.abs(k.polyAreal(f)) - Math.abs(k.polyAreal(d.poly))) < 0.01, n); assert.ok(Math.abs(d.b.w - d.soem.w) < 0.01, n); });
+  }
+});

@@ -17,6 +17,12 @@ Under **Detaljer → Stoffrester** kan du dele ytterstoffet i biter.
 
 Vil du spare papir, kan du slå av **Tegn mønster til hver bit** og klippe etter målene i listen. Det passer best når bitene er rektangler.
 
+## Oppsett, flere stoffer og sashiko
+
+Bitene kan ligge i ruter eller forskjøvet som murstein. Velg opptil fire stoffer, så står stoffet på hver bit. Like stoffer ligger aldri kant i kant, men forskjøvet oppsett trenger tre stoffer til det.
+
+Med sashiko kan du velge «Bare over skjøtene mellom stoffbitene». Da forsterker stingene skjøtene.
+
 ## Når du quilter
 
 - Quilter du etter at delene er klippet, er krymping og ekstra kant regnet med for ytterstoff og mellomlegg.

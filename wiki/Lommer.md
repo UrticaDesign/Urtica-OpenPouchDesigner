@@ -18,6 +18,8 @@ Du kan ha lommer på flere flater samtidig. Trykk på «Legg til lomme på en fl
 
 På en lommebok med påsatte sider og minst 5 cm dybde kan også sidene få en brettet lomme.
 
+En skrå påsatt lomme kan ha passpoal langs åpningen (Erfaren): en tynn snor i en skrå strimmel. Strimmelen er med på mønsteret.
+
 ## Hemmelige lommer
 
 Under Detaljer finner du Hemmelig lomme. Bare de som passer til modellen, vises.
