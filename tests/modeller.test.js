@@ -285,3 +285,64 @@ test('hakoseko: innsiden får plass bak forsiden, og båndet når rundt', () => 
   assert.equal(m.deler.length, 2);
   assert.equal(m.varsler.length, 0);
 });
+test('kryssende klaffer: lukkingen på klaffen treffer motstykket på forsiden, og den andre klaffen dekker det ikke', () => {
+  for (const [B, H] of [[100, 80], [125, 85], [180, 120], [250, 160]]) for (const over of [20, 60, 100]) for (const lukking of ['trykknapp', 'knapp']) {
+    const s = k.lag(['nivaa', 'erfaren'], ['base.type', 'kryss'], ['base.bredde', B], ['base.hoyde', H], ['base.kryss.overlapp', Math.min(over, B - 40)], ['base.kryss.lukking', lukking]), q = k.kryssMaal(s), m = k.bygg(s), hva = [B, H, over, lukking].join();
+    const [x, y] = [q.luft + q.lukk[0], q.lukk[1] - q.vend], h = m.deler.find((d) => d.id === 'hoveddel');
+    assert.ok(k.avstandTilOmriss(q.lukk, q.om) >= 12, hva);
+    /* forsiden er snudd på hodet på mønsteret: (x, y) sett forfra er (B - x, 2H - y) */
+    const paa = h.symboler.filter((z) => z.type === 'knapp').map((z) => [z.p[0] + h.start[0], z.p[1] + h.start[1]]);
+    const tekst = (l) => l.map((p) => p.map((v) => v.toFixed(3)).join()).join(' ');
+    assert.equal(tekst(paa), tekst([[B - x, 2 * H - y], [x, 2 * H - y]]), hva);
+    assert.equal(m.varsler.some((v) => /over hverandre/.test(v)), k.innenforPoly(q.hoyre, x, y) || k.avstandTilOmriss([x, y], q.hoyre) < 8, hva);
+    const klaff = m.deler.find((d) => d.id === 'klaff'); assert.match(klaff.klippTillegg, /speilvendt/); assert.equal(klaff.antall.ytter, 2);
+  }
+});
+test('rund myntlommebok: buene er like lange, og klaffens lukking treffer forsiden når klaffen brettes ned', () => {
+  for (const D of [70, 90, 110, 160, 250]) for (const c of [10, 18]) {
+    const s = k.lag(['nivaa', 'erfaren'], ['base.type', 'rund'], ['base.rund.diameter', D], ['base.rund.utsnitt', c]), q = k.rundMaal(s), m = k.bygg(s), [bak, foran] = m.deler, hva = [D, c].join();
+    assert.deepEqual([...m.varsler], [], hva); assert.ok(Math.abs(m.par[0].a - m.par[0].b) < 0.5, hva);
+    assert.ok(Math.abs(bak.soem.w - D) < 0.1 && Math.abs(foran.soem.h - (D - c)) < 0.1, hva);
+    const p = bak.symboler.find((z) => z.type === 'knapp'), f = foran.symboler.find((z) => z.type === 'knapp');
+    const over = q.yb - (p.p[1] + bak.start[1]); /* fra bretten til trykknappen på klaffen */
+    assert.ok(Math.abs(f.p[1] + foran.start[1] - (q.yb + over - q.vend)) < 1e-6, hva);
+  }
+  const s = k.brukMal(Object.assign(k.standardState(), { nivaa: 'erfaren' }), 'rundring'), m = k.bygg(s);
+  assert.ok(m.deler.some((d) => d.id === 'fane')); assert.ok(k.syrekkefolge(s).some((x) => /Tre stroppen rundt/.test(x)));
+});
+test('små lommebøker: nye maler starter uten varsler, og hanken kan ikke velges', () => {
+  for (const id of ['kryss', 'kryssbred', 'rundmynt', 'rundring', 'rundkant', 'miniboks']) { const s = k.brukMal(Object.assign(k.standardState(), { nivaa: 'erfaren' }), id); assert.deepEqual([...k.bygg(s).varsler], [], id); assert.ok(k.trengerErfaren(s), id); }
+  for (const type of ['kryss', 'rund']) { const s = k.lag(['nivaa', 'erfaren'], ['base.type', type], ['details.stropp.type', 'hank']); assert.ok(!k.harStropp(s)); assert.ok(!k.syrekkefolge(s).some((x) => /anken/.test(x))); }
+});
+test('merkelapp og nøkkelstropp: riktig side, inne på delen, og stroppen til nøkler unngår vrengeåpningen', () => {
+  let antall = 0;
+  for (const type of Object.keys(k.BASENAVN)) for (const side of ['hoyre', 'venstre']) {
+    const uten = k.lag(['nivaa', 'erfaren'], ['base.type', type], ['details.merke.side', side], ['details.nokkel.side', 'auto']);
+    if (!k.kanMerkes(uten)) { assert.ok(!k.bygg(uten).deler.some((d) => d.id === 'merkelapp' || d.id === 'nokkel'), type); continue; }
+    antall++;
+    const foer = k.bygg(k.lag(['nivaa', 'erfaren'], ['base.type', type])).varsler, m = k.bygg(uten);
+    assert.deepEqual([...m.varsler], [...foer], type + side);
+    const d = m.deler.find((x) => x.symboler.some((y) => y.tekst === 'Merkelapp')), q = d.symboler.find((y) => y.tekst === 'Merkelapp');
+    assert.ok(k.innenforPoly(d.poly, q.p[0], q.p[1])); assert.ok(m.deler.some((x) => x.id === 'nokkel') && m.deler.some((x) => x.id === 'merkelapp'));
+    /* samme side som stroppen med ring, som brukeren alt kan velge */
+    const s = k.bygg(k.lag(['nivaa', 'erfaren'], ['base.type', type], ['details.fester.plass', side])), f = s.deler.map((x) => x.symboler.find((y) => y.feste)).find(Boolean), fd = s.deler.find((x) => x.symboler.includes(f));
+    const paaBak = (del, y) => del.flater.find((r) => y >= r.r[1] && y <= r.r[3]).n.includes('bakside');
+    const venstre = (del, z) => (z.p[0] < del.b.w / 2) === paaBak(del, z.p[1]);
+    if (fd.b.w === d.b.w) assert.equal(venstre(fd, f), venstre(d, q), type + side);
+  }
+  assert.equal(antall, 10);
+  const kl = k.lag(['nivaa', 'erfaren'], ['details.fester.plass', 'hoyre'], ['details.merke.side', 'hoyre'], ['details.merke.fra', 10]); assert.ok(k.bygg(kl).varsler.some((v) => /oppå stroppen/.test(v)));
+});
+test('kantbånd: delene klippes på kanten, uten vrengeåpning og hakk, og båndet er langt nok', () => {
+  for (const type of ['klaff', 'rund']) {
+    const a = k.bygg(k.lag(['nivaa', 'erfaren'], ['base.type', type])), s = k.lag(['nivaa', 'erfaren'], ['base.type', type], ['base.kant.type', 'baand'], ['details.sashiko.motiv', 'seigaiha'], ['details.pynt.type', 'rett']), b = k.bygg(s);
+    b.deler.forEach((d, i) => { assert.ok(Math.abs(d.b.w - a.deler[i].soem.w) < 0.01 && Math.abs(d.b.h - a.deler[i].soem.h) < 0.01); assert.equal(d.hakk.length, 0); assert.equal(d.vreng, null);
+      d.pynt.flat().forEach((p) => assert.ok(k.avstandTilOmriss(p, d.soemPoly) > 8)); });
+    const steg = k.syrekkefolge(s).join(' '); assert.doesNotMatch(steg, /vrengeåpning|Vend gjennom/); assert.match(steg, /kantbånd/);
+    assert.deepEqual([...b.varsler], []); assert.ok(!k.kanIth(s));
+  }
+  /* 12 × 9 cm med 6 cm klaff: to sider på 9 cm, klaffen rundt og forsiden øverst */
+  const i = k.bygg(k.lag(['nivaa', 'erfaren'], ['base.kant.type', 'baand'])).info.find((x) => x[0] === 'Kantbånd, lengde')[1][0];
+  const rund = 2 * 20 * (2 - Math.PI / 2); assert.equal(i, Math.ceil((120 + 2 * 90 + 2 * 60 + 120 - rund + 80) / 10) * 10);
+  assert.ok(!k.harKantbaand(k.lag(['base.type', 'konvolutt'], ['base.kant.type', 'baand'])));
+});

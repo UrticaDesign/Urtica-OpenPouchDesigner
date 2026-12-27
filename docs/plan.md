@@ -66,7 +66,7 @@ Motivene er linjer i syrekkefølge og tegnes av `sashikoLinjer`. De holder avsta
 
 ## Klart for broderimaskin (ITH)
 
-Den flate lommeboken med klaff kan sys i broderirammen. Rekkefølgen er plasseringssøm, mellomlegg, ytterstoff, festesøm, dekor, fôr med retten ned og sluttsøm med vrengeåpning. Sidene sys etterpå, for hånd eller med symaskin.
+Den flate lommeboken med klaff kan sys i broderirammen. Rekkefølgen er plasseringssøm, mellomlegg, ytterstoff, festesøm, dekor, merker til stroppen, stroppen, festesøm til stroppen, fôr med retten ned, sluttsøm med vrengeåpning og klippemerker i sømrommet. Stroppen sys ferdig på forhånd, og festes før fôret fordi den ellers ikke kan nås. Sidene sys etterpå, for hånd eller med symaskin.
 
 Kilder til rekkefølgen: https://www.janome.com/wp-content/uploads/2025/03/ithappliquepouch.pdf og https://emblibrary.com/blogs/projects/zipper-pouches-in-the-hoop. At festesømmen ligger 3 mm og sømmen rundt mellomlegget 1 mm utenfor sømlinjen, er eget forslag. Er sømrommet smalere enn 5 mm, blir avstandene mindre.
 
@@ -106,7 +106,9 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Dele en mønsterdel i flere stoffbiter. ¼ tomme (6 mm) sømrom i lappeteknikk: https://www.favequilts.com/Beginner-Basics/What-Seam-Allowance-is-Used-in-Quilting
 - [x] Flere språk: dansk, svensk, tysk og engelsk. Bør leses av en som syr på språket
 - [x] Lommer etter Urticas beskrivelse: brettede, passpolerte, påsatte med valgfri form, glidelåslommer og løse skillevegger. Bredden på åpningen (10 mm), trinnet mellom brettede lommer (15 mm), lengden på snoren og luften rundt skilleveggene (2 mm) er egne forslag
-- [ ] Fra samme beskrivelse: merkelapp i sidesømmen, stropp i fôret til nøkler, side bare på den ene siden
+- [x] Merkelapp i sidesømmen og stropp i fôret til nøkler. Startmålene er egne forslag
+- [x] Kantbånd på flat klafflommebok og rund myntlommebok. Fire ganger synlig bredde og 2 cm til å brette inn i hver ende er egne forslag
+- [ ] Fra samme beskrivelse: side bare på den ene siden
 - [x] Mål en gjenstand, og få et etui som passer. Ekstra plass (1 cm) er eget forslag
 - [x] Rulleetui (lommer, bånd eller gjenbrukt gardinbånd), hussif og syskrin til trådrulle. Kilder: https://weallsew.com/custom-pocket-tool-roll/, https://hellosewing.com/diy-tool-roll/, https://hylandhouse.org/learn-our-story/museum-collection-objects-of-interest/the-huswife-a-colonial-travel-sewing-kit/, https://nzhistory.govt.nz/media/photo/boer-war-housewife, https://www.garnstudio.com/needles.php?cid=19. Plass i kanalene, lommehøyde og båndlengder er egne forslag
 - [x] Flere lukkinger. Mål på beslag: https://www.prym.com/en/magnetic-snaps, https://sew4home.com/how-to-insert-a-magnetic-snap/, https://www.korps.se/produkt/sybehor/somnadstillbehor/spannen/vasklas-vridlas-38-x-26mm-massingsfargat, https://store.japan-zone.com/products/kohaze-tabs-for-tabi-jikatabi. Plassering og lengder er egne forslag
@@ -120,10 +122,10 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Modellene gruppert i Base: lommebøker, poser, etuier og bokser, sy og reparere, japanske modeller. Figurer kommer
 - [x] Nålebok (målene er eget forslag, byggemåten følger https://5outof4.com/sewing-needle-book/) og azuma-bukuro (1:3, https://kokka-fabric.com/en/recipe/azuma-bukuro-japanese-traditional-cloth-bag/ og https://sewverycrafty.com/how-to-make-a-japanese-bento-bag/)
 - [x] Shingen-bukuro (https://clover.co.jp/wp-content/uploads/2023/06/2023yukata_shingen.pdf), sukiyabukuro (21 × 15 × 3 cm, https://shop.tatsumura.co.jp/en/products/1342-soka-green), tabako-ire (83 × 133 mm, https://collections.vam.ac.uk/item/O69933) og hakoseko (83 × 165 × 32 mm, https://collections.lacma.org/node/219728; sydd forenkling, egen konstruksjon)
-- [ ] Japanske modeller, bare i Erfaren: sukiyabukuro, shingen-bukuro, tabako-ire og hakoseko. Konstruksjonen må kildesjekkes først
 - [x] Løpegang på snoreposen: bredde og antall kanaler i eget stoff, og bånd som kanal (også Nybegynner). Mellomrommet på 2 cm, minst 8 mm, er eget forslag
 - [x] Flere løpeganger (Erfaren): hemper, maljer eller knapphull, buet kanal, kanal på innsiden, blonde eller hullbånd, trådhemper. Hempebredden på 8 mm, avstanden på 3 cm og buen på 2 cm er egne forslag
-- [ ] Fra tavlen, først: to klaffer som krysser hverandre, halvmåne med glidelås, rund myntlommebok med smal klaff, liten boks med klaff, stoffender på glidelåsen, nøkkelring, håndleddsrem og kantbånd
+- [x] Kryssende klaffer, rund myntlommebok og liten boks med klaff. Alle mål og byggemåten er egne forslag: 2 mm luft fra klaffen til sidesømmen, 3 mm til bretten over kanten (5 mm med mellomlegg)
+- [ ] Fra tavlen, resten av den første delen (tre av dem er laget, se over): to klaffer som krysser hverandre, halvmåne med glidelås, rund myntlommebok med smal klaff, liten boks med klaff, stoffender på glidelåsen, nøkkelring, håndleddsrem og kantbånd
 - [ ] Fra tavlen, etter snoreposene: mandelform uten glidelås, etui av et parallellogram, trekkspill av én strimmel, skål som knappes sammen, mini uten søm, etui av trekant eller bukselomme, halvkule med glidelås, pennebånd og etui til perm, stoffboks med klaff, tannbørsteetui, lommeorganiser, toalettmappe, håndleddslomme, lommebok av baklomme, glidelås i spiral, overkant som slås ned, lomme med klart vindu, glidelås rundt hjørnet, blonder og merkelapper
 - [ ] Figurer fra tavlen: ugle, katt, fugl, fisk, blad, hjerte, tekopp og monster med glidelås som munn
 - [ ] Snoreposer med figur

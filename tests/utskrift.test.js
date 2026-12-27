@@ -164,7 +164,7 @@ test('pyntesøm holder avstanden til kanten, på alle baser', () => {
       assert.ok(k.innenforPoly(d.soemPoly, p[0], p[1]), hva);
       const a = k.avstandTilOmriss(p, d.soemPoly);
       /* i hjørner som går innover, er hjørnet av sømmen lenger unna (roten av to) */
-      assert.ok(a > 3.4 && a < (type === 'boks' ? 7.6 * Math.SQRT2 : 7.6), hva + ' ' + a);
+      assert.ok(a > 3.4 && a < (type === 'boks' || type === 'rund' ? 7.6 * Math.SQRT2 : 7.6), hva + ' ' + a);
     });
   }
 });

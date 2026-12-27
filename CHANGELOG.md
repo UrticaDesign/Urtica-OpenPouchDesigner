@@ -1,5 +1,26 @@
 # Endringer
 
+## v0.34.0 (2026-12-27)
+
+- ITH: maskinen syr merker i sømrommet der stroppen skal ligge, stopper så du kan legge den på, og syr den fast før fôret legges over. Etter sømmen rundt syr den klippemerkene i sømrommet. Begge kan slås av.
+- ITH: er lommeboken større enn rammen, sier appen fra med målene og den største rammen du har valgt.
+- Parallelle sashikolinjer sys sammenhengende i broderimaskin. Overgangene ligger i sømrommet, så det blir langt færre trådklipp.
+- Sashiko og brettet lomme er aldri på samme side. Appen forklarer hvorfor og tilbyr å bytte til påsatt lomme.
+- Påsatte lommer kan ha egen sashiko, det samme motivet eller et annet, eller være den eneste flaten med sashiko.
+
+## v0.33.0 (2026-12-27)
+
+- Merkelapp i sidesømmen, sydd av stoff eller ferdig vevd. Du velger side, størrelse og høyde.
+- Stropp til nøkler inne i fôret, med karabinkrok eller nøkkelring. Appen kan velge siden som ikke har vrengeåpning.
+- Kantbånd rundt kanten i stedet for å sy og vende, på den flate lommeboken med klaff og på den runde myntlommeboken. Delene klippes da uten sømrom, og appen regner ut lengde og bredde på båndet.
+
+## v0.32.0 (2026-12-27)
+
+- Ny modell: lommebok med kryssende klaffer. To skrå klaffer går over hverandre på midten, og hver har sin egen trykknapp eller knapp.
+- Ny modell: rund myntlommebok med smal klaff. Den kan ha stropp med ring i siden.
+- Ny mal: liten boks med klaff, 8,5 × 6 × 3 cm.
+- Alle tre ligger i Erfaren, under Lommebøker, og de nye modellene kan åpnes i 3D.
+
 ## v0.31.0 (2026-12-27)
 
 - 93 nye broderimotiver i elleve grupper, blant annet planter, dyr, sy og håndarbeid, hav, folkekunst og japanske motiver, og alfabetet fra A til Å med Ä, Ö og Ü, vanlig og med blad.

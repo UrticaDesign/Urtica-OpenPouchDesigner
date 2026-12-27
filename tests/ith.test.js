@@ -8,10 +8,11 @@ const farger = (s) => k.broderiOrdre(s, k.bygg(s).rammer[0]).filter((o) => o[0] 
 
 test('ITH: lagene kommer i riktig rekkefølge, med stopp der stoff skal legges på', () => {
   const s = ith(['details.stivhet.type', 'vattering'], ['details.motiv.type', 'nesle'], ['details.metode.motiv', 'broderi'], ['details.bro.hakk', true]);
-  assert.deepEqual(typer(s), ['plass', 'mellomlegg', 'feste', 'merker', 'motiv', 'slutt']);
-  assert.deepEqual([...k.bygg(s).rammer[0].lag.map((l) => l.stopp)], [false, true, true, false, false, true]);
+  assert.deepEqual(typer(s), ['plass', 'mellomlegg', 'feste', 'merker', 'motiv', 'slutt', 'kantmerker']);
+  assert.deepEqual([...k.bygg(s).rammer[0].lag.map((l) => l.stopp)], [false, true, true, false, false, true, false]);
   assert.equal(farger(s), 3);
-  assert.deepEqual(typer(ith()), ['plass', 'feste', 'slutt']);
+  assert.deepEqual(typer(ith()), ['plass', 'feste', 'slutt', 'kantmerker']);
+  assert.deepEqual(typer(ith(['details.ith.hakk', false])), ['plass', 'feste', 'slutt']);
   assert.equal(k.bygg(k.standardState()).rammer, undefined);
 });
 test('ITH: sluttsømmen følger sømlinjen og lar vrengeåpningen stå', () => {
@@ -29,8 +30,8 @@ test('ITH: festesømmen ligger mellom sømlinjen og klippelinjen, også med smal
   }
 });
 test('ITH: hver søm kan slås av, og syveiledningen følger etter', () => {
-  assert.deepEqual(typer(ith(['details.ith.plass', false])), ['feste', 'slutt']);
-  assert.deepEqual(typer(ith(['details.ith.feste', false])), ['plass', 'slutt']);
+  assert.deepEqual(typer(ith(['details.ith.plass', false])), ['feste', 'slutt', 'kantmerker']);
+  assert.deepEqual(typer(ith(['details.ith.feste', false])), ['plass', 'slutt', 'kantmerker']);
   assert.deepEqual(typer(ith(['details.ith.slutt', false])), ['plass', 'feste']);
   const med = k.syrekkefolge(ith()).join('\n'), uten = k.syrekkefolge(ith(['details.ith.slutt', false])).join('\n');
   assert.match(med, /fôret oppå med retten ned.*sluttsømmen/); assert.doesNotMatch(med, /Legg ytterstoff og fôr rett mot rett/);
@@ -61,4 +62,21 @@ test('JEF: alle slags sømmer har en trådkode, og naboer i ITH har ulik kode', 
   const s = ith(['details.stivhet.type', 'vattering'], ['details.bro.farger', true], ['details.bro.hakk', true], ['details.sashiko.motiv', 'asanoha'], ['details.metode.dekor', 'broderi']);
   const kode = k.bygg(s).rammer[0].lag.map((l) => k.JEF_TRAAD[l.type]);
   kode.forEach((c, i) => i && assert.notEqual(c, kode[i - 1], kode.join()));
+});
+test('ITH: rekkefølgen er dekor, merker til stroppen, stroppen, fôret, sømmen rundt og klippemerkene', () => {
+  const s = ith(['details.sashiko.motiv', 'linjer'], ['details.metode.dekor', 'broderi'], ['details.fester.plass', 'hoyre'], ['details.merke.side', 'venstre'], ['details.bro.klippelinje', true]), m = k.bygg(s), r = m.rammer[0], d = m.deler[0];
+  assert.deepEqual([...r.lag.map((l) => l.type + (l.stopp ? '!' : ''))], ['plass', 'feste!', 'sashiko', 'stroppmerke', 'stroppfeste!', 'slutt!', 'kantmerker', 'klippelinje']);
+  const lag = Object.fromEntries(r.lag.map((l) => [l.type, l]));
+  /* merkene, festesømmen og klippemerkene ligger i sømrommet, så de ikke synes når lommeboken er vendt */
+  for (const n of ['stroppmerke', 'stroppfeste', 'kantmerker']) for (const p of lag[n].linjer.flat()) { assert.ok(k.avstandTilOmriss(p, d.soemPoly) < 0.05 || !k.innenforPoly(d.soemPoly, p[0], p[1]), n); }
+  for (const n of ['stroppmerke', 'stroppfeste']) for (const p of lag[n].linjer.flat()) assert.ok(k.avstandTilOmriss(p, d.soemPoly) >= 0.95 && k.innenforPoly(d.poly, p[0], p[1]), n);
+  assert.equal(lag.stroppmerke.linjer.length, 4); assert.equal(lag.stroppfeste.linjer.length, 2);
+  /* strekene står på hver side av stroppen */
+  const y = lag.stroppmerke.linjer.map((l) => l[0][1]).sort((a, b) => a - b); assert.ok(y.some((v, i) => i && Math.abs(v - y[i - 1] - s.details.fester.bredde - 2) < 0.01));
+  const steg = k.syrekkefolge(s).join(' '); assert.match(steg, /Lag stroppen.*Legg den mellom strekene.*Legg fôret oppå.*klippemerkene i sømrommet.*Ta arbeidet ut.*Vend gjennom.*Stikk rundt kanten hvis du vil.*Brett forsiden opp/);
+  assert.ok(!typer(ith(['details.fester.plass', 'hoyre'], ['details.ith.stropp', false])).includes('stroppfeste'));
+  assert.equal(k.broderiVurdering(s, m).grad, 0);
+});
+test('ITH: for stor lommebok får beskjed med målene, og at sømmen rundt ikke går i én omgang', () => {
+  const v = k.bygg(ith(['base.bredde', 300])).varsler.find((x) => /broderirammen/.test(x)); assert.match(v, /største rammen du har valgt/); assert.match(v, /i én omgang/);
 });

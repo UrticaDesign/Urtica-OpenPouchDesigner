@@ -114,3 +114,40 @@ test('Hitomezashi: hvert punkt inne på delen har ett vannrett og ett loddrett s
   assert.equal(k.rensState({ details: { sashiko: { hito: { rader: 'abc', kolonner: '000011110000' } } } }).details.sashiko.hito.kolonner, '000011110000');
   assert.equal(k.rensState({ details: { sashiko: { hito: { rader: 'abc' } } } }).details.sashiko.hito.rader.length, 12);
 });
+test('broderi: parallelle sashikolinjer bindes sammen i sømrommet, så det blir få trådklipp', () => {
+  for (const navn of Object.keys(k.LINJEFERDIG)) {
+    const s = k.lag(['details.sashiko.motiv', 'linjer'], ['details.metode.dekor', 'broderi']); Object.assign(s.details.sashiko.linjer, k.LINJEFERDIG[navn]);
+    const m = k.bygg(s), r = m.rammer[0], d = m.deler[0]; let x = 0, y = 0, klipp = 0;
+    assert.ok(k.broderiVurdering(s, m).klipp <= 12, navn);
+    /* ingen sting på lommeboken utenom linjene: hvert stikk er nær en linje eller ute i sømrommet */
+    const linjer = d.sashiko;
+    for (const o of k.broderiOrdre(s, r)) {
+      x += o[1]; y += o[2]; if (o[0] !== 'sting') continue;
+      const v = [x / 10, y / 10], p = r.snudd ? [r.p[0] - v[1], r.p[1] + v[0]] : [r.p[0] + v[0], r.p[1] + v[1]];
+      if (!k.innenforPoly(d.soemPoly, p[0], p[1])) continue;
+      const nær = Math.min(...linjer.map((l) => { let b = 1e9; for (let i = 1; i < l.length; i++) { const e = [l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]], n = e[0] ** 2 + e[1] ** 2 || 1, t = Math.max(0, Math.min(1, ((p[0] - l[i - 1][0]) * e[0] + (p[1] - l[i - 1][1]) * e[1]) / n)); b = Math.min(b, Math.hypot(p[0] - l[i - 1][0] - t * e[0], p[1] - l[i - 1][1] - t * e[1])); } return b; }));
+      assert.ok(nær < 1.2, navn + ' ' + nær);
+    }
+  }
+});
+test('sashiko og brettet lomme er aldri på samme side, men påsatte lommer kan ha egen sashiko', () => {
+  for (const flate of ['bakside', 'forside', 'klaff']) for (const motiv of ['asanoha', 'linjer', 'hitomezashi', 'seigaiha']) {
+    const s = k.lag(['nivaa', 'erfaren'], ['base.hoyde', 120], ['base.klaff.hoyde', 80], ['details.utelomme.type', 'brettet'], ['details.utelomme.flate', flate], ['details.utelomme.hoyde', 50], ['details.sashiko.motiv', motiv]), m = k.bygg(s), d = m.deler.find((x) => x.ytter);
+    assert.ok(m.varsler.some((v) => /samme side/.test(v)), flate); assert.ok(d.sashiko.length > 3);
+    const r = d.flater.find((f) => f.n.includes(flate)).r;
+    for (const l of d.sashiko) for (const p of l) assert.ok(p[1] <= r[1] + 1 || p[1] >= r[3] - 1, flate + motiv);
+    /* på en annen side er det ingen kollisjon */
+    const annen = flate === 'bakside' ? 'forside' : 'bakside'; k.settSti(s, 'details.sashiko.flate', annen); assert.equal(k.sashikoKrasj(s).length, 0);
+    k.settSti(s, 'details.sashiko.flate', 'alt'); k.tilPaasatt(s); assert.ok(!k.bygg(s).varsler.some((v) => /samme side/.test(v)));
+  }
+  /* brettet lomme i fôret er ikke på samme side som sashikoen */
+  assert.equal(k.sashikoKrasj(k.lag(['details.lomme.type', 'brettet'], ['details.sashiko.motiv', 'asanoha'])).length, 0);
+  for (const type of ['innerlomme', 'ettlag']) for (const flate of ['alt', 'lomme']) for (const me of ['haand', 'maskin', 'broderi']) {
+    const s = k.lag(['nivaa', 'erfaren'], ['details.utelomme.type', type], ['details.sashiko.motiv', 'asanoha'], ['details.sashiko.flate', flate], ['details.sashiko.lomme', 'seigaiha'], ['details.metode.dekor', me]), m = k.bygg(s), l = m.deler.find((x) => x.id === 'utelomme'), h = m.deler.find((x) => x.ytter);
+    assert.ok(l.sashiko.length > 0 && l.sashikoSoem.length > 0, type); assert.equal(h.sashiko.length > 0, flate === 'alt');
+    for (const q of l.sashiko) for (const p of q) assert.ok(k.innenforPoly(l.poly, p[0], p[1]));
+    if (me === 'broderi') assert.ok(m.rammer.some((r) => r.del === l));
+    assert.match(k.syrekkefolge(s).join(' '), /Sashikoen på lommen sys på samme måte|Broder sashikoen på lommen/);
+  }
+  const gammel = k.standardState(); delete gammel.details.sashiko.lomme; assert.equal(k.lesDesignfil(JSON.stringify(gammel)).details.sashiko.lomme, 'ingen');
+});
