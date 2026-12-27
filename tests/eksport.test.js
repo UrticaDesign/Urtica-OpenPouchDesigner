@@ -3,7 +3,7 @@ const typer = Object.keys(k.BASENAVN);
 const tegn = (s, format) => k.byggTegning(s, k.bygg(s).deler, { papir: k.arkFlate(format) });
 
 test('appen er én fil uten nettkall og uten eval', () => {
-  assert.doesNotMatch(k.html, /<script[^>]+src=|<link|@import|fetch\(|XMLHttpRequest|WebSocket|sendBeacon|\beval\(|new Function|\.innerHTML/);
+  assert.doesNotMatch(k.html, /<script[^>]+src=|<link(?! rel="(?:icon|apple-touch-icon)"[^>]* href="data:image\/png;base64,)|@import|fetch\(|XMLHttpRequest|WebSocket|sendBeacon|\beval\(|new Function|\.innerHTML/);
   const adresser = [...k.html.matchAll(/https?:\/\/[^"' )]+/g)].map((m) => m[0]).filter((a) => !/w3\.org|inkscape\.org/.test(a) && !k.html.includes(`<a href="${a}"`));
   assert.deepEqual(adresser, []);
 });

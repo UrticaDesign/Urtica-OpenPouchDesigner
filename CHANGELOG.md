@@ -1,5 +1,12 @@
 # Endringer
 
+## v0.9.1 (2026-12-27), testversjon
+
+- Mobil: én smal rad øverst, enhet, nivå og hjelp i en meny, og nedlasting fast nederst
+- Mobil: mønsteret er synlig mens du endrer mål og detaljer, og skygge nederst viser at du kan rulle
+- Lavere kort for basene, og nytt ikon for snorepose
+- App-ikonet fra Urtica OpenPlot i nettleserfanen og på Hjem-skjermen
+
 ## v0.9.0 (2026-12-27), testversjon
 
 - Broderifiler i DST og JEF for sashiko, pyntesøm, broderimotiv og quilting, samlet i en ZIP-fil
