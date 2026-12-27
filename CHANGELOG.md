@@ -1,5 +1,10 @@
 # Endringer
 
+## v0.6.0 (2026-12-27), testversjon
+
+- 3D-visning i Erfaren: snu lommeboken, og åpne og lukk den. Sashiko, pyntesøm og broderimotiv vises på stoffet
+- Rettet: venstre og høyre på en skjev klaff gjelder nå den ferdige lommeboken sett forfra. Før ble klaffen speilvendt når den var sydd
+
 ## v0.5.0 (2026-12-27), testversjon
 
 - Base, Detaljer og Eksport ligger sammenklappet i venstre side og åpnes når du trykker

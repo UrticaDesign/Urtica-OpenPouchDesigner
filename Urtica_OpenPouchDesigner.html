@@ -116,6 +116,12 @@ tbody th{background:var(--blaa-lys)}
 #stoffboks td{white-space:nowrap}
 .alltid{font-size:.78rem;color:var(--myk);margin:4px 0 0}
 #stoffboks:not(.skraa) :is(td,th):nth-child(5),#stoffboks:not(.skraa) .skraatekst{display:none}
+#treboks{flex:1;min-height:220px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--linje);border-radius:8px;overflow:hidden}
+#tretegning{flex:1;min-height:0;width:100%;touch-action:none;cursor:grab}
+.trefot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:6px 14px 10px;font-size:.85rem}
+.trefot input{flex:1;min-width:140px;margin:0}
+#tre[aria-pressed=true]{background:var(--blaa);color:#fff}
+@media (max-width:760px){#treboks{height:56vh;flex:none}}
 </style>
 </head>
 <body class="nybegynner">
@@ -181,10 +187,15 @@ tbody th{background:var(--blaa-lys)}
       <button type="button" class="knapp" id="ut" aria-label="Zoom ut">−</button>
       <button type="button" class="knapp" id="inn" aria-label="Zoom inn">+</button>
       <button type="button" class="knapp" id="hele">Vis hele arket</button>
+      <button type="button" class="knapp" id="tre" aria-pressed="false">Vis i 3D</button>
       <span id="arkinfo"></span>
     </div>
     <div id="varsler" role="status"></div>
     <div id="lerret" tabindex="0" role="img" aria-label="Mønsterarket. Zoom med pluss og minus."><div id="ark"></div></div>
+    <div id="treboks" hidden>
+      <canvas id="tretegning" tabindex="0" role="img" aria-label="Lommeboken i 3D. Snu den med piltastene."></canvas>
+      <div class="trefot"><label for="aapning" id="aapningTekst">Åpne</label><input type="range" id="aapning" min="0" max="100" value="0"><span class="alltid">Dra i figuren for å snu den.</span></div>
+    </div>
     <div id="fakta">
       <div><h2>Ferdig</h2><div id="ferdig"></div></div>
       <div><h2>Mål</h2><dl id="maal"></dl></div>
@@ -228,7 +239,7 @@ tbody th{background:var(--blaa-lys)}
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.5.0';
+var UOPD_VERSJON = 'v0.6.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* Tekst i appen går gjennom t(). Norsk tekst er nøkkelen, så andre
@@ -736,7 +747,7 @@ function lagDel(state, o) {
   });
   if (o.vreng && o.vreng.streker.length) symboler.push({ type: 'tekst', p: pluss(o.vreng.midt, o.vreng.inn, 5), tekst: (o.vrengTekst || 'Vrengeåpning') + ' ' + Math.round(o.vreng.l) + ' mm', midt: Math.abs(o.vreng.inn[1]) > 0.9, venstre: o.vreng.inn[0] < -0.1 });
   return {
-    id: o.id, navn: o.navn, klippAntall: 1, klippTekst: klippTekst(state, o.ytter, o.forAnt, o.enkel),
+    id: o.id, navn: o.navn, start: [x0, y0], klippAntall: 1, klippTekst: klippTekst(state, o.ytter, o.forAnt, o.enkel),
     klippTillegg: (o.speil && o.ytter && o.forAnt ? 'Klipp fôret speilvendt. ' : '') + (o.ytter && !o.enkel && quiltesDel(state) ? 'Grovklipp til quilting: ' + maalTekst(state, grovMaal(state, ramme(poly).w, ramme(poly).h)) : o.ytter && !o.enkel && !quiltes(state) && st.type !== 'ingen' && st.soemrom === 'uten' ? (erMellomlegg(state) ? 'Mellomlegg' : 'Stabilisator') + ': klipp langs sømlinjen' : ''),
     grov: o.ytter && !o.enkel && quiltesDel(state) ? grovMaal(state, ramme(poly).w, ramme(poly).h) : null,
     b: ramme(poly), poly: poly, soemPoly: soem, soem: ramme(soem), 
@@ -1120,7 +1131,8 @@ function klaffMaal(state) {
 function klaffHjorner(state, m) {
   var k = state.base.klaff, x = (m.B - m.w) / 2, x2 = x + m.w, K = m.K, topp;
   if (k.form === 'rundet' || k.form === 'skraa') {
-    topp = klaffTopp(state, klaffPunkter(state)).map(function (q) { return [x + q[0]].concat(q.slice(1)); });
+    /* venstre og høyre er på den ferdige lommeboken. Mønsteret ses bakfra der, så klaffen speiles. */
+    topp = klaffTopp(state, klaffPunkter(state)).map(function (q) { return [x2 - q[0]].concat(q.slice(1)); }).reverse();
   } else if (k.form === 'spiss') {
     var sp = Math.min(K * 0.7, m.w / 2);
     topp = [[x, sp], [m.B / 2, 0, k.spissRadius], [x2, sp]];
@@ -1145,7 +1157,7 @@ function byggKlaff(state) {
   /* Lukkingen: på klaffen, og der klaffen treffer forsiden */
   var luk = state.details.lukning, symboler = [], omriss = lagOmriss(hj).pkt, n = luk.type === 'borrelaas' || luk.type === 'snor' ? 1 : luk.antall, d = 15, navn = LUKKENAVN[luk.type];
   /* er klaffen lengst et sted mellom sidene, sitter én lukking der */
-  var lukkX = n === 1 && skraaSpiss(state) ? fx + m.w * Math.max(0.2, Math.min(0.8, k.skraaLavest / 100)) : m.B / 2;
+  var lukkX = n === 1 && skraaSpiss(state) ? fx + m.w * (1 - Math.max(0.2, Math.min(0.8, k.skraaLavest / 100))) : m.B / 2;
   var toppMidt = 0; /* klaffens kant ved lukkingen */
   while (m.K > 0 && toppMidt < m.K && !innenforPoly(omriss, lukkX, toppMidt + 0.1)) toppMidt += 0.1;
   if (luk.type !== 'ingen') {
@@ -1656,7 +1668,7 @@ function ferdigFigur(state) {
     var m = klaffMaal(state);
     if (m.F < H) hel.push([[0, H - m.F], [B, H - m.F]]);
     if (m.K > 0) {
-      var kl = lagOmriss(klaffHjorner(state, m)).pkt.filter(function (p) { return p[1] <= m.K + 0.01; }).map(function (p) { return [p[0], m.K - p[1]]; });
+      var kl = lagOmriss(klaffHjorner(state, m)).pkt.filter(function (p) { return p[1] <= m.K + 0.01; }).map(function (p) { return [B - p[0], m.K - p[1]]; }).reverse();
       var kx = (B - m.w) / 2; kl.unshift([kx, 0]); kl.push([kx + m.w, 0]);
       return { b: B, h: H, flater: [ramme, kl], hel: hel, stiplet: stiplet };
     }
@@ -1675,6 +1687,141 @@ function ferdigFigur(state) {
     return { b: gm.til - gm.fra, h: H - c, flater: [fig], hel: dekk ? [vannrett(dekk)] : gm.midt ? [vannrett(yl), vannrett(yl + gm.vh)] : [vannrett(gm.v / 2)], stiplet: dekk ? [] : [vannrett(gm.midt ? yl + gm.vh / 2 : gm.v / 4)] };
   }
   return { b: B, h: H, flater: [ramme], hel: hel, stiplet: stiplet };
+}
+
+/* ---------- 3D-figur ---------- */
+/* Verden: x mot høyre, y nedover, z mot deg når du ser lommeboken forfra. En ramme legger et punkt på
+   mønsteret i rommet: O + x · U + y · V. U × V peker ut fra retten av stoffet. */
+function sum3(a, b, f) { return [a[0] + b[0] * f, a[1] + b[1] * f, a[2] + b[2] * f]; }
+function kryss3(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+function prikk3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+function iRom(R, p) { return sum3(sum3(R.O, R.U, p[0]), R.V, p[1]); }
+/* Rammen brettet v radianer rundt linjen a–b på mønsteret, og løftet litt fra laget under */
+function brettRamme(R, a, b, v, loft) {
+  var A = iRom(R, a), k = sum3(iRom(R, b), A, -1), l = Math.sqrt(prikk3(k, k)); k = [k[0] / l, k[1] / l, k[2] / l];
+  function drei(p) { return sum3(sum3(sum3([0, 0, 0], p, Math.cos(v)), kryss3(k, p), Math.sin(v)), k, prikk3(k, p) * (1 - Math.cos(v))); }
+  return { O: sum3(sum3(A, drei(sum3(R.O, A, -1)), 1), [0, 0, 1], loft || 0), U: drei(R.U), V: drei(R.V) };
+}
+/* Den delen av mangekanten som ligger på siden av linjen der prikk(p, n) >= c */
+function halvplan(pkt, n, c) {
+  var ut = [];
+  pkt.forEach(function (a, i) {
+    var b = pkt[(i + 1) % pkt.length], ha = prikk(a, n) - c, hb = prikk(b, n) - c;
+    if (ha >= 0) ut.push(a);
+    if ((ha > 0 && hb < 0) || (ha < 0 && hb > 0)) ut.push(pluss(a, minus(b, a), ha / (ha - hb)));
+  });
+  return ut;
+}
+/* aapen går fra 0 (lukket) til 1 (helt åpen). Gir flater { p, n (ut fra retten), farge } og linjer
+   { p, n, farge }, der n mangler på linjer som synes fra begge sider. */
+function figur3D(state, aapen) {
+  var m = bygg(state), b = state.base, B = b.bredde, H = b.hoyde, lukket = 1 - aapen, PI = Math.PI, flater = [], linjer = [], kanAapnes = b.type !== 'glidelaas';
+  function normal(R) { return kryss3(R.U, R.V); }
+  function legg(R, pkt, farge) {
+    if (pkt.length < 3) return;
+    var p = pkt.map(function (q) { return iRom(R, q); });
+    flater.push({ p: p, n: normal(R), farge: farge || 'ytter' });
+    linjer.push({ p: p.concat([p[0]]), farge: 'kant' });
+  }
+  function strek(R, l, farge) { if (l.length > 1) linjer.push({ p: l.map(function (q) { return iRom(R, q); }), n: normal(R), farge: farge }); }
+  /* pynten på en mønsterdel, klippet til flaten. om gjør et punkt på delen om til et punkt i rammen. */
+  function pynt(R, del, pkt, om, y0, y1) {
+    var sa = state.details.sashiko, hand = state.details.metode;
+    [['sashiko', sa.visSting && hand.dekor === 'haand'], ['pynt', hand.pynt === 'haand' && pyntRett(state)], ['motiv', false], ['vattelinjer', false]].forEach(function (x) {
+      del[x[0]].forEach(function (l) {
+        l = l.map(function (p) { return pluss(p, del.start, 1); });
+        (y1 === undefined ? [l] : klippLinje(l, function (a, c) { return c >= y0 && c <= y1; })).forEach(function (bit) {
+          klippLinje(bit.map(om), function (a, c) { return innenforPoly(pkt, a, c); }).forEach(function (q) {
+            (x[1] ? stingLangs(q, sa.sting) : [q]).forEach(function (r) { strek(R, r, x[0]); });
+          });
+        });
+      });
+    });
+    del.symboler.forEach(function (s) {
+      var p = om(pluss(s.p, del.start, 1));
+      if (s.type === 'knapp' && innenforPoly(pkt, p[0], p[1])) strek(R, sirkelPunkter(p[0], p[1], 5, 16).concat([[p[0] + 5, p[1]]]), 'lukking');
+      if (s.type === 'knapphull' && innenforPoly(pkt, p[0], p[1])) { var ned = om(pluss(pluss(s.p, del.start, 1), [0, 16], 1)); strek(R, [p, ned], 'lukking'); }
+    });
+  }
+  function samme(p) { return p; }
+  /* baksiden vender bort fra deg, så x på mønsteret går mot venstre */
+  var bakramme = { O: [B, 0, 0], U: [-1, 0, 0], V: [0, 1, 0] }, del = m.deler[0], om = del.soemPoly.map(function (p) { return pluss(p, del.start, 1); });
+
+  if (b.type === 'klaff') {
+    var k = klaffMaal(state), luft = k.D > 0 ? 0 : 1.6, x1 = -k.k, x2 = B + k.k;
+    var stripe = function (y0, y1) { return halvplan(halvplan(halvplan(halvplan(om, [0, 1], y0), [0, -1], -y1), [1, 0], x1), [-1, 0], -x2); };
+    var bak = { O: [B, -k.yB, 0], U: [-1, 0, 0], V: [0, 1, 0] }, a = [0, k.yBu], c = [B, k.yBu], R;
+    legg(bak, stripe(k.yB, k.yBu)); pynt(bak, del, stripe(k.yB, k.yBu), samme);
+    if (k.D > 0) { R = brettRamme(bak, a, c, -PI / 2); legg(R, stripe(k.yBu, k.yF)); R = brettRamme(R, [0, k.yF], [B, k.yF], -PI / 2); }
+    else R = brettRamme(bak, a, c, -PI, luft);
+    legg(R, stripe(k.yF, k.yE)); pynt(R, del, stripe(k.yF, k.yE), samme);
+    if (k.D > 0) [[0, -1], [B, 1]].forEach(function (s) {
+      var p = [[s[0], 0, 0], [s[0], H, 0], [s[0], H, k.D], [s[0], H - k.F, k.D]];
+      flater.push({ p: p, n: [s[1], 0, 0], farge: 'ytter' }); linjer.push({ p: p.concat([p[0]]), farge: 'kant' });
+    });
+    if (k.K > 0) {
+      var y = k.yB;
+      R = bak;
+      if (k.D > 0) { R = brettRamme(R, [0, y], [B, y], PI / 2 * lukket); legg(R, stripe(y - k.D, y)); y -= k.D; R = brettRamme(R, [0, y], [B, y], PI / 2 * lukket, 1.6 * lukket); }
+      else R = brettRamme(R, [0, y], [B, y], PI * lukket, 2 * luft * lukket);
+      legg(R, stripe(-1, y)); pynt(R, del, stripe(-1, y), samme);
+    } else kanAapnes = false;
+  } else if (b.type === 'konvolutt') {
+    var midt = [[0, 0], [B, 0], [B, H], [0, H]];
+    legg(bakramme, midt); pynt(bakramme, del, midt, samme);
+    /* sidene brettes først, så bunnen og til slutt toppen. Med glideren åpnes de i motsatt rekkefølge. */
+    [[[B, 0], [B, H], [1, 0], B], [[0, H], [0, 0], [-1, 0], 0], [[B, H], [0, H], [0, 1], H], [[0, 0], [B, 0], [0, -1], 0]].forEach(function (f, i) {
+      var trinn = [2, 2, 1, 0][i], v = Math.max(0, Math.min(1, aapen * 3 - trinn)), R = brettRamme(bakramme, f[0], f[1], PI * (1 - v), 1.3 * (3 - trinn) * (1 - v)), pkt = halvplan(om, f[2], f[3]);
+      legg(R, pkt); pynt(R, del, pkt, samme);
+    });
+  } else if (b.type === 'kort') {
+    var kt = b.kort, hi = kt.seddelrom ? H - 10 : H, tp = kortremse(kt.spor, hi).topp, for_ = brettRamme(bakramme, [B, H], [B, 0], -PI * lukket, 5 * lukket);
+    [[bakramme, 0], [for_, B]].forEach(function (h, i) {
+      var R = h[0], pkt = [[h[1], 0], [h[1] + B, 0], [h[1] + B, H], [h[1], H]], n = normal(R), inn = { O: sum3(R.O, n, -1.3), U: R.U, V: R.V }, x = i ? B + 5 : 0;
+      legg(R, pkt); pynt(R, del, pkt, samme);
+      legg(inn, [[x, H - hi], [x + B - 5, H - hi], [x + B - 5, H], [x, H]], 'lomme');
+      for (var j = 0; j < kt.spor; j++) { var yl = H - hi + tp + j * KORT.trinn, l = { p: [[x, yl], [x + B - 5, yl]].map(function (q) { return iRom(inn, q); }), n: [-n[0], -n[1], -n[2]], farge: 'kant' }; linjer.push(l); }
+    });
+  } else {
+    var g = glidelaasMaal(state), f = ferdigFigur(state), fig = f.flater[0], W = f.b, dybde = bunnFirkant(state) ? g.kropp.nede : 0;
+    var rom = function (p, ut) {
+      var n = kryss3(sum3(p[1], p[0], -1), sum3(p[2], p[0], -1)), l = Math.sqrt(prikk3(n, n)) * (prikk3(n, ut) < 0 ? -1 : 1);
+      flater.push({ p: p, n: [n[0] / l, n[1] / l, n[2] / l], farge: 'ytter' }); linjer.push({ p: p.concat([p[0]]), farge: 'kant' });
+    };
+    if (g.form === 'tetraeder') {
+      var hv = W / 2, ht = Math.sqrt(Math.max(H * H - hv * hv, H * H / 4)), A = [0, 0, 0], E = [W, 0, 0], C = [hv, ht, hv], D = [hv, ht, -hv];
+      rom([A, E, C], [0, 0, 1]); rom([A, E, D], [0, 0, -1]); rom([A, C, D], [-1, 0, 0]); rom([E, C, D], [1, 0, 0]);
+      linjer.push({ p: [[0, -0.5, 0], [W, -0.5, 0]], farge: 'laas' });
+    } else {
+      var L = f.h, hd = Math.sqrt(Math.max(L * L - dybde * dybde, 1)), z = dybde ? 0 : 1.5;
+      var foran = { O: [0, 0, z], U: [1, 0, 0], V: [0, hd / L, dybde / L] }, bakre = { O: [0, 0, -z], U: [-1, 0, 0], V: [0, hd / L, -dybde / L] }, speil = fig.map(function (p) { return [-p[0], p[1]]; });
+      legg(foran, fig); legg(bakre, speil);
+      if (dybde) {
+        var q0 = fig[3], q1 = fig[2]; /* nederst til venstre og til høyre */
+        rom([[q0[0], hd, dybde], [q1[0], hd, dybde], [q1[0], hd, -dybde], [q0[0], hd, -dybde]], [0, 1, 0]);
+        rom([[fig[0][0], 0, 0], [q0[0], hd, dybde], [q0[0], hd, -dybde]], [-1, 0, 0]); rom([[fig[1][0], 0, 0], [q1[0], hd, dybde], [q1[0], hd, -dybde]], [1, 0, 0]);
+      } else fig.forEach(function (p, i) { var r = fig[(i + 1) % fig.length]; if (lengde(p, r) > 0.05) flater.push({ p: [[p[0], p[1], z], [r[0], r[1], z], [r[0], r[1], -z], [p[0], p[1], -z]], n: utover(enhetsvektor(minus(r, p))).concat([0]), farge: 'ytter' }); });
+      f.hel.forEach(function (l) { strek(foran, l, 'laas'); }); f.stiplet.forEach(function (l) { strek(foran, l, 'laas'); });
+      if (!g.midt) f.hel.concat(f.stiplet).forEach(function (l) { strek(bakre, l.map(function (p) { return [-p[0], p[1]]; }), 'laas'); });
+      var topp = g.midt ? 0 : g.v / 2;
+      m.deler.forEach(function (d) {
+        if (!d.ytter) return;
+        var fl = d.flater.map(function (x) { return { n: x.n, snu: x.snu, r: [x.r[0] + d.start[0], x.r[1] + d.start[1], x.r[2] + d.start[0], x.r[3] + d.start[1]] }; });
+        if (g.ettStykke && d.id === 'hoveddel') fl.push({ n: ['forside'], r: [0, g.nedre + H, g.W, g.nedre + 2 * H] });
+        fl.forEach(function (x) {
+          x.n.forEach(function (n) {
+            var foer = n === 'forside', pkt = foer ? fig : speil, x0 = d.id === 'bakside' || d.id.indexOf('forside') === 0 ? g.fra : x.r[0];
+            var y0 = d.id === 'bakside' || d.id.indexOf('forside') === 0 ? 0 : x.r[1];
+            pynt(foer ? foran : bakre, Object.assign({}, d, { symboler: [] }), pkt, function (p) {
+              var px = p[0] - x0, py = x.snu ? x.r[3] - p[1] : p[1] - y0;
+              return [foer ? px : x.snu ? -px : px - W, py + topp];
+            }, x.r[1], x.r[3]);
+          });
+        });
+      });
+    }
+  }
+  return { flater: flater, linjer: linjer, kanAapnes: kanAapnes };
 }
 
 /* ============================================================
@@ -3150,7 +3297,7 @@ var FAGORDBOK = [
     $('sy').replaceChildren.apply($('sy'), syrekkefolge(state).map(function (s) { return el('li', { tekst: t(s) }); }));
     $('brettord').hidden = !m.deler.some(function (d) { return d.brettStreker.length || d.dalStreker.length; });
     $('arkinfo').textContent = tegning.format ? tegning.fliser.length + ' ' + t('ark med mønster på') + ' ' + tegning.format : t('Én side') + ', ' + maalTxt([tegning.arkW, tegning.arkH]);
-    visUtskrift();
+    visUtskrift(); vis3D();
     if (vis.tilpasset) tilpass(); else plasser();
     try { localStorage.setItem(LAGER, JSON.stringify(state)); } catch (e) { /* privat nettleservindu: designet huskes ikke */ }
   }
@@ -3170,6 +3317,83 @@ var FAGORDBOK = [
     if (px === undefined) { px = r.clientWidth / 2; py = r.clientHeight / 2; }
     vis.x = px - (px - vis.x) * ny / vis.z; vis.y = py - (py - vis.y) * ny / vis.z; vis.z = ny; vis.tilpasset = false;
     plasser();
+  }
+  /* ---------- 3D ---------- */
+  var tre = { paa: false, h: -0.5, v: -0.3, bilde: 0 };
+  var FARGE3D = { ytter: [120, 163, 206], for: [240, 226, 200], lomme: [226, 207, 172], kant: [43, 74, 108], sashiko: [255, 255, 255], pynt: [255, 240, 190], motiv: [255, 240, 190], vattelinjer: [84, 124, 166], lukking: [90, 30, 110], laas: [40, 40, 48] };
+  /* 3D hører til Erfaren */
+  function vis3D() {
+    $('tre').hidden = state.nivaa !== 'erfaren';
+    var paa = tre.paa && state.nivaa === 'erfaren';
+    $('treboks').hidden = !paa; $('lerret').hidden = paa;
+    ['inn', 'ut', 'hele', 'arkinfo'].forEach(function (i) { $(i).hidden = paa; });
+    $('tre').setAttribute('aria-pressed', String(paa)); $('tre').textContent = t(paa ? 'Vis mønsteret' : 'Vis i 3D');
+    if (paa) be3D(true);
+  }
+  function be3D(ny) {
+    if (ny) tre.fig = null;
+    if (!tre.bilde) tre.bilde = requestAnimationFrame(function () { tre.bilde = 0; tegn3D(); });
+  }
+  /* Tegner flatene punkt for punkt og husker dybden, så det som ligger foran, dekker det bak */
+  function tegn3D() {
+    var c = $('tretegning'), dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr);
+    if (!w || !h || $('treboks').hidden) return;
+    if (!tre.fig) {
+      tre.fig = figur3D(state, $('aapning').value / 100);
+      var alle = [0, 1].flatMap(function (a) { return figur3D(state, a).flater.flatMap(function (f) { return f.p; }); });
+      tre.midt = [0, 1, 2].map(function (i) { var l = alle.map(function (p) { return p[i]; }); return (Math.min.apply(null, l) + Math.max.apply(null, l)) / 2; });
+      var flat = alle.map(function (p) { return Math.hypot(p[0] - tre.midt[0], p[2] - tre.midt[2]); });
+      tre.rx = Math.max.apply(null, flat); tre.ry = Math.max.apply(null, alle.map(function (p, i) { return Math.abs(p[1] - tre.midt[1]) + 0.35 * flat[i]; }));
+      $('aapning').hidden = $('aapningTekst').hidden = !tre.fig.kanAapnes;
+    }
+    c.width = w; c.height = h;
+    var ctx = c.getContext('2d'), bilde = ctx.createImageData(w, h), px = bilde.data, dyp = new Float32Array(w * h).fill(-1e9), z = Math.min(w / 2 / tre.rx, h / 2 / tre.ry) * 0.95;
+    var ch = Math.cos(tre.h), sh = Math.sin(tre.h), cv = Math.cos(tre.v), sv = Math.sin(tre.v);
+    function drei(p) { var x = p[0] * ch - p[2] * sh, d = p[0] * sh + p[2] * ch; return [x, p[1] * cv + d * sv, d * cv - p[1] * sv]; }
+    function skjerm(p) { var q = drei([p[0] - tre.midt[0], p[1] - tre.midt[1], p[2] - tre.midt[2]]); return [w / 2 + q[0] * z, h / 2 + q[1] * z, q[2] * z]; }
+    function sett(i, f) { px[i * 4] = f[0]; px[i * 4 + 1] = f[1]; px[i * 4 + 2] = f[2]; px[i * 4 + 3] = 255; }
+    tre.fig.flater.forEach(function (f) {
+      var n = drei(f.n), p = f.p.map(skjerm);
+      if (Math.abs(n[2]) < 0.002) return;
+      var lys = 0.7 + 0.3 * Math.abs(n[0] * 0.3 - n[1] * 0.4 + n[2] * 0.87), farge = FARGE3D[f.farge === 'ytter' && n[2] < 0 ? 'for' : f.farge].map(function (v) { return Math.min(255, v * lys); });
+      var ys = p.map(function (q) { return q[1]; }), y0 = Math.max(0, Math.floor(Math.min.apply(null, ys))), y1 = Math.min(h - 1, Math.ceil(Math.max.apply(null, ys)));
+      for (var y = y0; y <= y1; y++) {
+        var xs = [], ym = y + 0.5;
+        for (var i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > ym) !== (p[j][1] > ym)) xs.push(p[j][0] + (p[i][0] - p[j][0]) * (ym - p[j][1]) / (p[i][1] - p[j][1]));
+        xs.sort(function (a, b) { return a - b; });
+        for (var k = 0; k + 1 < xs.length; k += 2) for (var x = Math.max(0, Math.ceil(xs[k] - 0.5)); x <= Math.min(w - 1, xs[k + 1] - 0.5); x++) {
+          var d = p[0][2] - (n[0] * (x + 0.5 - p[0][0]) + n[1] * (ym - p[0][1])) / n[2], nr = y * w + x;
+          if (d > dyp[nr]) { dyp[nr] = d; sett(nr, farge); }
+        }
+      }
+    });
+    var tykk = Math.max(1, Math.round(dpr)), foran = 0.8 * z;
+    tre.fig.linjer.forEach(function (l) {
+      if (l.n && drei(l.n)[2] <= 0) return;
+      var p = l.p.map(skjerm), farge = FARGE3D[l.farge], t2 = l.farge === 'laas' || l.farge === 'motiv' ? tykk + 1 : tykk;
+      for (var i = 1; i < p.length; i++) {
+        var a = p[i - 1], b = p[i], n = Math.max(1, Math.ceil(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]))));
+        for (var k = 0; k <= n; k++) {
+          var x = Math.round(a[0] + (b[0] - a[0]) * k / n - t2 / 2), y = Math.round(a[1] + (b[1] - a[1]) * k / n - t2 / 2), d = a[2] + (b[2] - a[2]) * k / n + foran;
+          for (var u = 0; u < t2; u++) for (var v = 0; v < t2; v++) if (x + u >= 0 && x + u < w && y + v >= 0 && y + v < h && d > dyp[(y + v) * w + x + u]) sett((y + v) * w + x + u, farge);
+        }
+      }
+    });
+    ctx.putImageData(bilde, 0, 0);
+  }
+  function koble3D() {
+    var c = $('tretegning'), siste = null;
+    function snu(dx, dy) { tre.h += dx; tre.v = Math.max(-1.5, Math.min(1.5, tre.v + dy)); be3D(); }
+    c.addEventListener('pointerdown', function (e) { siste = [e.clientX, e.clientY]; c.setPointerCapture(e.pointerId); });
+    c.addEventListener('pointermove', function (e) { if (!siste) return; snu((siste[0] - e.clientX) * 0.01, (siste[1] - e.clientY) * 0.01); siste = [e.clientX, e.clientY]; });
+    ['pointerup', 'pointercancel'].forEach(function (n) { c.addEventListener(n, function () { siste = null; }); });
+    c.addEventListener('keydown', function (e) {
+      var s = { ArrowLeft: [0.1, 0], ArrowRight: [-0.1, 0], ArrowUp: [0, 0.1], ArrowDown: [0, -0.1] }[e.key];
+      if (s) { e.preventDefault(); snu(s[0], s[1]); }
+    });
+    $('aapning').addEventListener('input', function () { be3D(true); });
+    $('tre').addEventListener('click', function () { tre.paa = !tre.paa; vis3D(); if (!tre.paa && vis.tilpasset) tilpass(); });
+    new ResizeObserver(function () { if (!$('treboks').hidden) be3D(); }).observe(c);
   }
   function kobleLerret() {
     var r = $('lerret'), fingre = {};
@@ -3293,7 +3517,7 @@ var FAGORDBOK = [
   $('ordLukk').addEventListener('click', function () { $('ordBoks').close(); });
   try { var lagret = localStorage.getItem(LAGER); if (lagret) state = lesDesignfil(lagret); } catch (e) { /* ødelagt eller utilgjengelig lager: start med standard */ }
   new ResizeObserver(function () { document.documentElement.style.setProperty('--topp', $('topp').offsetHeight + 'px'); }).observe($('topp'));
-  kobleLerret();
+  kobleLerret(); koble3D();
   tegnAlt();
 })();
 </script>

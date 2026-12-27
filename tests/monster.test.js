@@ -64,7 +64,7 @@ test('skrå klaff kan avrundes, like eller ulike hjørner, og 0 gir skarpe hjør
   const buer = (...e) => k.bygg(klaff(['base.klaff.form', 'skraa'], ...e)).deler[0].omriss.buer.map((b) => b.r);
   assert.deepEqual([...buer(['base.klaff.radiusV', 0])], []);
   assert.deepEqual([...buer(['base.klaff.radiusV', 20])], [20, 20]);
-  assert.deepEqual([...buer(['base.klaff.symmetrisk', false], ['base.klaff.radiusV', 10], ['base.klaff.radiusH', 30])], [10, 30]);
+  assert.deepEqual([...buer(['base.klaff.symmetrisk', false], ['base.klaff.radiusV', 10], ['base.klaff.radiusH', 30])], [30, 10]); /* mønsteret er speilvendt av den ferdige klaffen */
   assert.ok(buehakk(klaff(['base.klaff.form', 'skraa'], ['base.klaff.radiusV', 20])).length >= 10);
 });
 test('største avrunding gir alltid et gyldig omriss', () => {
@@ -193,6 +193,22 @@ test('skrå klaff kan formes fritt: like lang som valgt, gyldig omriss og klipp 
 });
 test('lukkingen følger det laveste punktet på en skrå klaff', () => {
   const m = k.bygg(klaff(['base.klaff.form', 'skraa'], ['base.klaff.skraaLavest', 30])), d = m.deler[0], kn = d.symboler.filter((s) => s.type === 'knapp');
-  kn.forEach((s) => nær(s.p[0] - d.soem.x, 36, 'plass'));
+  kn.forEach((s) => nær(s.p[0] - d.soem.x, 84, 'plass'));
   assert.ok(k.avstandTilOmriss(kn[0].p, d.soemPoly) >= 11);
+});
+test('3D: mønsteret brettes til de ferdige målene, og klaffen er lengst på samme side som i figuren', () => {
+  const ramme = (f) => [0, 1, 2].map((i) => { const v = f.flater.flatMap((x) => x.p.map((p) => p[i])); return [Math.min(...v), Math.max(...v)]; });
+  let r = ramme(k.figur3D(klaff(['base.dybde', 40], ['base.bredde', 200], ['base.hoyde', 150], ['base.klaff.hoyde', 100]), 0));
+  nær(r[0][1] - r[0][0], 200, 'bredde'); nær(r[1][1], 150, 'bunn'); assert.ok(r[2][0] > -0.1 && r[2][1] > 40 && r[2][1] < 45);
+  r = ramme(k.figur3D(k.lag(['base.type', 'konvolutt']), 0));
+  nær(r[0][1] - r[0][0], 120, 'konvolutt'); nær(r[1][1] - r[1][0], 90, 'konvolutt');
+  r = ramme(k.figur3D(k.lag(['base.type', 'konvolutt']), 1)); nær(r[0][1] - r[0][0], 240, 'flat'); nær(r[2][1], 0, 'flat');
+  const s = klaff(['base.klaff.form', 'skraa'], ['base.klaff.skraaLavest', 80], ['base.klaff.radiusV', 0]), dypest = (l) => l.reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+  nær(dypest(k.ferdigFigur(s).flater[1]), 96, 'figur'); nær(dypest(k.figur3D(s, 0).flater[2].p), 96, '3D');
+  for (const mal of Object.keys(k.MALER)) for (const a of [0, 0.5, 1]) {
+    const st = k.brukMal(k.standardState(), mal); k.settSti(st, 'details.sashiko.motiv', 'kikko');
+    const f = k.figur3D(st, a);
+    assert.ok(f.flater.length > 1 && f.linjer.some((l) => l.farge === 'sashiko' || l.farge === 'laas'), mal);
+    f.flater.forEach((x) => assert.ok(x.p.flat().every(Number.isFinite) && Math.abs(Math.hypot(...x.n) - 1) < 1e-6, mal));
+  }
 });

@@ -70,7 +70,7 @@ På sikt skal lommeboken kunne sys helt eller delvis i broderirammen (in-the-hoo
 - [x] Innerlomme og kortlommer
 - [x] Trekkspillsider på klaffbasen
 - [ ] Kantglidelås rundt to eller tre sider (Erfaren)
-- [ ] 3D-visning
+- [x] 3D-visning (Erfaren)
 - [x] Mellomlegg og quilting hver for seg, med krympemonn, og felt til dekor
 - [x] Sashiko tilpasset delens form: asanoha, seigaiha, shippo og kikko
 - [x] Symetode for hver sying: hånd, symaskin eller broderimaskin
