@@ -68,7 +68,9 @@ Motivene er linjer i syrekkefølge og tegnes av `sashikoLinjer`. De holder avsta
 
 Den flate lommeboken med klaff kan sys i broderirammen. Rekkefølgen er plasseringssøm, mellomlegg, ytterstoff, festesøm, dekor, merker til stroppen, stroppen, festesøm til stroppen, fôr med retten ned, sluttsøm med vrengeåpning og klippemerker i sømrommet. Stroppen sys ferdig på forhånd, og festes før fôret fordi den ellers ikke kan nås. Sidene sys etterpå, for hånd eller med symaskin.
 
-Kilder til rekkefølgen: https://www.janome.com/wp-content/uploads/2025/03/ithappliquepouch.pdf og https://emblibrary.com/blogs/projects/zipper-pouches-in-the-hoop. At festesømmen ligger 3 mm og sømmen rundt mellomlegget 1 mm utenfor sømlinjen, er eget forslag. Er sømrommet smalere enn 5 mm, blir avstandene mindre.
+Maskinen stopper med teknisk fargeskift (kode C3 i DST, 80 01 i JEF) bare der noe skal legges på eller gjøres for hånd. Naboblokker har ulik farge i JEF, så de ikke blir slått sammen.
+
+Kilder til rekkefølgen: https://emblibrary.com/blogs/projects/front-flap-purse-in-the-hoop, https://www.bernina.com/Bernina/media/Media-Library-BERNINA-International/Kreativwelt/Softwareprojekte/V9%20Projects/In%20the%20Hoop/12631-ITH-Wallets_V9.pdf, https://inkstitch.org/tutorials/applique/ (egne farger gir stopp), https://www.janome.com/wp-content/uploads/2025/03/ithappliquepouch.pdf og https://emblibrary.com/blogs/projects/zipper-pouches-in-the-hoop. At festesømmen ligger 3 mm og sømmen rundt mellomlegget 1 mm utenfor sømlinjen, er eget forslag. Er sømrommet smalere enn 5 mm, blir avstandene mindre.
 
 Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og trygg avstand til tennene.
 
@@ -108,7 +110,7 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Lommer etter Urticas beskrivelse: brettede, passpolerte, påsatte med valgfri form, glidelåslommer og løse skillevegger. Bredden på åpningen (10 mm), trinnet mellom brettede lommer (15 mm), lengden på snoren og luften rundt skilleveggene (2 mm) er egne forslag
 - [x] Merkelapp i sidesømmen og stropp i fôret til nøkler. Startmålene er egne forslag
 - [x] Kantbånd på flat klafflommebok og rund myntlommebok. Fire ganger synlig bredde og 2 cm til å brette inn i hver ende er egne forslag
-- [ ] Fra samme beskrivelse: side bare på den ene siden
+- [x] Fra samme beskrivelse: side bare på den ene siden, eller to ulike sider. Folden i bunnen og at klaffen går over midten av dybden, er eget forslag
 - [x] Mål en gjenstand, og få et etui som passer. Ekstra plass (1 cm) er eget forslag
 - [x] Rulleetui (lommer, bånd eller gjenbrukt gardinbånd), hussif og syskrin til trådrulle. Kilder: https://weallsew.com/custom-pocket-tool-roll/, https://hellosewing.com/diy-tool-roll/, https://hylandhouse.org/learn-our-story/museum-collection-objects-of-interest/the-huswife-a-colonial-travel-sewing-kit/, https://nzhistory.govt.nz/media/photo/boer-war-housewife, https://www.garnstudio.com/needles.php?cid=19. Plass i kanalene, lommehøyde og båndlengder er egne forslag
 - [x] Flere lukkinger. Mål på beslag: https://www.prym.com/en/magnetic-snaps, https://sew4home.com/how-to-insert-a-magnetic-snap/, https://www.korps.se/produkt/sybehor/somnadstillbehor/spannen/vasklas-vridlas-38-x-26mm-massingsfargat, https://store.japan-zone.com/products/kohaze-tabs-for-tabi-jikatabi. Plassering og lengder er egne forslag
