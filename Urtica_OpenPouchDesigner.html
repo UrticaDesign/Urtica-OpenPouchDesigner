@@ -366,6 +366,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
       <details class="boks" id="b-lukking" open data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Lukking</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-lukking"></div></div></details>
       <details class="boks" id="b-lomme" data-felt data-uten="kort rull omslag boks kome skrin azuma hakoseko kryss rund"><summary><span class="ikon"></span><span class="btekst"><h2>Lommer på innsiden, i fôret</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-lomme"></div></div></details>
       <details class="boks" id="b-utelomme" data-felt data-uten="kort rull omslag boks kome skrin azuma hakoseko kryss rund"><summary><span class="ikon"></span><span class="btekst"><h2>Lommer på utsiden, i ytterstoffet</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-utelomme"></div></div></details>
+      <details class="boks" id="b-hemmelig" data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Hemmelig lomme</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-hemmelig"></div></div></details>
       <details class="boks" id="veggdel"><summary><span class="ikon"></span><span class="btekst"><h2>Skillevegger</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-vegg"></div></div></details>
       <h3 class="delt">Stoff og sying</h3>
       <details class="boks" id="b-stoff" data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Fôr og mellomlegg</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-stoff"></div></div></details>
@@ -578,7 +579,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.35.0';
+var UOPD_VERSJON = 'v0.36.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -660,7 +661,7 @@ function standardState() {
       konvolutt: { overlapp: 10, forlengelse: 25, toppform: 'spiss', toppRadius: 10, sideAvkort: 0 },
       glidelaas: { plass: 'midt', forskyv: 0, skraa: 0, skraaVei: 'hoyre', ettStykke: true, synligBredde: 10, form: 'flat', radius: 30, radiusTopp: 30, radiusRundt: 25, sider: 'rett', sideMaal: 15, bunn: 'rett', bunnMaal: 20, firkant: 30, hjorner: 'klipp', brettIBunn: false, dekkbredde: 0, endestykker: false },
       kort: { spor: 3, seddelrom: true },
-      snorepose: { loep: 'under', toppAuto: true, topp: 25, kanal: 20, kanalAntall: 1, kanalAuto: true, kanalBredde: 130, hullAvstand: 30, bue: 20, snorer: 2, bunn: 'flat', firkant: 25 },
+      snorepose: { loep: 'under', toppAuto: true, topp: 25, kanal: 20, kanalAntall: 1, kanalAuto: true, kanalBredde: 130, hullAvstand: 30, bue: 20, snorer: 2, bunn: 'flat', firkant: 25, fold: 60, lommer: 0, lommehoyde: 70 },
       boks: { dybde: 60, hempe: true },
       kome: { bunn: 'firkant', hemper: 4, snorer: 1 },
       hakoseko: { bredde: 120, hoyde: 70, tykk: 20, baand: 30, papp: 1.5 },
@@ -681,6 +682,7 @@ function standardState() {
       fester: { plass: 'ingen', ring: 'dring', bredde: 15, ut: 12, fra: 10, forsoem: 5, begge: false },
       stropp: { type: 'ingen', bredde: 15, lengde: 360 },
       merke: { side: 'ingen', slag: 'stoff', bredde: 20, ut: 15, fra: 40 }, nokkel: { side: 'ingen', bredde: 10, lengde: 50, fra: 15 },
+      hemmelig: { type: 'ingen', aapning: 90, dybde: 80, lukking: 'ingen' },
       dekor: { linjer: 'ingen', avstand: 25, naar: 'del', krympAuto: true, krymp: 3, monn: 25, felt: 'ingen' },
       sashiko: { motiv: 'ingen', flate: 'alt', lomme: 'ingen', stoerrelse: 30, tilpass: true, drei: 0, flyttX: 0, flyttY: 0, traad: 1,
         linjer: { retning: 0, avstand: 10, gruppe: 1, tett: 4, form: 'boelge', hoyde: 12, lengde: 40, speil: false, fordeling: 'jevn', froe: 1, kryss: 1, vinkel: 90, forskyv: false },
@@ -908,7 +910,7 @@ function valgtArk(s) { return s.ui.utskrift === 'kutter' ? '12 × 12 inch' : { a
 var SASHIKONAAR = { foer: 'På ytterstoffet, før delene sys sammen', etter: 'Gjennom alle lag, etter vending' };
 /* Etter vending er det bare den flate klaffen og konvolutten som fortsatt ligger flatt, og en lomme ville blitt sydd igjen */
 function kanSashikoEtter(s) {
-  if ((s.base.type !== 'klaff' && s.base.type !== 'konvolutt') || harLommeSashiko(s)) return false;
+  if ((s.base.type !== 'klaff' && s.base.type !== 'konvolutt') || harLommeSashiko(s) || ['soem', 'klaff', 'klaffinn', 'glidelaas'].indexOf(hemtype(s)) >= 0) return false;
   var flate = sashikoFlate(s);
   return FLATELOMMER.every(function (k) { return lommetype(s, k) === 'ingen' || (flate !== 'alt' && flate !== lommeflate(s, k)); });
 }
@@ -1027,6 +1029,55 @@ function lommeikon(type) {
   if (type === 'passpolert') { f.flater.push(R(13, 12, 47, 17)); f.hel.push(L(13, 47, 14.5)); f.stiplet.push([[11, 17], [11, 38], [49, 38], [49, 17]]); }
   return f;
 }
+/* ---------- Hemmelige lommer ---------- */
+/* Seks måter å gjemme en lomme på. Byggemåtene er våre egne forslag. */
+var HEMMELIG = { ingen: 'Ingen', bak: 'Bak en vanlig lomme', soem: 'Åpning i sidesømmen', klaff: 'Under klaffen', klaffinn: 'Inne i klaffen', bunn: 'Dobbel bunn', glidelaas: 'Skjult glidelås i fôret' };
+var HEMFORKLARING = { ingen: 'Uten hemmelig lomme.', bak: 'En flat lomme til, gjemt bak en påsatt lomme. Den er enklest å sy.', soem: 'Et stykke av sømmen er åpent, og fører inn mellom fôret og ytterstoffet.', klaff: 'Åpningen er øverst på forsiden og dekkes når klaffen er lukket.', klaffinn: 'Selve klaffen er en flat lomme, med åpning på undersiden.', bunn: 'En løs bunn i stoff skjuler et flatt rom.', glidelaas: 'En glidelås i fôret, gjemt under en stoffkant. Den er tryggest og vanskeligst.' };
+function hemIkon(type) {
+  var R = function (x, y, x2, y2) { return [[x, y], [x2, y], [x2, y2], [x, y2]]; }, f = { b: 60, h: 44, flater: [R(4, 2, 56, 42)], hel: [], stiplet: [] };
+  if (type === 'bak') { f.flater.push(R(14, 18, 46, 38)); f.stiplet.push([[17, 38], [17, 22], [43, 22], [43, 38]]); }
+  if (type === 'soem') { f.hel.push([[56, 12], [52, 14], [52, 30], [56, 32]]); f.stiplet.push([[52, 9], [26, 9], [26, 35], [52, 35]]); }
+  if (type === 'klaff' || type === 'klaffinn') { f.flater = [R(4, 14, 56, 42), type === 'klaff' ? [[4, 14], [56, 14], [48, 2], [12, 2]] : [[4, 14], [56, 14], [50, 34], [10, 34]]]; f.stiplet.push(type === 'klaff' ? [[14, 17], [14, 36], [46, 36], [46, 17]] : [[10, 17], [14, 31], [46, 31], [50, 17]]); if (type === 'klaff') f.hel.push([[14, 17], [46, 17]]); }
+  if (type === 'bunn') { f.hel.push([[4, 33], [56, 33]]); f.stiplet.push([[8, 38], [52, 38]]); }
+  if (type === 'glidelaas') { f.hel.push([[14, 12], [46, 12]], [[14, 12], [14, 20], [46, 20], [46, 12]]); f.stiplet.push([[16, 16], [44, 16]], [[12, 20], [12, 38], [48, 38], [48, 20]]); }
+  return f;
+}
+/* Bunnen den løse bunnen skal dekke, som [bredde, dybde], eller null */
+function hemBunn(s) {
+  var b = s.base, p = b.snorepose, c;
+  if (b.type === 'klaff') return b.dybde > 0 && !ulikeSider(s) && !(harVegg(s) && s.details.vegg.bunn) ? [b.bredde, b.dybde] : null;
+  if (b.type === 'boks') return [b.bredde, b.boks.dybde];
+  if (b.type !== 'snorepose') return null;
+  if (poseFold(s)) return [b.bredde, poseFold(s)];
+  c = poseDybde(s) ? Math.min(p.firkant, 0.4 * Math.min(b.bredde, b.hoyde)) : 0;
+  return c ? [b.bredde - 2 * c, 2 * c] : null;
+}
+function kanHemmelig(s, type) {
+  var b = s.base, bunn;
+  if (type === 'ingen') return true;
+  if (type === 'bak') return ikkeKort(s);
+  if (type === 'bunn') { bunn = hemBunn(s); return !!bunn && Math.min(bunn[0], bunn[1]) >= 30; }
+  if (!s.details.for.paa) return false;
+  if (type === 'glidelaas') return ikkeKort(s) && b.type !== 'boeyle' && !harBrettet(s) && !harKantbaand(s);
+  if (type === 'soem') return (b.type === 'klaff' && b.dybde === 0 && b.klaff.sidesoem !== 'vrangen' && !harBrettet(s) && !harKantbaand(s)) || b.type === 'snorepose' || (b.type === 'glidelaas' && !laasRundt(s) && b.glidelaas.form !== 'tetraeder');
+  return harKlaff(s) && !harBrettet(s) && !harKantbaand(s) && (type === 'klaff' || b.klaff.hoyde >= 60);
+}
+function hemtype(s) { var type = s.details.hemmelig.type; return type !== 'ingen' && kanHemmelig(s, type) ? type : 'ingen'; }
+function harHemmelig(s) { return hemtype(s) !== 'ingen'; }
+/* Lommen den hemmelige lommen ligger bak: den første påsatte med rett eller rund åpning */
+function hemVert(s) { return FLATELOMMER.filter(function (k) { return ['innerlomme', 'ettlag'].indexOf(lommetype(s, k)) >= 0 && lommeform(s, k) !== 'skraa' && lommelukking(s, k) !== 'glidelaas'; })[0]; }
+function hemHoyde(s) { var b = s.base; return b.type === 'klaff' ? b.hoyde : b.type === 'snorepose' ? b.hoyde - poseLoep(s).y2 - (poseDybde(s) ? b.snorepose.firkant : 0) - poseLommer(s).h : b.hoyde; }
+function hemMaksAapning(s) { return Math.floor(hemtype(s) === 'soem' ? hemHoyde(s) - 30 : s.base.bredde - 40); }
+function hemMaksDybde(s) { var type = hemtype(s); return Math.floor(type === 'soem' ? s.base.bredde - 20 : type === 'klaff' ? klaffMaal(s).F - 10 : hemHoyde(s) - 40); }
+function hemMaal(s) { var h = s.details.hemmelig; return { a: Math.min(h.aapning, hemMaksAapning(s)), d: Math.min(h.dybde, hemMaksDybde(s)) }; }
+function hemRaad(s) {
+  var type = hemtype(s);
+  if (type === 'ingen') return '';
+  if (hemIRammen(s)) return 'Denne lommen kan ikke sys når ytterstoff og fôr sys sammen i broderirammen. Slå av sluttsømmen i Eksport, eller velg en annen hemmelig lomme.';
+  return 'Mynter og nøkler synes utenpå. Lommen passer best til sedler, kort og papir.' + (lukketype(s) === 'magnet' ? ' Hold kort med magnetstripe unna magnetlåsen.' : '') + (harIth(s) ? ' Lag lommen ferdig på fôret før du legger det i broderirammen.' : '');
+}
+function hemIRammen(s) { return harIth(s) && s.details.ith.slutt && ['soem', 'klaff'].indexOf(hemtype(s)) >= 0; }
+
 var LOMMELUKKING = { ingen: 'Ingen lukking', trykknapp: 'Trykknapp', knapp: 'Knapp og knapphull', loekke: 'Løkke rundt en knapp', borrelaas: 'Borrelås', glidelaas: 'Glidelås' };
 /* Hvorfor brettede lommer ikke går her. Tomt når de går. */
 function brettGrunn(s) {
@@ -1453,7 +1504,10 @@ var FELT = [
   { gr: 'form', sti: 'base.snorepose.topp', navn: 'Kant over snoren', type: 'mm', min: 5, maks: 80, vis: function (s) { return poseKant(s) && !s.base.snorepose.toppAuto; } },
   { gr: 'form', sti: 'base.snorepose.kanal', navn: 'Høyde på løpegangen', type: 'mm', min: 10, maks: 40, vis: function (s) { return s.base.type === 'snorepose' && ['hull', 'traad'].indexOf(s.base.snorepose.loep) < 0; }, hint: 'Gangen snoren går i. Den bør være minst dobbelt så høy som snoren er tykk.' },
   { gr: 'form', sti: 'base.snorepose.snorer', navn: 'Antall snorer', type: 'valg', tall: true, valg: { 1: 'Én, dras fra den ene siden', 2: 'To, dras fra hver sin side' }, vis: erBase('snorepose') },
-  { gr: 'form', sti: 'base.snorepose.bunn', navn: 'Bunnen på posen', type: 'valg', valg: { firkant: 'Firkanter i hjørnene (gir bunn)', flat: 'Flat' }, avansert: true, vis: erBase('snorepose') },
+  { gr: 'form', sti: 'base.snorepose.bunn', navn: 'Bunnen på posen', type: 'valg', valg: { firkant: 'Firkanter i hjørnene (gir bunn)', fold: 'Skjult fold (gir bunn når posen fylles)', flat: 'Flat' }, vis: erBase('snorepose') },
+  { gr: 'form', sti: 'base.snorepose.fold', navn: 'Fold i bunnen, brettet ut', type: 'mm', min: 20, maks: 160, dynMaks: function (s) { return Math.max(20, Math.floor(s.base.hoyde * 0.7)); }, vis: function (s) { return poseFold(s) > 0; }, hint: 'Så bred blir bunnen når posen er full. Halvparten går opp mellom forsiden og baksiden.' },
+  { gr: 'form', sti: 'base.snorepose.lommer', navn: 'Lommer rundt innsiden', type: 'valg', tall: true, valg: { 0: 'Ingen', 2: '2 på hver side', 3: '3 på hver side', 4: '4 på hver side', 5: '5 på hver side', 6: '6 på hver side' }, avansert: true, skjulValg: function (s) { return ['2', '3', '4', '5', '6'].filter(function (n) { return s.base.bredde / n < 25 || maksPoselomme(s) < 30; }); }, vis: function (s) { return s.base.type === 'snorepose' && s.nivaa === 'erfaren'; }, hint: 'En stripe hele veien rundt fôret, delt med sømmer.' },
+  { gr: 'form', sti: 'base.snorepose.lommehoyde', navn: 'Høyde på lommene på innsiden', type: 'mm', min: 30, maks: 250, dynMaks: function (s) { return Math.max(30, Math.floor(maksPoselomme(s))); }, avansert: true, vis: function (s) { return poseLommer(s).n > 0; } },
   { gr: 'form', sti: 'base.snorepose.firkant', navn: 'Firkant i hvert hjørne', type: 'mm', min: 5, maks: 100, dynMaks: function (s) { return Math.min(s.base.bredde, s.base.hoyde) * 0.4; }, avansert: true, vis: poseDybde, hint: 'Posen blir dobbelt så dyp som firkanten.' },
   { gr: 'form', sti: 'base.boks.dybde', navn: 'Dybde på boksen', type: 'mm', min: 30, maks: 250, vis: erBase('boks'), hint: 'Målet fra forsiden til baksiden. Glidelåsen ligger midt på toppen.' },
   { gr: 'form', sti: 'base.boks.hempe', navn: 'Hempe i hver ende', type: 'ja', vis: erBase('boks'), hint: 'Hold i hempene når du åpner og lukker glidelåsen.' },
@@ -1604,6 +1658,11 @@ var FELT = [
   { gr: 'stropp', sti: 'details.stropp.bredde', navn: 'Ferdig bredde', type: 'mm', min: 10, maks: 40, vis: harStropp },
   { gr: 'stropp', sti: 'details.stropp.lengde', navn: 'Ferdig lengde', type: 'mm', min: 100, maks: 1500, vis: harStropp, hint: 'For en håndrem er dette hele remsen før den legges dobbel.' },
 
+  { gr: 'hemmelig', sti: 'details.hemmelig.type', navn: 'Hemmelig lomme', type: 'valg', kort: true, ikon: hemIkon, forklaring: HEMFORKLARING, bytt: 'Bytt hemmelig lomme', valg: HEMMELIG, skjulValg: function (s) { return Object.keys(HEMMELIG).filter(function (n) { return !kanHemmelig(s, n); }); },
+    vis: function (s) { return Object.keys(HEMMELIG).some(function (n) { return n !== 'ingen' && kanHemmelig(s, n) && (n === 'bak' || s.nivaa === 'erfaren'); }); }, varsel: hemRaad },
+  { gr: 'hemmelig', sti: 'details.hemmelig.aapning', navn: 'Bredde på den hemmelige åpningen', type: 'mm', min: 60, maks: 250, dynMaks: function (s) { return Math.max(60, hemMaksAapning(s)); }, vis: function (s) { return ['soem', 'klaff', 'glidelaas'].indexOf(hemtype(s)) >= 0; }, hint: 'En hånd trenger omtrent 9 cm.' },
+  { gr: 'hemmelig', sti: 'details.hemmelig.dybde', navn: 'Dybde på den hemmelige lommen', type: 'mm', min: 40, maks: 250, dynMaks: function (s) { return Math.max(40, hemMaksDybde(s)); }, vis: function (s) { return ['soem', 'klaff', 'glidelaas'].indexOf(hemtype(s)) >= 0; } },
+  { gr: 'hemmelig', sti: 'details.hemmelig.lukking', navn: 'Lukking på den hemmelige lommen', type: 'valg', valg: { ingen: 'Ingen lukking', trykknapp: 'Trykknapp', borrelaas: 'Borrelås' }, vis: function (s) { return ['bak', 'soem', 'klaff', 'klaffinn'].indexOf(hemtype(s)) >= 0; } },
   { gr: 'merke', sti: 'details.merke.side', navn: 'Merkelapp i sidesømmen', type: 'valg', valg: { ingen: 'Ingen', hoyre: 'På høyre side', venstre: 'På venstre side' }, vis: kanMerkes, hint: 'En liten lapp som stikker ut av sømmen, for eksempel med logoen din.' },
   { gr: 'merke', sti: 'details.merke.slag', navn: 'Slags merkelapp', type: 'valg', valg: { stoff: 'Sydd av stoff', ferdig: 'Ferdig vevd eller trykt' }, vis: harMerke },
   { gr: 'merke', sti: 'details.merke.bredde', navn: 'Bredde langs sømmen', type: 'mm', min: 10, maks: 60, vis: harMerke },
@@ -1767,7 +1826,7 @@ Object.keys(LINJENAVN).forEach(function (n) { FELT.push({ gr: 'vindustil', sti: 
 function rullTing(s) { return [1, 2, 3, 4, 5, 6].map(function (n) { return Object.assign({ nr: n }, s.base.rull['t' + n]); }).filter(function (x) { return Math.round(x.antall) > 0; }); }
 /* Det som ikke vises i Nybegynner. Verdien som alt er valgt, vises likevel, så den ikke forsvinner stille. */
 var ERFARENVALG = { 'base.kant.type': ['baand'], 'details.motiv.type': motivErfaren(), 'details.pynt.motiv': motivErfaren(), 'details.pynt.type': Object.keys(PYNT).filter(function (n) { return ['rett', 'dobbel', 'sikksakk', 'boelge', 'kors', 'tunger', 'motiv'].indexOf(n) < 0; }), 'details.sashiko.motiv': ['hitomezashi', 'fundo', 'tatewaku', 'amime', 'uroko', 'yamagata', 'hishi', 'masu', 'kagome', 'yabane'], 'base.klaff.form': ['skraa'], 'base.rull.slag': ['hussif'], 'base.rull.hold': ['baand', 'begge'], 'base.omslag.slag': ['bok'], 'base.snorepose.bunn': ['firkant'], 'base.snorepose.loep': ['topp', 'kanal', 'hemper', 'hull', 'bue', 'inni', 'hullbaand', 'traad'],
-  'details.lomme.type': ['kortlommer', 'passpolert'], 'details.utelomme.type': ['kortlommer', 'passpolert'], 'details.lomme.antall': ['2', '3'], 'details.utelomme.antall': ['2', '3'], 'details.lomme.lukking': ['glidelaas'], 'details.utelomme.lukking': ['glidelaas'] };
+  'details.hemmelig.type': ['soem', 'klaff', 'klaffinn', 'bunn', 'glidelaas'], 'details.lomme.type': ['kortlommer', 'passpolert'], 'details.utelomme.type': ['kortlommer', 'passpolert'], 'details.lomme.antall': ['2', '3'], 'details.utelomme.antall': ['2', '3'], 'details.lomme.lukking': ['glidelaas'], 'details.utelomme.lukking': ['glidelaas'] };
 FELT.forEach(function (f) {
   if (!eier(ERFARENVALG, f.sti)) return;
   var foer = f.skjulValg;
@@ -1785,6 +1844,7 @@ function forNybegynner(s) {
   var b = s.base, d = s.details, ut = [], har = false;
   if (ERFARENBASER.indexOf(b.type) >= 0 || erBok(s) || erHussif(s)) return null;
   if (b.type === 'klaff') { if (b.dybde > 0) ut.push(['base.dybde', 0]); if (b.klaff.form === 'skraa') ut.push(['base.klaff.form', 'rundet']); }
+  if (['ingen', 'bak'].indexOf(hemtype(s)) < 0) ut.push(['details.hemmelig.type', 'ingen']);
   if (harKantbaand(s)) ut.push(['base.kant.type', 'vrengt']);
   if (poseDybde(s)) ut.push(['base.snorepose.bunn', 'flat']);
   if (b.type === 'snorepose' && ERFARENVALG['base.snorepose.loep'].indexOf(b.snorepose.loep) >= 0) ut.push(['base.snorepose.loep', 'under']);
@@ -1992,6 +2052,7 @@ var MALER = {
   gamaguchi: { navn: 'Gamaguchi', base: { type: 'boeyle', bredde: 140, hoyde: 115 }, details: { sashiko: { motiv: 'seigaiha' } } },
   trekantpose: { navn: 'Trekantpose med glidelås', base: { type: 'glidelaas', bredde: 120, hoyde: 105, glidelaas: { plass: 'kant', form: 'tetraeder' } } },
   trekkspill: { navn: 'Trekkspillommebok', base: { type: 'klaff', bredde: 200, hoyde: 110, dybde: 40, klaff: { hoyde: 70, vinger: 'trekkspill' } }, details: { vegg: { antall: 2 }, vegglomme: { type: 'kortlommer' } } },
+  foldpose: { navn: 'Snorepose med skjult bunnfold', base: { type: 'snorepose', bredde: 130, hoyde: 140, snorepose: { bunn: 'fold', fold: 60 } } },
   smykkepose: { navn: 'Liten snorepose', base: { type: 'snorepose', bredde: 130, hoyde: 170 } },
   bunnpose: { navn: 'Liten snorepose med bunn', base: { type: 'snorepose', bredde: 170, hoyde: 190, snorepose: { bunn: 'firkant', firkant: 30 } } },
   garnpose: { navn: 'Stor snorepose med bunn', base: { type: 'snorepose', bredde: 280, hoyde: 340, snorepose: { bunn: 'firkant', firkant: 50, topp: 40 } } },
@@ -3635,6 +3696,104 @@ function merkeSteg(state) {
     'Tre stroppen gjennom karabinkroken eller nøkkelringen, og brett den dobbelt. Legg den på retten av fôret ved merket, med endene mot kanten. Fest den med en søm ' + kant + ' fra kanten.');
   return ut;
 }
+/* Den hemmelige lommen: merker på delene og egne mønsterdeler i fôrstoff. Kjøres sist, så den finner en ledig plass. */
+function leggTilHemmelig(state, ut) {
+  var type = hemtype(state), h = state.details.hemmelig, s = state.base.soemrom, m = hemMaal(state), lukk = h.lukking;
+  if (type === 'ingen') return;
+  function del(o) { ut.deler.push(lagDel(state, Object.assign({ ytter: 0, forAnt: 1, enkel: true }, o))); return ut.deler[ut.deler.length - 1]; }
+  function lukkemerke(p, w, mot, mer) { return lukk === 'ingen' ? [] : [Object.assign(lukk === 'trykknapp' ? { type: 'knapp', p: p, tekst: mot ? 'Motstykke' : 'Trykknapp' } : { type: 'felt', p: p, w: Math.min(40, w * 0.5), h: 15, tekst: mot ? 'Borrelås, motstykke' : 'Borrelås' }, mer)]; }
+  /* flaten med fôr og navnet n */
+  function finn(n) { var svar = null; ut.deler.forEach(function (d) { if (!svar && d.antall.for) d.flater.forEach(function (f) { if (!svar && f.n.indexOf(n) >= 0) svar = { d: d, f: f, r: f.r }; }); }); return svar; }
+  function poser() {
+    var w = m.a + 20;
+    del({ id: 'hemmelig', navn: 'Hemmelig lommepose', forAnt: 2, hjorner: [[0, 0], [w, 0], [w, m.d], [0, m.d]], hakkBredde: w, symboler: [{ type: 'kryss', p: [10, 0], tekst: '' }, { type: 'kryss', p: [w - 10, 0], tekst: '' }, { type: 'tekst', midt: true, p: [w / 2, 6], tekst: 'Åpning mellom kryssene' }].concat(lukkemerke([w / 2, 18], w)) });
+  }
+  if (type === 'bak') {
+    var k = hemVert(state), l = k && lommeMaal(state, k), w = l && l.w - 10, hh = l && l.h - 15, funnet = 0;
+    if (!k) { ut.varsler.push('Den hemmelige lommen trenger en påsatt lomme å gjemme seg bak. Legg til en først, med rett eller rund form.'); return; }
+    if (w < 50 || hh < 35) { ut.varsler.push('Lommen er for liten til å skjule en lomme til. Gjør den bredere eller høyere.'); return; }
+    ut.deler.forEach(function (d) {
+      var nye = [];
+      d.symboler.forEach(function (q) {
+        if (q.type !== 'omriss' || q.lomme !== k || !q.poly) return;
+        var opp = q.poly[0][1] < q.p[1] ? -1 : 1, topp = q.p[1] + opp * (q.h / 2 - 10), paa = { paaFor: LOMMESTED[k].stoff !== 'ytter' };
+        if (funnet++) return; /* bare bak den ene når det er flere ved siden av hverandre */
+        nye.push(Object.assign({ type: 'omriss', hemmelig: true, p: [q.p[0], topp - opp * hh / 2], w: w, h: hh, tekst: '' }, paa));
+        nye = nye.concat(lukkemerke([q.p[0], topp - opp * 12], w, true, Object.assign({}, paa, { tekst: '' })));
+      });
+      d.symboler = d.symboler.concat(nye);
+    });
+    if (!funnet) return;
+    del({ id: 'hemmelig', navn: 'Hemmelig lomme', hjorner: [[0, 0], [w, 0], [w, 2 * hh], [0, 2 * hh]], brett: [[[0, hh], [w, hh]]], hakkBredde: w, vreng: vrengeMerke([w, 2 * hh], [0, 2 * hh], Math.min(50, state.base.vrengeaapning), s), symboler: lukkemerke([w / 2, hh - 12], w) });
+  } else if (type === 'soem') {
+    var q = finn('bakside'), d = q && q.d, r = q && q.r, snu = q && q.f.snu, valg = [], fri = null;
+    if (!q || m.a < 60 || m.d < 40) { ut.varsler.push('Det er ikke plass til den hemmelige lommen. Gjør lommeboken større, eller velg en annen hemmelig lomme.'); return; }
+    var topp = state.base.type === 'snorepose' ? poseLoep(state).y2 : 0, midt = state.base.type === 'klaff' ? state.base.hoyde - 10 - m.a / 2 : topp + 15 + m.a / 2 + Math.max(0, (hemHoyde(state) - 30 - m.a) / 2), sist = topp + 14.9 + m.a / 2;
+    var stengt = ut.deler.filter(function (x) { return x.vreng && x.antall.for && x.flater.length; }).map(function (x) { var u = x.vreng.midt[0] - x.soem.x; return u < 15 ? 0 : u > x.soem.w - 15 ? 1 : -1; });
+    for (var y = midt; y >= sist; y -= 5) valg.push([y, 0], [y, 1]);
+    valg.some(function (v) {
+      if (stengt.indexOf(v[1]) >= 0) return false;
+      var yy = snu ? r[3] - v[0] : r[1] + v[0], a = breddeVed(d.soemPoly, yy - m.a / 2), b = breddeVed(d.soemPoly, yy + m.a / 2), c = breddeVed(d.soemPoly, yy), x = c[v[1]];
+      if (Math.abs(a[v[1]] - x) > 0.5 || Math.abs(b[v[1]] - x) > 0.5) return false;
+      if (d.symboler.some(function (o) { return o.type === 'felt' && o.feste && Math.abs(o.p[0] - x) < 40 && Math.abs(o.p[1] - yy) < (o.h + m.a) / 2 + 3; })) return false;
+      fri = { x: x, y: yy, inn: v[1] ? -1 : 1 }; return true;
+    });
+    if (!fri) { ut.varsler.push('Den hemmelige åpningen kommer i veien for vrengeåpningen, merkelappen eller en stropp. Gjør åpningen mindre, eller flytt merkelappen eller stroppen.'); return; }
+    d.symboler.push({ type: 'felt', feste: true, paaFor: true, hemmelig: true, p: [fri.x + fri.inn * 4, fri.y], w: 8, h: m.a, tekst: 'Hemmelig åpning' });
+    poser();
+  } else if (type === 'klaff') {
+    var fo = finn('forside'), kl = klaffMaal(state);
+    if (!fo || m.a < 60 || m.d < 40) { ut.varsler.push('Det er ikke plass til den hemmelige lommen. Gjør lommeboken større, eller velg en annen hemmelig lomme.'); return; }
+    if (vrengOeverst(state)) ut.varsler.push('Vrengeåpningen ligger øverst på forsiden, der den hemmelige åpningen skal være. Velg vrengeåpning i siden, eller en annen hemmelig lomme.');
+    fo.d.symboler.push({ type: 'felt', feste: true, paaFor: true, hemmelig: true, p: [(fo.r[0] + fo.r[2]) / 2, fo.r[3] - 4], w: m.a, h: 8, tekst: 'Hemmelig åpning' });
+    poser();
+  } else if (type === 'klaffinn') {
+    var kf = finn('klaff'), mk = klaffMaal(state), K = mk.K, hj = klaffHjorner(state, mk), x1 = hj[0][0], x2 = hj[hj.length - 1][0], st = kf.d.start, sym = [];
+    if (LOMMEPLASSER.lomme.some(function (n) { return lommetype(state, n) !== 'ingen' && lommeflate(state, n) === 'klaff'; })) ut.varsler.push('Det er allerede en lomme på innsiden av klaffen. Flytt den, eller velg en annen hemmelig lomme.');
+    hj[0] = [x1, K]; hj[hj.length - 1] = [x2, K];
+    /* lukkingen på klaffen går gjennom lommen også */
+    kf.d.symboler.forEach(function (o) { var p = [o.p[0] + st[0], o.p[1] + st[1]]; if (['knapp', 'knapphull', 'felt'].indexOf(o.type) >= 0 && !o.paaFor && p[1] < K - 5) sym.push(Object.assign({}, o, { p: p, tekst: '' })); });
+    var del2 = del({ id: 'hemmelig', navn: 'Hemmelig lomme i klaffen', hjorner: hj, brett: [[[x1, K - 10], [x2, K - 10]], [[x1, K], [x2, K]]], hakkBredde: mk.w, symboler: sym.concat(lukkemerke([(x1 + x2) / 2, K - 22], x2 - x1, false, { tekst: '' })) });
+    if (state.base.klaff.form === 'skraa') del2.klippTillegg = 'Klipp speilvendt.';
+    kf.d.symboler = kf.d.symboler.concat({ type: 'omriss', paaFor: true, hemmelig: true, p: [(x1 + x2) / 2 - st[0], K - 10 - st[1]], w: x2 - x1, h: 0.1, tekst: 'Hemmelig åpning' }, lukkemerke([(x1 + x2) / 2 - st[0], K - 22 - st[1]], x2 - x1, true, { paaFor: true }));
+  } else if (type === 'bunn') {
+    /* 2 mm luft på hver kant, så den kan løftes */
+    var bm = hemBunn(state), bw = bm[0] - 4, bh = bm[1] - 4;
+    del({ id: 'hemmelig', navn: 'Løs bunn', forAnt: 2, hjorner: [[0, 0], [bw, 0], [bw, bh], [0, bh]], hakkBredde: bw, vreng: vrengeMerke([bw, bh], [0, bh], Math.min(50, state.base.vrengeaapning), s), vrengTekst: 'Vrengeåpning, sys til fôret,', symboler: [{ type: 'kryss', p: [bw / 2, 0], tekst: 'Løkke til å løfte i' }] });
+    ut.info.push(['Smalt bånd til løkken på den løse bunnen', [60]]);
+  } else {
+    var brukt = LOMMEPLASSER.lomme.filter(function (n) { return lommetype(state, n) !== 'ingen'; }).map(function (n) { return lommeflate(state, n); }), sted = null;
+    if (m.a >= 60 && m.d >= 40) ['bakside', 'forside'].some(function (n) {
+      var u = brukt.indexOf(n) < 0 && finn(n); if (!u) return false;
+      var ned = (state.base.type === 'snorepose' ? poseLoep(state).y2 : 0) + 30, yy = u.f.snu ? u.r[3] - ned : u.r[1] + ned, xx = (u.r[0] + u.r[2]) / 2, slutt = u.f.snu ? yy - m.d : yy + m.d;
+      if (!innenforPoly(u.d.soemPoly, xx - m.a / 2 - 12, yy) || !innenforPoly(u.d.soemPoly, xx + m.a / 2 + 12, yy) || slutt < u.r[1] - 1 || slutt > u.r[3] + 1) return false;
+      sted = { d: u.d, p: [xx, yy], opp: u.f.snu ? 1 : -1 }; return true;
+    });
+    if (!sted) { ut.varsler.push('Det er ikke plass til den hemmelige lommen. Gjør lommeboken større, eller velg en annen hemmelig lomme.'); return; }
+    var kantY = sted.p[1] + sted.opp * 13;
+    sted.d.symboler.push({ type: 'omriss', paaFor: true, hemmelig: true, p: sted.p, w: m.a, h: SPALTE, linjer: spaltelinjer(m.a, false).concat([[[-m.a / 2 - 10, sted.opp * 13], [m.a / 2 + 10, sted.opp * 13]]]).map(function (l) { return l.map(function (p) { return [sted.p[0] + p[0], sted.p[1] + p[1]]; }); }), tekst: 'Hemmelig glidelås, på fôret' });
+    var pw = m.a + 20;
+    del({ id: 'hemmelig', navn: 'Hemmelig lommepose', hjorner: [[0, 0], [pw, 0], [pw, 2 * m.d], [0, 2 * m.d]], brett: [[[0, m.d], [pw, m.d]]], hakkBredde: pw, symboler: [{ type: 'omriss', p: [pw / 2, 20], w: m.a, h: SPALTE, linjer: spaltelinjer(m.a, false).map(function (l) { return l.map(function (p) { return [pw / 2 + p[0], 20 + p[1]]; }); }), tekst: 'Åpning, sys før den klippes' }] });
+    del({ id: 'hemmelig-kant', navn: 'Kant over den hemmelige glidelåsen', hjorner: [[0, 0], [pw, 0], [pw, 60], [0, 60]], brett: [[[0, 30], [pw, 30]]], hakkBredde: pw });
+    ut.info.push(['Glidelås til den hemmelige lommen, minst', [pw]]);
+  }
+  if (hemIRammen(state)) ut.varsler.push('Den hemmelige lommen kan ikke sys når ytterstoff og fôr sys sammen i broderirammen. Slå av sluttsømmen i Eksport, eller velg en annen hemmelig lomme.');
+}
+/* Stegene før delene sys sammen, eller helt til slutt for den løse bunnen */
+function hemmeligSteg(state, slutt) {
+  var type = hemtype(state), ut = [], l = state.details.hemmelig.lukking, sett = l === 'ingen' ? '' : l === 'trykknapp' ? ' Sett i trykknappen ved merkene.' : ' Sy på borrelåsen ved merkene.', b = state.base.type;
+  if (type === 'ingen' || (type === 'bunn') !== !!slutt || (type === 'bak' && !hemVert(state))) return ut;
+  if (type === 'bak') ut.push('Den hemmelige lommen: brett stykket rett mot rett. Sy de åpne kantene, og la vrengeåpningen stå. Klipp hjørnene, vend og press.' + sett, 'Sy den fast langs sidene og bunnen, på det innerste merket, med den brettede kanten opp. Sy så den vanlige lommen utenpå, så den dekker alt.');
+  if (type === 'soem' || type === 'klaff') {
+    if (type === 'klaff' && lukketype(state) !== 'ingen') ut.push('Fest motstykket til lukkingen i ytterstoffet på forsiden nå, med en liten lapp fôrstoff bak. Senere ligger den hemmelige lommen i veien.');
+    ut.push('Den hemmelige lommen: legg den ene lommeposen rett mot rett på ' + (b === 'klaff' ? 'ytterstoffet' : 'den ene siden av fôret') + ' og den andre på ' + (b === 'klaff' ? 'fôret' : 'den andre siden') + ', med åpningen ved merket. Sy på sømlinjen mellom kryssene. Press lommeposene ut over kanten.' + sett);
+    ut.push(b === 'klaff' ? 'Når du syr rundt senere, syr du rundt lommeposene ved merket, ikke over åpningen. Etter vending ligger lommen mellom fôret og ytterstoffet.' : 'Når du syr siden på fôret senere, syr du rundt lommeposene ved merket, ikke over åpningen. Etter vending ligger lommen mellom fôret og ytterstoffet.');
+  }
+  if (type === 'klaffinn') ut.push('Den hemmelige lommen: brett den rette kanten to ganger mot vrangen langs linjene, og sy den. Legg stykket på fôret til klaffen, begge med retten opp. Fest det med en søm i sømrommet rundt klaffen.' + sett, 'Lukkingen på klaffen går gjennom alle lagene. Rommet i lommen er mellom lukkingen og åpningen.');
+  if (type === 'glidelaas') ut.push('Den hemmelige lommen: legg lommeposen rett mot rett på fôret, med åpningen over merket. Sy rundt åpningen, klipp langs midten og ut i hjørnene, og vend lommeposen gjennom til vrangen. Press.', 'Legg glidelåsen bak åpningen, og sy rundt den. Brett lommeposen dobbelt bak, og sy de tre åpne sidene uten å sy i fôret.', 'Brett kanten over glidelåsen på langs, rett mot rett. Sy de korte sidene, vend og press. Sy den på fôret langs streken over glidelåsen, først med den åpne siden mot glidelåsen, og brett den så ned over låsen og stikk langs bretten.');
+  if (type === 'bunn') ut.push('Den løse bunnen: brett båndet til en løkke, og legg den mellom stykkene ved krysset. Sy stykkene rett mot rett rundt kanten, og la vrengeåpningen stå. Klipp hjørnene, vend og press.', 'Legg den løse bunnen nederst i lommeboken. Sy langsiden med åpningen fast til fôret langs baksiden for hånd, og la de andre kantene være løse. Løft i løkken for å åpne rommet.');
+  return ut;
+}
 function leggTilDetaljer(state, ut) {
   var st = state.details.stropp, s = state.base.soemrom;
   ut.deler.forEach(function (d) {
@@ -3650,6 +3809,7 @@ function leggTilDetaljer(state, ut) {
   var krasj = sashikoKrasj(state);
   if (krasj.length) ut.varsler.push('Sashiko og brettet lomme kan ikke være på samme side, for lommen er foldet av det samme stoffet. Derfor er det ingen sashiko på ' + krasj.map(function (k) { return { bakside: 'baksiden', forside: 'forsiden', klaff: 'klaffen' }[lommeflate(state, k)]; }).filter(function (n, i, l) { return l.indexOf(n) === i; }).join(' og ') + '. Velg påsatt lomme i stedet, så kan lommen få sin egen sashiko.');
   leggTilMerker(state, ut);
+  leggTilHemmelig(state, ut);
   var fe = state.details.fester, antall = festeSider(state).length, hekte = st.type === 'haandhekte' || st.type === 'skulder';
   if (antall) {
     ut.deler.push(remse(state, 'fane', 'Stropp', antall, fe.bredde, 2 * fe.ut));
@@ -4222,7 +4382,7 @@ function byttBase(s, type) {
   /* lommer fra den forrige modellen kan kreve mer plass, og får de det ikke, går de ut */
   var r = bygg(s).varsler.length ? rettForslag(s) : null;
   if (r) { settSti(s, r.sti, r.verdi); byttet = true; }
-  else if (bygg(s).varsler.length) { FLATELOMMER.concat('vegglomme').forEach(function (k) { s.details[k].type = 'ingen'; }); byttet = true; }
+  else if (bygg(s).varsler.length) { FLATELOMMER.concat('vegglomme').concat('hemmelig').forEach(function (k) { s.details[k].type = 'ingen'; }); byttet = true; }
   nyttDesign(s, 'base', forrige);
   return byttet;
 }
@@ -4269,46 +4429,60 @@ function posebue(s) {
   var p = s.base.snorepose, W = s.base.bredde, h = Math.min(p.bue, W / 4), R = (W * W / 4 + h * h) / (2 * h), v = Math.asin(W / 2 / R);
   return { h: h, r: R * 0.9999, a: W / 2 * Math.tan(v), y: function (x) { return R - h - Math.sqrt(R * R - (x - W / 2) * (x - W / 2)); } };
 }
+/* Skjult bunnfold: så mye ekstra lengde ligger brettet inn mellom forsiden og baksiden */
+function poseFold(s) { return s.base.type === 'snorepose' && s.base.snorepose.bunn === 'fold' ? s.base.snorepose.fold : 0; }
+/* Lommer rundt hele innsiden: n på hver side, h høye. Over dem må det være plass til vrengeåpningen. */
+function maksPoselomme(s) { return s.base.hoyde - poseLoep(s).y2 - (poseDybde(s) ? s.base.snorepose.firkant : 0) - s.base.vrengeaapning - 30; }
+function poseLommer(s) {
+  var p = s.base.snorepose, n = s.base.type === 'snorepose' && s.nivaa === 'erfaren' && s.details.for.paa !== false ? p.lommer : 0, h = Math.min(p.lommehoyde, maksPoselomme(s));
+  while (n > 1 && s.base.bredde / n < 25) n--;
+  return n && h >= 30 ? { n: n, h: h } : { n: 0, h: 0 };
+}
 function byggSnorepose(state) {
-  var b = state.base, p = b.snorepose, W = b.bredde, h = b.hoyde, s = b.soemrom, c = poseDybde(state) ? Math.min(p.firkant, 0.4 * Math.min(W, h)) : 0, lg = poseLoep(state), y1 = lg.y1, y2 = lg.y2, varsler = [], klipp = c > 0;
+  var b = state.base, p = b.snorepose, W = b.bredde, h = b.hoyde, s = b.soemrom, c = poseDybde(state) ? Math.min(p.firkant, 0.4 * Math.min(W, h)) : 0, lg = poseLoep(state), F = poseFold(state), L = 2 * h + F /* hele lengden, med folden i bunnen */, y1 = lg.y1, y2 = lg.y2, varsler = [], klipp = c > 0;
   if (klipp && 2 * c < 2 * s + 4) { klipp = false; varsler.push('Firkantene er for små til å klippes ut når bunnen er brettet. De er tegnet med strek i stedet.'); }
-  var hj = klipp ? [[0, 0], [W, 0], [W, h - c], [W - c, h - c], [W - c, h + c], [W, h + c], [W, 2 * h], [0, 2 * h], [0, h + c], [c, h + c], [c, h - c], [0, h - c]] : [[0, 0], [W, 0], [W, 2 * h], [0, 2 * h]];
+  var hj = klipp ? [[0, 0], [W, 0], [W, h - c], [W - c, h - c], [W - c, h + c], [W, h + c], [W, L], [0, L], [0, h + c], [c, h + c], [c, h - c], [0, h - c]] : [[0, 0], [W, 0], [W, L], [0, L]];
   var bue = p.loep === 'bue' ? posebue(state) : null;
-  if (bue) { hj.splice(1, 0, [W / 2, -bue.a, bue.r]); hj.splice(hj.length - (klipp ? 5 : 1), 0, [W / 2, 2 * h + bue.a, bue.r]); }
+  if (bue) { hj.splice(1, 0, [W / 2, -bue.a, bue.r]); hj.splice(hj.length - (klipp ? 5 : 1), 0, [W / 2, L + bue.a, bue.r]); }
   /* sømmene langs løpegangen, og merker i sidekanten der ytterstoffet skal være åpent */
   var loep = [], streker = [], km = harKanaler(state) ? kanalMaal(state) : null;
   if (km) km.x.forEach(function (x) {
-    if (p.loep !== 'kanal') [[y1, y2], [2 * h - y2, 2 * h - y1]].forEach(function (y) { loep.push([[x[0], y[0]], [x[1], y[0]], [x[1], y[1]], [x[0], y[1]], [x[0], y[0]]]); });
-    else x.forEach(function (v) { loep.push([[v, -s], [v, 0]], [[v, 2 * h], [v, 2 * h + s]]); });
+    if (p.loep !== 'kanal') [[y1, y2], [L - y2, L - y1]].forEach(function (y) { loep.push([[x[0], y[0]], [x[1], y[0]], [x[1], y[1]], [x[0], y[1]], [x[0], y[0]]]); });
+    else x.forEach(function (v) { loep.push([[v, -s], [v, 0]], [[v, L], [v, L + s]]); });
   });
   if (y2 && !km && !harPunkter(state)) {
-    loep = [y1, y2, 2 * h - y2, 2 * h - y1].filter(function (y) { return y > 0 && y < 2 * h; }).map(function (y) { return bue ? kurve(function (t) { return [W * t, y + (y < h ? 1 : -1) * bue.y(W * t)]; }, 40) : [[0, y], [W, y]]; });
-    [[y1, y2], [2 * h - y2, 2 * h - y1]].forEach(function (q) { [[W, 1], [0, -1]].forEach(function (k) {
+    loep = [y1, y2, L - y2, L - y1].filter(function (y) { return y > 0 && y < L; }).map(function (y) { return bue ? kurve(function (t) { return [W * t, y + (y < h ? 1 : -1) * bue.y(W * t)]; }, 40) : [[0, y], [W, y]]; });
+    [[y1, y2], [L - y2, L - y1]].forEach(function (q) { [[W, 1], [0, -1]].forEach(function (k) {
       var ytre = k[0] + k[1] * s, midt = k[0] + k[1] * s / 2;
       loep.push([[k[0], q[0]], [ytre, q[0]]], [[k[0], q[1]], [ytre, q[1]]], [[midt, q[0]], [midt, q[1]]]);
     }); });
   }
   if (c && !klipp) streker.push([[W + s, h - c], [W - c, h - c], [W - c, h + c], [W + s, h + c]], [[-s, h - c], [c, h - c], [c, h + c], [-s, h + c]]);
-  var vr = vrengeMerke([W, y2 + 5], [W, h - c], b.vrengeaapning, s), rom = h - y2 - c;
+  var rl = poseLommer(state), vr = vrengeMerke([W, y2 + 5], [W, h - c - rl.h], b.vrengeaapning, s), rom = h - y2 - c;
   if (rom < 40) varsler.push('Det er lite plass under snoren. Gjør posen høyere, eller flytt snoren opp.');
   if (vr.l < 30) varsler.push('Det er ikke plass til vrengeåpningen. Gjør posen høyere.');
   else if (vr.l < b.vrengeaapning - 0.01) varsler.push('Vrengeåpningen er kortet ned til ' + Math.round(vr.l) + ' mm, så den holder seg unna hjørnene.');
   if (p.firkant > c + 0.5 && c) varsler.push('Firkantene er større enn det er plass til, og er gjort mindre.');
   var del = lagDel(state, { id: 'hoveddel', navn: 'Forside og bakside i ett', ytter: 1, forAnt: 1, hjorner: hj, soemStreker: streker, loepStreker: loep, vreng: vr, vrengTekst: rom < 70 ? 'I fôret:' : 'Vrengeåpning, bare i fôret,', hakkBredde: W,
-    flater: [{ n: 'forside', r: [0, 0, W, h] }, { n: 'bakside', r: [0, h, W, 2 * h], snu: true }], brett: [[[0, h], [W, h]]],
-    symboler: (km || harPunkter(state) ? [] : y2 ? [y1 + (p.kanal + 3) / 2, 2 * h - y1 - (p.kanal - 3) / 2] : []).map(function (y) { return { type: 'tekst', p: [W / 2, y - (bue ? (y < h ? 1 : -1) * bue.h : 0)], tekst: W < 130 ? 'Løpegang, åpen i sidene' : 'Løpegang. Åpen i sidene, bare i ytterstoffet', midt: true }; })
-      .concat(km ? km.x.flatMap(function (x) { var tk = { baand: 'Bånd, på utsiden', kanal: 'Kanal sys inn her', inni: 'Kanal, på fôret', hullbaand: 'Hullbånd, på utsiden' }[p.loep]; return km.b < tekstBredde(tk, 3.4) + 4 ? [] : (p.loep !== 'kanal' ? [y1 + (p.kanal + 3) / 2, 2 * h - y1 - (p.kanal - 3) / 2] : [5, 2 * h - 2.5]).map(function (y) { return { type: 'tekst', p: [(x[0] + x[1]) / 2, y], tekst: tk, midt: true }; }); }) : [])
-      .concat(harPunkter(state) ? [lg.over ? 0 : lg.snor, 2 * h - (lg.over ? 0 : lg.snor)].flatMap(function (y) { return snorpunkter(state).map(function (x, i, l) { return { type: p.loep === 'hull' ? 'hull' : 'kryss', p: [x, y], tekst: i === Math.floor(l.length / 2) ? { hemper: 'Hempe festes her', hull: 'Hull til snoren', traad: 'Trådhempe, på utsiden' }[p.loep] : '' }; }); }) : [])
-      .concat(detaljmerker(state, { x: 0, y: h + c, w: W, h: rom }, [{ p: [W, 2 * h - y2 - Math.min(festeY(state), rom - 10)], inn: [-1, 0] }, { p: [0, 2 * h - y2 - Math.min(festeY(state), rom - 10)], inn: [1, 0] }], { x: 12, y: y2 + 6, w: W - 24, h: rom - 18 })), tekst: { x: 4, y: h + c + 4, w: W - 8, h: rom - 8 } });
+    flater: [{ n: 'forside', r: [0, 0, W, h] }, { n: 'bakside', r: [0, h + F, W, L], snu: true }], brett: F ? [[[0, h], [W, h]], dal([[0, h + F / 2], [W, h + F / 2]]), [[0, h + F], [W, h + F]]] : [[[0, h], [W, h]]],
+    symboler: (km || harPunkter(state) ? [] : y2 ? [y1 + (p.kanal + 3) / 2, L - y1 - (p.kanal - 3) / 2] : []).map(function (y) { return { type: 'tekst', p: [W / 2, y - (bue ? (y < h ? 1 : -1) * bue.h : 0)], tekst: W < 130 ? 'Løpegang, åpen i sidene' : 'Løpegang. Åpen i sidene, bare i ytterstoffet', midt: true }; })
+      .concat(km ? km.x.flatMap(function (x) { var tk = { baand: 'Bånd, på utsiden', kanal: 'Kanal sys inn her', inni: 'Kanal, på fôret', hullbaand: 'Hullbånd, på utsiden' }[p.loep]; return km.b < tekstBredde(tk, 3.4) + 4 ? [] : (p.loep !== 'kanal' ? [y1 + (p.kanal + 3) / 2, L - y1 - (p.kanal - 3) / 2] : [5, L - 2.5]).map(function (y) { return { type: 'tekst', p: [(x[0] + x[1]) / 2, y], tekst: tk, midt: true }; }); }) : [])
+      .concat(harPunkter(state) ? [lg.over ? 0 : lg.snor, L - (lg.over ? 0 : lg.snor)].flatMap(function (y) { return snorpunkter(state).map(function (x, i, l) { return { type: p.loep === 'hull' ? 'hull' : 'kryss', p: [x, y], tekst: i === Math.floor(l.length / 2) ? { hemper: 'Hempe festes her', hull: 'Hull til snoren', traad: 'Trådhempe, på utsiden' }[p.loep] : '' }; }); }) : [])
+      .concat(detaljmerker(state, { x: 0, y: h + F + c, w: W, h: rom }, [{ p: [W, L - y2 - Math.min(festeY(state), rom - 10)], inn: [-1, 0] }, { p: [0, L - y2 - Math.min(festeY(state), rom - 10)], inn: [1, 0] }], { x: 12, y: y2 + 6, w: W - 24, h: rom - 18 })).concat(rl.n ? [h - c - rl.h / 2, h + F + c + rl.h / 2].map(function (y, i) { /* lommene på fôret, med en søm mellom hver */
+      var topp = y - rl.h / 2, bunn = y + rl.h / 2, linjer = []; for (var q = 1; q < rl.n; q++) linjer.push([[W * q / rl.n, topp], [W * q / rl.n, bunn]]);
+      return { type: 'omriss', paaFor: true, p: [W / 2, y], w: W, h: rl.h, linjer: linjer, tekst: 'Lommer, på fôret' };
+    }) : []), tekst: { x: 4, y: h + F + c + 4, w: W - 8, h: rom - 8 } });
   /* navnet på delen skal ikke dekke båndene */
-  if (km && p.loep !== 'kanal') km.x.forEach(function (x) { [y1, 2 * h - y2].forEach(function (y) { del.merkelapper.push({ x: x[0] - del.start[0], y: y - del.start[1], w: x[1] - x[0], h: y2 - y1 }); }); });
+  if (km && p.loep !== 'kanal') km.x.forEach(function (x) { [y1, L - y2].forEach(function (y) { del.merkelapper.push({ x: x[0] - del.start[0], y: y - del.start[1], w: x[1] - x[0], h: y2 - y1 }); }); });
   var deler = [del];
   /* kanalen er dobbel og sys inn i overkanten, ett stykke foran og ett bak */
   if (p.loep === 'kanal') deler.push(lagDel(state, { id: 'kanal', navn: 'Kanal til snoren', ytter: 2 * km.n, forAnt: 0, enkel: true, hjorner: [[0, 0], [km.b, 0], [km.b, 2 * p.kanal], [0, 2 * p.kanal]], brett: [[[0, p.kanal], [km.b, p.kanal]]], hakkBredde: km.b, tekst: { x: 4, y: p.kanal + 1, w: km.b - 8, h: p.kanal } }));
   if (p.loep === 'inni') deler.push(lagDel(state, { id: 'kanal', navn: 'Kanal på innsiden', ytter: 0, forAnt: 2 * km.n, enkel: true, hjorner: [[0, 0], [km.b, 0], [km.b, p.kanal], [0, p.kanal]], hakkBredde: km.b, tekst: { x: 4, y: 1, w: km.b - 8, h: p.kanal - 2 } }));
   if (p.loep === 'hemper') deler.push(remse(state, 'hempe', 'Hempe', 2 * snorpunkter(state).length, HEMPEBREDDE, 2 * p.kanal));
-  return { deler: deler, par: [], varsler: varsler, dybde: c,
-    info: [['Ferdig mål', c ? [W, b.hoyde - c + (bue ? bue.h : 0), 2 * c] : [W, b.hoyde + (bue ? bue.h : 0)]]].concat(c ? [['Bunnen', [W - 2 * c, 2 * c]]] : []).concat(p.loep === 'baand' ? [['Bånd til løpegangen, ' + 2 * km.n + ' stk', [km.b + 20, p.kanal + 4]]] : p.loep === 'hullbaand' ? [['Hullbånd til løpegangen, ' + 2 * km.n + ' stk', [km.b + 20, p.kanal]]] : harPunkter(state) ? [[{ hemper: 'Avstand mellom hempene', hull: 'Avstand mellom hullene', traad: 'Avstand mellom trådhempene' }[p.loep], [W / snorpunkter(state).length]]] : [], km && km.n > 1 ? [['Avstand mellom kanalene', [km.luft]]] : [], [[p.snorer === 2 ? 'Snor, to stykker på' : 'Snor, ett stykke på', [2 * W + 300]]]) };
+  if (rl.n) deler.push(lagDel(state, { id: 'innelommer', navn: 'Lommer på innsiden', ytter: 0, forAnt: 2, enkel: true, hjorner: [[0, 0], [W, 0], [W, 2 * rl.h], [0, 2 * rl.h]], brett: [[[0, rl.h], [W, rl.h]]], hakkBredde: W, tekst: { x: 4, y: rl.h + 2, w: W - 8, h: rl.h - 4 } }));
+  if (F && F / 2 > rom - 10) varsler.push('Folden i bunnen er for dyp til høyden. Gjør den mindre, eller posen høyere.');
+  return { deler: deler, par: [], varsler: varsler, dybde: c || F / 4, /* folden vises halvt åpen i 3D */
+    info: [['Ferdig mål', c ? [W, b.hoyde - c + (bue ? bue.h : 0), 2 * c] : [W, b.hoyde + (bue ? bue.h : 0)]]].concat(c ? [['Bunnen', [W - 2 * c, 2 * c]]] : F ? [['Fold i bunnen, brettet ut', [F]]] : [], rl.n ? [['Bredde på hver lomme på innsiden', [W / rl.n]]] : []).concat(p.loep === 'baand' ? [['Bånd til løpegangen, ' + 2 * km.n + ' stk', [km.b + 20, p.kanal + 4]]] : p.loep === 'hullbaand' ? [['Hullbånd til løpegangen, ' + 2 * km.n + ' stk', [km.b + 20, p.kanal]]] : harPunkter(state) ? [[{ hemper: 'Avstand mellom hempene', hull: 'Avstand mellom hullene', traad: 'Avstand mellom trådhempene' }[p.loep], [W / snorpunkter(state).length]]] : [], km && km.n > 1 ? [['Avstand mellom kanalene', [km.luft]]] : [], [[p.snorer === 2 ? 'Snor, to stykker på' : 'Snor, ett stykke på', [2 * W + 300]]]) };
 }
 
 /* ---------- Lukkinger på klaffen ---------- */
@@ -4987,7 +5161,7 @@ function hovedsteg(state) {
     ut = ut.concat(FLATELOMMER.flatMap(function (k) { return lommeSteg(state, k); }));
     ut = ut.concat(stroppSteg(state, true));
   } else if (erLiten(state)) ut = ut.concat(stroppSteg(state, true));
-  ut = ut.concat(merkeSteg(state));
+  ut = ut.concat(merkeSteg(state), hemmeligSteg(state));
   if (b.type === 'kort') {
     ut.push('Brett kortremsene opp og ned langs linjene, og press.');
     if (b.kort.seddelrom) ut.push('Brett innerdelen dobbel, med vrangen inn. Bretten er kanten foran sedlene.');
@@ -5026,8 +5200,9 @@ function hovedsteg(state) {
     else if (b.klaff.sidesoem === 'vrangen') ut.push('Brett forsiden opp med fôret ut. Sy sidene ' + VRANGSOEM + ' mm fra kanten, og vend.');
     else if (b.klaff.sidesoem === 'haand') ut.push('Brett forsiden opp med ytterstoffet ut. Sy ytterkantene sammen med skjulte sting, og så fôrkantene.');
     else ut.push('Brett forsiden opp med ytterstoffet ut. Sy sidene 3 mm fra kanten.' + (vrengOeverst(state) || (ith && i.slutt) ? '' : ' Det lukker også vrengeåpningen.'));
+    if (hemtype(state) === 'soem') ut.push('Når du syr siden med den hemmelige åpningen, holder du ytterstoffet på baksiden unna der åpningen er. Sy bare gjennom forsiden og fôret på baksiden, så åpningen blir stående.');
     ut = ut.concat(ls.etter);
-    if (luk === 'trykknapp') ut.push('Sett i trykknappene, på klaffen og på forsiden.');
+    if (luk === 'trykknapp') ut.push(hemtype(state) === 'klaff' ? 'Sett i den andre delen av trykknappen, på klaffen.' : 'Sett i trykknappene, på klaffen og på forsiden.');
     if (luk === 'knapp') ut.push('Lag knapphullet i klaffen, og sy knappen på forsiden.');
     if (luk === 'snor' && harKlaff(state)) ut.push(state.details.lukning.snorvei === 'knapp' ? 'Sy knappen på forsiden ved merket. Surr snoren rundt knappen for å lukke.' : 'Surr snoren rundt lommeboken, og stikk enden inn under seg selv.');
   } else if (b.type === 'konvolutt') {
@@ -5051,7 +5226,8 @@ function hovedsteg(state) {
   else if (b.type === 'snorepose') {
     var po = b.snorepose, pl = poseLoep(state), ned = maalTekst(state, [pl.y1]), bort = maalTekst(state, [pl.y2]), egen = po.loep === 'kanal', bd = po.loep === 'baand' || po.loep === 'hullbaand', pu = harPunkter(state) ? snorpunkter(state).length : 0, inni = po.loep === 'inni', kn = harKanaler(state) ? kanalMaal(state).n : 1, uten = egen || bd || pu || inni;
     if (bd) ut.push('Klipp båndet i ' + 2 * kn + ' like stykker. Brett 1 cm inn i hver ende, og sy bretten fast.', 'Legg ' + (kn > 1 ? kn + ' bånd' : 'ett bånd') + ' på forsiden og ' + (kn > 1 ? kn : 'ett') + ' på baksiden av ytterstoffet, på retten ved merkene. Sy langs begge langsidene, 2 mm fra kanten. La endene være åpne.');
-    ut.push('Brett ytterstoffet rett mot rett langs brettelinjen. ' + (uten ? 'Sy sidene.' : 'Sy sidene, men la det være åpent ved merkene for løpegangen på hver side. Der skal snoren inn.'), uten ? 'Sy fôret på samme måte, men la vrengeåpningen i siden stå.' : 'Sy fôret på samme måte, uten åpninger til snoren, men la vrengeåpningen i siden stå.');
+    if (poseLommer(state).n) ut.push('Lommene på innsiden: brett hver stripe dobbelt langs brettelinjen, med retten ut, og press.', 'Legg stripene opp ned på retten av fôret, med de åpne kantene mot bunnen og sømlinjen på den nederste streken. Sy på sømlinjen. Brett stripene opp og press.', 'Fest endene i sømrommet i sidene. Sy de loddrette sømmene mellom lommene, og fest godt øverst.');
+    ut.push((poseFold(state) ? 'Brett ytterstoffet rett mot rett. Skyv bunnen opp mellom lagene langs den midterste linjen, så de to andre linjene ligger kant i kant nederst. Sy gjennom alle lagene der. ' : 'Brett ytterstoffet rett mot rett langs brettelinjen. ') + (uten ? 'Sy sidene.' : 'Sy sidene, men la det være åpent ved merkene for løpegangen på hver side. Der skal snoren inn.'), uten ? 'Sy fôret på samme måte, men la vrengeåpningen i siden stå.' : 'Sy fôret på samme måte, uten åpninger til snoren, men la vrengeåpningen i siden stå.');
     if (po.bunn === 'firkant') ut.push('Brett hvert hjørne i bunnen så sidesømmen ligger midt på bunnen. Sy tvers over, både i ytterstoffet og i fôret.');
     if (egen) ut.push('Brett de korte endene på hvert kanalstykke inn langs sømlinjen, og sy dem. Brett stykket dobbelt langs brettelinjen, med vrangen inn, og press.', 'Legg ' + (kn > 1 ? kn + ' kanalstykker' : 'ett kanalstykke') + ' på forsiden og ' + (kn > 1 ? kn : 'ett') + ' på baksiden av ytterposen, på retten ved merkene, med de åpne kantene langs overkanten. Tråkle dem fast.');
     if (po.loep === 'hemper') ut.push('Sy hempene sammen, og brett dem dobbelt.', 'Legg hempene på retten av ytterposen ved merkene, med endene mot overkanten og løkken ned. Det er ' + pu + ' foran og ' + pu + ' bak. Tråkle dem fast.');
@@ -5097,7 +5273,7 @@ function hovedsteg(state) {
     if (g.form === 'tetraeder') ut.push('Ikke sy bunnen flatt: drei den en kvart omgang, så sømmen står på tvers av glidelåsen. Sy den både i ytterstoffet og i fôret.');
     ut.push('Klipp hjørnene som merket, og vend.' + (f ? ' Sy igjen åpningen i fôret.' : ''));
   }
-  return ut;
+  return ut.concat(hemmeligSteg(state, true));
 }
 
 function maalTekst(state, liste) {
@@ -6042,12 +6218,12 @@ function ferdigFigur(state, apen) {
     var e = b.konvolutt.forlengelse, o = b.konvolutt.overlapp;
     return { b: B, h: H, flater: [ramme, [[0, H], [B / 2, H / 2 - o], [B, H]], [[0, 0], [B, 0], [B / 2, H / 2 + e]]], hel: hel, stiplet: stiplet };
   } else if (b.type === 'snorepose') {
-    var sp = b.snorepose, dy = poseDybde(state) ? Math.min(sp.firkant, 0.4 * Math.min(B, H)) : 0, pl = poseLoep(state), my = pl.snor, hs = H - dy;
+    var sp = b.snorepose, fo = poseFold(state), dy = poseDybde(state) ? Math.min(sp.firkant, 0.4 * Math.min(B, H)) : apen ? fo / 4 : 0, pl = poseLoep(state), my = pl.snor, hs = fo ? H : H - dy;
     if (sp.loep === 'bue') pl.bue = posebue(state);
     if (sp.loep === 'hemper') pl.kanaler = snorpunkter(state).map(function (x) { return [(x - HEMPEBREDDE / 2) / B, (x + HEMPEBREDDE / 2) / B]; });
     else if (harPunkter(state)) pl.punkter = snorpunkter(state).map(function (x) { return x / B; });
     else if (harKanaler(state) && sp.loep !== 'inni') pl.kanaler = kanalMaal(state).x.map(function (x) { return [x[0] / B, x[1] / B]; });
-    if (!apen) return poseFigur(B, hs, pl, dy);
+    if (!apen) { var pf = poseFigur(B, hs, pl, dy); if (fo) { var fy = pf.h - fo / 2; pf.stiplet = (pf.stiplet || []).concat([[[0.06 * B, fy], [0.94 * B, fy]]]); } return pf; }
     var toppen = function (y) { return pl.bue ? kurve(function (t) { return [B * t, y + pl.bue.y(B * t)]; }, 24) : [[0, y], [B, y]]; };
     return { b: B, h: hs, flater: [toppen(0).concat([[B - dy, hs], [dy, hs]])], hel: pl.punkter ? pl.punkter.map(function (x) { return sirkelPunkter(x * B, my, 2.5, 12); }) : sp.loep === 'hemper' ? [] : sp.loep === 'baand' || sp.loep === 'hullbaand' ? kanalMaal(state).x.map(function (x) { return [[x[0], pl.y1], [x[1], pl.y1], [x[1], pl.y2], [x[0], pl.y2], [x[0], pl.y1]]; }) : [pl.y1, pl.y2].filter(function (y, i) { return i || y; }).map(toppen), stiplet: [toppen(my)] };
   } else if (b.type === 'boeyle') {
@@ -10672,7 +10848,118 @@ ORDLISTER = {
 "Makema": "Makema",
 "At fargeskift får maskinen til å stoppe mellom stegene, er fra": "At farveskift får maskinen til at stoppe mellem trinnene, er fra",
 ", og at ensfarget broderi tar bort stoppene, er fra": ", og at ensfarvet broderi fjerner stoppene, er fra",
-"Klippemerkene i sømrommet er Urticas egen beskrivelse.": "Klippemærkerne i sømrummet er Urticas egen beskrivelse."
+"Klippemerkene i sømrommet er Urticas egen beskrivelse.": "Klippemærkerne i sømrummet er Urticas egen beskrivelse.",
+"Skjult fold (gir bunn når posen fylles)": "Skjult fold (giver bund, når posen fyldes)",
+"Fold i bunnen, brettet ut": "Fold i bunden, foldet ud",
+"Så bred blir bunnen når posen er full.": "Så bred bliver bunden, når posen er fuld.",
+"Halvparten går opp mellom forsiden og baksiden.": "Halvdelen går op mellem forsiden og bagsiden.",
+"Lommer rundt innsiden": "Lommer rundt på indersiden",
+"# på hver side": "# på hver side",
+"En stripe hele veien rundt fôret, delt med sømmer.": "En stribe hele vejen rundt om foret, delt med syninger.",
+"Høyde på lommene på innsiden": "Højde på lommerne på indersiden",
+"Snorepose med skjult bunnfold": "Snørepose med skjult bundfold",
+"Lommer, på fôret": "Lommer, på foret",
+"Lommer på innsiden": "Lommer på indersiden",
+"Bredde på hver lomme på innsiden": "Bredde på hver lomme på indersiden",
+"Folden i bunnen er for dyp til høyden.": "Folden i bunden er for dyb til højden.",
+"Gjør den mindre, eller posen høyere.": "Gør den mindre, eller posen højere.",
+"Lommene på innsiden: brett hver stripe dobbelt langs brettelinjen, med retten ut, og press.": "Lommerne på indersiden: fold hver stribe dobbelt langs foldelinjen, med retten ud, og pres.",
+"Legg stripene opp ned på retten av fôret, med de åpne kantene mot bunnen og sømlinjen på den nederste streken.": "Læg striberne på hovedet på retten af foret, med de åbne kanter mod bunden og sømlinjen på den nederste streg.",
+"Sy på sømlinjen.": "Sy på sømlinjen.",
+"Brett stripene opp og press.": "Fold striberne op, og pres.",
+"Fest endene i sømrommet i sidene.": "Fæst enderne i sømrummet i siderne.",
+"Sy de loddrette sømmene mellom lommene, og fest godt øverst.": "Sy de lodrette syninger mellem lommerne, og hæft godt øverst.",
+"Brett ytterstoffet rett mot rett.": "Fold yderstoffet ret mod ret.",
+"Skyv bunnen opp mellom lagene langs den midterste linjen, så de to andre linjene ligger kant i kant nederst.": "Skub bunden op mellem lagene langs den midterste linje, så de to andre linjer ligger kant mod kant nederst.",
+"Sy gjennom alle lagene der.": "Sy gennem alle lagene der.",
+"Hemmelig lomme": "Hemmelig lomme",
+"Uten hemmelig lomme.": "Uden hemmelig lomme.",
+"Bak en vanlig lomme": "Bag en almindelig lomme",
+"En flat lomme til, gjemt bak en påsatt lomme.": "En flad lomme mere, gemt bag en påsat lomme.",
+"Den er enklest å sy.": "Den er nemmest at sy.",
+"Åpning i sidesømmen": "Åbning i sidesømmen",
+"Et stykke av sømmen er åpent, og fører inn mellom fôret og ytterstoffet.": "Et stykke af sømmen er åbent og fører ind mellem foret og yderstoffet.",
+"Under klaffen": "Under klappen",
+"Åpningen er øverst på forsiden og dekkes når klaffen er lukket.": "Åbningen er øverst på forsiden og dækkes, når klappen er lukket.",
+"Inne i klaffen": "Inde i klappen",
+"Selve klaffen er en flat lomme, med åpning på undersiden.": "Selve klappen er en flad lomme med åbning på undersiden.",
+"Dobbel bunn": "Dobbelt bund",
+"En løs bunn i stoff skjuler et flatt rom.": "En løs bund i stof skjuler et fladt rum.",
+"Skjult glidelås i fôret": "Skjult lynlås i foret",
+"En glidelås i fôret, gjemt under en stoffkant.": "En lynlås i foret, gemt under en stofkant.",
+"Den er tryggest og vanskeligst.": "Den er tryggest og sværest.",
+"Bytt hemmelig lomme": "Skift hemmelig lomme",
+"Bredde på den hemmelige åpningen": "Bredde på den hemmelige åbning",
+"En hånd trenger omtrent # cm.": "En hånd kræver omkring # cm.",
+"Dybde på den hemmelige lommen": "Dybde på den hemmelige lomme",
+"Lukking på den hemmelige lommen": "Lukning på den hemmelige lomme",
+"Denne lommen kan ikke sys når ytterstoff og fôr sys sammen i broderirammen.": "Denne lomme kan ikke sys, når yderstof og for sys sammen i broderirammen.",
+"Den hemmelige lommen kan ikke sys når ytterstoff og fôr sys sammen i broderirammen.": "Den hemmelige lomme kan ikke sys, når yderstof og for sys sammen i broderirammen.",
+"Slå av sluttsømmen i Eksport, eller velg en annen hemmelig lomme.": "Slå slutsømmen fra i Eksport, eller vælg en anden hemmelig lomme.",
+"Mynter og nøkler synes utenpå.": "Mønter og nøgler kan ses udenpå.",
+"Lommen passer best til sedler, kort og papir.": "Lommen passer bedst til sedler, kort og papir.",
+"Hold kort med magnetstripe unna magnetlåsen.": "Hold kort med magnetstribe væk fra magnetlåsen.",
+"Lag lommen ferdig på fôret før du legger det i broderirammen.": "Gør lommen færdig på foret, før du lægger det i broderirammen.",
+"Hemmelig lommepose": "Hemmelig lommepose",
+"Hemmelig lomme i klaffen": "Hemmelig lomme i klappen",
+"Løs bunn": "Løs bund",
+"Kant over den hemmelige glidelåsen": "Kant over den hemmelige lynlås",
+"Åpning mellom kryssene": "Åbning mellem krydserne",
+"Hemmelig åpning": "Hemmelig åbning",
+"Hemmelig glidelås, på fôret": "Hemmelig lynlås, på foret",
+"Åpning, sys før den klippes": "Åbning, sys før den klippes",
+"Løkke til å løfte i": "Løkke til at løfte i",
+"Vrengeåpning, sys til fôret, # mm": "Vendeåbning, sys til foret, # mm",
+"Smalt bånd til løkken på den løse bunnen": "Smalt bånd til løkken på den løse bund",
+"Glidelås til den hemmelige lommen, minst": "Lynlås til den hemmelige lomme, mindst",
+"Klipp speilvendt.": "Klip spejlvendt.",
+"Den hemmelige lommen trenger en påsatt lomme å gjemme seg bak.": "Den hemmelige lomme kræver en påsat lomme at gemme sig bag.",
+"Legg til en først, med rett eller rund form.": "Tilføj en først, med lige eller rund form.",
+"Lommen er for liten til å skjule en lomme til.": "Lommen er for lille til at skjule en lomme mere.",
+"Gjør den bredere eller høyere.": "Gør den bredere eller højere.",
+"Det er ikke plass til den hemmelige lommen.": "Der er ikke plads til den hemmelige lomme.",
+"Gjør lommeboken større, eller velg en annen hemmelig lomme.": "Gør pungen større, eller vælg en anden hemmelig lomme.",
+"Den hemmelige åpningen kommer i veien for vrengeåpningen, merkelappen eller en stropp.": "Den hemmelige åbning kommer i vejen for vendeåbningen, mærket eller en strop.",
+"Gjør åpningen mindre, eller flytt merkelappen eller stroppen.": "Gør åbningen mindre, eller flyt mærket eller stroppen.",
+"Vrengeåpningen ligger øverst på forsiden, der den hemmelige åpningen skal være.": "Vendeåbningen ligger øverst på forsiden, hvor den hemmelige åbning skal være.",
+"Velg vrengeåpning i siden, eller en annen hemmelig lomme.": "Vælg vendeåbning i siden, eller en anden hemmelig lomme.",
+"Det er allerede en lomme på innsiden av klaffen.": "Der er allerede en lomme på indersiden af klappen.",
+"Flytt den, eller velg en annen hemmelig lomme.": "Flyt den, eller vælg en anden hemmelig lomme.",
+"Den hemmelige lommen: brett stykket rett mot rett.": "Den hemmelige lomme: fold stykket ret mod ret.",
+"Sy de åpne kantene, og la vrengeåpningen stå.": "Sy de åbne kanter, og lad vendeåbningen stå.",
+"Sett i trykknappen ved merkene.": "Sæt trykknappen i ved mærkerne.",
+"Sy på borrelåsen ved merkene.": "Sy velcroen på ved mærkerne.",
+"Sy den fast langs sidene og bunnen, på det innerste merket, med den brettede kanten opp.": "Sy den fast langs siderne og bunden, på det inderste mærke, med den foldede kant opad.",
+"Sy så den vanlige lommen utenpå, så den dekker alt.": "Sy så den almindelige lomme udenpå, så den dækker det hele.",
+"Fest motstykket til lukkingen i ytterstoffet på forsiden nå, med en liten lapp fôrstoff bak.": "Sæt modstykket til lukningen i yderstoffet på forsiden nu, med en lille lap forstof bagved.",
+"Senere ligger den hemmelige lommen i veien.": "Senere ligger den hemmelige lomme i vejen.",
+"Den hemmelige lommen: legg den ene lommeposen rett mot rett på ytterstoffet og den andre på fôret, med åpningen ved merket.": "Den hemmelige lomme: læg den ene lommepose ret mod ret på yderstoffet og den anden på foret, med åbningen ved mærket.",
+"Den hemmelige lommen: legg den ene lommeposen rett mot rett på den ene siden av fôret og den andre på den andre siden, med åpningen ved merket.": "Den hemmelige lomme: læg den ene lommepose ret mod ret på den ene side af foret og den anden på den anden side, med åbningen ved mærket.",
+"Sy på sømlinjen mellom kryssene.": "Sy på sømlinjen mellem krydserne.",
+"Press lommeposene ut over kanten.": "Pres lommeposerne ud over kanten.",
+"Når du syr rundt senere, syr du rundt lommeposene ved merket, ikke over åpningen.": "Når du syr rundt senere, syr du rundt om lommeposerne ved mærket, ikke over åbningen.",
+"Når du syr siden på fôret senere, syr du rundt lommeposene ved merket, ikke over åpningen.": "Når du syr siden på foret senere, syr du rundt om lommeposerne ved mærket, ikke over åbningen.",
+"Etter vending ligger lommen mellom fôret og ytterstoffet.": "Efter vending ligger lommen mellem foret og yderstoffet.",
+"Når du syr siden med den hemmelige åpningen, holder du ytterstoffet på baksiden unna der åpningen er.": "Når du syr siden med den hemmelige åbning, holder du yderstoffet på bagsiden væk der, hvor åbningen er.",
+"Sy bare gjennom forsiden og fôret på baksiden, så åpningen blir stående.": "Sy kun gennem forsiden og foret på bagsiden, så åbningen forbliver åben.",
+"Sett i den andre delen av trykknappen, på klaffen.": "Sæt den anden del af trykknappen i, på klappen.",
+"Den hemmelige lommen: brett den rette kanten to ganger mot vrangen langs linjene, og sy den.": "Den hemmelige lomme: fold den lige kant to gange mod vrangen langs linjerne, og sy den.",
+"Legg stykket på fôret til klaffen, begge med retten opp.": "Læg stykket på foret til klappen, begge med retsiden opad.",
+"Fest det med en søm i sømrommet rundt klaffen.": "Sæt det fast med en søm i sømrummet rundt om klappen.",
+"Lukkingen på klaffen går gjennom alle lagene.": "Lukningen på klappen går gennem alle lagene.",
+"Rommet i lommen er mellom lukkingen og åpningen.": "Rummet i lommen er mellem lukningen og åbningen.",
+"Den hemmelige lommen: legg lommeposen rett mot rett på fôret, med åpningen over merket.": "Den hemmelige lomme: læg lommeposen ret mod ret på foret, med åbningen over mærket.",
+"Sy rundt åpningen, klipp langs midten og ut i hjørnene, og vend lommeposen gjennom til vrangen.": "Sy rundt om åbningen, klip langs midten og ud i hjørnerne, og vend lommeposen igennem til vrangen.",
+"Legg glidelåsen bak åpningen, og sy rundt den.": "Læg lynlåsen bag åbningen, og sy rundt om den.",
+"Brett lommeposen dobbelt bak, og sy de tre åpne sidene uten å sy i fôret.": "Fold lommeposen dobbelt bagved, og sy de tre åbne sider uden at sy i foret.",
+"Brett kanten over glidelåsen på langs, rett mot rett.": "Fold kanten over lynlåsen på langs, ret mod ret.",
+"Sy de korte sidene, vend og press.": "Sy de korte sider, vend og pres.",
+"Sy den på fôret langs streken over glidelåsen, først med den åpne siden mot glidelåsen, og brett den så ned over låsen og stikk langs bretten.": "Sy den på foret langs stregen over lynlåsen, først med den åbne side mod lynlåsen, og fold den så ned over låsen, og stik langs folden.",
+"Den løse bunnen: brett båndet til en løkke, og legg den mellom stykkene ved krysset.": "Den løse bund: fold båndet til en løkke, og læg den mellem stykkerne ved krydset.",
+"Sy stykkene rett mot rett rundt kanten, og la vrengeåpningen stå.": "Sy stykkerne ret mod ret rundt om kanten, og lad vendeåbningen stå.",
+"Legg den løse bunnen nederst i lommeboken.": "Læg den løse bund nederst i pungen.",
+"Sy langsiden med åpningen fast til fôret langs baksiden for hånd, og la de andre kantene være løse.": "Sy langsiden med åbningen fast til foret langs bagsiden i hånden, og lad de andre kanter være løse.",
+"Løft i løkken for å åpne rommet.": "Løft i løkken for at åbne rummet."
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -13543,7 +13830,118 @@ ORDLISTER = {
 "Makema": "Makema",
 "At fargeskift får maskinen til å stoppe mellom stegene, er fra": "Att färgbyten får maskinen att stanna mellan stegen är från",
 ", og at ensfarget broderi tar bort stoppene, er fra": ", och att enfärgat broderi tar bort stoppen är från",
-"Klippemerkene i sømrommet er Urticas egen beskrivelse.": "Klippmärkena i sömsmånen är Urticas egen beskrivning."
+"Klippemerkene i sømrommet er Urticas egen beskrivelse.": "Klippmärkena i sömsmånen är Urticas egen beskrivning.",
+"Skjult fold (gir bunn når posen fylles)": "Dolt veck (ger botten när påsen fylls)",
+"Fold i bunnen, brettet ut": "Veck i botten, utvikt",
+"Så bred blir bunnen når posen er full.": "Så bred blir botten när påsen är full.",
+"Halvparten går opp mellom forsiden og baksiden.": "Hälften går upp mellan framsidan och baksidan.",
+"Lommer rundt innsiden": "Fickor runt insidan",
+"# på hver side": "# på varje sida",
+"En stripe hele veien rundt fôret, delt med sømmer.": "En remsa hela vägen runt fodret, delad med sömmar.",
+"Høyde på lommene på innsiden": "Höjd på fickorna på insidan",
+"Snorepose med skjult bunnfold": "Snörpåse med dolt bottenveck",
+"Lommer, på fôret": "Fickor, på fodret",
+"Lommer på innsiden": "Fickor på insidan",
+"Bredde på hver lomme på innsiden": "Bredd på varje ficka på insidan",
+"Folden i bunnen er for dyp til høyden.": "Vecket i botten är för djupt för höjden.",
+"Gjør den mindre, eller posen høyere.": "Gör det mindre, eller påsen högre.",
+"Lommene på innsiden: brett hver stripe dobbelt langs brettelinjen, med retten ut, og press.": "Fickorna på insidan: vik varje remsa dubbel längs viklinjen, med rätsidan ut, och pressa.",
+"Legg stripene opp ned på retten av fôret, med de åpne kantene mot bunnen og sømlinjen på den nederste streken.": "Lägg remsorna upp och ner på fodrets rätsida, med de öppna kanterna mot botten och sömlinjen på det nedersta strecket.",
+"Sy på sømlinjen.": "Sy på sömlinjen.",
+"Brett stripene opp og press.": "Vik upp remsorna och pressa.",
+"Fest endene i sømrommet i sidene.": "Fäst ändarna i sömsmånen i sidorna.",
+"Sy de loddrette sømmene mellom lommene, og fest godt øverst.": "Sy de lodräta sömmarna mellan fickorna och fäst väl upptill.",
+"Brett ytterstoffet rett mot rett.": "Vik yttertyget räta mot räta.",
+"Skyv bunnen opp mellom lagene langs den midterste linjen, så de to andre linjene ligger kant i kant nederst.": "Skjut upp botten mellan lagren längs mittlinjen, så att de två andra linjerna ligger kant i kant längst ner.",
+"Sy gjennom alle lagene der.": "Sy genom alla lager där.",
+"Hemmelig lomme": "Hemlig ficka",
+"Uten hemmelig lomme.": "Utan hemlig ficka.",
+"Bak en vanlig lomme": "Bakom en vanlig ficka",
+"En flat lomme til, gjemt bak en påsatt lomme.": "En platt ficka till, gömd bakom en påsydd ficka.",
+"Den er enklest å sy.": "Den är enklast att sy.",
+"Åpning i sidesømmen": "Öppning i sidsömmen",
+"Et stykke av sømmen er åpent, og fører inn mellom fôret og ytterstoffet.": "En bit av sömmen är öppen och leder in mellan fodret och yttertyget.",
+"Under klaffen": "Under locket",
+"Åpningen er øverst på forsiden og dekkes når klaffen er lukket.": "Öppningen är överst på framsidan och täcks när locket är stängt.",
+"Inne i klaffen": "Inne i locket",
+"Selve klaffen er en flat lomme, med åpning på undersiden.": "Själva locket är en platt ficka med öppning på undersidan.",
+"Dobbel bunn": "Dubbel botten",
+"En løs bunn i stoff skjuler et flatt rom.": "En lös botten i tyg döljer ett platt utrymme.",
+"Skjult glidelås i fôret": "Dolt blixtlås i fodret",
+"En glidelås i fôret, gjemt under en stoffkant.": "Ett blixtlås i fodret, gömt under en tygkant.",
+"Den er tryggest og vanskeligst.": "Den är säkrast och svårast.",
+"Bytt hemmelig lomme": "Byt hemlig ficka",
+"Bredde på den hemmelige åpningen": "Bredd på den hemliga öppningen",
+"En hånd trenger omtrent # cm.": "En hand behöver ungefär # cm.",
+"Dybde på den hemmelige lommen": "Djup på den hemliga fickan",
+"Lukking på den hemmelige lommen": "Stängning på den hemliga fickan",
+"Denne lommen kan ikke sys når ytterstoff og fôr sys sammen i broderirammen.": "Den här fickan kan inte sys när yttertyg och foder sys ihop i broderramen.",
+"Den hemmelige lommen kan ikke sys når ytterstoff og fôr sys sammen i broderirammen.": "Den hemliga fickan kan inte sys när yttertyg och foder sys ihop i broderramen.",
+"Slå av sluttsømmen i Eksport, eller velg en annen hemmelig lomme.": "Stäng av slutsömmen i Export, eller välj en annan hemlig ficka.",
+"Mynter og nøkler synes utenpå.": "Mynt och nycklar syns utanpå.",
+"Lommen passer best til sedler, kort og papir.": "Fickan passar bäst för sedlar, kort och papper.",
+"Hold kort med magnetstripe unna magnetlåsen.": "Håll kort med magnetremsa borta från magnetlåset.",
+"Lag lommen ferdig på fôret før du legger det i broderirammen.": "Gör fickan färdig på fodret innan du lägger det i broderramen.",
+"Hemmelig lommepose": "Hemlig fickpåse",
+"Hemmelig lomme i klaffen": "Hemlig ficka i locket",
+"Løs bunn": "Lös botten",
+"Kant over den hemmelige glidelåsen": "Kant över det hemliga blixtlåset",
+"Åpning mellom kryssene": "Öppning mellan kryssen",
+"Hemmelig åpning": "Hemlig öppning",
+"Hemmelig glidelås, på fôret": "Hemligt blixtlås, på fodret",
+"Åpning, sys før den klippes": "Öppning, sys innan den klipps",
+"Løkke til å løfte i": "Ögla att lyfta i",
+"Vrengeåpning, sys til fôret, # mm": "Vändöppning, sys till fodret, # mm",
+"Smalt bånd til løkken på den løse bunnen": "Smalt band till öglan på den lösa botten",
+"Glidelås til den hemmelige lommen, minst": "Blixtlås till den hemliga fickan, minst",
+"Klipp speilvendt.": "Klipp spegelvänt.",
+"Den hemmelige lommen trenger en påsatt lomme å gjemme seg bak.": "Den hemliga fickan behöver en påsydd ficka att gömma sig bakom.",
+"Legg til en først, med rett eller rund form.": "Lägg till en först, med rak eller rund form.",
+"Lommen er for liten til å skjule en lomme til.": "Fickan är för liten för att dölja en ficka till.",
+"Gjør den bredere eller høyere.": "Gör den bredare eller högre.",
+"Det er ikke plass til den hemmelige lommen.": "Det finns inte plats för den hemliga fickan.",
+"Gjør lommeboken større, eller velg en annen hemmelig lomme.": "Gör plånboken större, eller välj en annan hemlig ficka.",
+"Den hemmelige åpningen kommer i veien for vrengeåpningen, merkelappen eller en stropp.": "Den hemliga öppningen kommer i vägen för vändöppningen, etiketten eller en hälla.",
+"Gjør åpningen mindre, eller flytt merkelappen eller stroppen.": "Gör öppningen mindre, eller flytta etiketten eller hällan.",
+"Vrengeåpningen ligger øverst på forsiden, der den hemmelige åpningen skal være.": "Vändöppningen ligger överst på framsidan, där den hemliga öppningen ska vara.",
+"Velg vrengeåpning i siden, eller en annen hemmelig lomme.": "Välj vändöppning i sidan, eller en annan hemlig ficka.",
+"Det er allerede en lomme på innsiden av klaffen.": "Det finns redan en ficka på insidan av locket.",
+"Flytt den, eller velg en annen hemmelig lomme.": "Flytta den, eller välj en annan hemlig ficka.",
+"Den hemmelige lommen: brett stykket rett mot rett.": "Den hemliga fickan: vik stycket rät mot rät.",
+"Sy de åpne kantene, og la vrengeåpningen stå.": "Sy de öppna kanterna och lämna vändöppningen.",
+"Sett i trykknappen ved merkene.": "Sätt i tryckknappen vid märkena.",
+"Sy på borrelåsen ved merkene.": "Sy på kardborrbandet vid märkena.",
+"Sy den fast langs sidene og bunnen, på det innerste merket, med den brettede kanten opp.": "Sy fast den längs sidorna och botten, på det innersta märket, med den vikta kanten uppåt.",
+"Sy så den vanlige lommen utenpå, så den dekker alt.": "Sy sedan den vanliga fickan utanpå, så att den täcker allt.",
+"Fest motstykket til lukkingen i ytterstoffet på forsiden nå, med en liten lapp fôrstoff bak.": "Fäst stängningens motstycke i yttertyget på framsidan nu, med en liten bit fodertyg bakom.",
+"Senere ligger den hemmelige lommen i veien.": "Senare ligger den hemliga fickan i vägen.",
+"Den hemmelige lommen: legg den ene lommeposen rett mot rett på ytterstoffet og den andre på fôret, med åpningen ved merket.": "Den hemliga fickan: lägg den ena fickpåsen rät mot rät på yttertyget och den andra på fodret, med öppningen vid märket.",
+"Den hemmelige lommen: legg den ene lommeposen rett mot rett på den ene siden av fôret og den andre på den andre siden, med åpningen ved merket.": "Den hemliga fickan: lägg den ena fickpåsen rät mot rät på fodrets ena sida och den andra på den andra sidan, med öppningen vid märket.",
+"Sy på sømlinjen mellom kryssene.": "Sy på sömlinjen mellan kryssen.",
+"Press lommeposene ut over kanten.": "Pressa fickpåsarna ut över kanten.",
+"Når du syr rundt senere, syr du rundt lommeposene ved merket, ikke over åpningen.": "När du syr runt senare syr du runt fickpåsarna vid märket, inte över öppningen.",
+"Når du syr siden på fôret senere, syr du rundt lommeposene ved merket, ikke over åpningen.": "När du syr sidan på fodret senare syr du runt fickpåsarna vid märket, inte över öppningen.",
+"Etter vending ligger lommen mellom fôret og ytterstoffet.": "Efter vändningen ligger fickan mellan fodret och yttertyget.",
+"Når du syr siden med den hemmelige åpningen, holder du ytterstoffet på baksiden unna der åpningen er.": "När du syr sidan med den hemliga öppningen håller du undan yttertyget på baksidan där öppningen är.",
+"Sy bare gjennom forsiden og fôret på baksiden, så åpningen blir stående.": "Sy bara genom framsidan och fodret på baksidan, så att öppningen förblir öppen.",
+"Sett i den andre delen av trykknappen, på klaffen.": "Sätt i den andra delen av tryckknappen, på locket.",
+"Den hemmelige lommen: brett den rette kanten to ganger mot vrangen langs linjene, og sy den.": "Den hemliga fickan: vik den raka kanten två gånger mot avigan längs linjerna och sy den.",
+"Legg stykket på fôret til klaffen, begge med retten opp.": "Lägg stycket på lockets foder, båda med rätsidan uppåt.",
+"Fest det med en søm i sømrommet rundt klaffen.": "Fäst det med en söm i sömsmånen runt locket.",
+"Lukkingen på klaffen går gjennom alle lagene.": "Stängningen på locket går genom alla lager.",
+"Rommet i lommen er mellom lukkingen og åpningen.": "Utrymmet i fickan är mellan stängningen och öppningen.",
+"Den hemmelige lommen: legg lommeposen rett mot rett på fôret, med åpningen over merket.": "Den hemliga fickan: lägg fickpåsen rät mot rät på fodret, med öppningen över märket.",
+"Sy rundt åpningen, klipp langs midten og ut i hjørnene, og vend lommeposen gjennom til vrangen.": "Sy runt öppningen, klipp längs mitten och ut i hörnen, och vänd fickpåsen genom till avigan.",
+"Legg glidelåsen bak åpningen, og sy rundt den.": "Lägg blixtlåset bakom öppningen och sy runt det.",
+"Brett lommeposen dobbelt bak, og sy de tre åpne sidene uten å sy i fôret.": "Vik fickpåsen dubbel bakom och sy de tre öppna sidorna utan att sy i fodret.",
+"Brett kanten over glidelåsen på langs, rett mot rett.": "Vik kanten över blixtlåset på längden, rät mot rät.",
+"Sy de korte sidene, vend og press.": "Sy kortsidorna, vänd och pressa.",
+"Sy den på fôret langs streken over glidelåsen, først med den åpne siden mot glidelåsen, og brett den så ned over låsen og stikk langs bretten.": "Sy den på fodret längs strecket ovanför blixtlåset, först med den öppna sidan mot blixtlåset, vik den sedan ned över låset och sticka längs vikningen.",
+"Den løse bunnen: brett båndet til en løkke, og legg den mellom stykkene ved krysset.": "Den lösa botten: vik bandet till en ögla och lägg den mellan styckena vid krysset.",
+"Sy stykkene rett mot rett rundt kanten, og la vrengeåpningen stå.": "Sy styckena rät mot rät runt kanten och lämna vändöppningen.",
+"Legg den løse bunnen nederst i lommeboken.": "Lägg den lösa botten längst ned i plånboken.",
+"Sy langsiden med åpningen fast til fôret langs baksiden for hånd, og la de andre kantene være løse.": "Sy fast långsidan med öppningen i fodret längs baksidan för hand, och låt de andra kanterna vara lösa.",
+"Løft i løkken for å åpne rommet.": "Lyft i öglan för att öppna utrymmet."
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -14154,7 +14552,7 @@ ORDLISTER = {
 "Tråkle sidene og bunnen.": "Hefte die Seiten und den Boden.",
 "Legg ytterstoffet rett mot rett oppå.": "Lege den Außenstoff rechts auf rechts darauf.",
 "Sy rundt, og la vrengeåpningen øverst stå.": "Nähe ringsum und lass die Wendeöffnung oben offen.",
-"Klipp hjørnene, vend og press.": "Schneide die Ecken ab, wende und bügle.",
+"Klipp hjørnene, vend og press.": "Schneiden Sie die Ecken ab, wenden und bügeln Sie.",
 "Hold innerdelen unna sømmen øverst.": "Halte das Innenteil von der oberen Naht fern.",
 "Bunn #, dalbrett: brett opp": "Boden #, Talfalte: nach oben falten",
 "Åpning #, fjellbrett: brett ned": "Öffnung #, Bergfalte: nach unten falten",
@@ -16414,7 +16812,118 @@ ORDLISTER = {
 "Makema": "Makema",
 "At fargeskift får maskinen til å stoppe mellom stegene, er fra": "Dass Farbwechsel die Maschine zwischen den Schritten anhalten, stammt von",
 ", og at ensfarget broderi tar bort stoppene, er fra": ", und dass einfarbiges Sticken die Stopps entfernt, stammt von",
-"Klippemerkene i sømrommet er Urticas egen beskrivelse.": "Die Schnittmarken in der Nahtzugabe sind Urticas eigene Beschreibung."
+"Klippemerkene i sømrommet er Urticas egen beskrivelse.": "Die Schnittmarken in der Nahtzugabe sind Urticas eigene Beschreibung.",
+"Skjult fold (gir bunn når posen fylles)": "Verdeckte Falte (ergibt einen Boden, wenn der Beutel gefüllt ist)",
+"Fold i bunnen, brettet ut": "Bodenfalte, ausgeklappt",
+"Så bred blir bunnen når posen er full.": "So breit wird der Boden, wenn der Beutel voll ist.",
+"Halvparten går opp mellom forsiden og baksiden.": "Die Hälfte liegt zwischen Vorder- und Rückseite.",
+"Lommer rundt innsiden": "Taschen rundum innen",
+"# på hver side": "# auf jeder Seite",
+"En stripe hele veien rundt fôret, delt med sømmer.": "Ein Streifen rund um das Futter, durch Nähte geteilt.",
+"Høyde på lommene på innsiden": "Höhe der Innentaschen",
+"Snorepose med skjult bunnfold": "Zugbeutel mit verdeckter Bodenfalte",
+"Lommer, på fôret": "Taschen, auf dem Futter",
+"Lommer på innsiden": "Innentaschen",
+"Bredde på hver lomme på innsiden": "Breite jeder Innentasche",
+"Folden i bunnen er for dyp til høyden.": "Die Bodenfalte ist für die Höhe zu tief.",
+"Gjør den mindre, eller posen høyere.": "Mach sie kleiner oder den Beutel höher.",
+"Lommene på innsiden: brett hver stripe dobbelt langs brettelinjen, med retten ut, og press.": "Innentaschen: jeden Streifen entlang der Faltlinie doppelt legen, rechte Seite außen, und bügeln.",
+"Legg stripene opp ned på retten av fôret, med de åpne kantene mot bunnen og sømlinjen på den nederste streken.": "Die Streifen kopfüber auf die rechte Futterseite legen, die offenen Kanten zum Boden und die Nahtlinie auf dem untersten Strich.",
+"Sy på sømlinjen.": "Auf der Nahtlinie nähen.",
+"Brett stripene opp og press.": "Die Streifen hochklappen und bügeln.",
+"Fest endene i sømrommet i sidene.": "Die Enden in der Nahtzugabe der Seiten fixieren.",
+"Sy de loddrette sømmene mellom lommene, og fest godt øverst.": "Die senkrechten Nähte zwischen den Taschen nähen und oben gut verriegeln.",
+"Brett ytterstoffet rett mot rett.": "Den Außenstoff rechts auf rechts falten.",
+"Skyv bunnen opp mellom lagene langs den midterste linjen, så de to andre linjene ligger kant i kant nederst.": "Den Boden entlang der mittleren Linie zwischen die Lagen schieben, sodass die beiden anderen Linien unten Kante an Kante liegen.",
+"Sy gjennom alle lagene der.": "Dort durch alle Lagen nähen.",
+"Hemmelig lomme": "Geheimfach",
+"Uten hemmelig lomme.": "Ohne Geheimfach.",
+"Bak en vanlig lomme": "Hinter einer normalen Tasche",
+"En flat lomme til, gjemt bak en påsatt lomme.": "Eine weitere flache Tasche, versteckt hinter einer aufgesetzten Tasche.",
+"Den er enklest å sy.": "Sie ist am einfachsten zu nähen.",
+"Åpning i sidesømmen": "Öffnung in der Seitennaht",
+"Et stykke av sømmen er åpent, og fører inn mellom fôret og ytterstoffet.": "Ein Stück der Naht ist offen und führt zwischen Futter und Außenstoff.",
+"Under klaffen": "Unter der Klappe",
+"Åpningen er øverst på forsiden og dekkes når klaffen er lukket.": "Die Öffnung liegt oben an der Vorderseite und wird von der geschlossenen Klappe verdeckt.",
+"Inne i klaffen": "In der Klappe",
+"Selve klaffen er en flat lomme, med åpning på undersiden.": "Die Klappe selbst ist eine flache Tasche mit Öffnung an der Unterseite.",
+"Dobbel bunn": "Doppelter Boden",
+"En løs bunn i stoff skjuler et flatt rom.": "Ein loser Stoffboden verbirgt ein flaches Fach.",
+"Skjult glidelås i fôret": "Verdeckter Reißverschluss im Futter",
+"En glidelås i fôret, gjemt under en stoffkant.": "Ein Reißverschluss im Futter, versteckt unter einer Stoffblende.",
+"Den er tryggest og vanskeligst.": "Sie ist am sichersten und am schwierigsten.",
+"Bytt hemmelig lomme": "Geheimfach wechseln",
+"Bredde på den hemmelige åpningen": "Breite der geheimen Öffnung",
+"En hånd trenger omtrent # cm.": "Eine Hand braucht etwa # cm.",
+"Dybde på den hemmelige lommen": "Tiefe des Geheimfachs",
+"Lukking på den hemmelige lommen": "Verschluss des Geheimfachs",
+"Denne lommen kan ikke sys når ytterstoff og fôr sys sammen i broderirammen.": "Dieses Fach lässt sich nicht nähen, wenn Außenstoff und Futter im Stickrahmen zusammengenäht werden.",
+"Den hemmelige lommen kan ikke sys når ytterstoff og fôr sys sammen i broderirammen.": "Das Geheimfach lässt sich nicht nähen, wenn Außenstoff und Futter im Stickrahmen zusammengenäht werden.",
+"Slå av sluttsømmen i Eksport, eller velg en annen hemmelig lomme.": "Schalten Sie die Schlussnaht unter Export aus, oder wählen Sie ein anderes Geheimfach.",
+"Mynter og nøkler synes utenpå.": "Münzen und Schlüssel zeichnen sich außen ab.",
+"Lommen passer best til sedler, kort og papir.": "Das Fach eignet sich am besten für Scheine, Karten und Papier.",
+"Hold kort med magnetstripe unna magnetlåsen.": "Karten mit Magnetstreifen vom Magnetverschluss fernhalten.",
+"Lag lommen ferdig på fôret før du legger det i broderirammen.": "Nähen Sie das Fach fertig auf das Futter, bevor Sie es in den Stickrahmen legen.",
+"Hemmelig lommepose": "Geheimer Taschenbeutel",
+"Hemmelig lomme i klaffen": "Geheimfach in der Klappe",
+"Løs bunn": "Loser Boden",
+"Kant over den hemmelige glidelåsen": "Blende über dem geheimen Reißverschluss",
+"Åpning mellom kryssene": "Öffnung zwischen den Kreuzen",
+"Hemmelig åpning": "Geheime Öffnung",
+"Hemmelig glidelås, på fôret": "Geheimer Reißverschluss, auf dem Futter",
+"Åpning, sys før den klippes": "Öffnung, erst nähen, dann schneiden",
+"Løkke til å løfte i": "Schlaufe zum Anheben",
+"Vrengeåpning, sys til fôret, # mm": "Wendeöffnung, wird ans Futter genäht, # mm",
+"Smalt bånd til løkken på den løse bunnen": "Schmales Band für die Schlaufe am losen Boden",
+"Glidelås til den hemmelige lommen, minst": "Reißverschluss für das Geheimfach, mindestens",
+"Klipp speilvendt.": "Spiegelverkehrt zuschneiden.",
+"Den hemmelige lommen trenger en påsatt lomme å gjemme seg bak.": "Das Geheimfach braucht eine aufgesetzte Tasche, hinter der es sich verbirgt.",
+"Legg til en først, med rett eller rund form.": "Fügen Sie zuerst eine mit gerader oder runder Form hinzu.",
+"Lommen er for liten til å skjule en lomme til.": "Die Tasche ist zu klein, um eine weitere zu verbergen.",
+"Gjør den bredere eller høyere.": "Machen Sie sie breiter oder höher.",
+"Det er ikke plass til den hemmelige lommen.": "Für das Geheimfach ist kein Platz.",
+"Gjør lommeboken større, eller velg en annen hemmelig lomme.": "Machen Sie die Geldbörse größer, oder wählen Sie ein anderes Geheimfach.",
+"Den hemmelige åpningen kommer i veien for vrengeåpningen, merkelappen eller en stropp.": "Die geheime Öffnung kommt der Wendeöffnung, dem Etikett oder einer Schlaufe in die Quere.",
+"Gjør åpningen mindre, eller flytt merkelappen eller stroppen.": "Machen Sie die Öffnung kleiner, oder versetzen Sie das Etikett oder die Schlaufe.",
+"Vrengeåpningen ligger øverst på forsiden, der den hemmelige åpningen skal være.": "Die Wendeöffnung liegt oben an der Vorderseite, wo die geheime Öffnung sein soll.",
+"Velg vrengeåpning i siden, eller en annen hemmelig lomme.": "Wählen Sie die Wendeöffnung an der Seite oder ein anderes Geheimfach.",
+"Det er allerede en lomme på innsiden av klaffen.": "Auf der Innenseite der Klappe ist bereits eine Tasche.",
+"Flytt den, eller velg en annen hemmelig lomme.": "Versetzen Sie sie, oder wählen Sie ein anderes Geheimfach.",
+"Den hemmelige lommen: brett stykket rett mot rett.": "Das Geheimfach: Falten Sie das Teil rechts auf rechts.",
+"Sy de åpne kantene, og la vrengeåpningen stå.": "Nähen Sie die offenen Kanten, und lassen Sie die Wendeöffnung offen.",
+"Sett i trykknappen ved merkene.": "Bringen Sie den Druckknopf an den Markierungen an.",
+"Sy på borrelåsen ved merkene.": "Nähen Sie das Klettband an den Markierungen an.",
+"Sy den fast langs sidene og bunnen, på det innerste merket, med den brettede kanten opp.": "Nähen Sie es an den Seiten und unten auf der inneren Markierung fest, mit der Bruchkante nach oben.",
+"Sy så den vanlige lommen utenpå, så den dekker alt.": "Nähen Sie dann die normale Tasche darüber, sodass sie alles verdeckt.",
+"Fest motstykket til lukkingen i ytterstoffet på forsiden nå, med en liten lapp fôrstoff bak.": "Bringen Sie das Gegenstück des Verschlusses jetzt im Außenstoff der Vorderseite an, mit einem kleinen Stück Futterstoff dahinter.",
+"Senere ligger den hemmelige lommen i veien.": "Später ist das Geheimfach im Weg.",
+"Den hemmelige lommen: legg den ene lommeposen rett mot rett på ytterstoffet og den andre på fôret, med åpningen ved merket.": "Das Geheimfach: Legen Sie den einen Taschenbeutel rechts auf rechts auf den Außenstoff und den anderen auf das Futter, mit der Öffnung an der Markierung.",
+"Den hemmelige lommen: legg den ene lommeposen rett mot rett på den ene siden av fôret og den andre på den andre siden, med åpningen ved merket.": "Das Geheimfach: Legen Sie den einen Taschenbeutel rechts auf rechts auf die eine Seite des Futters und den anderen auf die andere Seite, mit der Öffnung an der Markierung.",
+"Sy på sømlinjen mellom kryssene.": "Nähen Sie auf der Nahtlinie zwischen den Kreuzen.",
+"Press lommeposene ut over kanten.": "Bügeln Sie die Taschenbeutel über die Kante hinaus.",
+"Når du syr rundt senere, syr du rundt lommeposene ved merket, ikke over åpningen.": "Wenn Sie später ringsum nähen, nähen Sie an der Markierung um die Taschenbeutel herum, nicht über die Öffnung.",
+"Når du syr siden på fôret senere, syr du rundt lommeposene ved merket, ikke over åpningen.": "Wenn Sie später die Seite des Futters nähen, nähen Sie an der Markierung um die Taschenbeutel herum, nicht über die Öffnung.",
+"Etter vending ligger lommen mellom fôret og ytterstoffet.": "Nach dem Wenden liegt das Fach zwischen Futter und Außenstoff.",
+"Når du syr siden med den hemmelige åpningen, holder du ytterstoffet på baksiden unna der åpningen er.": "Wenn Sie die Seite mit der geheimen Öffnung nähen, halten Sie den Außenstoff der Rückseite an der Öffnung weg.",
+"Sy bare gjennom forsiden og fôret på baksiden, så åpningen blir stående.": "Nähen Sie nur durch die Vorderseite und das Futter der Rückseite, damit die Öffnung offen bleibt.",
+"Sett i den andre delen av trykknappen, på klaffen.": "Bringen Sie den anderen Teil des Druckknopfs an der Klappe an.",
+"Den hemmelige lommen: brett den rette kanten to ganger mot vrangen langs linjene, og sy den.": "Das Geheimfach: Schlagen Sie die gerade Kante entlang der Linien zweimal nach links ein und nähen Sie sie fest.",
+"Legg stykket på fôret til klaffen, begge med retten opp.": "Legen Sie das Teil auf das Futter der Klappe, beide mit der rechten Seite nach oben.",
+"Fest det med en søm i sømrommet rundt klaffen.": "Fixieren Sie es mit einer Naht in der Nahtzugabe rund um die Klappe.",
+"Lukkingen på klaffen går gjennom alle lagene.": "Der Verschluss der Klappe geht durch alle Lagen.",
+"Rommet i lommen er mellom lukkingen og åpningen.": "Der Platz im Fach liegt zwischen Verschluss und Öffnung.",
+"Den hemmelige lommen: legg lommeposen rett mot rett på fôret, med åpningen over merket.": "Das Geheimfach: Legen Sie den Taschenbeutel rechts auf rechts auf das Futter, mit der Öffnung über der Markierung.",
+"Sy rundt åpningen, klipp langs midten og ut i hjørnene, og vend lommeposen gjennom til vrangen.": "Nähen Sie um die Öffnung, schneiden Sie entlang der Mitte und in die Ecken, und wenden Sie den Taschenbeutel auf die linke Seite.",
+"Legg glidelåsen bak åpningen, og sy rundt den.": "Legen Sie den Reißverschluss hinter die Öffnung, und nähen Sie ihn ringsum fest.",
+"Brett lommeposen dobbelt bak, og sy de tre åpne sidene uten å sy i fôret.": "Falten Sie den Taschenbeutel dahinter doppelt, und nähen Sie die drei offenen Seiten, ohne das Futter mitzufassen.",
+"Brett kanten over glidelåsen på langs, rett mot rett.": "Falten Sie die Blende über dem Reißverschluss der Länge nach rechts auf rechts.",
+"Sy de korte sidene, vend og press.": "Nähen Sie die kurzen Seiten, wenden und bügeln Sie.",
+"Sy den på fôret langs streken over glidelåsen, først med den åpne siden mot glidelåsen, og brett den så ned over låsen og stikk langs bretten.": "Nähen Sie sie entlang der Linie über dem Reißverschluss auf das Futter, zunächst mit der offenen Seite zum Reißverschluss, klappen Sie sie dann nach unten und steppen Sie die Bruchkante ab.",
+"Den løse bunnen: brett båndet til en løkke, og legg den mellom stykkene ved krysset.": "Der lose Boden: Falten Sie das Band zu einer Schlaufe, und legen Sie sie am Kreuz zwischen die Teile.",
+"Sy stykkene rett mot rett rundt kanten, og la vrengeåpningen stå.": "Nähen Sie die Teile rechts auf rechts ringsum zusammen, und lassen Sie die Wendeöffnung offen.",
+"Legg den løse bunnen nederst i lommeboken.": "Legen Sie den losen Boden unten in die Geldbörse.",
+"Sy langsiden med åpningen fast til fôret langs baksiden for hånd, og la de andre kantene være løse.": "Nähen Sie die Längsseite mit der Öffnung von Hand entlang der Rückseite am Futter fest, und lassen Sie die anderen Kanten lose.",
+"Løft i løkken for å åpne rommet.": "Heben Sie den Boden an der Schlaufe an, um das Fach zu öffnen."
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -19285,12 +19794,123 @@ ORDLISTER = {
 "Makema": "Makema",
 "At fargeskift får maskinen til å stoppe mellom stegene, er fra": "That colour changes make the machine stop between steps is from",
 ", og at ensfarget broderi tar bort stoppene, er fra": ", and that single-colour embroidery removes the stops is from",
-"Klippemerkene i sømrommet er Urticas egen beskrivelse.": "The clipping marks in the seam allowance are Urtica's own description."
+"Klippemerkene i sømrommet er Urticas egen beskrivelse.": "The clipping marks in the seam allowance are Urtica's own description.",
+"Skjult fold (gir bunn når posen fylles)": "Hidden fold (forms a base when the pouch is filled)",
+"Fold i bunnen, brettet ut": "Fold in the base, opened out",
+"Så bred blir bunnen når posen er full.": "This is how wide the base becomes when the pouch is full.",
+"Halvparten går opp mellom forsiden og baksiden.": "Half of it goes up between the front and the back.",
+"Lommer rundt innsiden": "Pockets around the inside",
+"# på hver side": "# on each side",
+"En stripe hele veien rundt fôret, delt med sømmer.": "A strip all the way around the lining, divided by seams.",
+"Høyde på lommene på innsiden": "Height of the inside pockets",
+"Snorepose med skjult bunnfold": "Drawstring pouch with hidden base fold",
+"Lommer, på fôret": "Pockets, on the lining",
+"Lommer på innsiden": "Inside pockets",
+"Bredde på hver lomme på innsiden": "Width of each inside pocket",
+"Folden i bunnen er for dyp til høyden.": "The fold in the base is too deep for the height.",
+"Gjør den mindre, eller posen høyere.": "Make it smaller, or the pouch taller.",
+"Lommene på innsiden: brett hver stripe dobbelt langs brettelinjen, med retten ut, og press.": "Inside pockets: fold each strip double along the fold line, right side out, and press.",
+"Legg stripene opp ned på retten av fôret, med de åpne kantene mot bunnen og sømlinjen på den nederste streken.": "Lay the strips upside down on the right side of the lining, with the raw edges towards the base and the seam line on the lowest line.",
+"Sy på sømlinjen.": "Sew on the seam line.",
+"Brett stripene opp og press.": "Fold the strips up and press.",
+"Fest endene i sømrommet i sidene.": "Secure the ends in the seam allowance at the sides.",
+"Sy de loddrette sømmene mellom lommene, og fest godt øverst.": "Sew the vertical seams between the pockets, and secure well at the top.",
+"Brett ytterstoffet rett mot rett.": "Fold the outer fabric right sides together.",
+"Skyv bunnen opp mellom lagene langs den midterste linjen, så de to andre linjene ligger kant i kant nederst.": "Push the base up between the layers along the middle line, so the two other lines lie edge to edge at the bottom.",
+"Sy gjennom alle lagene der.": "Sew through all the layers there.",
+"Hemmelig lomme": "Secret pocket",
+"Uten hemmelig lomme.": "No secret pocket.",
+"Bak en vanlig lomme": "Behind a regular pocket",
+"En flat lomme til, gjemt bak en påsatt lomme.": "One more flat pocket, hidden behind a patch pocket.",
+"Den er enklest å sy.": "It is the easiest to sew.",
+"Åpning i sidesømmen": "Opening in the side seam",
+"Et stykke av sømmen er åpent, og fører inn mellom fôret og ytterstoffet.": "Part of the seam is open and leads in between the lining and the outer fabric.",
+"Under klaffen": "Under the flap",
+"Åpningen er øverst på forsiden og dekkes når klaffen er lukket.": "The opening is at the top of the front and is covered when the flap is closed.",
+"Inne i klaffen": "Inside the flap",
+"Selve klaffen er en flat lomme, med åpning på undersiden.": "The flap itself is a flat pocket, with the opening on its underside.",
+"Dobbel bunn": "False bottom",
+"En løs bunn i stoff skjuler et flatt rom.": "A loose fabric base hides a flat space.",
+"Skjult glidelås i fôret": "Concealed zip in the lining",
+"En glidelås i fôret, gjemt under en stoffkant.": "A zip in the lining, hidden under a fabric flap.",
+"Den er tryggest og vanskeligst.": "It is the most secure and the hardest.",
+"Bytt hemmelig lomme": "Change secret pocket",
+"Bredde på den hemmelige åpningen": "Width of the secret opening",
+"En hånd trenger omtrent # cm.": "A hand needs about # cm.",
+"Dybde på den hemmelige lommen": "Depth of the secret pocket",
+"Lukking på den hemmelige lommen": "Closure for the secret pocket",
+"Denne lommen kan ikke sys når ytterstoff og fôr sys sammen i broderirammen.": "This pocket cannot be sewn when the outer fabric and lining are joined in the embroidery hoop.",
+"Den hemmelige lommen kan ikke sys når ytterstoff og fôr sys sammen i broderirammen.": "The secret pocket cannot be sewn when the outer fabric and lining are joined in the embroidery hoop.",
+"Slå av sluttsømmen i Eksport, eller velg en annen hemmelig lomme.": "Turn off the final seam in Export, or choose another secret pocket.",
+"Mynter og nøkler synes utenpå.": "Coins and keys show on the outside.",
+"Lommen passer best til sedler, kort og papir.": "The pocket is best for notes, cards and paper.",
+"Hold kort med magnetstripe unna magnetlåsen.": "Keep cards with a magnetic strip away from the magnetic snap.",
+"Lag lommen ferdig på fôret før du legger det i broderirammen.": "Finish the pocket on the lining before you place it in the embroidery hoop.",
+"Hemmelig lommepose": "Secret pocket bag",
+"Hemmelig lomme i klaffen": "Secret pocket in the flap",
+"Løs bunn": "Loose base",
+"Kant over den hemmelige glidelåsen": "Flap over the secret zip",
+"Åpning mellom kryssene": "Opening between the crosses",
+"Hemmelig åpning": "Secret opening",
+"Hemmelig glidelås, på fôret": "Secret zip, on the lining",
+"Åpning, sys før den klippes": "Opening, sew before cutting",
+"Løkke til å løfte i": "Loop to lift by",
+"Vrengeåpning, sys til fôret, # mm": "Turning gap, sewn to the lining, # mm",
+"Smalt bånd til løkken på den løse bunnen": "Narrow ribbon for the loop on the loose base",
+"Glidelås til den hemmelige lommen, minst": "Zip for the secret pocket, at least",
+"Klipp speilvendt.": "Cut mirrored.",
+"Den hemmelige lommen trenger en påsatt lomme å gjemme seg bak.": "The secret pocket needs a patch pocket to hide behind.",
+"Legg til en først, med rett eller rund form.": "Add one first, with a straight or rounded shape.",
+"Lommen er for liten til å skjule en lomme til.": "The pocket is too small to hide another one.",
+"Gjør den bredere eller høyere.": "Make it wider or taller.",
+"Det er ikke plass til den hemmelige lommen.": "There is no room for the secret pocket.",
+"Gjør lommeboken større, eller velg en annen hemmelig lomme.": "Make the pouch larger, or choose another secret pocket.",
+"Den hemmelige åpningen kommer i veien for vrengeåpningen, merkelappen eller en stropp.": "The secret opening gets in the way of the turning gap, the label or a loop.",
+"Gjør åpningen mindre, eller flytt merkelappen eller stroppen.": "Make the opening smaller, or move the label or the loop.",
+"Vrengeåpningen ligger øverst på forsiden, der den hemmelige åpningen skal være.": "The turning gap is at the top of the front, where the secret opening should be.",
+"Velg vrengeåpning i siden, eller en annen hemmelig lomme.": "Choose a turning gap in the side, or another secret pocket.",
+"Det er allerede en lomme på innsiden av klaffen.": "There is already a pocket on the inside of the flap.",
+"Flytt den, eller velg en annen hemmelig lomme.": "Move it, or choose another secret pocket.",
+"Den hemmelige lommen: brett stykket rett mot rett.": "The secret pocket: fold the piece right sides together.",
+"Sy de åpne kantene, og la vrengeåpningen stå.": "Sew the open edges, leaving the turning gap.",
+"Sett i trykknappen ved merkene.": "Attach the snap at the marks.",
+"Sy på borrelåsen ved merkene.": "Sew on the hook-and-loop tape at the marks.",
+"Sy den fast langs sidene og bunnen, på det innerste merket, med den brettede kanten opp.": "Sew it down along the sides and bottom, on the inner mark, with the folded edge at the top.",
+"Sy så den vanlige lommen utenpå, så den dekker alt.": "Then sew the regular pocket on top so it covers everything.",
+"Fest motstykket til lukkingen i ytterstoffet på forsiden nå, med en liten lapp fôrstoff bak.": "Attach the other half of the closure to the outer fabric of the front now, with a small scrap of lining behind it.",
+"Senere ligger den hemmelige lommen i veien.": "Later the secret pocket is in the way.",
+"Den hemmelige lommen: legg den ene lommeposen rett mot rett på ytterstoffet og den andre på fôret, med åpningen ved merket.": "The secret pocket: place one pocket bag right sides together on the outer fabric and the other on the lining, with the opening at the mark.",
+"Den hemmelige lommen: legg den ene lommeposen rett mot rett på den ene siden av fôret og den andre på den andre siden, med åpningen ved merket.": "The secret pocket: place one pocket bag right sides together on one side of the lining and the other on the other side, with the opening at the mark.",
+"Sy på sømlinjen mellom kryssene.": "Sew on the seam line between the crosses.",
+"Press lommeposene ut over kanten.": "Press the pocket bags out past the edge.",
+"Når du syr rundt senere, syr du rundt lommeposene ved merket, ikke over åpningen.": "When you sew around later, sew around the pocket bags at the mark, not across the opening.",
+"Når du syr siden på fôret senere, syr du rundt lommeposene ved merket, ikke over åpningen.": "When you sew the side of the lining later, sew around the pocket bags at the mark, not across the opening.",
+"Etter vending ligger lommen mellom fôret og ytterstoffet.": "After turning, the pocket sits between the lining and the outer fabric.",
+"Når du syr siden med den hemmelige åpningen, holder du ytterstoffet på baksiden unna der åpningen er.": "When you sew the side with the secret opening, keep the outer fabric of the back out of the way at the opening.",
+"Sy bare gjennom forsiden og fôret på baksiden, så åpningen blir stående.": "Sew only through the front and the lining of the back, so the opening stays open.",
+"Sett i den andre delen av trykknappen, på klaffen.": "Attach the other half of the snap, on the flap.",
+"Den hemmelige lommen: brett den rette kanten to ganger mot vrangen langs linjene, og sy den.": "The secret pocket: fold the straight edge twice to the wrong side along the lines, and sew it.",
+"Legg stykket på fôret til klaffen, begge med retten opp.": "Place the piece on the flap lining, both right side up.",
+"Fest det med en søm i sømrommet rundt klaffen.": "Secure it with a seam in the seam allowance around the flap.",
+"Lukkingen på klaffen går gjennom alle lagene.": "The closure on the flap goes through all layers.",
+"Rommet i lommen er mellom lukkingen og åpningen.": "The space in the pocket is between the closure and the opening.",
+"Den hemmelige lommen: legg lommeposen rett mot rett på fôret, med åpningen over merket.": "The secret pocket: place the pocket bag right sides together on the lining, with the opening over the mark.",
+"Sy rundt åpningen, klipp langs midten og ut i hjørnene, og vend lommeposen gjennom til vrangen.": "Sew around the opening, cut along the centre and out to the corners, and turn the pocket bag through to the wrong side.",
+"Legg glidelåsen bak åpningen, og sy rundt den.": "Place the zip behind the opening, and sew around it.",
+"Brett lommeposen dobbelt bak, og sy de tre åpne sidene uten å sy i fôret.": "Fold the pocket bag double at the back, and sew the three open sides without catching the lining.",
+"Brett kanten over glidelåsen på langs, rett mot rett.": "Fold the zip flap lengthwise, right sides together.",
+"Sy de korte sidene, vend og press.": "Sew the short sides, turn and press.",
+"Sy den på fôret langs streken over glidelåsen, først med den åpne siden mot glidelåsen, og brett den så ned over låsen og stikk langs bretten.": "Sew it to the lining along the line above the zip, first with the open side towards the zip, then fold it down over the zip and topstitch along the fold.",
+"Den løse bunnen: brett båndet til en løkke, og legg den mellom stykkene ved krysset.": "The loose base: fold the ribbon into a loop, and place it between the pieces at the cross.",
+"Sy stykkene rett mot rett rundt kanten, og la vrengeåpningen stå.": "Sew the pieces right sides together around the edge, leaving the turning gap.",
+"Legg den løse bunnen nederst i lommeboken.": "Place the loose base at the bottom of the pouch.",
+"Sy langsiden med åpningen fast til fôret langs baksiden for hånd, og la de andre kantene være løse.": "Hand-sew the long side with the gap to the lining along the back, and leave the other edges loose.",
+"Løft i løkken for å åpne rommet.": "Lift by the loop to open the space."
 }
 };
 /* KJERNE SLUTT */
 /* Fagordbok: norsk, dansk, svensk, tysk, engelsk. Listen med navn på én post er en overskrift. */
-var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbörse / Portemonnaie", "Wallet / pouch"], ["Snorepose", "Snørepose", "Snörpåse", "Zugbeutel", "Drawstring pouch"], ["Rulleetui", "Rulleetui", "Rullfodral", "Rolletui", "Roll-up case / tool roll"], ["Hussif", "Hussif", "Hussif", "Hussif", "Hussif / housewife"], ["Bøylelommebok", "Bøjlepung", "Bygelbörs", "Bügelbörse", "Frame purse / kiss-lock purse"], ["Myntlommebok", "Møntpung", "Myntbörs / portmonnä", "Münzbörse / Münztäschchen", "Coin purse"], ["Tetraederveske / trekantveske", "Tetraeder-pung", "Tetraederbörs / trekantsväska", "Tetraeder-Täschchen / Pyramidentasche", "Pyramid pouch / tetrahedron pouch"], ["Liten poseveske", "Pose-pung", "Dragskoväska / påse", "Beuteltäschchen / Kordelzugbeutel", "Drawstring pouch"], ["Liten glidelåsveske", "Lille lynlåstaske", "Liten dragkedjeväska", "Kleines Reißverschlusstäschchen", "Small zippered pouch / wristlet"], ["Kortholder", "Kortholder", "Korthållare", "Kartenetui", "Card holder / card sleeve"], ["L-glidelåslommebok", "L-lynlåspung", "L-dragkedjeplånbok", "Geldbörse mit L-Reißverschluss", "L-zip wallet"], ["Toalettveske", "Toilettaske", "Necessär", "Kulturbeutel / Kosmetiktasche", "Toiletry bag / wash bag"], ["Boksveske", "Box-pouch", "Boxväska / lådfodral", "Kastentasche", "Box pouch"], ["Penal", "Penalhus", "Pennfodral", "Federmäppchen / Stiftetui", "Pencil case"], ["Mønsterdeler"], ["Ytterstoff", "Yderstof", "Yttertyg", "Außenstoff", "Outer fabric / exterior"], ["Fôr / innerstoff", "For / inderstof", "Foder", "Futter / Innenstoff", "Lining"], ["Stabilisator", "Indlæg / stabilisator", "Mellanlägg", "Einlage / Vlieseline", "Interfacing / stabilizer"], ["Mellomlegg (vatt eller gjenbrukt stoff mellom lagene)", "Mellemlag / pladevat", "Vadd", "Volumenvlies", "Batting / wadding"], ["Quilting (søm gjennom lagene)", "Quiltning", "Quiltning", "Quilten", "Quilting"], ["Klaff", "Klap", "Lock / klaff", "Klappe / Überschlag", "Flap"], ["Kile / bunnkile", "Kile / bundkile", "Kil / bottenkil", "Bodenfalte / Keil / Zwickel", "Gusset / base gusset"], ["Innsydde hjørner", "Hjørnefolder / kassehjørner", "Insydda hörn", "Abgenähte Ecken", "Boxed corners"], ["Lomme / innerlomme", "Lomme / inderlomme", "Ficka / innerficka", "Tasche / Innentasche", "Pocket / interior pocket"], ["Brettet lomme", "Foldet lomme", "Vikt ficka", "Gefaltete Tasche", "Folded pocket"], ["Påsatt lomme", "Påsat lomme", "Påsydd ficka", "Aufgesetzte Tasche", "Patch pocket"], ["Passpolert lomme", "Paspoleret lomme", "Passpoalficka", "Paspeltasche", "Welt pocket"], ["Kortlomme / kortspor", "Kortslidse", "Kortfack", "Kartenfach / Steckfach", "Card slot"], ["Trekkspillside", "Harmonikaside", "Dragspelsveck / bälg", "Ziehharmonikafalte / Fächerfalte", "Accordion gusset"], ["Stropp (kort løkke på lommeboken)", "Strop", "Ögla", "Schlaufe", "Loop / tab"], ["Hank", "Hank", "Handtag", "Henkel", "Handle"], ["Bærehank", "Bærehank", "Bärhandtag", "Tragegriff", "Grab handle"], ["Håndrem", "Håndledsrem", "Handledsrem", "Handschlaufe", "Wrist strap"], ["Hekte / karabinkrok", "Karabinhage", "Karbinhake", "Karabinerhaken", "Swivel clasp"], ["D-ring (sitter i stroppen)", "D-ring", "D-ring", "D-Ring", "D-ring"], ["Endestykke til glidelås", "Lynlås-endestykke", "Dragkedjeände / flik", "Reißverschluss-Endstück", "Zipper end tab"], ["Mål og merker"], ["Bredde", "Bredde", "Bredd", "Breite", "Width"], ["Dybde", "Dybde", "Djup", "Tiefe", "Depth"], ["Høyde", "Højde", "Höjd", "Höhe", "Height"], ["Sømrom", "Sømrum", "Sömsmån", "Nahtzugabe", "Seam allowance"], ["Vrengeåpning", "Vendehul", "Vändöppning", "Wendeöffnung", "Turning gap / turning opening"], ["Hakk / kontrollmerke", "Hak / kontrolhak", "Hack / kontrollmärke", "Knips / Passzeichen", "Notch"], ["Brettelinje", "Foldelinje", "Viklinje", "Faltlinie / Bruchlinie", "Fold line"], ["Dalbrett (brettet går inn)", "Dalfold", "Dalveck", "Talfalte", "Valley fold"], ["Fjellbrett (brettet stikker ut mot deg)", "Bjergfold", "Bergveck", "Bergfalte", "Mountain fold"], ["Trådretning", "Trådretning", "Trådriktning", "Fadenlauf", "Grainline"], ["Midtlinje", "Midtlinje", "Mittlinje", "Mittellinie", "Center line"], ["Klipp mot brett", "Klip på fold", "Klipp mot vikt kant", "Im Stoffbruch zuschneiden", "Cut on fold"], ["Klippelinje", "Skærelinje / klippelinje", "Klipplinje", "Schnittlinie", "Cut line"], ["Risselinje", "Ridselinje", "Risplinje", "Ritzlinie", "Score line"], ["Sømlinje", "Sy-linje", "Sömlinje", "Nahtlinie", "Stitch line"], ["Kontrollrute (50 × 50 mm)", "Kontrolrude (50 × 50 mm)", "Kontrollruta (50 × 50 mm)", "Kontrollkästchen (50 × 50 mm)", "Calibration square (50 × 50 mm)"], ["Papirmodell / prøve", "Papirmodel / prototype", "Pappersmodell / prototyp", "Papiermodell / Prototyp", "Paper mockup / prototype"], ["Lukking"], ["Uten lukking", "Uden lukning", "Utan knäppning", "Ohne Verschluss", "No closure / open top"], ["Bøyle", "Bøjle", "Bygel", "Taschenbügel", "Purse frame"], ["Løpegang", "Løbegang", "Löpgång", "Tunnelzug", "Casing / drawstring channel"], ["Glidelås", "Lynlås", "Dragkedja / blixtlås", "Reißverschluss", "Zipper"], ["Skjult glidelås", "Skjult lynlås", "Dold dragkedja", "Nahtverdeckter Reißverschluss", "Hidden / invisible zipper"], ["Dobbel glidelås", "Dobbelt lynlås", "Dubbel dragkedja", "Doppelreißverschluss", "Double zipper"], ["Glidelåshode / glider", "Lynlås-skyder", "Dragkedjelöpare", "Reißverschluss-Schieber", "Zipper pull / slider"], ["Knapp", "Knap", "Knapp", "Knopf", "Button"], ["Knapphull", "Knaphul", "Knapphål", "Knopfloch", "Buttonhole"], ["Båndløkke", "Båndstrop", "Bandögla", "Schlaufenknopfloch", "Button loop"], ["Trykknapp", "Trykknap", "Tryckknapp", "Druckknopf", "Snap button / press stud"], ["Plasttrykknapp (KAM-snap)", "Plast-trykknap (KAM-snap)", "Plasttryckknapp (KAM-snap)", "Kunststoff-Druckknopf (KAM Snap)", "Plastic snap (KAM snap)"], ["Metalltrykknapp", "Metal-trykknap", "Metalltryckknapp", "Metall-Druckknopf", "Metal snap"], ["Magnetlås", "Magnetlås", "Magnetlås", "Magnetverschluss", "Magnetic snap"], ["Borrelås", "Burrebånd / velcro", "Kardborreband", "Klettverschluss", "Hook and loop / Velcro"], ["Knytebånd", "Bindebånd", "Knytband", "Bindeband", "Tie closure / ribbon"], ["Avlang knapp / pinneknapp", "Aflang knap / knebelknap", "Avlång knapp / duffelknapp", "Knebelknopf", "Toggle button"], ["Hekter", "Hægter", "Hakar och hyskor", "Haken und Ösen", "Hooks and eyes"], ["Vridelås", "Drejelås", "Vridlås", "Drehverschluss", "Twist lock / turn lock"], ["Snøring", "Snøring", "Snörning", "Schnürung", "Lacing"], ["Kohaze (japanske metallhekter)", "Kohaze (japanske metalhægter)", "Kohaze (japanska metallhakar)", "Kohaze (japanische Metallhaken)", "Kohaze (Japanese metal clasps)"], ["Søm og broderi"], ["Håndsøm", "Håndsøm", "Handsömnad", "Handnaht / Handnähen", "Hand stitching / hand sewing"], ["Forsting (for hånd, nåla opp og ned)", "Forsting", "Förstygn", "Vorstich", "Running stitch (hand)"], ["Stingmarkering / prikklinje", "Stingmarkering / priklinje", "Stygnmarkering / pricklinje", "Stichmarkierung", "Stitch marking / pricking line"], ["Salmakersting", "Sadelmagersting", "Sadelmakarstygn", "Sattlerstich", "Saddle stitch"], ["Skjulte sting / stigesting", "Skjult sting / madrassting", "Dolda stygn / madrasstygn", "Matratzenstich / Leiterstich", "Ladder stitch / blind stitch"], ["Vanlig symaskin", "Almindelig symaskine", "Vanlig symaskin", "Haushaltsnähmaschine", "Regular sewing machine"], ["Rettsøm (vanlig symaskin)", "Lige sting", "Raksöm", "Geradstich", "Straight stitch"], ["Stikning / pyntesøm", "Topstikning / pyntesøm", "Kantstickning / prydnadssöm", "Absteppen / Ziernaht", "Topstitching"], ["Sikksakk / overlock", "Zigzag / overlock", "Sicksack / overlock", "Zickzack / Overlock", "Zigzag / overlock / serger"], ["Forsterkningssøm", "Forstærkningssøm", "Förstärkningssöm", "Verriegeln", "Backstitch / reinforcement"], ["Broderisymaskin", "Broderisymaskine", "Broderimaskin", "Stickmaschine", "Embroidery machine"], ["Broderiramme", "Broderiramme", "Broderram", "Stickrahmen", "Embroidery hoop"], ["Forsting (broderifil)", "Forsting", "Förstygn", "Geradstich", "Running stitch"], ["Beanstitch (flere lag tråd)", "Flerdobbelt sting (bean stitch)", "Flerdubbelt stygn (bean stitch)", "Mehrfachgeradstich", "Bean stitch"], ["Tetthet", "Tæthed", "Täthet", "Dichte", "Density"], ["Springsting", "Hopsting", "Hoppstygn", "Sprungstich", "Jump stitch"], ["I ramme (ITH)", "In-the-hoop (ITH)", "I ram (ITH)", "In-the-Hoop (ITH)", "In-the-hoop (ITH)"], ["Plasseringssøm", "Placeringssøm", "Placeringssöm", "Platzierungsstich", "Placement stitch"], ["Festesøm (broderi)", "Fastgørelsessøm", "Fästsöm", "Heftstich / Fixierstich", "Tack-down stitch"], ["Applikasjonslinje", "Applikationslinje", "Applikationslinje", "Applikationslinie", "Appliqué line"], ["Satengsøm", "Satinsting", "Plattsöm", "Satinstich", "Satin stitch"], ["Utskrift"], ["Utskrift på flere ark (A4/A3)", "Udskrift på flere ark (A4/A3)", "Utskrift på flera ark (A4/A3)", "Druck auf mehreren Blättern (A4/A3)", "Tiled print (A4/A3)"], ["Hel side / projektorfil", "Hel side / projektorfil", "Helsida / projektorfil", "Großformat / Beamerdatei", "Full-size / projector file"], ["Penplotter", "Penplotter", "Pennplotter", "Stiftplotter", "Pen plotter"], ["Vinylkutter", "Vinylcutter", "Skärplotter", "Schneideplotter", "Vinyl cutter"], ["Lag", "Lag", "Lager", "Ebene", "Layer"], ["Skala 1:1 (100 %)", "Skala 1:1 (100 %)", "Skala 1:1 (100 %)", "Maßstab 1:1 (100 %)", "Scale 1:1 (100%)"]];
+var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbörse / Portemonnaie", "Wallet / pouch"], ["Snorepose", "Snørepose", "Snörpåse", "Zugbeutel", "Drawstring pouch"], ["Rulleetui", "Rulleetui", "Rullfodral", "Rolletui", "Roll-up case / tool roll"], ["Hussif", "Hussif", "Hussif", "Hussif", "Hussif / housewife"], ["Bøylelommebok", "Bøjlepung", "Bygelbörs", "Bügelbörse", "Frame purse / kiss-lock purse"], ["Myntlommebok", "Møntpung", "Myntbörs / portmonnä", "Münzbörse / Münztäschchen", "Coin purse"], ["Tetraederveske / trekantveske", "Tetraeder-pung", "Tetraederbörs / trekantsväska", "Tetraeder-Täschchen / Pyramidentasche", "Pyramid pouch / tetrahedron pouch"], ["Liten poseveske", "Pose-pung", "Dragskoväska / påse", "Beuteltäschchen / Kordelzugbeutel", "Drawstring pouch"], ["Liten glidelåsveske", "Lille lynlåstaske", "Liten dragkedjeväska", "Kleines Reißverschlusstäschchen", "Small zippered pouch / wristlet"], ["Kortholder", "Kortholder", "Korthållare", "Kartenetui", "Card holder / card sleeve"], ["L-glidelåslommebok", "L-lynlåspung", "L-dragkedjeplånbok", "Geldbörse mit L-Reißverschluss", "L-zip wallet"], ["Toalettveske", "Toilettaske", "Necessär", "Kulturbeutel / Kosmetiktasche", "Toiletry bag / wash bag"], ["Boksveske", "Box-pouch", "Boxväska / lådfodral", "Kastentasche", "Box pouch"], ["Penal", "Penalhus", "Pennfodral", "Federmäppchen / Stiftetui", "Pencil case"], ["Mønsterdeler"], ["Ytterstoff", "Yderstof", "Yttertyg", "Außenstoff", "Outer fabric / exterior"], ["Fôr / innerstoff", "For / inderstof", "Foder", "Futter / Innenstoff", "Lining"], ["Stabilisator", "Indlæg / stabilisator", "Mellanlägg", "Einlage / Vlieseline", "Interfacing / stabilizer"], ["Mellomlegg (vatt eller gjenbrukt stoff mellom lagene)", "Mellemlag / pladevat", "Vadd", "Volumenvlies", "Batting / wadding"], ["Quilting (søm gjennom lagene)", "Quiltning", "Quiltning", "Quilten", "Quilting"], ["Klaff", "Klap", "Lock / klaff", "Klappe / Überschlag", "Flap"], ["Kile / bunnkile", "Kile / bundkile", "Kil / bottenkil", "Bodenfalte / Keil / Zwickel", "Gusset / base gusset"], ["Innsydde hjørner", "Hjørnefolder / kassehjørner", "Insydda hörn", "Abgenähte Ecken", "Boxed corners"], ["Lomme / innerlomme", "Lomme / inderlomme", "Ficka / innerficka", "Tasche / Innentasche", "Pocket / interior pocket"], ["Brettet lomme", "Foldet lomme", "Vikt ficka", "Gefaltete Tasche", "Folded pocket"], ["Påsatt lomme", "Påsat lomme", "Påsydd ficka", "Aufgesetzte Tasche", "Patch pocket"], ["Hemmelig lomme", "Hemmelig lomme", "Hemlig ficka", "Geheimfach", "Secret pocket"], ["Passpolert lomme", "Paspoleret lomme", "Passpoalficka", "Paspeltasche", "Welt pocket"], ["Kortlomme / kortspor", "Kortslidse", "Kortfack", "Kartenfach / Steckfach", "Card slot"], ["Trekkspillside", "Harmonikaside", "Dragspelsveck / bälg", "Ziehharmonikafalte / Fächerfalte", "Accordion gusset"], ["Stropp (kort løkke på lommeboken)", "Strop", "Ögla", "Schlaufe", "Loop / tab"], ["Hank", "Hank", "Handtag", "Henkel", "Handle"], ["Bærehank", "Bærehank", "Bärhandtag", "Tragegriff", "Grab handle"], ["Håndrem", "Håndledsrem", "Handledsrem", "Handschlaufe", "Wrist strap"], ["Hekte / karabinkrok", "Karabinhage", "Karbinhake", "Karabinerhaken", "Swivel clasp"], ["D-ring (sitter i stroppen)", "D-ring", "D-ring", "D-Ring", "D-ring"], ["Endestykke til glidelås", "Lynlås-endestykke", "Dragkedjeände / flik", "Reißverschluss-Endstück", "Zipper end tab"], ["Mål og merker"], ["Bredde", "Bredde", "Bredd", "Breite", "Width"], ["Dybde", "Dybde", "Djup", "Tiefe", "Depth"], ["Høyde", "Højde", "Höjd", "Höhe", "Height"], ["Sømrom", "Sømrum", "Sömsmån", "Nahtzugabe", "Seam allowance"], ["Vrengeåpning", "Vendehul", "Vändöppning", "Wendeöffnung", "Turning gap / turning opening"], ["Hakk / kontrollmerke", "Hak / kontrolhak", "Hack / kontrollmärke", "Knips / Passzeichen", "Notch"], ["Brettelinje", "Foldelinje", "Viklinje", "Faltlinie / Bruchlinie", "Fold line"], ["Dalbrett (brettet går inn)", "Dalfold", "Dalveck", "Talfalte", "Valley fold"], ["Fjellbrett (brettet stikker ut mot deg)", "Bjergfold", "Bergveck", "Bergfalte", "Mountain fold"], ["Trådretning", "Trådretning", "Trådriktning", "Fadenlauf", "Grainline"], ["Midtlinje", "Midtlinje", "Mittlinje", "Mittellinie", "Center line"], ["Klipp mot brett", "Klip på fold", "Klipp mot vikt kant", "Im Stoffbruch zuschneiden", "Cut on fold"], ["Klippelinje", "Skærelinje / klippelinje", "Klipplinje", "Schnittlinie", "Cut line"], ["Risselinje", "Ridselinje", "Risplinje", "Ritzlinie", "Score line"], ["Sømlinje", "Sy-linje", "Sömlinje", "Nahtlinie", "Stitch line"], ["Kontrollrute (50 × 50 mm)", "Kontrolrude (50 × 50 mm)", "Kontrollruta (50 × 50 mm)", "Kontrollkästchen (50 × 50 mm)", "Calibration square (50 × 50 mm)"], ["Papirmodell / prøve", "Papirmodel / prototype", "Pappersmodell / prototyp", "Papiermodell / Prototyp", "Paper mockup / prototype"], ["Lukking"], ["Uten lukking", "Uden lukning", "Utan knäppning", "Ohne Verschluss", "No closure / open top"], ["Bøyle", "Bøjle", "Bygel", "Taschenbügel", "Purse frame"], ["Løpegang", "Løbegang", "Löpgång", "Tunnelzug", "Casing / drawstring channel"], ["Glidelås", "Lynlås", "Dragkedja / blixtlås", "Reißverschluss", "Zipper"], ["Skjult glidelås", "Skjult lynlås", "Dold dragkedja", "Nahtverdeckter Reißverschluss", "Hidden / invisible zipper"], ["Dobbel glidelås", "Dobbelt lynlås", "Dubbel dragkedja", "Doppelreißverschluss", "Double zipper"], ["Glidelåshode / glider", "Lynlås-skyder", "Dragkedjelöpare", "Reißverschluss-Schieber", "Zipper pull / slider"], ["Knapp", "Knap", "Knapp", "Knopf", "Button"], ["Knapphull", "Knaphul", "Knapphål", "Knopfloch", "Buttonhole"], ["Båndløkke", "Båndstrop", "Bandögla", "Schlaufenknopfloch", "Button loop"], ["Trykknapp", "Trykknap", "Tryckknapp", "Druckknopf", "Snap button / press stud"], ["Plasttrykknapp (KAM-snap)", "Plast-trykknap (KAM-snap)", "Plasttryckknapp (KAM-snap)", "Kunststoff-Druckknopf (KAM Snap)", "Plastic snap (KAM snap)"], ["Metalltrykknapp", "Metal-trykknap", "Metalltryckknapp", "Metall-Druckknopf", "Metal snap"], ["Magnetlås", "Magnetlås", "Magnetlås", "Magnetverschluss", "Magnetic snap"], ["Borrelås", "Burrebånd / velcro", "Kardborreband", "Klettverschluss", "Hook and loop / Velcro"], ["Knytebånd", "Bindebånd", "Knytband", "Bindeband", "Tie closure / ribbon"], ["Avlang knapp / pinneknapp", "Aflang knap / knebelknap", "Avlång knapp / duffelknapp", "Knebelknopf", "Toggle button"], ["Hekter", "Hægter", "Hakar och hyskor", "Haken und Ösen", "Hooks and eyes"], ["Vridelås", "Drejelås", "Vridlås", "Drehverschluss", "Twist lock / turn lock"], ["Snøring", "Snøring", "Snörning", "Schnürung", "Lacing"], ["Kohaze (japanske metallhekter)", "Kohaze (japanske metalhægter)", "Kohaze (japanska metallhakar)", "Kohaze (japanische Metallhaken)", "Kohaze (Japanese metal clasps)"], ["Søm og broderi"], ["Håndsøm", "Håndsøm", "Handsömnad", "Handnaht / Handnähen", "Hand stitching / hand sewing"], ["Forsting (for hånd, nåla opp og ned)", "Forsting", "Förstygn", "Vorstich", "Running stitch (hand)"], ["Stingmarkering / prikklinje", "Stingmarkering / priklinje", "Stygnmarkering / pricklinje", "Stichmarkierung", "Stitch marking / pricking line"], ["Salmakersting", "Sadelmagersting", "Sadelmakarstygn", "Sattlerstich", "Saddle stitch"], ["Skjulte sting / stigesting", "Skjult sting / madrassting", "Dolda stygn / madrasstygn", "Matratzenstich / Leiterstich", "Ladder stitch / blind stitch"], ["Vanlig symaskin", "Almindelig symaskine", "Vanlig symaskin", "Haushaltsnähmaschine", "Regular sewing machine"], ["Rettsøm (vanlig symaskin)", "Lige sting", "Raksöm", "Geradstich", "Straight stitch"], ["Stikning / pyntesøm", "Topstikning / pyntesøm", "Kantstickning / prydnadssöm", "Absteppen / Ziernaht", "Topstitching"], ["Sikksakk / overlock", "Zigzag / overlock", "Sicksack / overlock", "Zickzack / Overlock", "Zigzag / overlock / serger"], ["Forsterkningssøm", "Forstærkningssøm", "Förstärkningssöm", "Verriegeln", "Backstitch / reinforcement"], ["Broderisymaskin", "Broderisymaskine", "Broderimaskin", "Stickmaschine", "Embroidery machine"], ["Broderiramme", "Broderiramme", "Broderram", "Stickrahmen", "Embroidery hoop"], ["Forsting (broderifil)", "Forsting", "Förstygn", "Geradstich", "Running stitch"], ["Beanstitch (flere lag tråd)", "Flerdobbelt sting (bean stitch)", "Flerdubbelt stygn (bean stitch)", "Mehrfachgeradstich", "Bean stitch"], ["Tetthet", "Tæthed", "Täthet", "Dichte", "Density"], ["Springsting", "Hopsting", "Hoppstygn", "Sprungstich", "Jump stitch"], ["I ramme (ITH)", "In-the-hoop (ITH)", "I ram (ITH)", "In-the-Hoop (ITH)", "In-the-hoop (ITH)"], ["Plasseringssøm", "Placeringssøm", "Placeringssöm", "Platzierungsstich", "Placement stitch"], ["Festesøm (broderi)", "Fastgørelsessøm", "Fästsöm", "Heftstich / Fixierstich", "Tack-down stitch"], ["Applikasjonslinje", "Applikationslinje", "Applikationslinje", "Applikationslinie", "Appliqué line"], ["Satengsøm", "Satinsting", "Plattsöm", "Satinstich", "Satin stitch"], ["Utskrift"], ["Utskrift på flere ark (A4/A3)", "Udskrift på flere ark (A4/A3)", "Utskrift på flera ark (A4/A3)", "Druck auf mehreren Blättern (A4/A3)", "Tiled print (A4/A3)"], ["Hel side / projektorfil", "Hel side / projektorfil", "Helsida / projektorfil", "Großformat / Beamerdatei", "Full-size / projector file"], ["Penplotter", "Penplotter", "Pennplotter", "Stiftplotter", "Pen plotter"], ["Vinylkutter", "Vinylcutter", "Skärplotter", "Schneideplotter", "Vinyl cutter"], ["Lag", "Lag", "Lager", "Ebene", "Layer"], ["Skala 1:1 (100 %)", "Skala 1:1 (100 %)", "Skala 1:1 (100 %)", "Maßstab 1:1 (100 %)", "Scale 1:1 (100%)"]];
 
 /* ============================================================
    SKJERMBILDET. Leser og endrer state, og tegner på nytt.
@@ -19475,7 +20095,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     }
     if (f.hint) rot.append(el('p', { class: 'hint', tekst: t(f.hint) }));
     if (f.varsel) {
-      var raad = el('p', { class: 'hint raadlinje' }), foerst = oppdater;
+      var raad = el('p', { class: 'alltid raadlinje' }), foerst = oppdater;
       rot.append(raad); oppdater = function () { foerst(); raad.textContent = t(f.varsel(state)); };
     }
     if (f.linje) label.append(svgFra('<svg xmlns="http://www.w3.org/2000/svg" class="proeve" viewBox="0 0 40 6" aria-hidden="true" fill="none" stroke-width="1.6"><path data-linje="' + f.linje + '" stroke="' + LAG.filter(function (l) { return l.id === LINJELAG[f.linje]; })[0].farge + '" d="M0 3h40"/></svg>'));
@@ -19552,7 +20172,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   var BOKSIKON = { 'b-base': 'M4 9h16v10H4zM4 9l8 6 8-6', 'b-maler': 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', 'b-ting': 'M3 8h18v8H3zM7 8v4M11 8v3M15 8v4M19 8v3', 'b-maal': 'M4 4v16M20 4v16M4 12h16M8 9l-4 3 4 3M16 9l4 3-4 3', 'b-form': 'M4 20V10a8 6 0 0 1 16 0v10z',
     innholddel: 'M6 20V8l2-4 2 4v12zM14 20V6h4v14z', 'b-soem': 'M4 6h16M4 18h16M12 6v5M9 18l3-5 3 5', 'b-lukking': 'M12 5a7 7 0 1 0 .01 0M9.5 10v.01M14.5 10v.01M9.5 14v.01M14.5 14v.01', 'b-lomme': 'M4 4h16v16H4zM8 11h8v6H8z', 'b-utelomme': 'M4 4h16v16H4zM4 12h16',
     veggdel: 'M4 6v14h16V6M9.5 8v12M14.5 8v12', 'b-stoff': 'M4 7l8-3 8 3-8 3zM4 12l8 3 8-3M4 17l8 3 8-3', 'b-biter': 'M4 4h9v7H4zM13 4h7v11h-7zM4 11h9v9H4zM13 15h7v5h-7z', 'b-metode': 'M4 20h16M6 20V7h12v4h-3v5M9 7V4M15 16v2', 'b-sashiko': 'M3 18a5 5 0 0 1 9 0M12 18a5 5 0 0 1 9 0M7.5 10a5 5 0 0 1 9 0',
-    'b-pynt': 'M4 20L18 6M18 6l2-2M4 20c5 1 4-5 8-4s3 4 8 3', 'b-dekor': 'M4 4h16v16H4zM4 12l8-8M4 20L20 4M12 20l8-8', 'b-merke': 'M4 4h9l7 8-7 8H4zM8 9v6M11 9v6', 'b-stropp': 'M9 4h6v7H9zM7 11h10a5 5 0 0 1-10 0z', 'b-ut': 'M7 9V4h10v5M4 9h16v8H4zM7 14h10v6H7z', 'b-ned': 'M12 4v11M8 11l4 4 4-4M4 20h16', 'b-eksport': 'M6 3h9l4 4v14H6zM9 11h7M9 15h7',
+    'b-pynt': 'M4 20L18 6M18 6l2-2M4 20c5 1 4-5 8-4s3 4 8 3', 'b-dekor': 'M4 4h16v16H4zM4 12l8-8M4 20L20 4M12 20l8-8', 'b-hemmelig': 'M4 7h16v13H4zM8 7V4h8v3M12 12a1.5 1.5 0 1 0 .01 0M12 15v2', 'b-merke': 'M4 4h9l7 8-7 8H4zM8 9v6M11 9v6', 'b-stropp': 'M9 4h6v7H9zM7 11h10a5 5 0 0 1-10 0z', 'b-ut': 'M7 9V4h10v5M4 9h16v8H4zM7 14h10v6H7z', 'b-ned': 'M12 4v11M8 11l4 4 4-4M4 20h16', 'b-eksport': 'M6 3h9l4 4v14H6zM9 11h7M9 15h7',
     'b-navn': 'M4 7h9l7 5-7 5H4zM8 12v.01', 'b-bro': 'M4 12a8 6 0 1 0 16 0 8 6 0 1 0-16 0M12 6V3M9 12l3-2 3 2-3 2z', sashikoark: 'M5 3h14v18H5zM8 8h2M12 8h2M8 12h2M12 12h2M8 16h2M12 16h2', kuttmotiv: 'M12 20l-7-8a4 4 0 0 1 7-5 4 4 0 0 1 7 5z', 'b-del': 'M6 12a2 2 0 1 0 .01 0M18 5a2 2 0 1 0 .01 0M18 17a2 2 0 1 0 .01 0M8 13l8-5M8 15l8 4', 'b-andre': 'M8 7l-5 5 5 5M16 7l5 5-5 5' };
   document.querySelectorAll('.boks').forEach(function (d) {
     d.querySelector('.ikon').append(svgFra('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="' + BOKSIKON[d.id] + '"/></svg>'));

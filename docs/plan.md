@@ -132,6 +132,8 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [ ] Figurer fra tavlen: ugle, katt, fugl, fisk, blad, hjerte, tekopp og monster med glidelås som munn
 - [ ] Snoreposer med figur
 - [ ] Rulletopp og fjærbøyle, sammen med snoreposene
+- [x] Hemmelige lommer, seks slag. Byggemåtene og målene er egne forslag
+- [x] Snorepose med skjult bunnfold og lommer rundt innsiden. Kontroll: 13 × 14 cm med 6 cm fold gir 36 × 15 cm ytterstoff
 - [ ] Snorepose satt sammen av valg: bunn, kropp, topp og snor
 - [x] Ny base: brettet kortlommebok
 - [x] Flere baser: snorepose og bøylelommebok (bøylen i Erfaren)
