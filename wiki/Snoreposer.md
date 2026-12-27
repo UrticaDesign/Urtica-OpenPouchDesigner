@@ -28,6 +28,8 @@ Snoren kan komme ut i sidene eller gjennom hull midt på. Endene kan ha knute, p
 - **Pose av ett kryss:** klippes i ett stykke, med bunnen i midten og en arm til hver side. De fire hjørnesømmene gjør krysset til en pose med firkantet bunn. Snoren går i hemper eller i en løpegang.
 - **Pose med kiler:** 4, 6 eller 8 like kiler som møtes i bunnen. Hver kile kan ha sitt eget stoff.
 - **Pose av en rynket sirkel:** ett rundt stykke med fôr, som snoren rynker sammen.
+- **Pose av en brettet firkant:** en firkant med fôr. De fire hjørnene brettes ut så fôret synes, og snoren går i brettene.
+- **Figurposer:** snoreposer med blader eller ører i overkanten: kanin, katt, bjørn, jordbær, gulrot, kakifrukt og blomst. De samme valgene ligger under «Pynt i overkanten» på en vanlig snorepose.
 - **Pose med fjærbøyle:** har en metallbøyle i overkanten i stedet for snor. Velg bøylen først, og gjør posen like bred som bøylen er lang.
 
 De japanske posene, komebukuro og shingen-bukuro, står på siden [Boks, komebukuro og etuier](Boks-komebukuro-og-etuier).
