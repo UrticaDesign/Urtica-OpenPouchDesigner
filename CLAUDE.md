@@ -64,7 +64,8 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Hemmelige lommer: `details.hemmelig`. `kanHemmelig` sier hva som passer på modellen, `hemtype` gir valget som brukes, `hemMaal` målene, `leggTilHemmelig` merkene og delene (kjøres etter merkelapp og stropper, og finner en ledig side), `hemmeligSteg` teksten, og `hemRaad` rådet under feltet. Nybegynner har bare `bak`.
 - Matchende sett: `settListe` gir størrelsene, og `SETTMAAL` er målene som følger med. Nye baser må inn i `SETTBASER`. I appen lages PDF-en med `medDesign`, så designet på skjermen ikke byttes.
 - Fjærbøyle er `loep: 'fjaer'`: `harFjaer`, og `kanalHoyde` gir kanalen. Den har ingen snor.
-- Snoreposer med forside og bakside hver for seg: `poseForm` (`rund`, `spiss`, `sirkel`). `byggSnorepose` lager merkene som for én del, og `poseToDeler` flytter baksidens merker over på egen del. `poseNede` er hvor langt opp sidene slutter å være rette. `snorForan` er snor ut gjennom hull.
+- Snoreposer med forside og bakside hver for seg: `poseForm` (`rund`, `spiss`, `sirkel`). `byggSnorepose` lager merkene som for én del, og `poseToDeler` flytter baksidens merker over på egen del. `poseNede` er hvor langt opp sidene slutter å være rette. `snorForan` er snor ut gjennom hull. `stykke` er buet sidestykke (`stykkeMaal`), bare med løpegangene i `kanSnorForan`.
+- Pose av ett kryss er `base.kome.bunn: 'kryss'`: `kryssarm` flytter punkter fra en side til armen den ligger på, og `komeLoep` gir løpegangen når snoren ikke går i hemper.
 - Snorepose med skjult fold: `poseFold` er folden, `poseLommer` lommene rundt innsiden.
 - Brettede lommer: `brettListe` gir foldene, `brettVei` veien langs stoffet, `brettUt` omrisset og `brettedeDeler` ytterstoff og fôr hver for seg. Fôret tegnes da fra retten, speilvendt mot ytterstoffet.
 - Skillevegger: `sideMaal` er trekkspillsiden, `veggdeler` veggene.
