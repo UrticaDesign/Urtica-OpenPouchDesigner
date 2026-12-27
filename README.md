@@ -17,6 +17,9 @@ Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker ut
 - **Lommebok med glidelås:** glidelåsen sitter midt på, forskjøvet, på skrå eller i overkanten. Sidene, bunnen og hjørnene formes hver for seg. I Erfaren kan den også gå rundt to eller tre sider.
 - **Snorepose:** flat eller med bunn, med én eller to snorer.
 - **Bøylelommebok:** tilpasset målene på bøylen din.
+- **Boks med glidelås:** til pennal, toalettsaker eller sysaker, med fri lengde, høyde og dybde (Erfaren).
+- **Komebukuro:** japansk rispose med firkantet bunn, hemper og snor (Erfaren).
+- **Etui til pass, notatbok og papirlommetørklær:** etter målene på boken eller pakken.
 - **Rulleetui:** til verktøy, strikkepinner, blyanter, pensler, heklenåler og sysaker (hussif), med lommer, bånd eller begge deler.
 - **Brettet kortlommebok:** én til fire kortlommer på hver side, med eller uten seddelrom.
 

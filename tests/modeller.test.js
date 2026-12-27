@@ -58,7 +58,9 @@ test('mål en gjenstand: etuiet har plass til gjenstanden', () => {
     assert.ok(liste.length >= 3);
     for (const f of liste) {
       const n = k.brukForslag(s, f), b = n.base; assert.deepEqual(alleTing(n).varsler.filter((v) => !/^Glidelås er vanskelig/.test(v)).length, 0, f.navn);
-      if (b.dybde > 0) assert.ok(b.bredde >= x + 10 && b.hoyde >= y + 10 && b.dybde >= T, f.navn);
+      if (b.type === 'omslag') { const o = b.omslag; assert.ok(o.bredde >= W && o.hoyde >= L && o.tykk >= T, f.navn); }
+      else if (b.type === 'boks') assert.ok(b.bredde >= L + 10 && b.hoyde >= T && b.boks.dybde >= W, f.navn);
+      else if (b.dybde > 0) assert.ok(b.bredde >= x + 10 && b.hoyde >= y + 10 && b.dybde >= T, f.navn);
       /* flatt: to lag rundt gjenstanden, så tykkelsen går av bredden */
       else if (!/bunn/.test(f.navn)) assert.ok(b.bredde >= x + T + 10 && b.hoyde >= y + T + 10, f.navn);
     }
@@ -68,4 +70,39 @@ test('mål en gjenstand: Nybegynner får bare flate etuier, og en trådrulle få
   const s = k.lag(['ui.ting.form', 'rund'], ['ui.ting.lengde', 55], ['ui.ting.diameter', 30]);
   assert.ok(k.etuiForslag(s).every((f) => !k.trengerErfaren(k.brukForslag(s, f))));
   s.nivaa = 'erfaren'; const f = k.etuiForslag(s)[0]; assert.equal(f.navn, 'Med klaff og sider'); assert.deepEqual([...f.maal], [65, 40, 35]);
+});
+
+test('boks med glidelås: endene, firkantene og målene passer sammen', () => {
+  for (const [L, H, D] of [[200, 50, 60], [240, 90, 120], [100, 60, 40]]) {
+    const s = k.lag(['nivaa', 'erfaren'], ['base.type', 'boks'], ['base.bredde', L], ['base.hoyde', H], ['base.boks.dybde', D]), m = alleTing(s), p = m.deler[0], v = s.base.glidelaas.synligBredde;
+    assert.deepEqual([...m.varsler], []);
+    nær(p.soem.w, L + H, 'lengden'); nær(p.soem.h, D + H - v / 2, 'høyden');
+    /* rundt boksen: to stykker og den synlige glidelåsen er topp, bunn og to sider */
+    nær(2 * p.soem.h + v, 2 * D + 2 * H, 'rundt');
+    /* endesømmen: over og under firkanten, og halve låsen, er til sammen dybden */
+    const x0 = p.soem.x, kant = p.soemPoly.filter((q) => Math.abs(q[0] - x0) < 0.01).map((q) => q[1]).sort((a, b) => a - b);
+    assert.equal(kant.length, 4);
+    nær(kant[1] - kant[0] + v / 2, D / 2, 'over firkanten'); nær(kant[2] - kant[1], H, 'firkanten'); nær(kant[3] - kant[2], D / 2, 'under firkanten');
+    nær(Math.min(...p.soemPoly.filter((q) => q[0] > x0 + 0.01).map((q) => q[0])) - x0, H / 2, 'dybden på firkanten');
+  }
+  assert.match(k.bygg(k.lag(['base.type', 'boks'], ['base.hoyde', 20], ['base.boks.dybde', 30])).varsler.join(' '), /for smal.*for lav/);
+});
+test('komebukuro: fire sider, firkantet bunn og snor rundt hele', () => {
+  /* kontroll mot Utah State University Extension: 6 tommer sider med 1/4 tomme sømrom gir 24,5 tommer rundt og 1 yard snor */
+  const s = k.lag(['nivaa', 'erfaren'], ['base.type', 'kome'], ['base.bredde', 152.4], ['base.hoyde', 190], ['base.soemrom', 6.35]), m = alleTing(s);
+  assert.deepEqual([...m.varsler], []);
+  assert.deepEqual([...m.deler].map((d) => [d.id, d.antall.ytter, d.antall.for].join()), ['side,4,4', 'bunn,1,1', 'hempe,4,0']);
+  nær(m.deler[1].b.w, 165.1, 'bunnen'); nær(m.info[1][1][0], 914, 'snoren', 10);
+  for (const [n, h] of [[4, 4], [8, 8]]) assert.equal(k.bygg(k.lag(['base.type', 'kome'], ['base.kome.hemper', n])).deler[2].antall.ytter, h);
+});
+test('etui til pass, bok og papirlommetørklær: det er plass til innholdet', () => {
+  let s = k.lag(['base.type', 'omslag']), m = alleTing(s), p = m.deler[0];
+  assert.ok(!k.trengerErfaren(s)); assert.deepEqual([...m.varsler], []);
+  assert.ok(p.soem.w >= 2 * 88 + 6 && p.soem.h - 6 >= 125); /* passet er 88 × 125 mm, og omslaget stikkes 3 mm fra kanten */
+  nær(m.deler[1].soem.w, 2 * s.base.omslag.flik, 'lommen er dobbel'); nær(m.deler[1].soem.h, p.soem.h, 'lommen er like høy');
+  s = k.lag(['base.type', 'omslag'], ['base.omslag.slag', 'lommetoerkle']); m = alleTing(s); p = m.deler[0];
+  assert.deepEqual([...m.varsler], []);
+  const y = p.brettStreker.map((l) => l[0][1] - p.soem.y).sort((a, b) => a - b), H = y[1] - y[0];
+  assert.ok(p.soem.w >= 110 + 25 && H >= 55 + 25);
+  nær(y[0] + p.soem.h - y[1] - H, s.base.omslag.overlapp, 'kantene over hverandre');
 });

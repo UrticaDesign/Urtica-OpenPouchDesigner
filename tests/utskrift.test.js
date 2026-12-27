@@ -89,7 +89,7 @@ test('dalbrett og fjellbrett: kortlommene og trekkspillsidene veksler', () => {
 test('tilfeldig design: riktig base og nivå, og aldri varsler', () => {
   let n = 7; const tall = () => (n = (n * 16807) % 2147483647) / 2147483647;
   for (const nivaa of ['nybegynner', 'erfaren']) for (const type of Object.keys(k.BASENAVN)) {
-    if (nivaa === 'nybegynner' && type === 'boeyle') continue; /* bøylelommebok finnes bare i Erfaren */
+    if (nivaa === 'nybegynner' && k.ERFARENBASER.includes(type)) continue; /* finnes bare i Erfaren */
     const ulike = new Set();
     for (let i = 0; i < 60; i++) {
       const s = k.tilfeldigDesign(med(['base.type', type], ['nivaa', nivaa]), tall), m = k.bygg(s);
@@ -168,7 +168,8 @@ test('pyntesøm holder avstanden til kanten, på alle baser', () => {
     for (const d of m.deler) d.pynt.flat().forEach((p) => {
       assert.ok(k.innenforPoly(d.soemPoly, p[0], p[1]), hva);
       const a = k.avstandTilOmriss(p, d.soemPoly);
-      assert.ok(a > 3.4 && a < 7.6, hva + ' ' + a);
+      /* i hjørner som går innover, er hjørnet av sømmen lenger unna (roten av to) */
+      assert.ok(a > 3.4 && a < (type === 'boks' ? 7.6 * Math.SQRT2 : 7.6), hva + ' ' + a);
     });
   }
 });

@@ -95,7 +95,10 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Mål en gjenstand, og få et etui som passer. Ekstra plass (1 cm) er eget forslag
 - [x] Rulleetui (lommer, bånd eller gjenbrukt gardinbånd), hussif og syskrin til trådrulle. Kilder: https://weallsew.com/custom-pocket-tool-roll/, https://hellosewing.com/diy-tool-roll/, https://hylandhouse.org/learn-our-story/museum-collection-objects-of-interest/the-huswife-a-colonial-travel-sewing-kit/, https://nzhistory.govt.nz/media/photo/boer-war-housewife, https://www.garnstudio.com/needles.php?cid=19. Plass i kanalene, lommehøyde og båndlengder er egne forslag
 - [x] Flere lukkinger. Mål på beslag: https://www.prym.com/en/magnetic-snaps, https://sew4home.com/how-to-insert-a-magnetic-snap/, https://www.korps.se/produkt/sybehor/somnadstillbehor/spannen/vasklas-vridlas-38-x-26mm-massingsfargat, https://store.japan-zone.com/products/kohaze-tabs-for-tabi-jikatabi. Plassering og lengder er egne forslag
-- [ ] Komebukuro, boks med glidelås, lommetørkleetui, passetui, trekantpose, trekkspillommebok og snoreposer med figur
+- [x] Komebukuro (https://extension.usu.edu/sewing/files/Japanese-Rice-Bag.pdf), boks med glidelås (https://twelvebees.blogspot.com/2015/05/how-to-make-any-size-boxy-zipper-pouch.html), lommetørkleetui (https://weallsew.com/?p=40531), passetui (ICAO Doc 9303-4), trekantpose og trekkspillommebok. Luften rundt boken (5 mm) og pakken (5 mm) er egne forslag
+- [ ] Simulering av broderiet, sting for sting, fra de samme stingene som i DST og JEF
+- [ ] «Hent tegning»: SVG fra Urtica OpenPlot som broderi, med forenkling, ruting og redigering for hånd
+- [ ] Snoreposer med figur
 - [ ] Rulletopp og fjærbøyle, sammen med snoreposene
 - [ ] Snorepose satt sammen av valg: bunn, kropp, topp og snor
 - [x] Ny base: brettet kortlommebok

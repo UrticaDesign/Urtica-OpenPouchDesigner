@@ -12,7 +12,7 @@ test('lommer: alle typer kan bygges, tegnes og beskrives på alle baser', () => 
     assert.ok(k.syrekkefolge(s).every(x => x && !/undefined|NaN/.test(x)));
     k.figur3D(s, 0.5);
     k.byggTegning(s, m.deler, { papir: { w: 190, h: 277 } });
-    if (type !== 'kort' && type !== 'rull' && l !== 'brettet') assert.ok(merker(m, hvor).length, `${type} ${l} ${hvor} ${flate}`);
+    if (k.ikkeKort(s) && l !== 'brettet') assert.ok(merker(m, hvor).length, `${type} ${l} ${hvor} ${flate}`);
     m.deler.forEach(d => d.poly.forEach(p => assert.ok(p.every(Number.isFinite))));
   }
 });

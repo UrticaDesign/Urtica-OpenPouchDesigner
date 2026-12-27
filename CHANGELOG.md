@@ -1,5 +1,13 @@
 # Endringer
 
+## v0.16.0 (2026-12-27)
+
+- Ny base i Erfaren: boks med glidelås, med fri lengde, høyde og dybde. Maler for pennal og stor boks.
+- Ny base i Erfaren: komebukuro, japansk rispose med firkantet bunn, fire eller åtte hemper og én eller to snorer.
+- Ny base: etui til pass, notatbok og papirlommetørklær. Du skriver inn målene på boken eller pakken.
+- Nye maler: trekantpose med glidelås og trekkspillommebok med skillevegger og kortlommer.
+- «Mål en gjenstand» foreslår også boks med glidelås og omslag til bok.
+
 ## v0.15.1 (2026-12-27)
 
 Åtte feil rettet etter en egen kontroll av utregningene. Hver har fått en test i `tests/kontroll.test.js`.
