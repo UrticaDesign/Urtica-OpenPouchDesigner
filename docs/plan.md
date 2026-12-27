@@ -84,7 +84,7 @@ På sikt skal lommeboken kunne sys helt eller delvis i broderirammen (in-the-hoo
 - [x] Dekormotiver: pyntesøm rundt kanten, enkle broderimotiver
 - [x] Friere skrå klaff: lengde på hver side, lengste punkt og buet underkant
 - [x] Stoffliste: minste stoffstykke til hver mønsterdel
-- [ ] Dele en mønsterdel i flere stoffbiter (venter på svar fra brukeren)
+- [x] Dele en mønsterdel i flere stoffbiter. ¼ tomme (6 mm) sømrom i lappeteknikk: https://www.favequilts.com/Beginner-Basics/What-Seam-Allowance-is-Used-in-Quilting
 - [ ] Flere språk
 - [x] Ny base: brettet kortlommebok
 - [x] Flere baser: snorepose og bøylelommebok (bøylen i Erfaren)

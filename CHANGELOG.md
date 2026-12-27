@@ -1,5 +1,11 @@
 # Endringer
 
+## v0.8.0 (2026-12-27), testversjon
+
+- Del ytterstoffet i biter til små stoffrester: velg antall biter, eller skriv hvor store stoffrestene er
+- Sømrom mellom bitene (6 mm som standard), eget mønster til hver bit, og bitene står i stofflisten og syveiledningen
+- Skjøtene vises på mønsteret og i 3D
+
 ## v0.7.0 (2026-12-27), testversjon
 
 - Glidelås rundt to eller tre sider (Erfaren)

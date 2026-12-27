@@ -25,6 +25,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Pyntesøm og broderimotiver: `pyntLinjer` og `MOTIV`. `leggTilMotiv` kjøres etter at delene er laget, finner plass på flaten og fjerner sashiko og quilting under motivet.
 - Skrå klaff: `klaffPunkter` gir hjørnene, `klaffTopp` avrundingen. Buer er hjørner med stor radius, og de som går innover er merket med `true` til slutt.
 - `stoffliste` gir minste stoffstykke per del. Skjermen og syveiledningen bruker samme liste.
+- `delIBiter` kjøres sist i `bygg` og deler ytterstoffet i et rutenett (`klippPoly` tåler innbuktede former). Hele delen blir stående til fôr og tilklipping, med `delt`, `biter` og `skjoeter`. Egne mønstre til bitene har `bit: true`.
 - 3D (bare Erfaren): `figur3D` i kjernen bretter mønsteret til flater og linjer i rommet, `tegn3D` i appen tegner dem med dybdebuffer.
 - Venstre og høyre i skjemaet gjelder den ferdige lommeboken sett forfra. Klaffen er speilvendt på mønsteret.
 - En base melder kanter som sys sammen i `par`. Er de mer enn 0,5 mm ulike, får brukeren et varsel.

@@ -156,6 +156,7 @@ tbody th{background:var(--blaa-lys)}
       <section><h2>Sashiko</h2><div id="gr-sashiko"></div></section>
       <section><h2>Pyntesøm og broderi</h2><div id="gr-pynt"></div></section>
       <section><h2>Quilting og dekor</h2><div id="gr-dekor"></div></section>
+      <section><h2>Stoffrester</h2><div id="gr-biter"></div></section>
       <section><h2>Symetode</h2><div id="gr-metode"></div></section>
     </div>
     <button type="button" class="bolk" id="fane3" aria-expanded="false" aria-controls="side3">3 Eksport</button>
@@ -221,6 +222,7 @@ tbody th{background:var(--blaa-lys)}
   <p>Glidelås rundt hjørner: hakkene i båndet, 6 mm dype og 1 cm fra hverandre, er fra <a href="https://sew4home.com/how-to-insert-a-full-circle-zipper/" target="_blank" rel="noopener">Sew4Home</a>. Avrundingen på 2,5 cm og at låsen stopper 1 cm fra bretten, er våre egne forslag.</p>
   <p>Snorepose: løpegangen 2,5 cm fra overkanten, 2 cm høy, og snor på posens bredde pluss 30 cm er fra <a href="https://blog.treasurie.com/how-to-make-drawstring-bags/" target="_blank" rel="noopener">Treasurie</a>.</p>
   <p>Bøylelommebok: å svinge kanten ut ved hengselet, så stoffet dekker det, er fra <a href="https://guthrie-ghani.co.uk/blogs/blog/how-to-draft-your-own-pattern-to-make-a-metal-frame-purse" target="_blank" rel="noopener">Guthrie &amp; Ghani</a>. De bruker rundt 2,5 cm på en bøyle på 10 cm. Forslaget vårt på 1,5 cm er mindre, så prøv i et billig stoff først.</p>
+  <p>Sømrom mellom stoffbiter: ¼ tomme, altså rundt 6 mm, er vanlig i lappeteknikk ifølge <a href="https://www.favequilts.com/Beginner-Basics/What-Seam-Allowance-is-Used-in-Quilting" target="_blank" rel="noopener">FaveQuilts</a>.</p>
   <p>Krymping ved quilting: <a href="https://forum.apqs.com/topic/40164-shrinkage-when-quilting-batiks/" target="_blank" rel="noopener">APQS-forumet</a> oppgir ca. 1,5 % med 3,8 cm mellom sømmene og ca. 3 % når de er tettere, for tynt bomullsvatt. Brukere i <a href="https://www.quiltingboard.com/main-f1/quiltling-purse-t189509.html?nojs=1" target="_blank" rel="noopener">Quiltingboard</a> klipper vesker 2,5 til 5 cm for stort. Halvparten til for tykt vatt er vårt eget anslag. Tallene er erfaringer, ikke målinger, så sy en prøvelapp først. Om quilting og lagene: <a href="https://snl.no/quilting" target="_blank" rel="noopener">Store norske leksikon</a>.</p>
   <p>Programmet er fri programvare (GPL-3.0). Mønstrene du lager, er CC0 og kan brukes fritt.</p>
   <button type="button" class="knapp" id="lukk">Lukk</button>
@@ -242,7 +244,7 @@ tbody th{background:var(--blaa-lys)}
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.7.0';
+var UOPD_VERSJON = 'v0.8.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* Tekst i appen går gjennom t(). Norsk tekst er nøkkelen, så andre
@@ -276,6 +278,7 @@ function standardState() {
       pynt: { type: 'ingen', flate: 'alt', avstand: 4, bredde: 3 },
       motiv: { type: 'ingen', flate: 'klaff', stoerrelse: 40, side: 0, opp: 0 },
       metode: { sammen: 'maskin', quilting: 'maskin', dekor: 'haand', pynt: 'maskin', motiv: 'haand', broderamme: 'r130' },
+      biter: { type: 'ingen', kolonner: 2, rader: 2, maksBredde: 120, maksHoyde: 120, soemrom: 6, moenster: true },
       hakk: { auto: true, avstand: 10, vev: 'tett', hjorner: true }
     },
     ui: { utskrift: 'skriver', papir: 'a4', plotterArk: 'a3', kuttMarg: 6.5, bareKlipp: true, projFarge: 'lys', projStrek: 2, projRuter: true, syveiledning: true, oversiktskart: true, kontrollrute: true, maalSjekk: true, snuDeler: true }
@@ -387,6 +390,8 @@ function utTil(u) { return function (s) { return s.ui.utskrift === u; }; }
 function medTekst(s) { return s.ui.utskrift !== 'kutter' || !s.ui.bareKlipp; }
 function valgtArk(s) { return s.ui.utskrift === 'kutter' ? '12 × 12 inch' : { a4: 'A4', a3: 'A3', a2: 'A2' }[{ skriver: s.ui.papir, plotter: s.ui.plotterArk }[s.ui.utskrift]] || null; }
 var METODE = { haand: 'For hånd', maskin: 'Med symaskin', broderi: 'Med broderimaskin' };
+var ETT_TIL_AATTE = { 1: '1', 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: '8' };
+function harBiter(s) { return s.details.biter.type !== 'ingen'; }
 function harPynt(s) { return s.details.pynt.type !== 'ingen'; }
 function harMotiv(s) { return s.details.motiv.type !== 'ingen'; }
 /* Klaffen kan velges bare når det er en klaff */
@@ -513,6 +518,14 @@ var FELT = [
   { gr: 'pynt', sti: 'details.motiv.stoerrelse', navn: 'Høyde på broderimotivet', type: 'mm', min: 15, maks: 180, vis: harMotiv },
   { gr: 'pynt', sti: 'details.motiv.side', navn: 'Flytt mot høyre', type: 'mm', min: -150, maks: 150, avansert: true, vis: harMotiv, hint: 'Et tall under null flytter motivet mot venstre.' },
   { gr: 'pynt', sti: 'details.motiv.opp', navn: 'Flytt oppover', type: 'mm', min: -150, maks: 150, avansert: true, vis: harMotiv, hint: 'Et tall under null flytter motivet nedover.' },
+
+  { gr: 'biter', sti: 'details.biter.type', navn: 'Del ytterstoffet i biter', type: 'valg', valg: { ingen: 'Nei, hele deler', antall: 'Ja, velg antall biter', rest: 'Ja, etter største stoffrest' }, hint: 'Til små stoffrester. Bitene sys sammen før du lager lommeboken.' },
+  { gr: 'biter', sti: 'details.biter.kolonner', navn: 'Biter i bredden', type: 'valg', tall: true, valg: ETT_TIL_AATTE, vis: function (s) { return s.details.biter.type === 'antall'; } },
+  { gr: 'biter', sti: 'details.biter.rader', navn: 'Biter i høyden', type: 'valg', tall: true, valg: ETT_TIL_AATTE, vis: function (s) { return s.details.biter.type === 'antall'; } },
+  { gr: 'biter', sti: 'details.biter.maksBredde', navn: 'Stoffrestene er minst så brede', type: 'mm', min: 40, maks: 500, vis: function (s) { return s.details.biter.type === 'rest'; }, hint: 'Med sømrom. Trådretningen går i høyden.' },
+  { gr: 'biter', sti: 'details.biter.maksHoyde', navn: 'Stoffrestene er minst så høye', type: 'mm', min: 40, maks: 500, vis: function (s) { return s.details.biter.type === 'rest'; } },
+  { gr: 'biter', sti: 'details.biter.soemrom', navn: 'Sømrom mellom bitene', type: 'mm', min: 5, maks: 15, vis: harBiter, hint: '6 mm er vanlig i lappeteknikk. Kilden står under Om og hjelp.' },
+  { gr: 'biter', sti: 'details.biter.moenster', navn: 'Tegn mønster til hver bit', type: 'ja', vis: harBiter },
 
   { gr: 'metode', sti: 'details.metode.dekor', navn: 'Sashiko sys', type: 'valg', valg: METODE, vis: harSashiko },
   { gr: 'metode', sti: 'details.metode.pynt', navn: 'Pyntesømmen sys', type: 'valg', valg: { haand: METODE.haand, maskin: METODE.maskin }, vis: harPynt },
@@ -948,6 +961,92 @@ function stingLangs(l, sting) {
     start = i;
   }
   return ut.filter(function (q) { return q.length > 1; });
+}
+
+/* ---------- Biter til stoffrester ---------- */
+/* Delene av mangekanten på den siden av linjen der punktet langs aksen (0 = x, 1 = y) er større enn c
+   (tegn 1) eller mindre (tegn -1). En innbuktet form kan bli til flere stykker. */
+function klippPoly(pkt, akse, c, tegn) {
+  var side = pkt.map(function (p) { var d = (p[akse] - c) * tegn; return Math.abs(d) < 1e-7 ? 1e-7 : d; });
+  if (side.every(function (d) { return d > 0; })) return [pkt];
+  if (side.every(function (d) { return d < 0; })) return [];
+  var biter = [], n = pkt.length, start = side.findIndex(function (d, i) { return d < 0 && side[(i + 1) % n] > 0; }), bit = null;
+  for (var k = 0; k < n; k++) {
+    var i = (start + k) % n, j = (i + 1) % n, kryss_ = pluss(pkt[i], minus(pkt[j], pkt[i]), side[i] / (side[i] - side[j]));
+    if (side[i] < 0 && side[j] > 0) { bit = [kryss_]; bit.push(pkt[j]); }
+    else if (side[i] > 0 && side[j] > 0) bit.push(pkt[j]);
+    else if (side[i] > 0) { bit.push(kryss_); biter.push(bit); bit = null; }
+  }
+  /* langs linjen er formen mellom kryss 1 og 2, 3 og 4 og så videre: der henger bitene sammen */
+  var andre = 1 - akse, ender = biter.flatMap(function (b, nr) { return [{ v: b[0][andre], nr: nr, foerst: true }, { v: b[b.length - 1][andre], nr: nr }]; }).sort(function (a, b) { return a.v - b.v; }), ut = [], brukt = {};
+  function partner(nr) { var i = ender.findIndex(function (e) { return e.nr === nr && !e.foerst; }); return ender[i ^ 1]; }
+  biter.forEach(function (b, nr) {
+    if (brukt[nr]) return;
+    var samlet = [], naa = nr;
+    while (!brukt[naa]) { brukt[naa] = true; samlet = samlet.concat(biter[naa]); naa = partner(naa).nr; }
+    ut.push(fjernDoble(samlet));
+  });
+  return ut.filter(function (p) { return p.length > 2; });
+}
+function klippRute(pkt, r) {
+  var ut = [pkt];
+  [[0, r[0], 1], [0, r[2], -1], [1, r[1], 1], [1, r[3], -1]].forEach(function (l) { if (isFinite(l[1])) ut = ut.flatMap(function (p) { return klippPoly(p, l[0], l[1], l[2]); }); });
+  return ut;
+}
+function polyAreal(p) { return Math.abs(p.reduce(function (sum, a, i) { return sum + kryss(a, p[(i + 1) % p.length]); }, 0)) / 2; }
+function polyRamme(p) { var x = p.map(function (q) { return q[0]; }), y = p.map(function (q) { return q[1]; }); return [Math.min.apply(null, x), Math.min.apply(null, y), Math.max.apply(null, x), Math.max.apply(null, y)]; }
+function delIBiter(state, ut) {
+  var d = state.details.biter, sj = d.soemrom, nye = [], forSmaa = false, forMange = false;
+  ut.deler.forEach(function (del) {
+    if (!del.ytter) return;
+    /* skal delen quiltes, settes bitene sammen til det grovklippede målet */
+    var b = polyRamme(del.poly), W = b[2], H = b[3], grov = quiltes(state) ? grovMaal(state, W, H) : [W, H], gx = (grov[0] - W) / 2, gy = (grov[1] - H) / 2;
+    var ytre = quiltes(state) ? [[-gx, -gy], [W + gx, -gy], [W + gx, H + gy], [-gx, H + gy]] : del.poly;
+    function antall(maal, maks, valgt) {
+      if (d.type === 'antall') return valgt;
+      for (var n = 1; n <= 12; n++) if (maal / n + (n === 1 ? 0 : n === 2 ? sj : 2 * sj) <= maks + 0.01) return n;
+      forMange = true; return 12;
+    }
+    var nx = antall(grov[0], d.maksBredde, d.kolonner), ny = antall(grov[1], d.maksHoyde, d.rader), bx = grov[0] / nx, by = grov[1] / ny;
+    if (nx * ny === 1) return;
+    del.delt = true; del.skjoeter = [];
+    var bits = [];
+    for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) {
+      var r = [i ? -gx + i * bx : -Infinity, j ? -gy + j * by : -Infinity, i < nx - 1 ? -gx + (i + 1) * bx : Infinity, j < ny - 1 ? -gy + (j + 1) * by : Infinity];
+      var inni = klippRute(ytre, r).filter(function (p) { return polyAreal(p) > 25; }), klipp = klippRute(ytre, [r[0] - sj, r[1] - sj, r[2] + sj, r[3] + sj]);
+      inni.forEach(function (p, nr) {
+        var a = p.reduce(function (m, q) { return pluss(m, q, 1 / p.length); }, [0, 0]);
+        var k = klipp.filter(function (q) { return p.every(function (v) { return innenforPoly(q, v[0] + (a[0] - v[0]) * 0.001, v[1] + (a[1] - v[1]) * 0.001); }); })[0] || klipp.filter(function (q) { return p.some(function (v) { return innenforPoly(q, v[0] + (a[0] - v[0]) * 0.001, v[1] + (a[1] - v[1]) * 0.001); }); })[0];
+        if (!k) return;
+        bits.push({ navn: String.fromCharCode(65 + j) + (i + 1) + (inni.length > 1 ? 'abcd'[nr] || '' : ''), soem: p, klipp: k });
+      });
+    }
+    /* skjøtene, klippet til delen */
+    for (var x = 1; x < nx; x++) del.skjoeter.push([[-gx + x * bx, -1], [-gx + x * bx, H + 1]]);
+    for (var y = 1; y < ny; y++) del.skjoeter.push([[-1, -gy + y * by], [W + 1, -gy + y * by]]);
+    del.skjoeter = del.skjoeter.flatMap(function (l) { return klippLinje(l, function (x, y) { return innenforPoly(del.poly, x, y); }); });
+    /* like biter tegnes én gang */
+    var grupper = [];
+    bits.forEach(function (q) {
+      var o = polyRamme(q.klipp), nok = q.klipp.map(function (p) { return minus(p, o); }), so = q.soem.map(function (p) { return minus(p, o); });
+      if (Math.min(o[2] - o[0], o[3] - o[1]) < 2 * sj + 10) forSmaa = true;
+      function lik(a, b) { return a.length === b.length && a.every(function (p) { return b.some(function (v) { return lengde(p, v) < 0.02; }); }); }
+      var g = grupper.filter(function (g) { return lik(g.klipp, nok) && lik(g.soem, so); })[0];
+      if (g) g.navn.push(q.navn); else grupper.push({ navn: [q.navn], klipp: nok, soem: so });
+    });
+    del.biter = grupper.map(function (g) {
+      var o = polyRamme(g.klipp);
+      return { navn: (g.navn.length > 1 ? 'Biter ' : 'Bit ') + g.navn.join(', ') + (ut.deler.filter(function (x) { return x.ytter; }).length > 1 ? ' til ' + del.navn.toLowerCase() : ''), antall: g.navn.length * del.antall.ytter, klipp: g.klipp, soem: g.soem, maal: [o[2], o[3]] };
+    });
+    if (d.moenster) del.biter.forEach(function (g, nr) {
+      var o = lagDel(state, { id: del.id + '-bit' + (nr + 1), navn: g.navn, ytter: g.antall, forAnt: 0, enkel: true, omriss: { pkt: g.soem, buer: [], hjorner: [], innover: [] }, klipp: g.klipp });
+      o.bit = true; o.soemrom = sj; nye.push(o);
+    });
+    del.klippTekst = (del.antall.for ? klippTekst(state, 0, del.antall.for) + '. ' : '') + 'Ytterstoffet settes sammen av ' + bits.length + ' biter' + (del.antall.ytter > 1 ? ', ' + del.antall.ytter + ' ganger' : '');
+  });
+  ut.deler = ut.deler.concat(nye);
+  if (forSmaa) ut.varsler.push('Noen av stoffbitene blir svært små. Velg færre biter.');
+  if (forMange) ut.varsler.push('Stoffrestene er for små til denne lommeboken. Den er delt i 12 biter i den ene retningen, og de er større enn du ba om.');
 }
 
 /* ---------- Pyntesøm og broderimotiver ---------- */
@@ -1622,6 +1721,7 @@ function bygg(state) {
   var ut = { klaff: byggKlaff, konvolutt: byggKonvolutt, glidelaas: laasRundt(state) ? byggRundt : byggGlidelaas, kort: byggKort, snorepose: byggSnorepose, boeyle: byggBoeyle }[state.base.type](state);
   leggTilDetaljer(state, ut);
   leggTilMotiv(state, ut);
+  if (harBiter(state)) delIBiter(state, ut);
   ut.par.forEach(function (p) {
     if (Math.abs(p.a - p.b) > 0.5) ut.varsler.push(p.navn + ': kantene er ikke like lange. Forskjellen er ' + fmtMaal(Math.abs(p.a - p.b)) + ' mm.');
   });
@@ -1632,6 +1732,9 @@ function bygg(state) {
 function syrekkefolge(state) {
   var hand = state.details.metode.sammen === 'haand';
   var b = state.base, st = state.details.stivhet.type, luk = state.details.lukning.type, ut = [], kn = luk === 'trykknapp' || luk === 'knapp' || luk === 'borrelaas';
+  if (harBiter(state) && bygg(state).deler.some(function (d) { return d.delt; })) ut.push('Klipp bitene til ytterstoffet. Legg dem ut som på mønsteret: A er øverste rad, og 1 er lengst til venstre.',
+    'Sy bitene rett mot rett med ' + maalTekst(state, [state.details.biter.soemrom]) + ' sømrom, først til rader, og så radene sammen. Press.',
+    quiltes(state) ? 'Bruk det sammensydde stykket som ytterstoff når du quilter.' : 'Legg hele mønsterdelen på det sammensydde stykket, og klipp kantene til så de passer.');
   if (st !== 'ingen' && !quiltes(state)) ut.push('Fest ' + (erMellomlegg(state) ? 'mellomlegget' : 'stabilisatoren') + ' på vrangen av ytterstoffet.');
   var dk = state.details.dekor, lo = state.details.lomme.type, sr = state.details.stropp.type;
   if (quiltes(state)) {
@@ -1745,8 +1848,10 @@ function stoffliste(state, m) {
   var st = state.details.stivhet, ut = [];
   function opp(l) { return l.map(function (v) { return Math.ceil(v - 0.01); }); }
   m.deler.forEach(function (d) {
+    if (d.bit) return;
+    (d.biter || []).forEach(function (b) { ut.push({ del: d.navn, stoff: b.navn.split(' til ')[0], ytter: true, antall: b.antall, maal: opp(b.maal), skraa: null }); });
     var utenSoemrom = st.soemrom === 'uten' && !quiltes(state);
-    [['Ytterstoff', d.antall.ytter, d.poly, d.grov], ['Fôr', d.antall.for, d.poly], [erMellomlegg(state) ? 'Mellomlegg' : 'Stabilisator', d.antall.lag, utenSoemrom ? d.soemPoly : d.poly, d.grov]].forEach(function (r) {
+    [['Ytterstoff', d.delt ? 0 : d.antall.ytter, d.poly, d.grov], ['Fôr', d.antall.for, d.poly], [erMellomlegg(state) ? 'Mellomlegg' : 'Stabilisator', d.antall.lag, utenSoemrom ? d.soemPoly : d.poly, d.grov]].forEach(function (r) {
       if (!r[1]) return;
       var x = r[2].map(function (p) { return p[0]; }), y = r[2].map(function (p) { return p[1]; });
       var maal = r[3] || [Math.max.apply(null, x) - Math.min.apply(null, x), Math.max.apply(null, y) - Math.min.apply(null, y)], fri = r[3] ? null : minsteRamme(r[2]);
@@ -1772,10 +1877,10 @@ function syveiledning(state) {
   var m = bygg(state);
   return {
     tittel: 'Slik syr du: ' + state.designNavn + ' (' + BASENAVN[state.base.type] + ')',
-    deler: m.deler.map(function (d) { return d.navn; }).concat(m.remse ? ['Remse til stropp'] : []).map(function (navn) {
+    deler: m.deler.filter(function (d) { return !d.bit; }).map(function (d) { return d.navn; }).concat(m.remse ? ['Remse til stropp'] : []).map(function (navn) {
       var d = m.deler.filter(function (x) { return x.navn === navn; })[0];
       return navn + ': ' + stoffliste(state, m).filter(function (r) { return r.del === navn; }).map(function (r) {
-        return r.stoff.toLowerCase() + ' ' + r.antall + ' stk ' + maalTekst(state, r.maal) + (r.skraa ? ' (på skrå ' + maalTekst(state, r.skraa) + ')' : '');
+        return (r.ytter ? r.stoff.charAt(0).toLowerCase() + r.stoff.slice(1) : r.stoff.toLowerCase()) + ' ' + r.antall + ' stk ' + maalTekst(state, r.maal) + (r.skraa ? ' (på skrå ' + maalTekst(state, r.skraa) + ')' : '');
       }).join(', ') + (d && d.klippTillegg ? '. ' + d.klippTillegg : '');
     }),
     maal: m.info.map(function (i) { return i[0] + ': ' + maalTekst(state, i[1]); }).join('. ') + '. Sømrom: ' + maalTekst(state, [state.base.soemrom]) + '.',
@@ -1879,6 +1984,7 @@ function figur3D(state, aapen) {
   /* pynten på en mønsterdel, klippet til flaten. om gjør et punkt på delen om til et punkt i rammen. */
   function pynt(R, del, pkt, om, y0, y1) {
     var sa = state.details.sashiko, hand = state.details.metode;
+    (del.skjoeter || []).forEach(function (l) { klippLinje(l.map(function (p) { return pluss(p, del.start, 1); }), function (a, c) { return y1 === undefined || (c >= y0 && c <= y1); }).forEach(function (bit) { klippLinje(bit.map(om), function (a, c) { return innenforPoly(pkt, a, c); }).forEach(function (q) { strek(R, q, 'kant'); }); }); });
     [['sashiko', sa.visSting && hand.dekor === 'haand'], ['pynt', hand.pynt === 'haand' && pyntRett(state)], ['motiv', false], ['vattelinjer', false]].forEach(function (x) {
       del[x[0]].forEach(function (l) {
         l = l.map(function (p) { return pluss(p, del.start, 1); });
@@ -2549,6 +2655,7 @@ function byggTegning(state, deler, opts) {
     d.dalStreker.forEach(function (l) { strek('layer-valley', l); });
     d.soemStreker.forEach(function (l) { strek('layer-seam', l); });
     d.vattelinjer.forEach(function (l) { strek('layer-decoration', l); });
+    (d.skjoeter || []).forEach(function (l) { strek('layer-seam', l); });
     var sa = state.details.sashiko, visSting = sa.visSting && state.details.metode.dekor === 'haand';
     d.sashiko.forEach(function (l) { (visSting ? stingLangs(l, sa.sting) : [l]).forEach(function (q) { strek('layer-sashiko', q); }); });
     var pyntSting = state.details.metode.pynt === 'haand' && pyntRett(state);
@@ -2602,7 +2709,7 @@ function byggTegning(state, deler, opts) {
     saksPunkter(lk.mx, lk.my, lk.ux, lk.uy).forEach(function (l) { strek('layer-instructions', l); });
 
     /* Delens navn: flyttes når det ellers dekker teksten til et merke */
-    var blokk = [{ str: d.navn, size: S.delnavn, fet: true }, { str: state.designNavn + ' · ' + d.klippTekst + ' · Sømrom ' + fmtMaal(state.base.soemrom) + ' mm', size: S.etikett }];
+    var blokk = [{ str: d.navn, size: S.delnavn, fet: true }, { str: state.designNavn + ' · ' + d.klippTekst + ' · ' + (d.soemrom ? 'Sømrom mellom bitene ' : 'Sømrom ') + fmtMaal(d.soemrom || state.base.soemrom) + ' mm', size: S.etikett }];
     if (d.klippTillegg) blokk.push({ str: d.klippTillegg, size: S.etikett });
     var opptatt = tekster.slice(teksterFor).map(tekstRute), navn = null, x0 = gx + 4, bredde = f.x + f.w - x0;
     if (opts.smalTekst && bredde > 80) bredde -= KONTROLL_S + 4;
