@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<!--
+  Urtica OpenPouchDesigner – mønster til lommebøker, regnet ut i nettleseren.
+  Copyright (C) 2026 Urtica Design. Lisens: GPL-3.0 (se LICENSE).
+  Mønstrene du lager, er CC0. Eksport og pakking bygger på Urtica OpenBagDesigner (GPL-3.0).
+  Appen er én fil, virker uten nett og henter ingenting utenfra.
+-->
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urtica OpenPouchDesigner</title>
+<style>
+:root{--blaa:#2563a8;--blaa-lys:#e8f2fb;--blaa-mid:#5e93c4;--ink:#1c232b;--myk:#51606e;--linje:#d3dce6;--bg:#f4f7fb;--advarsel:#fdf3ee;--advarsel-kant:#d9a08a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:.9375rem;line-height:1.5}
+button,input,select{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--blaa);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--linje)}
+header svg{display:block;height:46px;width:auto}
+h1{font-size:1.2rem;margin:0;line-height:1.25}
+h2{font-size:1rem;margin:0 0 8px}
+.versjon{font-size:.78rem;color:var(--myk)}
+.topp{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-left:auto}
+.topp label{display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--myk)}
+select,input[type=text]{padding:6px 8px;border:1px solid #a9b7c6;border-radius:6px;background:#fff;color:var(--ink);min-width:0}
+.knapp{background:#fff;color:var(--blaa);border:1px solid var(--blaa);border-radius:8px;padding:6px 12px}
+.knapp:hover{background:var(--blaa-lys)}
+.last{background:#0e7a5f;color:#fff;border:1px solid #0e7a5f;border-radius:8px;padding:8px 14px;font-weight:600}
+.last:hover{background:#0b6650}
+main{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);height:calc(100vh - var(--topp,68px));min-height:480px}
+#panel{background:#fff;border-right:1px solid var(--linje);display:flex;flex-direction:column;min-height:0;min-width:0}
+#faner{display:flex;border-bottom:1px solid var(--linje)}
+#faner button{flex:1;border:0;border-bottom:3px solid transparent;background:none;padding:10px 4px;color:var(--myk)}
+#faner button[aria-selected=true]{color:var(--blaa);border-color:var(--blaa);font-weight:600}
+.side{overflow-y:auto;padding:14px 18px 24px;flex:1}
+.side section{margin-bottom:20px}
+#baser{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#baser button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;background:#fff;border:1px solid var(--linje);border-radius:8px;font-size:.78rem;line-height:1.25;color:var(--ink)}
+#baser button[aria-pressed=true]{border-color:var(--blaa);background:var(--blaa-lys);box-shadow:inset 0 0 0 1px var(--blaa)}
+#baser svg{height:46px;width:60px}
+.felt{margin:0 0 12px}
+.felt>label,.rad>label{font-size:.85rem}
+.rad{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.rad label{flex:1}
+.maal{display:flex;align-items:center;gap:4px;font-size:.8rem;color:var(--myk)}
+.maal input{width:72px;text-align:right}
+.felt>select,.felt>input[type=text]{width:100%;margin-top:2px}
+.sjekk{display:flex;gap:8px;align-items:flex-start;font-size:.85rem}
+input[type=checkbox]{width:18px;height:18px;margin:2px 0 0;accent-color:var(--blaa);flex:none}
+input[type=range]{width:100%;margin:4px 0 0;accent-color:var(--blaa)}
+input[aria-invalid=true]{border-color:#c0392b;background:#fdecec}
+.hint{font-size:.78rem;color:var(--myk);margin:2px 0 0}
+body.erfaren .hint{display:none}
+.hurtig{display:flex;gap:6px;margin-top:4px}
+.hurtig button{padding:2px 10px;font-size:.8rem}
+#kommer{font-size:.82rem;color:var(--myk);margin:0;padding-left:18px}
+.nedlast{display:grid;gap:8px}
+.nedlast button{width:100%;text-align:left}
+#visning{display:flex;flex-direction:column;min-width:0;min-height:0;padding:12px 18px;gap:10px}
+.verktoy{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.verktoy .knapp{padding:4px 10px}
+#arkinfo{margin-left:auto;font-size:.82rem;color:var(--myk)}
+#varsler{display:grid;gap:4px;max-height:25%;overflow-y:auto;flex:none}
+#varsler p{margin:0;background:var(--advarsel);border:1px solid var(--advarsel-kant);border-radius:6px;padding:4px 10px;font-size:.85rem}
+#lerret{flex:1;min-height:220px;background:#fff;border:1px solid var(--linje);border-radius:8px;overflow:hidden;position:relative;cursor:grab;touch-action:none}
+#lerret:active{cursor:grabbing}
+#ark{position:absolute;left:0;top:0}
+#ark svg{display:block;width:100%;height:100%}
+#fakta{display:grid;grid-template-columns:130px minmax(170px,1fr) minmax(0,2fr);gap:18px;background:#fff;border:1px solid var(--linje);border-radius:8px;padding:10px 14px;max-height:34%;overflow-y:auto;flex:none}
+#fakta h2{font-size:.88rem;margin-bottom:4px}
+#ferdig svg{width:100%;height:110px}
+dl{margin:0;font-size:.83rem}
+dt{color:var(--myk)}
+dd{margin:0 0 4px}
+ol{margin:0;padding-left:20px;font-size:.83rem}
+dialog{border:1px solid var(--linje);border-radius:12px;max-width:600px;padding:20px 26px;color:var(--ink)}
+dialog::backdrop{background:rgba(20,30,40,.45)}
+dialog .fraskrivelse{background:var(--advarsel);border:1px solid var(--advarsel-kant);border-radius:6px;padding:10px 12px;font-size:.88rem}
+#melding{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:8px 16px;font-size:.88rem;z-index:9;max-width:90vw}
+@media (max-width:760px){
+  main{display:block;height:auto}
+  #panel{border-right:0;border-bottom:1px solid var(--linje)}
+  .side{max-height:52vh}
+  #lerret{height:56vh;flex:none}
+  #varsler,#fakta{max-height:none}
+  #fakta{grid-template-columns:110px 1fr}
+  #fakta>:last-child{grid-column:1/-1}
+  .topp{margin-left:0}
+}
+@media (pointer:coarse){button,select,input[type=text]{min-height:42px}}
+</style>
+</head>
+<body class="nybegynner">
+<header id="topp">
+  <div id="logo"></div>
+  <div><h1>OpenPouchDesigner</h1><div class="versjon" id="versjon"></div></div>
+  <div class="topp">
+    <label>Navn <input type="text" id="navn" maxlength="60" size="16"></label>
+    <label>Enhet <select id="enhet"><option value="cm">cm</option><option value="mm">mm</option><option value="inch">tommer</option></select></label>
+    <label>Nivå <select id="nivaa"><option value="nybegynner">Nybegynner</option><option value="erfaren">Erfaren</option></select></label>
+    <button type="button" class="knapp" id="om">Om og hjelp</button>
+    <button type="button" class="last" id="pdf">Last ned PDF</button>
+  </div>
+</header>
+<main>
+  <div id="panel">
+    <div id="faner" role="tablist" aria-label="Steg">
+      <button type="button" role="tab" id="fane1" aria-controls="side1" aria-selected="true">1 Base</button>
+      <button type="button" role="tab" id="fane2" aria-controls="side2" aria-selected="false" tabindex="-1">2 Detaljer</button>
+      <button type="button" role="tab" id="fane3" aria-controls="side3" aria-selected="false" tabindex="-1">3 Eksport</button>
+    </div>
+    <div class="side" id="side1" role="tabpanel" aria-labelledby="fane1">
+      <section><h2>Velg base</h2><div id="baser"></div></section>
+      <section class="felt"><label for="mal">Eller start med en mal</label><select id="mal"><option value="">Velg mal …</option></select></section>
+      <section><h2>Mål</h2><div id="gr-maal"></div></section>
+      <section><h2>Form</h2><div id="gr-form"></div></section>
+      <section><h2>Sømrom og hakk</h2><div id="gr-soem"></div></section>
+      <button type="button" class="knapp" id="nytt">Tilbake til standardmål</button>
+    </div>
+    <div class="side" id="side2" role="tabpanel" aria-labelledby="fane2" hidden>
+      <section id="gr-detalj"></section>
+      <section><h2>Kommer senere</h2><ul id="kommer"><li>Stropper og hanker</li><li>Lommer og kortlommer</li><li>Trekkspillsider</li><li>Vattering og dekor for hånd, symaskin og broderimaskin</li></ul></section>
+    </div>
+    <div class="side" id="side3" role="tabpanel" aria-labelledby="fane3" hidden>
+      <section id="gr-eksport"></section>
+      <section class="nedlast"><h2>Last ned mønsteret</h2>
+        <button type="button" class="last" id="pdf2">PDF til skriver</button>
+        <button type="button" class="knapp" id="arkzip">SVG til penplotter, én fil per ark (ZIP)</button>
+        <button type="button" class="knapp" id="svg">SVG, hele mønsteret</button>
+        <button type="button" class="knapp" id="dxf">DXF, hele mønsteret</button>
+        <p class="hint">Skriv ut i 100 %, og mål kontrollruten før du klipper. Den skal være 50 × 50 mm.</p>
+      </section>
+      <section class="nedlast"><h2>Designet</h2>
+        <button type="button" class="knapp" id="lagre">Lagre designet som fil</button>
+        <button type="button" class="knapp" id="aapne">Åpne en designfil</button>
+        <input type="file" id="fil" accept=".json,application/json" hidden>
+      </section>
+    </div>
+  </div>
+  <div id="visning">
+    <div class="verktoy">
+      <button type="button" class="knapp" id="ut" aria-label="Zoom ut">−</button>
+      <button type="button" class="knapp" id="inn" aria-label="Zoom inn">+</button>
+      <button type="button" class="knapp" id="hele">Vis hele arket</button>
+      <span id="arkinfo"></span>
+    </div>
+    <div id="varsler" role="status"></div>
+    <div id="lerret" tabindex="0" role="img" aria-label="Mønsterarket. Zoom med pluss og minus."><div id="ark"></div></div>
+    <div id="fakta">
+      <div><h2>Ferdig</h2><div id="ferdig"></div></div>
+      <div><h2>Mål</h2><dl id="maal"></dl></div>
+      <div><h2>Slik syr du</h2><ol id="sy"></ol></div>
+    </div>
+  </div>
+</main>
+<dialog id="omBoks" aria-labelledby="omTittel">
+  <h2 id="omTittel">Om Urtica OpenPouchDesigner</h2>
+  <p>Velg en base, still inn målene og last ned mønsteret. Alt regnes ut på din egen maskin, og ingenting sendes over nettet.</p>
+  <p>Svart er klippelinjen, blå er sømlinjen, grønn er brettelinjer og trådretning, rød er hakk, og lilla er lukkingen.</p>
+  <p>Bruk helst vevd stoff som holder formen. Strekkstoff som isoli og jersey går an, men er vanskelig.</p>
+  <p class="fraskrivelse">Mønstrene regnes ut automatisk etter matematiske regler. Mål alltid kontrollruten før du klipper. Urtica Design gir ingen garanti for feilfrie mønstre, og er ikke ansvarlig for bortkastet stoff, skader på utstyr eller personskader i forbindelse med bruk av verktøyet og mønstrene.</p>
+  <p>Programmet er fri programvare (GPL-3.0). Mønstrene du lager, er CC0 og kan brukes fritt.</p>
+  <button type="button" class="knapp" id="lukk">Lukk</button>
+</dialog>
+<div id="melding" role="status" hidden></div>
+<script>
+/* KJERNE START */
+'use strict';
+/* ============================================================
+   KJERNE: innstillinger, geometri og sjekk. Ingen DOM her.
+   Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
+   Alle mål er i mm. y peker nedover, og omriss går med klokken.
+   ============================================================ */
+var UOPD_VERSJON = 'v0.1.0';
+var APP_ID = 'urtica-openpouchdesigner';
+
+/* Tekst i appen går gjennom t(). Norsk tekst er nøkkelen, så andre
+   språk kan legges til som ordlister uten å endre resten av koden. */
+var ORDLISTER = {}, SPRAAK = 'nb';
+function t(s) { return (ORDLISTER[SPRAAK] && ORDLISTER[SPRAAK][s]) || s; }
+
+var BASENAVN = { klaff: 'Brettet lommebok med klaff', konvolutt: 'Konvolutt-lommebok', glidelaas: 'Lommebok med glidelås' };
+var LUKKENAVN = { ingen: 'Uten lukking', trykknapp: 'Trykknapp', knapp: 'Knapp og knapphull', borrelaas: 'Borrelås', snor: 'Snor eller bånd' };
+
+function standardState() {
+  return {
+    app: APP_ID, schemaVersion: 1, nivaa: 'nybegynner', enhet: 'cm', designNavn: 'Min lommebok',
+    base: {
+      type: 'klaff', bredde: 120, hoyde: 90, dybde: 0, soemrom: 10, vrengeaapning: 50,
+      klaff: { hoyde: 60, form: 'rundet', symmetrisk: true, radiusV: 20, radiusH: 20, spissRadius: 0, bredde: 120, tunge: false,
+        forsideProsent: 100, tillegg: 'auto', sidesoem: 'retten', vinger: 'integrert' },
+      konvolutt: { overlapp: 10, forlengelse: 25, toppform: 'spiss', toppRadius: 10, sideAvkort: 0 },
+      glidelaas: { synligBredde: 10, form: 'flat', radius: 30, hjorner: 'strek', brettIBunn: false, dekkbredde: 0 }
+    },
+    details: {
+      for: { paa: true }, stivhet: { type: 'ingen', soemrom: 'uten' },
+      lukning: { type: 'trykknapp', antall: 1 },
+      hakk: { auto: true, avstand: 10, vev: 'tett', hjorner: true }
+    },
+    ui: { papir: 'a4', plotterArk: 'a3', filnavn: '', oversiktskart: true, kalibrering: true, kontrollrute: true, maalSjekk: true, snuDeler: true, dashSegmenter: true, lagStil: {} }
+  };
+}
+
+/* Alle feltene brukeren kan endre. Listen styrer både skjemaet og
+   kontrollen av designfiler som åpnes. type: mm | valg | ja | tekst */
+function erBase(b) { return function (s) { return s.base.type === b; }; }
+function harKlaff(s) { return s.base.type === 'klaff' && s.base.klaff.hoyde > 0; }
+function klaffBredde(s) { var k = s.base.klaff; return k.tunge ? Math.min(k.bredde, s.base.bredde) : s.base.bredde; }
+function maksRadius(s, annen) {
+  var k = s.base.klaff, w = klaffBredde(s);
+  return Math.max(0, Math.min(k.hoyde, k.symmetrisk ? w / 2 : w - Math.min(annen, w)));
+}
+function glidelaasDybde(s) { return s.base.type === 'glidelaas' && s.base.glidelaas.form === 'innsydd'; }
+var FELT = [
+  { gr: 'maal', sti: 'base.bredde', navn: 'Bredde', type: 'mm', min: 40, maks: 400, hint: 'Bredden på den ferdige lommeboken.' },
+  { gr: 'maal', sti: 'base.hoyde', navn: 'Høyde, lukket', type: 'mm', min: 40, maks: 350, hint: 'Høyden når lommeboken er lukket.' },
+  { gr: 'maal', sti: 'base.dybde', navn: 'Dybde', type: 'mm', min: 0, maks: 150, vis: function (s) { return s.base.type === 'klaff' || glidelaasDybde(s); }, hint: 'Hvor tykk lommeboken blir. 0 gir en flat lommebok.' },
+
+  { gr: 'form', sti: 'base.klaff.hoyde', navn: 'Klaffens lengde på forsiden', type: 'mm', min: 0, maks: 350, vis: erBase('klaff'), hint: 'Hvor langt klaffen går ned på forsiden. 0 gir en lommebok uten klaff.' },
+  { gr: 'form', sti: 'base.klaff.form', navn: 'Klaffens form', type: 'valg', valg: { rett: 'Rett', rundet: 'Avrundet', spiss: 'Spiss', skraa: 'Skrå' }, vis: harKlaff },
+  { gr: 'form', sti: 'base.klaff.symmetrisk', navn: 'Like hjørner på klaffen', type: 'ja', vis: function (s) { return harKlaff(s) && s.base.klaff.form === 'rundet'; } },
+  { gr: 'form', sti: 'base.klaff.radiusV', navn: 'Avrunding', navnTo: 'Avrunding, venstre', type: 'mm', min: 0, maks: 350, dynMaks: function (s) { return maksRadius(s, s.base.klaff.radiusH); }, vis: function (s) { return harKlaff(s) && s.base.klaff.form === 'rundet'; }, hint: 'Dra helt til høyre for en halvsirkel. Det krever at klaffen er minst halvparten så lang som bredden.' },
+  { gr: 'form', sti: 'base.klaff.radiusH', navn: 'Avrunding, høyre', type: 'mm', min: 0, maks: 350, dynMaks: function (s) { return maksRadius(s, s.base.klaff.radiusV); }, vis: function (s) { return harKlaff(s) && s.base.klaff.form === 'rundet' && !s.base.klaff.symmetrisk; } },
+  { gr: 'form', sti: 'base.klaff.spissRadius', navn: 'Avrunding av spissen', type: 'mm', min: 0, maks: 40, vis: function (s) { return harKlaff(s) && s.base.klaff.form === 'spiss'; } },
+  { gr: 'form', sti: 'base.klaff.tunge', navn: 'Smalere klaff (tunge)', type: 'ja', avansert: true, vis: harKlaff },
+  { gr: 'form', sti: 'base.klaff.bredde', navn: 'Klaffens bredde', type: 'mm', min: 30, maks: 400, dynMaks: function (s) { return s.base.bredde; }, avansert: true, vis: function (s) { return harKlaff(s) && s.base.klaff.tunge; } },
+  { gr: 'form', sti: 'base.klaff.forsideProsent', navn: 'Forsidens høyde i prosent', type: 'tall', min: 50, maks: 100, avansert: true, vis: erBase('klaff') },
+  { gr: 'form', sti: 'base.klaff.tillegg', navn: 'Tillegg i klaffbretten', type: 'valg', valg: { auto: 'Automatisk', '0': '0 mm', '2': '2 mm', '3': '3 mm', '5': '5 mm' }, avansert: true, vis: harKlaff },
+  { gr: 'form', sti: 'base.klaff.sidesoem', navn: 'Sidene sys', type: 'valg', valg: { retten: 'Fra retten, tett ved kanten', haand: 'For hånd, med skjulte sting', vrangen: 'Fra vrangen, og vendes' }, vis: function (s) { return s.base.type === 'klaff' && s.base.dybde === 0; } },
+  { gr: 'form', sti: 'base.klaff.vinger', navn: 'Sidene i dybden', type: 'valg', valg: { integrert: 'Ett stykke med baksiden (kors)', paasatt: 'Egne mønsterdeler' }, vis: function (s) { return s.base.type === 'klaff' && s.base.dybde > 0; } },
+
+  { gr: 'form', sti: 'base.konvolutt.overlapp', navn: 'Overlapp i bunnen', type: 'mm', min: 0, maks: 40, vis: erBase('konvolutt'), hint: 'Hvor langt bunnklaffen går forbi midten. 10 mm passer for symaskin, 0 for håndsøm kant mot kant.' },
+  { gr: 'form', sti: 'base.konvolutt.forlengelse', navn: 'Toppklaffen går forbi midten', type: 'mm', min: 0, maks: 80, vis: erBase('konvolutt') },
+  { gr: 'form', sti: 'base.konvolutt.toppform', navn: 'Toppklaffens spiss', type: 'valg', valg: { spiss: 'Spiss', rundet: 'Avrundet', avkortet: 'Avkortet' }, vis: erBase('konvolutt') },
+  { gr: 'form', sti: 'base.konvolutt.toppRadius', navn: 'Hvor mye avrunding eller avkorting', type: 'mm', min: 2, maks: 40, vis: function (s) { return s.base.type === 'konvolutt' && s.base.konvolutt.toppform !== 'spiss'; } },
+  { gr: 'form', sti: 'base.konvolutt.sideAvkort', navn: 'Kort av sidespissene', type: 'mm', min: 0, maks: 40, avansert: true, vis: erBase('konvolutt') },
+
+  { gr: 'form', sti: 'base.glidelaas.form', navn: 'Form i bunnen', type: 'valg', valg: { flat: 'Flat, rette hjørner', rundet: 'Runde hjørner', innsydd: 'Innsydde hjørner (får bunn)', tetraeder: 'Tetraeder' }, vis: erBase('glidelaas') },
+  { gr: 'form', sti: 'base.glidelaas.radius', navn: 'Avrunding', type: 'mm', min: 5, maks: 200, dynMaks: function (s) { return Math.min(s.base.bredde / 2, s.base.hoyde - s.base.glidelaas.synligBredde / 2); }, vis: function (s) { return s.base.type === 'glidelaas' && s.base.glidelaas.form === 'rundet'; } },
+  { gr: 'form', sti: 'base.glidelaas.hjorner', navn: 'Hjørnene', type: 'valg', valg: { strek: 'Merkes med strek', klipp: 'Klippes ut' }, vis: glidelaasDybde },
+  { gr: 'form', sti: 'base.glidelaas.brettIBunn', navn: 'Brett i bunnen (ett stykke)', type: 'ja', vis: function (s) { return s.base.type === 'glidelaas' && (s.base.glidelaas.form === 'flat' || s.base.glidelaas.form === 'innsydd') && !s.base.glidelaas.dekkbredde; } },
+  { gr: 'form', sti: 'base.glidelaas.synligBredde', navn: 'Synlig glidelås', type: 'mm', min: 4, maks: 30, vis: erBase('glidelaas'), hint: 'Bredden på den delen av glidelåsen som synes.' },
+  { gr: 'form', sti: 'base.glidelaas.dekkbredde', navn: 'Dekkant over glidelåsen', type: 'mm', min: 0, maks: 30, avansert: true, vis: erBase('glidelaas'), hint: 'Ytterstoffet på baksiden forlenges, så det dekker glidelåsen. 0 er uten.' },
+
+  { gr: 'soem', sti: 'base.soemrom', navn: 'Sømrom', type: 'mm', min: 5, maks: 20, hurtig: [7, 10] },
+  { gr: 'soem', sti: 'base.vrengeaapning', navn: 'Vrengeåpning', type: 'mm', min: 30, maks: 120, hint: 'Hullet du vender lommeboken gjennom.' },
+  { gr: 'soem', sti: 'details.hakk.vev', navn: 'Stoffets veving', type: 'valg', valg: { tett: 'Tett: klipp til 2 mm fra sømmen', loes: 'Løs: klipp til 3 mm fra sømmen' } },
+  { gr: 'soem', sti: 'details.hakk.auto', navn: 'Automatisk avstand mellom hakk', type: 'ja', hint: '10 mm på små buer, og tettere jo større buen er.' },
+  { gr: 'soem', sti: 'details.hakk.avstand', navn: 'Avstand mellom hakk', type: 'mm', min: 4, maks: 30, vis: function (s) { return !s.details.hakk.auto; } },
+  { gr: 'soem', sti: 'details.hakk.hjorner', navn: 'Vis hvor hjørnene klippes', type: 'ja' },
+
+  { gr: 'detalj', sti: 'details.lukning.type', navn: 'Lukking', type: 'valg', valg: LUKKENAVN, vis: function (s) { return s.base.type !== 'glidelaas'; } },
+  { gr: 'detalj', sti: 'details.lukning.antall', navn: 'Antall', type: 'valg', tall: true, valg: { 1: '1', 2: '2', 3: '3' }, vis: function (s) { return s.base.type === 'klaff' && (s.details.lukning.type === 'trykknapp' || s.details.lukning.type === 'knapp'); } },
+  { gr: 'detalj', sti: 'details.for.paa', navn: 'Fôr', type: 'ja', vis: erBase('glidelaas') },
+  { gr: 'detalj', sti: 'details.stivhet.type', navn: 'Stabilisator eller vattering', type: 'valg', valg: { ingen: 'Ingen', stabilisator: 'Stabilisator', vattering: 'Vattering' } },
+  { gr: 'detalj', sti: 'details.stivhet.soemrom', navn: 'Den klippes', type: 'valg', valg: { uten: 'Uten sømrom, langs sømlinjen', med: 'Med sømrom, som stoffet' }, vis: function (s) { return s.details.stivhet.type !== 'ingen'; } },
+
+  { gr: 'eksport', sti: 'ui.papir', navn: 'Papir i skriveren', type: 'valg', valg: { a4: 'A4, flere ark', a3: 'A3, flere ark', hel: 'Hel side (storformat eller projektor)' } },
+  { gr: 'eksport', sti: 'ui.plotterArk', navn: 'Ark i penplotteren', type: 'valg', valg: { a4: 'A4', a3: 'A3', a2: 'A2', hel: 'Ett ark, like stort som delene' } },
+  { gr: 'eksport', sti: 'ui.snuDeler', navn: 'Snu deler når det sparer ark', type: 'ja' },
+  { gr: 'eksport', sti: 'ui.oversiktskart', navn: 'Oversiktskart som første side', type: 'ja' },
+  { gr: 'eksport', sti: 'ui.kalibrering', navn: 'Kalibreringsside til slutt', type: 'ja' },
+  { gr: 'eksport', sti: 'ui.kontrollrute', navn: 'Kontrollrute på mønsterarket', type: 'ja' },
+  { gr: 'eksport', sti: 'ui.maalSjekk', navn: 'Mål rundt delene', type: 'ja' },
+  { gr: 'topp', sti: 'designNavn', navn: 'Navn på designet', type: 'tekst' },
+  { gr: 'topp', sti: 'enhet', navn: 'Enhet', type: 'valg', valg: { cm: 'cm', mm: 'mm', inch: 'tommer' } },
+  { gr: 'topp', sti: 'nivaa', navn: 'Nivå', type: 'valg', valg: { nybegynner: 'Nybegynner', erfaren: 'Erfaren' } },
+  { gr: 'topp', sti: 'base.type', navn: 'Base', type: 'valg', valg: BASENAVN }
+];
+function hentSti(o, sti) { return sti.split('.').reduce(function (a, k) { return a === undefined || a === null ? undefined : a[k]; }, o); }
+function settSti(o, sti, v) { var d = sti.split('.'), siste = d.pop(); d.reduce(function (a, k) { return a[k]; }, o)[siste] = v; }
+function eier(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+
+/* Bare kjente felter med riktig type og innenfor grensene slipper inn */
+function rensState(inn) {
+  var ut = standardState();
+  FELT.forEach(function (f) {
+    var v = hentSti(inn, f.sti);
+    if (v === undefined || v === null) return;
+    if (f.type === 'mm' || f.type === 'tall') { if (typeof v === 'number' && isFinite(v)) settSti(ut, f.sti, Math.max(f.min, Math.min(f.maks, v))); }
+    else if (f.type === 'ja') { if (typeof v === 'boolean') settSti(ut, f.sti, v); }
+    else if (f.type === 'tekst') { if (typeof v === 'string') settSti(ut, f.sti, v.slice(0, 60)); }
+    else if ((typeof v === 'string' || typeof v === 'number') && eier(f.valg, String(v))) settSti(ut, f.sti, f.tall ? Number(v) : String(v));
+  });
+  return ut;
+}
+function lesDesignfil(tekst) {
+  var o = JSON.parse(tekst);
+  if (!o || typeof o !== 'object' || o.app !== APP_ID) throw new Error('Filen er ikke et design fra Urtica OpenPouchDesigner.');
+  if (o.schemaVersion !== 1) throw new Error('Filen er laget med en annen versjon av appen, og kan ikke åpnes her.');
+  return rensState(o);
+}
+
+var MALER = {
+  liten: { navn: 'Liten lommebok med klaff', base: { type: 'klaff', bredde: 120, hoyde: 90 } },
+  briller: { navn: 'Brilleetui', base: { type: 'klaff', bredde: 190, hoyde: 100, klaff: { hoyde: 60, radiusV: 40, radiusH: 40 } } },
+  nettbrett: { navn: 'Nettbrettetui, 11 tommer', base: { type: 'klaff', bredde: 265, hoyde: 195, klaff: { hoyde: 90, form: 'rett' } }, details: { lukning: { type: 'borrelaas' }, stivhet: { type: 'vattering' } } },
+  veske: { navn: 'Liten veske med dybde', base: { type: 'klaff', bredde: 200, hoyde: 150, dybde: 40, klaff: { hoyde: 100, radiusV: 50, radiusH: 50 } } },
+  kort: { navn: 'Konvolutt til kort', base: { type: 'konvolutt', bredde: 120, hoyde: 100 } },
+  konvoluttstor: { navn: 'Stor konvolutt', base: { type: 'konvolutt', bredde: 210, hoyde: 160 } },
+  mynt: { navn: 'Myntlommebok med glidelås', base: { type: 'glidelaas', bredde: 120, hoyde: 90 } },
+  penal: { navn: 'Flatt penal', base: { type: 'glidelaas', bredde: 220, hoyde: 100, glidelaas: { brettIBunn: true } } },
+  toalett: { navn: 'Liten toalettveske', base: { type: 'glidelaas', bredde: 240, hoyde: 180, dybde: 80, glidelaas: { form: 'innsydd' } } },
+  halvmaane: { navn: 'Halvmåne', base: { type: 'glidelaas', bredde: 200, hoyde: 120, glidelaas: { form: 'rundet', radius: 100 } } }
+};
+function flett(maal, kilde) {
+  Object.keys(kilde).forEach(function (k) {
+    if (kilde[k] && typeof kilde[k] === 'object') flett(maal[k], kilde[k]); else maal[k] = kilde[k];
+  });
+}
+function brukMal(state, id) {
+  var ny = standardState(), m = MALER[id];
+  ny.nivaa = state.nivaa; ny.enhet = state.enhet; ny.ui = state.ui; ny.base.soemrom = state.base.soemrom; ny.details.hakk = state.details.hakk;
+  flett(ny.base, m.base);
+  if (m.details) flett(ny.details, m.details);
+  ny.designNavn = t(m.navn);
+  return ny;
+}
+
+/* ---------- Omriss ---------- */
+function minus(a, b) { return [a[0] - b[0], a[1] - b[1]]; }
+function pluss(a, b, f) { return [a[0] + b[0] * f, a[1] + b[1] * f]; }
+function prikk(a, b) { return a[0] * b[0] + a[1] * b[1]; }
+function kryss(a, b) { return a[0] * b[1] - a[1] * b[0]; }
+function lengde(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+function enhetsvektor(a) { var l = Math.hypot(a[0], a[1]); return [a[0] / l, a[1] / l]; }
+function utover(e) { return [e[1], -e[0]]; } /* normalen ut fra et omriss med klokken */
+
+function fjernDoble(p) {
+  return p.filter(function (a, i) { return lengde(a, p[(i + p.length - 1) % p.length]) > 0.005; });
+}
+/* Hjørner [x, y, radius] blir til sømlinje, buer og skarpe hjørner */
+function lagOmriss(hj) {
+  hj = fjernDoble(hj);
+  var pkt = [], buer = [], hjorner = [];
+  hj.forEach(function (p, i) {
+    var e1 = enhetsvektor(minus(p, hj[(i + hj.length - 1) % hj.length])), e2 = enhetsvektor(minus(hj[(i + 1) % hj.length], p));
+    var snu = Math.atan2(kryss(e1, e2), prikk(e1, e2)), r = p[2] || 0, sted = [p[0], p[1]];
+    if (Math.abs(snu) < 0.001) { pkt.push(sted); return; }
+    if (r < 0.5 || snu < 0) {
+      pkt.push(sted);
+      hjorner.push({ p: sted, snu: snu, ut: enhetsvektor(pluss(utover(e1), utover(e2), 1)) });
+      return;
+    }
+    var fra = pluss(sted, e1, -r * Math.tan(snu / 2)), c = pluss(fra, utover(e1), -r), v0 = Math.atan2(fra[1] - c[1], fra[0] - c[0]);
+    var n = Math.max(8, Math.ceil(r * snu / 1.5));
+    for (var k = 0; k <= n; k++) pkt.push([c[0] + r * Math.cos(v0 + snu * k / n), c[1] + r * Math.sin(v0 + snu * k / n)]);
+    buer.push({ c: c, r: r, v0: v0, snu: snu });
+  });
+  return { pkt: fjernDoble(pkt), buer: buer, hjorner: hjorner };
+}
+/* Klippelinjen: omrisset flyttet s mm ut. Svært spisse hjørner kappes. */
+function utvid(p, s) {
+  var ut = [];
+  p.forEach(function (a, i) {
+    var e1 = enhetsvektor(minus(a, p[(i + p.length - 1) % p.length])), e2 = enhetsvektor(minus(p[(i + 1) % p.length], a));
+    var n1 = utover(e1), n2 = utover(e2), halv = Math.sqrt((1 + prikk(n1, n2)) / 2);
+    if (halv > 1 / 2.6 || kryss(e1, e2) < 0) { ut.push(pluss(a, pluss(n1, n2, 1), s / (2 * halv * halv))); return; }
+    var u = enhetsvektor(pluss(n1, n2, 1)), v = [-u[1], u[0]], x = kappBredde(halv, s, 2.2 * s);
+    ut.push(pluss(pluss(a, u, 2.2 * s), v, -x), pluss(pluss(a, u, 2.2 * s), v, x));
+  });
+  return ut;
+}
+/* halv bredde på stoffet i et hjørne, L mm utenfor sømmen */
+function kappBredde(sinHalv, s, L) { return (s - L * sinHalv) / Math.sqrt(1 - sinHalv * sinHalv); }
+
+/* 10 mm på små buer og tettere jo større buen er: 6 mm ved halvsirkel */
+function hakkAvstand(state, r, bredde) {
+  var h = state.details.hakk;
+  return h.auto ? 10 - 4 * Math.min(1, r / (bredde / 2)) : h.avstand;
+}
+function hakkSteder(state, omriss, bredde) {
+  var ut = [];
+  omriss.buer.forEach(function (b) {
+    var a = hakkAvstand(state, b.r, bredde), n = Math.ceil(b.r * b.snu / a - 1e-6);
+    for (var k = 0; k <= n; k++) {
+      var v = b.v0 + b.snu * k / n, u = [Math.cos(v), Math.sin(v)], p = pluss(b.c, u, b.r);
+      if (!ut.some(function (q) { return lengde(q.p, p) < 0.01; })) ut.push({ p: p, u: u, bredde: Math.min(2, a / 4) });
+    }
+  });
+  return ut;
+}
+function hakkStreker(state, omriss, s, bredde) {
+  var luft = state.details.hakk.vev === 'loes' ? 3 : 2, ut = [];
+  if (s - luft < 1) return ut;
+  hakkSteder(state, omriss, bredde).forEach(function (h) {
+    var v = [-h.u[1], h.u[0]], y = pluss(h.p, h.u, s);
+    ut.push([pluss(y, v, -h.bredde), pluss(h.p, h.u, luft), pluss(y, v, h.bredde)]);
+  });
+  omriss.hjorner.forEach(function (h) {
+    var halv = Math.cos(h.snu / 2);
+    if (h.snu < 0) ut.push([pluss(h.p, h.ut, s / halv), pluss(h.p, h.ut, luft)]); /* innover: rett klipp */
+    else if (state.details.hakk.hjorner && h.snu > 0.5) {
+      var x = kappBredde(halv, s, luft), v = [-h.ut[1], h.ut[0]], m = pluss(h.p, h.ut, luft);
+      ut.push([pluss(m, v, -x), pluss(m, v, x)]);
+    }
+  });
+  return ut;
+}
+
+/* Vrengeåpningen midt på kanten a–b, minst 10 mm fra endene */
+function vrengeMerke(a, b, onsket, s) {
+  var e = enhetsvektor(minus(b, a)), n = utover(e), l = Math.min(onsket, lengde(a, b) - 20), midt = pluss(a, minus(b, a), 0.5);
+  if (l < 20) return { l: Math.max(0, l), streker: [] };
+  var p = pluss(midt, e, -l / 2), q = pluss(midt, e, l / 2);
+  return { l: l, midt: midt, inn: [-n[0], -n[1]], streker: [[p, pluss(p, n, s)], [q, pluss(q, n, s)], [pluss(p, n, s / 2), pluss(q, n, s / 2)]] };
+}
+
+function klippTekst(state, ytter, forAnt) {
+  var st = state.details.stivhet, tekst = 'Klipp ' + (ytter ? ytter + 'x ytterstoff' : '') + (ytter && forAnt ? ' + ' : '') + (forAnt ? forAnt + 'x fôr' : '');
+  if (st.type !== 'ingen' && ytter) tekst += ' + ' + ytter + 'x ' + st.type;
+  return tekst;
+}
+/* Én mønsterdel, flyttet så klippelinjen starter i (0, 0) */
+function lagDel(state, o) {
+  var s = state.base.soemrom, om = lagOmriss(o.hjorner), klipp = utvid(om.pkt, s);
+  var hakk = hakkStreker(state, om, s, o.hakkBredde || state.base.bredde);
+  if (o.vreng) hakk = hakk.concat(o.vreng.streker);
+  var x0 = Math.min.apply(null, klipp.map(function (p) { return p[0]; })), y0 = Math.min.apply(null, klipp.map(function (p) { return p[1]; }));
+  function fl(p) { return [p[0] - x0, p[1] - y0]; }
+  function fls(l) { return l.map(fl); }
+  function ramme(l) {
+    var xs = l.map(function (p) { return p[0]; }), ys = l.map(function (p) { return p[1]; }), x = Math.min.apply(null, xs), y = Math.min.apply(null, ys);
+    return { x: x, y: y, w: Math.max.apply(null, xs) - x, h: Math.max.apply(null, ys) - y };
+  }
+  var poly = fls(klipp), soem = fls(om.pkt), st = state.details.stivhet, symboler = (o.symboler || []).slice();
+  if (o.vreng && o.vreng.streker.length) symboler.push({ type: 'tekst', p: pluss(o.vreng.midt, o.vreng.inn, 5), tekst: (o.vrengTekst || 'Vrengeåpning') + ' ' + Math.round(o.vreng.l) + ' mm', midt: Math.abs(o.vreng.inn[1]) > 0.9, venstre: o.vreng.inn[0] < -0.1 });
+  return {
+    id: o.id, navn: o.navn, klippAntall: 1, klippTekst: klippTekst(state, o.ytter, o.forAnt),
+    klippTillegg: st.type !== 'ingen' && o.ytter && st.soemrom === 'uten' ? (st.type === 'vattering' ? 'Vattering' : 'Stabilisator') + ': klipp langs sømlinjen' : '',
+    b: ramme(poly), poly: poly, soemPoly: soem, soem: ramme(soem), 
+    merkelapper: (o.soemStreker || []).concat(o.vreng && o.vreng.streker.length ? [o.vreng.streker.flat()] : []).map(fls).map(ramme), /* felter teksten og kontrollruten går utenom */
+    omriss: om, brettStreker: (o.brett || []).map(fls), soemStreker: (o.soemStreker || []).map(fls), hakk: hakk.map(fls),
+    symboler: symboler.map(function (m) { return Object.assign({}, m, { p: fl(m.p) }); }),
+    tekstFelt: o.tekst ? { x: o.tekst.x - x0, y: o.tekst.y - y0, w: o.tekst.w, h: o.tekst.h } : null
+  };
+}
+function avstandTilOmriss(p, pkt) {
+  return Math.min.apply(null, pkt.map(function (a, i) {
+    var b = pkt[(i + 1) % pkt.length], ab = minus(b, a), k = Math.max(0, Math.min(1, prikk(minus(p, a), ab) / prikk(ab, ab)));
+    return lengde(p, pluss(a, ab, k));
+  }));
+}
+
+/* ---------- Base 1: brettet lommebok med klaff ---------- */
+var VRANGSOEM = 4; /* sidesømmen når lommeboken sys fra vrangen */
+function klaffMaal(state) {
+  var b = state.base, k = b.klaff, D = b.dybde, K = k.hoyde;
+  var t0 = k.tillegg === 'auto' ? (D > 0 || state.details.stivhet.type === 'vattering' ? 3 : 0) : Number(k.tillegg);
+  var F = b.hoyde * k.forsideProsent / 100, yB = K > 0 ? K + t0 + D : 0;
+  return { B: b.bredde, H: b.hoyde, D: D, K: K, t: K > 0 ? t0 : 0, F: F, w: klaffBredde(state), yB: yB, yBu: yB + b.hoyde, yF: yB + b.hoyde + D, yE: yB + b.hoyde + D + F,
+    k: D === 0 && k.sidesoem === 'vrangen' ? VRANGSOEM : 0 };
+}
+function klaffHjorner(state, m) {
+  var k = state.base.klaff, x = (m.B - m.w) / 2, x2 = x + m.w, K = m.K, r1 = k.radiusV, r2 = k.symmetrisk ? k.radiusV : k.radiusH, topp;
+  if (k.form === 'rundet') {
+    r1 = Math.min(r1, K, k.symmetrisk ? m.w / 2 : m.w); r2 = Math.min(r2, K, k.symmetrisk ? m.w / 2 : m.w - r1);
+    topp = [[x, 0, r1], [x2, 0, r2]];
+  } else if (k.form === 'spiss') {
+    var sp = Math.min(K * 0.7, m.w / 2);
+    topp = [[x, sp], [m.B / 2, 0, k.spissRadius], [x2, sp]];
+  } else if (k.form === 'skraa') topp = [[x, K * 0.4], [x2, 0]];
+  else topp = [[x, 0], [x2, 0]];
+  return [[x, m.yB]].concat(topp, [[x2, m.yB]]);
+}
+function byggKlaff(state) {
+  var m = klaffMaal(state), k = state.base.klaff, x1 = -m.k, x2 = m.B + m.k, varsler = [], deler = [], par = [], skraa = m.H - m.F;
+  var integrert = m.D > 0 && k.vinger === 'integrert', hj = m.K > 0 ? klaffHjorner(state, m) : [];
+  hj.push([x2, m.yB]);
+  if (integrert) hj.push([x2 + m.D, m.yB + skraa], [x2 + m.D, m.yBu]);
+  hj.push([x2, m.yBu], [x2, m.yE], [x1, m.yE], [x1, m.yBu]);
+  if (integrert) hj.push([x1 - m.D, m.yBu], [x1 - m.D, m.yB + skraa]);
+  hj.push([x1, m.yB]);
+
+  var fx = (m.B - m.w) / 2, brett = [];
+  if (m.K > 0) { brett.push([[fx, m.yB], [fx + m.w, m.yB]]); if (m.D > 0) brett.push([[fx, m.yB - m.D - m.t / 2], [fx + m.w, m.yB - m.D - m.t / 2]]); }
+  brett.push([[x1, m.yBu], [x2, m.yBu]]);
+  if (m.D > 0) brett.push([[x1, m.yF], [x2, m.yF]]);
+  if (integrert) brett.push([[x1, m.yB], [x1, m.yBu]], [[x2, m.yB], [x2, m.yBu]]);
+
+  /* Lukkingen: på klaffen, og der klaffen treffer forsiden */
+  var luk = state.details.lukning, symboler = [], omriss = lagOmriss(hj).pkt, n = luk.type === 'borrelaas' || luk.type === 'snor' ? 1 : luk.antall, d = 15, navn = LUKKENAVN[luk.type];
+  if (luk.type !== 'ingen') {
+    if (m.K > 0) {
+      var xs = [];
+      for (var i = 1; i <= n; i++) xs.push(fx + m.w * i / (n + 1));
+      while (d < m.K && !xs.every(function (x) { return innenforPoly(omriss, x, d) && avstandTilOmriss([x, d], omriss) >= 11; })) d += 1;
+      var ned = m.K - d - skraa, yFor = m.yE - ned;
+      if (d >= m.K) { varsler.push('Lukkingen får ikke plass på klaffen. Gjør klaffen lengre eller bredere, eller velg færre.'); }
+      else if (ned < 10) varsler.push('Lukkingen treffer for nær kanten av forsiden. Gjør klaffen lengre, eller gjør forsiden høyere.');
+      if (luk.type === 'snor') symboler.push({ type: 'kryss', p: [m.B / 2, k.form === 'skraa' ? m.K * 0.2 : 0], tekst: 'Snor festes i sømmen her' });
+      else if (d < m.K) xs.forEach(function (x, nr) {
+        if (luk.type === 'borrelaas') {
+          var bw = Math.max(20, m.w * 0.4);
+          symboler.push({ type: 'felt', p: [x, d + 5], w: bw, h: 20, tekst: 'Borrelås' }, { type: 'felt', p: [x, yFor - 5], w: bw, h: 20, tekst: 'Borrelås, motstykke' });
+        } else {
+          symboler.push({ type: luk.type === 'knapp' ? 'knapphull' : 'knapp', p: [x, d], tekst: nr ? '' : luk.type === 'knapp' ? 'Knapphull' : navn },
+            { type: 'knapp', p: [x, yFor], tekst: nr ? '' : luk.type === 'knapp' ? 'Knapp' : navn + ', motstykke' });
+        }
+      });
+    } else {
+      for (var j = 1; j <= n; j++) [m.yB + 15, m.yE - 15].forEach(function (y) {
+        symboler.push(luk.type === 'borrelaas' ? { type: 'felt', p: [m.B * j / (n + 1), y], w: m.B * 0.4, h: 15, tekst: navn } : { type: luk.type === 'snor' ? 'kryss' : 'knapp', p: [m.B * j / (n + 1), y], tekst: j > 1 ? '' : navn + ' (på fôret)' });
+      });
+    }
+  }
+
+  /* Åpningen ligger på forsidens sidekant, der sidesømmen lukker den */
+  var vr = vrengeMerke([x2, m.yF], [x2, m.yE], state.base.vrengeaapning, state.base.soemrom);
+  deler.push(lagDel(state, { id: 'hoveddel', navn: m.K > 0 ? 'Klaff, bakside og forside' : 'Bakside og forside', ytter: 1, forAnt: 1, hjorner: hj, brett: brett, symboler: symboler, vreng: vr, hakkBredde: m.w,
+    tekst: { x: 4, y: m.yB + 4, w: m.B - 8, h: m.H - 8 } }));
+  if (m.D > 0) {
+    if (!integrert) deler.push(lagDel(state, { id: 'side', navn: 'Side', ytter: 2, forAnt: 2, hjorner: [[0, 0], [m.D, skraa], [m.D, m.H], [0, m.H]], vreng: vrengeMerke([m.D, skraa], [m.D, m.H], state.base.vrengeaapning, state.base.soemrom) }));
+    par.push({ navn: 'Siden mot forsiden', a: m.H - skraa, b: m.yE - m.yF }, { navn: 'Siden mot bunnen', a: m.D, b: m.yF - m.yBu });
+    if (!integrert) par.push({ navn: 'Siden mot baksiden', a: m.H, b: m.yBu - m.yB });
+  } else par.push({ navn: 'Forsiden mot baksiden', a: m.yE - m.yF, b: Math.min(m.H, m.F) });
+
+  if (m.K > m.F) varsler.push('Klaffen er lengre enn forsiden. Gjør klaffen kortere.');
+  if (m.K > 0 && m.K < 30) varsler.push('Klaffen er kortere enn 3 cm og holder dårlig lukket.');
+  if (m.K > 0 && k.form === 'rundet') {
+    var mr = maksRadius(state, k.radiusH);
+    if (k.radiusV > mr + 0.5) varsler.push('Avrundingen er større enn klaffen har plass til, og er gjort mindre.');
+  }
+  if (k.tunge && m.K > 0 && m.w < 45) varsler.push('Klaffen er smal. Den bør være minst 3 cm bredere enn lukkingen.');
+  if (vr.l < 30) varsler.push('Det er ikke plass til vrengeåpningen på siden av forsiden. Gjør lommeboken høyere.');
+  else if (vr.l < state.base.vrengeaapning) varsler.push('Vrengeåpningen er kortet ned til ' + Math.round(vr.l) + ' mm, så den holder seg unna hjørnene.');
+  if (integrert && m.D < state.base.soemrom) varsler.push('Dybden er mindre enn sømrommet. Øk dybden, eller velg 0 for en flat lommebok.');
+  return { deler: deler, par: par, varsler: varsler, info: [['Ferdig mål', [m.B, m.H].concat(m.D ? [m.D] : [])], ['Utbrettet, uten sømrom', [m.B + 2 * m.k + (integrert ? 2 * m.D : 0), m.yE]]] };
+}
+
+/* ---------- Base 2: konvolutt-lommebok ---------- */
+function byggKonvolutt(state) {
+  var b = state.base, k = b.konvolutt, B = b.bredde, H = b.hoyde, varsler = [], par = [], o = k.overlapp, e = k.forlengelse;
+  /* midtstykket går fra (0, 0) til (B, H) */
+  var ty = -H / 2 - e, by = 1.5 * H + o, topp = [[B / 2, ty, k.toppform === 'rundet' ? Math.min(k.toppRadius, (H / 2 + e) * 0.6) : 0]];
+  if (k.toppform === 'avkortet') { var av = Math.min(k.toppRadius, (H / 2 + e) * 0.6), hb = av * (B / 2) / (H / 2 + e); topp = [[B / 2 - hb, ty + av], [B / 2 + hb, ty + av]]; }
+  var sa = Math.min(k.sideAvkort, B / 4), sh = sa * H / B;
+  var hoyre = sa ? [[1.5 * B - sa, H / 2 - sh], [1.5 * B - sa, H / 2 + sh]] : [[1.5 * B, H / 2]];
+  var venstre = sa ? [[-B / 2 + sa, H / 2 + sh], [-B / 2 + sa, H / 2 - sh]] : [[-B / 2, H / 2]];
+  var hj = [[0, 0]].concat(topp, [[B, 0]], hoyre, [[B, H], [B / 2, by], [0, H]], venstre), omriss = lagOmriss(hj).pkt;
+  var symboler = [], luk = state.details.lukning, d = 8;
+  if (luk.type === 'snor') symboler.push({ type: 'kryss', p: k.toppform === 'avkortet' ? [B / 2, topp[0][1]] : topp[0].slice(0, 2), tekst: 'Snor festes i spissen' });
+  else if (luk.type !== 'ingen') {
+    while (d < H / 2 + e && !(innenforPoly(omriss, B / 2, ty + d) && avstandTilOmriss([B / 2, ty + d], omriss) >= 11)) d += 1;
+    /* brettet ned treffer punktet bunnklaffen her */
+    var u = 2 * H + ty + d;
+    symboler.push({ type: luk.type === 'knapp' ? 'knapphull' : 'knapp', p: [B / 2, ty + d], tekst: luk.type === 'knapp' ? 'Knapphull' : LUKKENAVN[luk.type] }, { type: 'knapp', p: [B / 2, u], tekst: (luk.type === 'knapp' ? 'Knapp' : LUKKENAVN[luk.type] + ', motstykke') });
+    if (!innenforPoly(omriss, B / 2, u) || avstandTilOmriss([B / 2, u], omriss) < 10) varsler.push('Lukkingen treffer for nær kanten av bunnklaffen. La toppklaffen gå lenger forbi midten, eller øk overlappen.');
+  }
+  var vr = vrengeMerke([B, H], [B / 2, by], b.vrengeaapning, b.soemrom);
+  var del = lagDel(state, { id: 'konvolutt', navn: 'Konvolutt', ytter: 1, forAnt: 1, hjorner: hj, vreng: vr, symboler: symboler, hakkBredde: B,
+    brett: [[[0, 0], [B, 0]], [[B, 0], [B, H]], [[B, H], [0, H]], [[0, H], [0, 0]]], tekst: { x: 4, y: 4, w: B - 8, h: H - 8 } });
+  if (o === 0 && !sa) par.push({ navn: 'Bunnklaffen mot siden', a: lengde([B, H], [B / 2, by]), b: lengde([B, H], [1.5 * B, H / 2]) });
+  if (B > 2 * H || H > 2 * B) varsler.push('Den ene siden er mer enn dobbelt så lang som den andre. Da blir spissene smale og vanskelige å vende.');
+  if (e > H / 2) varsler.push('Toppklaffen går lenger ned enn lommeboken. Gjør den kortere.');
+  if (o > H / 2) varsler.push('Bunnklaffen går over toppen av lommeboken. Gjør overlappen mindre.');
+  if (vr.l < 30) varsler.push('Det er ikke plass til vrengeåpningen på bunnklaffen. Gjør lommeboken større.');
+  else if (vr.l < b.vrengeaapning) varsler.push('Vrengeåpningen er kortet ned til ' + Math.round(vr.l) + ' mm, så den holder seg unna hjørnene.');
+  return { deler: [del], par: par, varsler: varsler, info: [['Ferdig mål', [B, H]], ['Utbrettet, uten sømrom', [del.soem.w, del.soem.h]]] };
+}
+
+/* ---------- Base 3: lommebok med glidelås ---------- */
+function byggGlidelaas(state) {
+  var b = state.base, g = b.glidelaas, W = b.bredde, h = b.hoyde - g.synligBredde / 2, D = g.form === 'innsydd' ? b.dybde : 0, c = D / 2, s = b.soemrom;
+  var varsler = [], deler = [], par = [], brettet = g.brettIBunn && !g.dekkbredde && (g.form === 'flat' || g.form === 'innsydd'), harFor = state.details.for.paa;
+  var r = g.form === 'rundet' ? Math.min(g.radius, W / 2, h) : 0, klipp = D > 0 && g.hjorner === 'klipp', tot = brettet ? 2 * h : h;
+  if (klipp && brettet && D < 2 * s + 4) { klipp = false; varsler.push('Dybden er for liten til å klippe ut hjørnene når bunnen er brettet. Hjørnene er merket med strek i stedet.'); }
+  function panel(ekstra) {
+    var y = ekstra, hj = [[0, 0], [W, 0]], streker = [];
+    if (klipp && brettet) hj.push([W, y + h - c], [W - c, y + h - c], [W - c, y + h + c], [W, y + h + c], [W, y + 2 * h], [0, y + 2 * h], [0, y + h + c], [c, y + h + c], [c, y + h - c], [0, y + h - c]);
+    else if (klipp) hj.push([W, y + h - c], [W - c, y + h - c], [W - c, y + h], [c, y + h], [c, y + h - c], [0, y + h - c]);
+    else {
+      hj.push([W, y + tot, r], [0, y + tot, r]);
+      if (D > 0 && brettet) streker.push([[W + s, y + h - c], [W - c, y + h - c], [W - c, y + h + c], [W + s, y + h + c]], [[-s, y + h - c], [c, y + h - c], [c, y + h + c], [-s, y + h + c]]);
+      else if (D > 0) streker.push([[W + s, y + h - c], [W - c, y + h - c], [W - c, y + h + s]], [[-s, y + h - c], [c, y + h - c], [c, y + h + s]]);
+    }
+    return { hj: hj, streker: streker };
+  }
+  /* Vrengeåpningen er bare i fôret: i bunnen, ellers i siden */
+  function aapning(y) {
+    var bunn = brettet ? 0 : W - 2 * Math.max(r, c), midt = [[W / 2 + bunn / 2, y + tot], [W / 2 - bunn / 2, y + tot]];
+    if (bunn - 20 >= Math.min(30, b.vrengeaapning)) return vrengeMerke(midt[0], midt[1], b.vrengeaapning, s);
+    var side = vrengeMerke([W, y], [W, y + h - Math.max(r, c)], b.vrengeaapning, s);
+    if (side.l >= Math.min(b.vrengeaapning, 30) || !r) return side;
+    /* rund bunn uten rette kanter: åpningen følger buen, midt i bunnen */
+    var l = Math.min(b.vrengeaapning, bunn + r), v = (l - bunn) / 2 / r, bue = [];
+    for (var i = -8; i <= 8; i++) {
+      var u = v * i / 8, x = i < 0 ? W / 2 - bunn / 2 : i > 0 ? W / 2 + bunn / 2 : W / 2;
+      bue.push({ p: [x + r * Math.sin(u), y + h - r + r * Math.cos(u)], n: [Math.sin(u), Math.cos(u)] });
+    }
+    return { l: l, midt: [W / 2, y + h - 4], inn: [0, -1], streker: [bue[0], bue[16]].map(function (q) { return [q.p, pluss(q.p, q.n, s)]; }).concat([bue.map(function (q) { return pluss(q.p, q.n, s / 2); })]) };
+  }
+  function del(id, navn, ytter, forAnt, ekstra) {
+    var p = panel(ekstra), y = ekstra;
+    return lagDel(state, { id: id, navn: navn, ytter: ytter, forAnt: forAnt, hjorner: p.hj, soemStreker: p.streker, vreng: forAnt ? aapning(y) : null, vrengTekst: 'Vrengeåpning, bare i fôret,',
+      brett: (brettet ? [[[0, y + h], [W, y + h]]] : []).concat(ekstra ? [[[0, ekstra / 2], [W, ekstra / 2]]] : []),
+      symboler: [{ type: 'tekst', p: [W / 2, y + 6], tekst: 'Glidelåsen sys langs denne kanten', midt: true }].concat(brettet ? [{ type: 'tekst', p: [W / 2, y + tot - 3], tekst: 'Glidelåsen sys også her', midt: true }] : []),
+      tekst: { x: 4 + r * 0.3, y: y + 10, w: W - 8 - r * 0.6, h: h - 20 - r * 0.3 } });
+  }
+  if (brettet) deler.push(del('hoveddel', 'Forside og bakside i ett', 1, harFor ? 1 : 0, 0));
+  else if (g.dekkbredde > 0) deler.push(del('bakside-dekk', 'Bakside med dekkant', 1, 0, 2 * g.dekkbredde), del('panel', harFor ? 'Forside og fôr' : 'Forside', 1, harFor ? 2 : 0, 0));
+  else deler.push(del('panel', 'Forside og bakside', 2, harFor ? 2 : 0, 0));
+
+  par.push({ navn: 'Forsiden mot baksiden', a: h - c, b: h - c });
+  if (harFor) { var vr = aapning(0); if (vr.l < 30) varsler.push('Det er ikke plass til vrengeåpningen. Gjør lommeboken større.'); else if (vr.l < b.vrengeaapning) varsler.push('Vrengeåpningen er kortet ned til ' + Math.round(vr.l) + ' mm, så den holder seg unna hjørnene.'); }
+  if (g.form === 'innsydd' && D < 10) varsler.push('Velg en dybde på minst 1 cm for å få innsydde hjørner.');
+  if (c > 0.4 * W || c > 0.4 * h) varsler.push('Dybden er stor i forhold til bredden eller høyden. Hjørnene tar mer enn 40 prosent.');
+  if (g.dekkbredde > 0 && g.dekkbredde < g.synligBredde) varsler.push('Dekkanten er smalere enn den synlige glidelåsen, og dekker den ikke helt.');
+  if (W < 100) varsler.push('Glidelås er vanskelig på små lommebøker. Lær teknikken på en større lommebok først.');
+  if (g.form === 'rundet' && g.radius > r + 0.5) varsler.push('Avrundingen er større enn det er plass til, og er gjort mindre.');
+  var info = [['Ferdig mål', D ? [W, b.hoyde - c, D] : [W, b.hoyde]], ['Glidelås, minst', [W + 20]]];
+  if (D) info.push(['Bunnen', [W - D, D]]);
+  return { deler: deler, par: par, varsler: varsler, info: info, utklipp: klipp ? c : 0 };
+}
+
+function bygg(state) {
+  var ut = { klaff: byggKlaff, konvolutt: byggKonvolutt, glidelaas: byggGlidelaas }[state.base.type](state);
+  ut.par.forEach(function (p) {
+    if (Math.abs(p.a - p.b) > 0.5) ut.varsler.push(p.navn + ': kantene er ikke like lange. Forskjellen er ' + fmtMaal(Math.abs(p.a - p.b)) + ' mm.');
+  });
+  return ut;
+}
+
+/* ---------- Syrekkefølge ---------- */
+function syrekkefolge(state) {
+  var b = state.base, st = state.details.stivhet.type, luk = state.details.lukning.type, ut = [], kn = luk === 'trykknapp' || luk === 'knapp' || luk === 'borrelaas';
+  if (st !== 'ingen') ut.push('Fest ' + (st === 'vattering' ? 'vatteringen' : 'stabilisatoren') + ' på vrangen av ytterstoffet.');
+  if (b.type === 'klaff') {
+    if (luk === 'borrelaas') ut.push('Sy borrelåsen på: den ene delen på fôrsiden av klaffen, den andre på ytterstoffet på forsiden.');
+    if (luk === 'snor') ut.push('Fest snoren midt på klaffens kant. Den skal ligge inn mot midten, mellom lagene.');
+    ut.push('Legg ytterstoff og fôr rett mot rett. Sy rundt på sømlinjen, og la vrengeåpningen stå.', 'Klipp hjørner og hakk som merket. Vend gjennom åpningen, og press.');
+    if (b.dybde > 0) {
+      if (b.klaff.vinger === 'paasatt') ut.push('Sy og vend de to sidene på samme måte. Sy dem til baksiden.');
+      ut.push('Press brettelinjene. Sy siden til bunnen og til forsiden, på begge sider.');
+    } else if (b.klaff.sidesoem === 'vrangen') ut.push('Brett forsiden opp med fôret ut. Sy sidene ' + VRANGSOEM + ' mm fra kanten, og vend.');
+    else if (b.klaff.sidesoem === 'haand') ut.push('Brett forsiden opp med ytterstoffet ut. Sy ytterkantene sammen med skjulte sting, og så fôrkantene.');
+    else ut.push('Brett forsiden opp med ytterstoffet ut. Sy sidene 3 mm fra kanten. Det lukker også vrengeåpningen.');
+    if (luk === 'trykknapp') ut.push('Sett i trykknappene, på klaffen og på forsiden.');
+    if (luk === 'knapp') ut.push('Lag knapphullet i klaffen, og sy knappen på forsiden.');
+  } else if (b.type === 'konvolutt') {
+    if (kn) ut.push('Forsterk stedene der lukkingen skal sitte.');
+    if (luk === 'snor') ut.push('Fest snoren i spissen av toppklaffen. Den skal ligge inn mot midten, mellom lagene.');
+    ut.push('Legg ytterstoff og fôr rett mot rett. Sy rundt på sømlinjen, og la vrengeåpningen på bunnklaffen stå.', 'Klipp spissene som merket' + (b.konvolutt.overlapp || b.konvolutt.forlengelse ? ', og klipp inn i hjørnene ved midtstykket' : '') + '. Vend og press.', 'Stikk rundt hele kanten. Det lukker vrengeåpningen.');
+    if (kn) ut.push(luk === 'knapp' ? 'Lag knapphullet i toppklaffen, og sy knappen på bunnklaffen.' : 'Sett lukkingen i toppklaffen og bunnklaffen.');
+    ut.push('Brett inn sidene, og så bunnklaffen.', b.konvolutt.overlapp ? 'Sy bunnklaffens to kanter fast til sidene, 2–3 mm fra kanten. Pass på at du ikke syr i baksiden.' : 'Sy bunnklaffens to kanter til sidene for hånd, kant mot kant.');
+  } else {
+    var g = b.glidelaas, f = state.details.for.paa;
+    if (g.dekkbredde) ut.push('Brett dekkanten på baksiden dobbelt langs brettelinjen, og press.');
+    ut.push('Legg ytterstoffet rett mot rett med glidelåsens overside' + (f ? ', og fôret mot undersiden' : '') + '. Sy med glidelåsfot, og flytt glideren underveis.', 'Gjenta på den andre siden. Press stoffet bort fra glidelåsen, og stikk langs den.', 'Åpne glidelåsen halvveis. Er den lukket, kan du ikke vende lommeboken.');
+    ut.push(f ? 'Legg ytterstoff mot ytterstoff og fôr mot fôr. Sy ' + (g.brettIBunn ? 'sidene' : 'sidene og bunnen') + ', og la vrengeåpningen i fôret stå.' : 'Legg stykkene rett mot rett, og sy ' + (g.brettIBunn ? 'sidene' : 'sidene og bunnen') + '.');
+    if (g.form === 'innsydd') ut.push('Brett hvert hjørne så sidesømmen ligger midt på bunnen. Sy tvers over' + (g.hjorner === 'klipp' ? '.' : ' langs streken, og klipp av hjørnet.'));
+    if (g.form === 'tetraeder') ut.push('Ikke sy bunnen flatt: drei den en kvart omgang, så sømmen står på tvers av glidelåsen. Sy den både i ytterstoffet og i fôret.');
+    ut.push('Klipp hjørnene som merket, og vend.' + (f ? ' Sy igjen åpningen i fôret.' : ''));
+  }
+  return ut;
+}
+
+/* ---------- Den ferdige lommeboken, sett forfra ---------- */
+function ferdigFigur(state) {
+  var b = state.base, B = b.bredde, H = b.hoyde, hel = [], stiplet = [], ramme = [[0, 0], [B, 0], [B, H], [0, H]];
+  if (b.type === 'klaff') {
+    var m = klaffMaal(state);
+    if (m.F < H) hel.push([[0, H - m.F], [B, H - m.F]]);
+    if (m.K > 0) {
+      var kl = lagOmriss(klaffHjorner(state, m)).pkt.filter(function (p) { return p[1] <= m.K + 0.01; }).map(function (p) { return [p[0], m.K - p[1]]; });
+      var kx = (B - m.w) / 2; kl.unshift([kx, 0]); kl.push([kx + m.w, 0]);
+      return { b: B, h: H, flater: [ramme, kl], hel: hel, stiplet: stiplet };
+    }
+  } else if (b.type === 'konvolutt') {
+    var e = b.konvolutt.forlengelse, o = b.konvolutt.overlapp;
+    return { b: B, h: H, flater: [ramme, [[0, H], [B / 2, H / 2 - o], [B, H]], [[0, 0], [B, 0], [B / 2, H / 2 + e]]], hel: hel, stiplet: stiplet };
+  } else {
+    var g = b.glidelaas, r = g.form === 'rundet' ? Math.min(g.radius, B / 2, H - g.synligBredde / 2) : 0, c = g.form === 'innsydd' ? b.dybde / 2 : 0;
+    if (g.form === 'tetraeder') return { b: B, h: H, flater: [[[0, H], [B / 2, 0], [B, H]]], hel: [[[B / 2, 0], [B / 2, H]]], stiplet: [] };
+    var fig = c ? [[0, 0], [B, 0], [B - c, H - c], [c, H - c]] : lagOmriss([[0, 0], [B, 0], [B, H, r], [0, H, r]]).pkt;
+    return { b: B, h: c ? H - c : H, flater: [fig], hel: g.dekkbredde ? [[[0, g.dekkbredde], [B, g.dekkbredde]]] : [[[0, g.synligBredde / 2], [B, g.synligBredde / 2]]], stiplet: g.dekkbredde ? [] : [[[0, g.synligBredde / 4], [B, g.synligBredde / 4]]] };
+  }
+  return { b: B, h: H, flater: [ramme], hel: hel, stiplet: stiplet };
+}
+
+/* ============================================================
+   EKSPORT: pakking på ark, tegning, SVG, PDF, DXF og ZIP.
+   Hentet fra Urtica OpenBagDesigner v0.6.38 (GPL-3.0) og tilpasset.
+   ============================================================ */
+var ENHETER = { cm: 10, mm: 1, inch: 25.4 };
+function mmTilEnhet(mm, enhet) { return mm / ENHETER[enhet]; }
+function enhetTilMm(verdi, enhet) { return verdi * ENHETER[enhet]; }
+/* Urtica design-logoen, strek for strek. d er banen, polys er punktlister. Høyden er 100. */
+var URTICA_LOGO = {"w":136.1,"d":"M13.2,99.6C7.1,98.7,2.5,91.8,2.5,83.3C2.5,75.5,7.7,70.7,14.3,72.4C15.1,72.6,15.7,72.8,15.8,72.7C15.8,72.7,15.6,71.4,15.3,69.8C13.8,61.3,14.3,55.9,17,53.5C20,50.8,23.9,50.9,26.9,53.9C28.3,55.3,28.5,55.8,28.5,57.6C28.5,59.6,28.1,60.5,26.4,61.3C23.7,62.7,20.4,58.7,22.6,56.8C23.5,56,23.9,56.3,23.4,57.2C22.5,58.6,23.4,60.5,25,60.5C27.2,60.5,28,58.5,26.8,55.9C25.8,53.7,24.4,52.9,21.9,52.9C18.7,52.9,17.7,54.2,17.7,58.3C17.7,64.5,20.6,73.9,27.4,90.3C29.4,95.1,29.2,94.7,30.4,94.8C31.7,94.9,32,95.2,31.5,95.8C31.4,96,31.2,96.2,31,96.2C30.9,96.2,30.1,96.5,29.1,96.9C27.1,97.6,25.8,98,24.6,98.1L23.7,98.2L23.1,96.8C22.3,95.1,22.2,95,21.8,95.8C20.3,98.3,16.5,100,13.2,99.6ZM98.2,99.5C92.1,98.1,89.2,90.7,92.8,85.7C94.6,83.2,99.4,81.7,101.6,83C104.1,84.5,105.5,88.6,104.3,91.1C102.7,94.6,98.1,94.8,96.2,91.6C95.1,89.7,96.6,86.8,98.2,87.6C98.5,87.8,98.5,88.3,98.2,88.7C96.8,89.9,98.2,92.5,100.2,92.5C104.3,92.5,104.6,85.8,100.6,84C98,82.8,95,84.5,93.6,88C91.8,92.3,94,96.5,98.7,97.9C102.8,99.1,106.6,96.5,108.4,91.2C109.4,88.3,109.1,84.2,107.8,82C106.4,79.7,104.2,78.6,101.1,78.8C98.5,78.9,95,80.1,92.9,81.6C91.9,82.3,91.3,82.4,90.9,82.2C90.3,81.9,90.3,81.7,91.7,78.9C93.4,75.4,93.4,75.4,91.5,74.5C86.8,72.1,84.6,68.5,83.9,61.9C83.3,55.8,86.6,49.7,91.2,48.7C93.4,48.3,96.7,48.7,98.4,49.5L99.1,49.9L99.6,49.3C101.6,47.1,101.6,42.6,99.6,41.4C98.1,40.6,96.1,41.5,96.1,43.2C96.1,44.4,96.8,45,98.1,44.9C99.4,44.7,99.9,45.3,99.1,45.9C96.8,47.7,93.7,44.3,95.2,41.7C96.4,39.7,97.6,39.4,99.8,40.3C102.6,41.6,103.4,45.8,101.7,50.3C101.1,51.8,101.2,51.9,102.2,53.7C103.9,56.7,104.3,58.6,104.5,62.3C104.7,68.7,101.9,73,96.4,74.8L94.9,75.3L94.5,76.3C93.9,78,93.8,78,95.8,77.1C99.7,75.3,103.9,75.1,106.8,76.6C110.5,78.5,112.3,82.3,112.1,87.9C112,90.2,111.8,91.1,111,92.6C108.5,97.7,103,100.6,98.2,99.5ZM18,97.3C19.4,96.7,20.5,95.2,21.1,93C21.4,91.8,21.3,91.6,20.2,88.1C18.7,83.7,17.8,80.8,17.1,77.9C16.3,74.4,16.3,74.5,15,73.9C12.8,72.8,10.6,73.1,9.6,74.5C6.1,79.8,8.9,94,14.2,97.2C15.2,97.8,16.7,97.9,18,97.3ZM40,93.5C39.9,93.4,39.3,93.3,38.7,93.2C33.4,92.4,29.5,88.7,27.6,82.7C24.6,73.5,27,64.8,33.5,61.2C40.3,57.5,46.4,61.8,48.4,71.8C48.9,73.9,48.8,74.1,47.9,74.4C46.8,74.8,40,76.6,36.2,77.5C32.3,78.5,32.5,78.4,32.7,79.3C33.5,84.3,38.2,90.5,42.1,91.8C46,93,50.2,90.5,50.4,86.8C50.5,84.4,49.5,82.4,47.7,81.9C45.6,81.3,43.9,83,44.7,84.7C45,85.2,45,85.3,45.9,85.4C46.9,85.6,46.8,86.3,45.7,86.3C44.4,86.3,43.6,85.4,43.4,84C43,79.8,49.2,79.3,51.2,83.4C51.9,84.9,51.9,87.3,51.1,89C49.7,91.7,46.6,93.3,42.1,93.4C41.1,93.5,40.1,93.5,40,93.5ZM60.8,89.9C57.2,89.3,54.5,87,53.6,83.5C52.6,79.6,55.2,76,59.2,76C63.2,76,65.7,81.4,62.7,83.9C61.1,85.3,58.9,85,58,83.2C57.3,81.8,58,81.2,59,82.3C60.8,84.6,63.7,82.3,62.4,79.5C60.6,75.7,55.4,76.5,54.9,80.6C54.1,86.5,62.8,90.4,67.2,86.2C69.1,84.5,70,80.5,69.1,78.1C67.7,74.3,66.3,73.5,58.3,71.8C56.7,71.5,55.2,71.2,54.9,71C52.5,70.1,50.6,67.7,50.1,65.1C49.4,60.9,54.6,55.4,59.4,55.4C66.2,55.4,68.6,64.7,62.1,66.1C59.6,66.6,57.5,65.2,57.4,62.8C57.2,60.3,60.4,58.8,61.6,60.7C61.9,61.3,61.2,61.6,60.6,61.2C60.1,60.8,59,61,58.7,61.7C57.8,63.3,59.9,65.4,62,64.9C64.6,64.3,65.5,62,64,59.3C62,55.4,56.1,55.6,54.2,59.6C53.5,61,53.5,63.5,54.2,65C55.3,67.4,56.9,68.2,62.7,69.2C66.9,69.9,68.8,70.5,70.3,71.8C74,74.9,74.5,80.9,71.4,85C70.4,86.3,68.3,87.8,65.4,89.3C63.5,90.2,63.1,90.3,60.8,89.9ZM76.7,84.7C76.6,84.4,76.7,84.3,77.5,83.9C78.7,83.3,78.7,83.4,77.5,78C75.7,70.4,74.6,63.6,73.9,57.4C73.5,53.2,73.5,53.5,74.7,53.2C75.6,53,75.5,52.8,77.8,61C80,68.8,81.1,72.3,83,77.7C84.5,82.1,84.4,81.9,85.4,82C86.7,82.2,86.8,82.8,85.5,83.1C83.9,83.5,77.3,84.9,77,84.9C76.9,84.9,76.7,84.8,76.7,84.7ZM111.9,77.3C111.8,76.9,111.9,76.8,112.7,76.4C113.7,76,113.7,76.1,112.8,72.3C111.6,67.1,110.5,60.8,109.9,55.4C109.2,49.8,108.7,46.7,108.7,46.4C108.5,46.2,108.3,46.1,106.8,46.4C104.5,46.7,104.9,45.9,107.4,45.3C110.3,44.6,110,44.6,110.5,45.9C110.9,47.3,110.9,47.3,111.6,46.2C114.7,41.7,120.4,41,124.7,44.9C129.2,48.8,132.9,59.3,133.6,70.3C133.8,72.4,133.9,72.7,134.8,72.7C135.5,72.7,135.8,72.8,135.8,73.1C135.8,73.5,135,73.8,133.1,73.9C132.1,74,130.9,74.2,130.4,74.2C129,74.4,128.2,74.4,128.1,74.1C128,73.8,128.2,73.6,128.9,73.4C129.7,73.3,129.7,72.8,129.4,70.4C127.8,59.1,124.5,49.4,121,45.8C118.5,43.3,115.3,43.9,113,47.3C111.5,49.7,111.5,50.6,112.9,55.4C115.1,62.7,116.6,66.5,119.7,73.2C120.7,75.3,120.7,75.2,119,75.8C115.7,77,112.1,77.7,111.9,77.3ZM34.6,75.8C36.9,75.3,38.6,74.9,41.3,74L43.7,73.2L43.7,72.2C43.7,71,43.1,68.3,42.5,66.7C41,63.1,39.3,61.4,37.3,61.6C34.3,61.9,32.4,64.2,31.7,68.4C31.5,69.4,31.6,75,31.8,75.8C31.9,76.3,32.3,76.3,34.6,75.8ZM98.4,72.7C102.7,70.7,104.4,62.9,101.9,56.7C99.4,50.4,94.8,47.8,91.5,50.7C89.6,52.4,88.8,58,89.8,62.5C91.6,70.5,94.9,74.4,98.4,72.7ZM70.6,47.1C69.2,46.4,68.4,45.3,68.5,44C68.9,39.7,73.5,38.5,75.4,42.3C76.9,45.3,73.7,48.6,70.6,47.1ZM72.3,46.5C73.2,46.1,73.4,44.5,72.7,43.2C71.5,40.8,69.2,41.7,69.9,44.4C70.4,46.1,71.3,46.9,72.3,46.5ZM55.3,40C52.6,38.8,51,35.9,50.7,31.2C50.3,26.8,50.9,17.8,51.8,12C51.9,11.6,51.9,11.2,51.9,11.2C51.8,11.2,50.8,11.1,49.6,11.1C47.3,11.1,46.7,11,46.6,10.5C46.5,10,47.2,9.8,49.5,9.7C50.8,9.6,51.9,9.6,52,9.5C52.3,9.4,52.2,9.7,53,5.3C53.6,1.4,53.7,1.3,54.2,1.2C54.7,1,57.7,1.2,58.4,1.4C59.1,1.7,59.1,2,58.2,6.2C57.8,8,57.5,9.5,57.5,9.5C57.6,9.6,58.9,9.7,60.4,9.7C62.9,9.7,63.2,9.8,63.2,10C63.1,10.1,63.1,10.4,63.1,10.6L63.1,11.1L60,11.2L57,11.2L56.4,13.9C52.5,31.4,52.9,39.5,57.7,39.3C60.9,39.1,63,34.2,60.5,32.7C58.7,31.6,57.1,33.6,58.5,35.2C59.1,35.9,59.1,36.1,58.7,36.1C56.9,36.1,56.5,33.4,58.1,32C58.6,31.6,58.7,31.5,59.6,31.5C62.8,31.5,63.7,35.7,61.1,38.7C59.8,40.1,57.1,40.7,55.3,40ZM13.5,39.9C7.7,38.9,4.3,32.4,3.7,21.4C3.5,19,3.2,7.4,3.2,3.6L3.2,1.7L1.8,1.6C0.4,1.5,0.1,1.4,0.5,1C0.7,0.7,11.4,0.6,11.8,0.8C12.2,1.1,11.9,1.5,11.4,1.6C11.1,1.6,10.6,1.6,10.2,1.6L9.4,1.7L9.4,5.9C9.4,24.6,11.2,36,14.3,37.8C15.1,38.3,16.4,38.3,17.5,37.9C23,35.8,25.8,25.9,25.8,8.6C25.8,3.1,25.8,3.1,25.5,3.1C22.4,3,21,2.7,21.7,2.2C22,2,31.1,2.1,31.3,2.4C31.7,2.7,30.3,3,28,3.1C27.8,3.1,27.7,3.4,27.7,7.5C27.7,16.3,27.3,22.1,26.3,27C24.3,36.3,19.6,41.1,13.5,39.9ZM30.3,40C29.1,39.9,29.2,39.4,30.5,39.2L31.2,39.1L31.2,37.5C31.4,29.6,31.7,23.7,32.1,18.5C32.7,11.2,32.9,12.1,31.3,12C29.3,11.7,29.7,11.3,32.3,11.2L33.9,11.1L33.9,12.4C33.9,13.2,34,13.8,34.1,13.9C34.1,13.9,34.6,13.6,35.2,13.2C38,11.1,41,10.6,43.6,11.8C47.4,13.7,47.9,19.7,44.5,22C42.5,23.4,39.7,23,38.7,21.3C38.2,20.5,38.3,19,38.7,18.2C39.8,16.4,42.4,16.6,42.4,18.5C42.4,19.3,42,19.3,41.5,18.6C41,17.8,40,17.7,39.6,18.5C38.7,20.3,40,22.2,42,22.1C46.3,21.7,47,14.6,43,12.6C42.1,12.2,42,12.2,40.6,12.2C37.6,12.2,36.2,13.2,34.7,16.5C33.5,18.9,34.2,27.3,36.6,38.5C36.9,39.8,36.9,39.9,36.4,40.1C36.1,40.2,31.3,40.1,30.3,40ZM83.5,39.9C78.5,39,74.9,35.1,73.5,29.2C72.8,26.3,73.1,22.1,74.2,19.3C76.7,13.1,84.2,9.4,89.4,12C91.6,13,92.3,14.3,92.3,16.8C92.3,19.1,91.6,20.3,89.8,21.1C86.8,22.5,84.2,18.2,87.1,16.7C88.1,16.2,88.4,16.6,87.6,17.3C86.2,18.7,86.9,20.4,88.9,20.2C92.5,19.9,92,13.8,88.3,12.4C82.1,10.1,76.2,19.3,77.8,28.8C78.9,35.3,81.5,38.9,85.2,38.9C87.8,39,89.8,37,90.6,33.5C91,31.8,91,31.8,91.7,31.9C92.7,32.1,92.9,32.6,92.5,34.2C91.3,38.2,87.4,40.7,83.5,39.9ZM111.1,39.8C109.7,39.7,108.4,39.6,108.2,39.6C107.8,39.6,107.8,39.5,107.7,38.7C107.6,37.7,107.5,37.6,106.3,38.2C105.2,38.8,105.2,38.8,103.2,38.8C100.2,38.7,98.2,37.9,96.3,36C92.7,32.2,93.9,25.1,98.6,22.9C101.4,21.6,103.3,21.6,105.8,23.2C107.7,24.4,107.7,24.4,107.6,22.7C107.4,19.4,106,14.9,104.7,13.5C103.1,11.8,99.5,12.1,97.6,14C96,15.6,96,18.6,97.6,19.7C99.4,20.9,101.4,18.4,99.9,16.8C98.9,15.8,99.4,15.3,100.5,16.1C102.9,18,100.4,22,97.5,20.8C95,19.7,94.5,16.1,96.5,13.6C97.8,11.9,99.3,11.4,102.2,11.3C104.4,11.3,104.4,11.3,105.4,11.8C110.5,14.3,112.5,21.1,113.4,38.5C113.5,39.1,113.5,39.1,114,39.2C114.9,39.3,115.2,39.7,114.7,40C114.3,40.2,114.3,40.2,111.1,39.8ZM64.2,38.6C63.1,38.5,63.5,37.8,64.7,37.8C65.3,37.7,65.3,37.8,65.4,31.1C65.5,23.2,66.1,14.3,66.7,12.4C66.9,11.9,67.9,11.7,68.3,12.1C68.6,12.4,68.6,12.4,69,20C69.2,25,69.5,29.5,70.1,34.1C70.3,35.8,70.4,37.3,70.4,37.3C70.4,37.4,70.8,37.6,71.2,37.8C72.8,38.5,72,38.7,67.7,38.7C66.1,38.7,64.6,38.7,64.2,38.6ZM105.6,38C106,37.8,106.6,37.3,107,37L107.6,36.4L107.6,31.2L107.6,25.9L106.5,24.8C105.1,23.4,104.8,23.3,103.1,23.4C100.7,23.6,99.2,24.9,98.2,27.8C96.3,33.5,101.1,40.1,105.6,38ZM66.5,6.5C64.9,6.1,63.9,4.6,64.2,3.1C64.9,0.1,68.6,-0.7,69.9,1.7C71.2,4.4,69.3,7.2,66.5,6.5ZM67.5,5.4C68.1,4.6,68.2,3.2,67.6,2.3C66.8,1,65.4,1.7,65.4,3.5C65.4,5.3,66.6,6.4,67.5,5.4Z","polys":[[[13.2,99.6],[9.0,97.9],[5.6,94.3],[3.3,89.3],[2.5,83.3],[3.4,78.1],[5.9,74.3],[9.7,72.3],[14.3,72.4],[14.9,72.5],[15.3,72.7],[15.6,72.7],[15.8,72.7],[15.8,72.5],[15.7,71.8],[15.5,70.9],[15.3,69.8],[14.6,64.0],[14.6,59.4],[15.4,55.9],[17.0,53.5],[19.4,52.0],[21.9,51.6],[24.5,52.2],[26.9,53.9],[27.7,54.8],[28.2,55.6],[28.4,56.5],[28.5,57.6],[28.4,58.9],[28.1,59.9],[27.4,60.7],[26.4,61.3],[24.4,61.5],[22.7,60.3],[21.9,58.5],[22.6,56.8],[23.2,56.4],[23.5,56.4],[23.6,56.6],[23.4,57.2],[23.0,58.3],[23.3,59.4],[23.9,60.2],[25.0,60.5],[26.4,60.1],[27.2,59.2],[27.3,57.7],[26.8,55.9],[26.0,54.5],[24.9,53.6],[23.6,53.1],[21.9,52.9],[19.9,53.2],[18.6,54.1],[17.9,55.7],[17.7,58.3],[18.3,63.6],[20.0,70.5],[23.0,79.3],[27.4,90.3],[28.5,93.0],[29.2,94.3],[29.7,94.7],[30.4,94.8],[31.2,94.9],[31.6,95.1],[31.7,95.4],[31.5,95.8],[31.4,95.9],[31.3,96.1],[31.1,96.2],[31.0,96.2],[30.8,96.3],[30.4,96.4],[29.8,96.6],[29.1,96.9],[27.7,97.4],[26.6,97.7],[25.5,98.0],[24.6,98.1],[23.7,98.2],[23.1,96.8],[22.6,95.8],[22.3,95.4],[22.1,95.4],[21.8,95.8],[20.3,97.5],[18.2,98.8],[15.7,99.5],[13.2,99.6]],[[98.2,99.5],[94.3,97.5],[91.9,94.0],[91.3,89.8],[92.8,85.7],[94.6,84.0],[97.0,82.9],[99.5,82.5],[101.6,83.0],[103.2,84.5],[104.3,86.7],[104.7,89.0],[104.3,91.1],[102.6,93.1],[100.4,93.9],[98.0,93.4],[96.2,91.6],[95.8,90.1],[96.2,88.6],[97.1,87.6],[98.2,87.6],[98.4,87.8],[98.4,88.1],[98.4,88.4],[98.2,88.7],[97.6,89.8],[97.9,91.1],[98.8,92.1],[100.2,92.5],[102.6,91.4],[103.4,88.9],[102.8,86.1],[100.6,84.0],[98.6,83.6],[96.7,84.2],[94.9,85.7],[93.6,88.0],[93.0,91.2],[93.7,94.0],[95.7,96.4],[98.7,97.9],[101.7,98.1],[104.4,97.0],[106.7,94.7],[108.4,91.2],[108.9,88.8],[109.0,86.3],[108.6,84.0],[107.8,82.0],[106.6,80.5],[105.1,79.5],[103.3,78.9],[101.1,78.8],[99.0,79.1],[96.8,79.7],[94.7,80.5],[92.9,81.6],[92.2,82.0],[91.7,82.2],[91.2,82.3],[90.9,82.2],[90.6,82.0],[90.5,81.5],[90.9,80.6],[91.7,78.9],[92.7,76.9],[93.0,75.7],[92.6,75.1],[91.5,74.5],[88.4,72.4],[86.2,69.8],[84.7,66.3],[83.9,61.9],[84.1,57.4],[85.6,53.4],[88.0,50.3],[91.2,48.7],[93.0,48.5],[95.0,48.6],[96.9,49.0],[98.4,49.5],[99.1,49.9],[99.6,49.3],[100.7,47.3],[101.1,45.0],[100.7,42.8],[99.6,41.4],[98.4,41.1],[97.3,41.4],[96.4,42.1],[96.1,43.2],[96.2,44.0],[96.6,44.5],[97.2,44.8],[98.1,44.9],[98.9,44.9],[99.4,45.1],[99.5,45.5],[99.1,45.9],[97.3,46.4],[95.7,45.4],[94.9,43.7],[95.2,41.7],[96.1,40.5],[97.1,39.9],[98.3,39.9],[99.8,40.3],[101.5,41.8],[102.4,44.1],[102.5,47.0],[101.7,50.3],[101.4,51.2],[101.3,51.9],[101.6,52.6],[102.2,53.7],[103.2,55.8],[103.9,57.7],[104.3,59.8],[104.5,62.3],[104.1,66.7],[102.6,70.3],[100.0,73.0],[96.4,74.8],[94.9,75.3],[94.5,76.3],[94.2,77.3],[94.2,77.7],[94.7,77.6],[95.8,77.1],[98.8,76.1],[101.7,75.6],[104.4,75.8],[106.8,76.6],[109.2,78.4],[110.9,80.9],[111.9,84.0],[112.1,87.9],[112.0,89.4],[111.8,90.5],[111.5,91.6],[111.0,92.6],[108.6,96.0],[105.5,98.4],[101.9,99.6],[98.2,99.5]],[[18.0,97.3],[19.0,96.7],[19.8,95.8],[20.6,94.5],[21.1,93.0],[21.2,92.2],[21.2,91.4],[20.8,90.2],[20.2,88.1],[19.2,85.1],[18.3,82.4],[17.7,80.1],[17.1,77.9],[16.6,75.9],[16.2,74.8],[15.8,74.3],[15.0,73.9],[13.4,73.3],[11.8,73.3],[10.6,73.7],[9.6,74.5],[8.1,79.8],[8.6,86.6],[10.8,93.0],[14.2,97.2],[15.0,97.6],[16.0,97.7],[17.0,97.6],[18.0,97.3]],[[40.0,93.5],[39.8,93.4],[39.5,93.4],[39.1,93.3],[38.7,93.2],[35.0,92.1],[31.9,89.9],[29.4,86.8],[27.6,82.7],[26.3,76.0],[27.0,69.8],[29.4,64.8],[33.5,61.2],[38.4,59.9],[42.7,61.4],[46.2,65.4],[48.4,71.8],[48.7,73.0],[48.7,73.8],[48.4,74.2],[47.9,74.4],[46.1,74.9],[43.1,75.8],[39.5,76.7],[36.2,77.5],[34.0,78.1],[32.9,78.4],[32.6,78.8],[32.7,79.3],[34.0,83.2],[36.2,86.9],[39.1,90.0],[42.1,91.8],[45.0,92.0],[47.6,91.1],[49.6,89.3],[50.4,86.8],[50.3,85.1],[49.8,83.6],[48.9,82.5],[47.7,81.9],[46.2,81.8],[45.1,82.4],[44.5,83.5],[44.7,84.7],[44.9,85.0],[45.1,85.2],[45.4,85.3],[45.9,85.4],[46.4,85.6],[46.6,85.9],[46.3,86.2],[45.7,86.3],[44.8,86.1],[44.1,85.7],[43.7,85.0],[43.4,84.0],[44.2,81.6],[46.4,80.6],[49.1,81.2],[51.2,83.4],[51.6,84.7],[51.7,86.1],[51.6,87.6],[51.1,89.0],[49.7,90.8],[47.8,92.2],[45.2,93.1],[42.1,93.4],[41.4,93.5],[40.7,93.5],[40.2,93.5],[40.0,93.5]],[[60.8,89.9],[58.3,89.1],[56.2,87.8],[54.6,85.9],[53.6,83.5],[53.5,80.7],[54.5,78.3],[56.5,76.6],[59.2,76.0],[61.9,76.9],[63.6,79.0],[64.0,81.6],[62.7,83.9],[61.4,84.6],[60.1,84.8],[58.9,84.3],[58.0,83.2],[57.7,82.3],[57.9,81.8],[58.3,81.8],[59.0,82.3],[60.5,83.2],[61.9,82.8],[62.7,81.4],[62.4,79.5],[60.5,77.5],[58.2,77.1],[56.0,78.2],[54.9,80.6],[55.9,84.6],[59.1,87.2],[63.3,87.9],[67.2,86.2],[68.4,84.6],[69.2,82.4],[69.4,80.1],[69.1,78.1],[67.9,75.8],[66.2,74.2],[63.2,73.0],[58.3,71.8],[57.1,71.6],[56.1,71.4],[55.3,71.2],[54.9,71.0],[53.2,70.1],[51.8,68.7],[50.7,67.0],[50.1,65.1],[50.6,61.8],[52.7,58.7],[55.8,56.3],[59.4,55.4],[63.6,56.9],[65.7,60.2],[65.4,63.8],[62.1,66.1],[60.3,66.1],[58.8,65.5],[57.8,64.4],[57.4,62.8],[57.8,61.1],[59.0,60.1],[60.4,59.9],[61.6,60.7],[61.7,61.1],[61.4,61.3],[61.1,61.4],[60.6,61.2],[60.1,61.0],[59.6,61.0],[59.1,61.3],[58.7,61.7],[58.5,62.9],[59.2,64.1],[60.5,64.8],[62.0,64.9],[63.6,64.2],[64.5,62.9],[64.7,61.2],[64.0,59.3],[61.9,57.1],[59.1,56.5],[56.3,57.3],[54.2,59.6],[53.8,60.8],[53.7,62.3],[53.8,63.7],[54.2,65.0],[55.2,66.5],[56.7,67.6],[59.1,68.5],[62.7,69.2],[65.4,69.7],[67.5,70.3],[69.1,70.9],[70.3,71.8],[72.5,74.6],[73.4,78.0],[73.1,81.6],[71.4,85.0],[70.4,86.0],[69.1,87.1],[67.4,88.2],[65.4,89.3],[64.2,89.8],[63.3,90.1],[62.2,90.1],[60.8,89.9]],[[76.7,84.7],[76.7,84.5],[76.8,84.3],[77.0,84.2],[77.5,83.9],[78.2,83.5],[78.4,82.8],[78.2,81.1],[77.5,78.0],[76.3,72.4],[75.3,67.2],[74.5,62.2],[73.9,57.4],[73.7,55.0],[73.7,53.8],[74.0,53.4],[74.7,53.2],[75.2,53.2],[75.7,53.9],[76.5,56.3],[77.8,61.0],[79.3,66.1],[80.5,70.2],[81.7,73.9],[83.0,77.7],[83.9,80.2],[84.4,81.5],[84.8,81.9],[85.4,82.0],[86.1,82.2],[86.4,82.5],[86.2,82.8],[85.5,83.1],[83.5,83.5],[80.8,84.2],[78.2,84.7],[77.0,84.9],[76.9,84.9],[76.8,84.8],[76.7,84.8],[76.7,84.7]],[[111.9,77.3],[111.9,77.0],[112.0,76.8],[112.2,76.7],[112.7,76.4],[113.3,76.1],[113.5,75.6],[113.3,74.5],[112.8,72.3],[111.9,68.2],[111.1,63.9],[110.4,59.6],[109.9,55.4],[109.4,51.7],[109.0,48.9],[108.8,47.1],[108.7,46.4],[108.5,46.3],[108.2,46.2],[107.7,46.2],[106.8,46.4],[105.6,46.4],[105.3,46.2],[105.9,45.8],[107.4,45.3],[109.0,44.9],[109.8,44.9],[110.2,45.2],[110.5,45.9],[110.7,46.7],[110.9,47.0],[111.2,46.8],[111.6,46.2],[114.4,43.6],[117.7,42.4],[121.3,42.8],[124.7,44.9],[127.9,49.0],[130.6,54.9],[132.5,62.2],[133.6,70.3],[133.7,71.6],[133.9,72.3],[134.3,72.6],[134.8,72.7],[135.3,72.7],[135.6,72.8],[135.7,72.9],[135.8,73.1],[135.6,73.4],[135.2,73.6],[134.3,73.8],[133.1,73.9],[132.3,74.0],[131.6,74.1],[130.9,74.2],[130.4,74.2],[129.5,74.3],[128.8,74.3],[128.3,74.3],[128.1,74.1],[128.1,73.9],[128.2,73.7],[128.5,73.6],[128.9,73.4],[129.4,73.2],[129.6,72.8],[129.6,71.9],[129.4,70.4],[127.9,62.3],[125.9,55.2],[123.6,49.6],[121.0,45.8],[119.0,44.5],[116.9,44.3],[114.9,45.3],[113.0,47.3],[112.2,48.9],[111.9,50.5],[112.1,52.4],[112.9,55.4],[114.5,60.3],[116.0,64.5],[117.6,68.6],[119.7,73.2],[120.3,74.4],[120.4,75.1],[120.0,75.4],[119.0,75.8],[116.5,76.6],[114.3,77.2],[112.6,77.4],[111.9,77.3]],[[34.6,75.8],[36.2,75.4],[37.8,75.0],[39.4,74.6],[41.3,74.0],[43.7,73.2],[43.7,72.2],[43.6,71.1],[43.3,69.6],[42.9,68.1],[42.5,66.7],[41.3,64.4],[40.1,62.7],[38.7,61.8],[37.3,61.6],[35.3,62.2],[33.6,63.5],[32.4,65.6],[31.7,68.4],[31.6,69.9],[31.6,72.2],[31.7,74.4],[31.8,75.8],[32.0,76.1],[32.4,76.2],[33.2,76.1],[34.6,75.8]],[[98.4,72.7],[101.1,70.2],[102.7,66.3],[103.0,61.5],[101.9,56.7],[99.7,52.7],[97.0,50.2],[94.2,49.5],[91.5,50.7],[90.3,52.6],[89.6,55.5],[89.4,59.0],[89.8,62.5],[91.4,67.7],[93.5,71.2],[95.8,72.9],[98.4,72.7]],[[70.6,47.1],[69.7,46.5],[69.0,45.8],[68.6,44.9],[68.5,44.0],[69.5,41.4],[71.4,40.1],[73.6,40.4],[75.4,42.3],[75.7,44.5],[74.7,46.4],[72.9,47.4],[70.6,47.1]],[[72.3,46.5],[72.8,46.0],[73.1,45.2],[73.1,44.2],[72.7,43.2],[71.7,42.0],[70.6,41.9],[69.9,42.7],[69.9,44.4],[70.3,45.5],[70.9,46.2],[71.6,46.6],[72.3,46.5]],[[55.3,40.0],[53.5,38.8],[52.1,36.9],[51.2,34.4],[50.7,31.2],[50.6,27.2],[50.8,22.1],[51.2,16.8],[51.8,12.0],[51.9,11.7],[51.9,11.4],[51.9,11.3],[51.9,11.2],[51.7,11.2],[51.2,11.1],[50.5,11.1],[49.6,11.1],[48.2,11.1],[47.3,11.0],[46.8,10.8],[46.6,10.5],[46.7,10.2],[47.2,10.0],[48.1,9.8],[49.5,9.7],[50.4,9.6],[51.2,9.6],[51.8,9.6],[52.0,9.5],[52.2,9.4],[52.3,9.0],[52.5,7.8],[53.0,5.3],[53.4,3.0],[53.6,1.8],[53.9,1.3],[54.2,1.2],[55.0,1.1],[56.2,1.1],[57.5,1.3],[58.4,1.4],[58.8,1.7],[58.9,2.3],[58.7,3.7],[58.2,6.2],[57.9,7.5],[57.7,8.5],[57.6,9.2],[57.5,9.5],[57.8,9.6],[58.4,9.6],[59.3,9.7],[60.4,9.7],[61.9,9.7],[62.7,9.8],[63.1,9.9],[63.2,10.0],[63.1,10.1],[63.1,10.3],[63.1,10.4],[63.1,10.6],[63.1,11.1],[60.0,11.2],[57.0,11.2],[56.4,13.9],[54.3,25.3],[53.8,33.2],[54.9,37.9],[57.7,39.3],[59.8,38.4],[61.2,36.5],[61.6,34.3],[60.5,32.7],[59.2,32.4],[58.3,32.9],[58.0,34.0],[58.5,35.2],[58.8,35.6],[59.0,35.9],[58.9,36.1],[58.7,36.1],[57.6,35.7],[57.1,34.6],[57.3,33.2],[58.1,32.0],[58.4,31.8],[58.7,31.6],[59.1,31.5],[59.6,31.5],[61.6,32.2],[62.5,34.0],[62.4,36.3],[61.1,38.7],[59.9,39.6],[58.4,40.1],[56.8,40.3],[55.3,40.0]],[[13.5,39.9],[9.6,38.1],[6.7,34.4],[4.7,28.8],[3.7,21.4],[3.5,18.1],[3.4,13.0],[3.2,7.6],[3.2,3.6],[3.2,1.7],[1.8,1.6],[1.0,1.5],[0.5,1.4],[0.3,1.2],[0.5,1.0],[2.3,0.8],[6.1,0.7],[9.9,0.7],[11.8,0.8],[12.0,1.0],[11.9,1.3],[11.7,1.5],[11.4,1.6],[11.1,1.6],[10.8,1.6],[10.5,1.6],[10.2,1.6],[9.4,1.7],[9.4,5.9],[9.7,18.5],[10.7,28.2],[12.2,34.7],[14.3,37.8],[15.0,38.1],[15.8,38.2],[16.6,38.1],[17.5,37.9],[21.1,34.9],[23.7,28.9],[25.3,20.2],[25.8,8.6],[25.8,5.4],[25.8,3.8],[25.7,3.2],[25.5,3.1],[23.5,3.0],[22.2,2.8],[21.6,2.5],[21.7,2.2],[23.3,2.1],[26.5,2.1],[29.8,2.2],[31.3,2.4],[31.3,2.6],[30.7,2.8],[29.5,3.0],[28.0,3.1],[27.9,3.2],[27.8,3.8],[27.7,5.1],[27.7,7.5],[27.6,13.6],[27.4,18.7],[26.9,23.1],[26.3,27.0],[24.3,33.1],[21.4,37.4],[17.8,39.7],[13.5,39.9]],[[30.3,40.0],[29.6,39.9],[29.5,39.6],[29.8,39.4],[30.5,39.2],[31.2,39.1],[31.2,37.5],[31.4,31.9],[31.6,27.0],[31.8,22.6],[32.1,18.5],[32.5,14.4],[32.5,12.5],[32.2,12.0],[31.3,12.0],[30.2,11.8],[30.1,11.5],[30.8,11.3],[32.3,11.2],[33.9,11.1],[33.9,12.4],[33.9,13.0],[34.0,13.4],[34.0,13.7],[34.1,13.9],[34.2,13.8],[34.4,13.7],[34.8,13.5],[35.2,13.2],[37.3,11.9],[39.5,11.3],[41.6,11.2],[43.6,11.8],[45.8,13.9],[46.8,16.8],[46.3,19.7],[44.5,22.0],[42.9,22.7],[41.2,22.8],[39.7,22.3],[38.7,21.3],[38.4,20.6],[38.4,19.8],[38.5,18.9],[38.7,18.2],[39.7,17.2],[41.0,17.0],[42.0,17.4],[42.4,18.5],[42.3,19.0],[42.1,19.1],[41.9,19.0],[41.5,18.6],[41.0,18.1],[40.5,17.9],[40.0,18.1],[39.6,18.5],[39.3,19.8],[39.7,21.0],[40.7,21.8],[42.0,22.1],[44.5,20.7],[45.6,17.9],[45.1,14.9],[43.0,12.6],[42.4,12.4],[42.0,12.2],[41.4,12.2],[40.6,12.2],[38.6,12.4],[37.1,13.1],[35.8,14.4],[34.7,16.5],[34.2,19.4],[34.3,24.2],[35.1,30.7],[36.6,38.5],[36.8,39.3],[36.8,39.7],[36.7,39.9],[36.4,40.1],[35.5,40.1],[33.6,40.1],[31.6,40.1],[30.3,40.0]],[[83.5,39.9],[80.0,38.7],[77.2,36.4],[75.0,33.2],[73.5,29.2],[73.2,26.8],[73.2,24.2],[73.5,21.6],[74.2,19.3],[76.9,15.2],[80.8,12.3],[85.2,11.2],[89.4,12.0],[90.8,12.8],[91.7,13.8],[92.2,15.1],[92.3,16.8],[92.2,18.3],[91.7,19.5],[90.9,20.4],[89.8,21.1],[87.7,21.2],[86.2,20.0],[85.9,18.2],[87.1,16.7],[87.7,16.5],[88.0,16.6],[88.0,16.8],[87.6,17.3],[86.9,18.4],[87.0,19.3],[87.7,20.0],[88.9,20.2],[90.8,19.1],[91.3,16.7],[90.5,14.2],[88.3,12.4],[83.8,12.7],[80.1,16.2],[77.9,21.9],[77.8,28.8],[78.9,33.1],[80.5,36.3],[82.6,38.2],[85.2,38.9],[87.0,38.6],[88.6,37.5],[89.8,35.8],[90.6,33.5],[90.8,32.5],[91.0,32.0],[91.3,31.9],[91.7,31.9],[92.3,32.1],[92.6,32.5],[92.7,33.2],[92.5,34.2],[91.1,36.9],[89.0,38.9],[86.4,39.9],[83.5,39.9]],[[111.1,39.8],[110.1,39.7],[109.2,39.7],[108.5,39.6],[108.2,39.6],[108.0,39.6],[107.8,39.4],[107.8,39.2],[107.7,38.7],[107.6,38.1],[107.4,37.9],[107.0,37.9],[106.3,38.2],[105.6,38.5],[105.1,38.7],[104.4,38.8],[103.2,38.8],[101.1,38.6],[99.3,38.1],[97.8,37.2],[96.3,36.0],[94.5,32.7],[94.3,28.9],[95.8,25.3],[98.6,22.9],[100.6,22.2],[102.3,22.0],[104.0,22.3],[105.8,23.2],[106.9,23.9],[107.5,24.0],[107.6,23.7],[107.6,22.7],[107.2,20.1],[106.6,17.4],[105.7,15.1],[104.7,13.5],[103.2,12.6],[101.3,12.4],[99.3,12.9],[97.6,14.0],[96.7,15.4],[96.4,17.0],[96.7,18.6],[97.6,19.7],[98.9,20.0],[100.0,19.3],[100.4,18.1],[99.9,16.8],[99.4,16.2],[99.4,15.8],[99.8,15.7],[100.5,16.1],[101.5,17.8],[101.0,19.6],[99.5,20.8],[97.5,20.8],[96.0,19.6],[95.3,17.7],[95.5,15.6],[96.5,13.6],[97.5,12.5],[98.8,11.8],[100.3,11.5],[102.2,11.3],[103.5,11.3],[104.3,11.4],[104.8,11.5],[105.4,11.8],[108.7,14.6],[111.0,19.6],[112.5,27.3],[113.4,38.5],[113.5,38.8],[113.5,39.0],[113.7,39.1],[114.0,39.2],[114.6,39.3],[114.9,39.5],[114.9,39.8],[114.7,40.0],[114.4,40.1],[114.0,40.1],[113.0,40.0],[111.1,39.8]],[[64.2,38.6],[63.6,38.4],[63.6,38.2],[64.0,37.9],[64.7,37.8],[65.0,37.7],[65.2,36.9],[65.3,35.0],[65.4,31.1],[65.6,25.1],[65.9,19.5],[66.3,15.0],[66.7,12.4],[67.0,12.1],[67.4,11.9],[67.9,11.9],[68.3,12.1],[68.5,12.4],[68.6,13.3],[68.8,15.6],[69.0,20.0],[69.2,23.7],[69.4,27.2],[69.7,30.7],[70.1,34.1],[70.2,35.3],[70.3,36.3],[70.4,37.0],[70.4,37.3],[70.5,37.4],[70.7,37.5],[70.9,37.7],[71.2,37.8],[71.9,38.2],[71.7,38.5],[70.3,38.7],[67.7,38.7],[66.5,38.7],[65.5,38.7],[64.7,38.7],[64.2,38.6]],[[105.6,38.0],[105.9,37.8],[106.3,37.5],[106.7,37.3],[107.0,37.0],[107.6,36.4],[107.6,31.2],[107.6,25.9],[106.5,24.8],[105.6,24.0],[104.9,23.5],[104.2,23.4],[103.1,23.4],[101.5,23.8],[100.1,24.6],[99.1,25.9],[98.2,27.8],[97.9,32.1],[99.5,35.8],[102.3,38.1],[105.6,38.0]],[[66.5,6.5],[65.4,6.0],[64.6,5.2],[64.2,4.2],[64.2,3.1],[65.2,1.3],[66.8,0.4],[68.6,0.5],[69.9,1.7],[70.3,3.7],[69.7,5.4],[68.4,6.4],[66.5,6.5]],[[67.5,5.4],[67.9,4.7],[68.0,3.9],[67.9,3.1],[67.6,2.3],[66.9,1.7],[66.2,1.7],[65.6,2.4],[65.4,3.5],[65.6,4.7],[66.1,5.5],[66.8,5.8],[67.5,5.4]]]};
+
+function kantListe(d) {
+  var pts = d.poly;
+  var ut = [];
+  for (var i = 0; i < pts.length; i++) {
+    var a = pts[i], b = pts[(i + 1) % pts.length];
+    var lengde = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    if (lengde < 0.01) continue;
+    ut.push({
+      mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2,
+      ux: (b[0] - a[0]) / lengde, uy: (b[1] - a[1]) / lengde,
+      lengde: lengde
+    });
+  }
+  return ut;
+}
+
+var PAKK_STEG = 1500;
+var pakkMinne = []; /* de siste søkene, så like tegninger ikke regnes ut på nytt */
+function pakkDeler(deler, margin, gap, papir, snu) {
+  margin = margin || 25; gap = gap || 20;
+  deler.forEach(function (d) { d.snudd = false; });
+  /* Bærekraftig pakking (v0.2.5): delene plasseres tett uten å berøre
+     hverandre (gap). Høyeste del først. Når papirformatet er kjent
+     (flislagt A4/A3) søker vi etter plasseringen som gir
+     FÆRREST utskriftsark; uten format minimeres arkets areal. */
+  var sortert = deler.slice().sort(function (a, b2) {
+    return (b2.b.h - a.b.h) || (b2.b.w - a.b.w);
+  });
+
+  function himmelTopp(himmel, x, w) {
+    var topp = 0;
+    for (var j = 0; j < himmel.length; j++) {
+      var x0 = himmel[j].x, x1 = (j + 1 < himmel.length) ? himmel[j + 1].x : Infinity;
+      if (x1 > x && x0 < x + w) topp = Math.max(topp, himmel[j].y);
+    }
+    return topp;
+  }
+  function himmelOppdater(himmel, bx, by, w, h) {
+    var ny = [], sattInn = false;
+    for (var k = 0; k < himmel.length; k++) {
+      var s0 = himmel[k].x, s1 = (k + 1 < himmel.length) ? himmel[k + 1].x : Infinity, sy = himmel[k].y;
+      if (s1 <= bx || s0 >= bx + w) { ny.push({ x: s0, y: sy }); continue; }
+      if (s0 < bx) ny.push({ x: s0, y: sy });
+      if (!sattInn) { ny.push({ x: Math.max(s0, bx), y: by + h }); sattInn = true; }
+      if (s1 > bx + w) ny.push({ x: bx + w, y: sy });
+    }
+    return ny;
+  }
+
+  var plasseringer = [];
+  if (papir && sortert.length) {
+    /* Søket prøver plassene langs himmellinjen og ved fliskantene, og
+       beholder den plasseringen som gir færrest utskriftsark. */
+    var dx = margin, dy = margin + (papir.dy || 0);
+    /* En kant som treffer en flisgrense nøyaktig tegnes i begge rutene,
+       så grenseruten må telles med – ellers skrives det ut flere ark
+       enn søket tror. */
+    function fliserAv(x, y, w, h) {
+      var ut = [];
+      var c0 = Math.floor((x + dx - 0.01) / papir.w), c1 = Math.floor((x + dx + w + 0.01) / papir.w);
+      var r0 = Math.floor((y + dy - 0.01) / papir.h), r1 = Math.floor((y + dy + h + 0.01) / papir.h);
+      for (var c = c0; c <= c1; c++) for (var r = r0; r <= r1; r++) ut.push(c * 1000 + r);
+      return ut;
+    }
+    /* Med snu = true prøves hver del også en kvart omgang
+       dreid. Uten snu prøves bare den vanlige retningen. Det første
+       søket er alltid uten dreining, så dreide deler brukes bare når
+       de faktisk sparer ark. Hvert søk har et budsjett av steg, så
+       appen ikke fryser når det er mange deler. */
+    var beste = { ant: Infinity, pos: null };
+    var nokkel = JSON.stringify([papir, margin, gap, !!snu, sortert.map(function (d) { return [d.b.w, d.b.h]; })]);
+    var kjent = pakkMinne.filter(function (m) { return m.nokkel === nokkel; })[0];
+    function sokMed(rekke, dreie, budsjett) {
+      function plasser(himmel, d, dreid, union) {
+        var bw = dreid ? d.b.h : d.b.w, bh = dreid ? d.b.w : d.b.h, w = bw + gap;
+        var xer = [], brems = 0;
+        function xTil(x) { if (x >= 0 && xer.indexOf(x) < 0) xer.push(x); }
+        himmel.forEach(function (p) { brems = Math.max(brems, p.x); xTil(p.x); });
+        for (var k = 1; k * papir.w - dx <= brems + w; k++) xTil(k * papir.w - dx + 1);
+        var ut = [];
+        xer.forEach(function (x) {
+          var topp = himmelTopp(himmel, x, w);
+          /* rett under det som ligger over, eller fra toppen av neste ark */
+          var neste = Math.ceil((topp + dy) / papir.h) * papir.h - dy + 1;
+          [topp, neste].forEach(function (y, nr) {
+            var f = fliserAv(x, y, bw, bh), nye = 0;
+            f.forEach(function (q) { if (!union[q]) nye++; });
+            if (nr && nye >= ut[ut.length - 1].nye) return;
+            ut.push({ x: x, y: y, w: w, h: bh + gap, dreid: dreid, fliser: f, nye: nye });
+          });
+        });
+        return ut;
+      }
+      function sok(idx, himmel, union, pos, ant) {
+        if (budsjett-- <= 0) return;
+        if (idx >= rekke.length) {
+          if (ant < beste.ant) beste = { ant: ant, pos: pos.slice() };
+          return;
+        }
+        var d = rekke[idx];
+        var cands = plasser(himmel, d, false, union);
+        if (dreie && Math.abs(d.b.w - d.b.h) > 1) cands = cands.concat(plasser(himmel, d, true, union));
+        cands.sort(function (a, b2) { return a.nye - b2.nye || (a.y + a.h) - (b2.y + b2.h) || a.x - b2.x; });
+        cands.forEach(function (kand) {
+          if (ant + kand.nye >= beste.ant) return; /* flere ark gir aldri bedre */
+          var nyUnion = Object.assign({}, union);
+          kand.fliser.forEach(function (f) { nyUnion[f] = true; });
+          pos.push({ d: d, x: kand.x, y: kand.y, dreid: kand.dreid });
+          sok(idx + 1, himmelOppdater(himmel, kand.x, kand.y, kand.w, kand.h), nyUnion, pos, ant + kand.nye);
+          pos.pop();
+        });
+      }
+      sok(0, [{ x: 0, y: 0 }], {}, [], 0);
+    }
+    if (kjent) beste = { pos: kjent.pos.map(function (p) { return { d: sortert[p.nr], x: p.x, y: p.y, dreid: p.dreid }; }) };
+    else {
+      var etterAreal = sortert.slice().sort(function (a, b2) { return b2.b.w * b2.b.h - a.b.w * a.b.h; });
+      var etterLengde = sortert.slice().sort(function (a, b2) { return Math.max(b2.b.w, b2.b.h) - Math.max(a.b.w, a.b.h); });
+      var rekker = [sortert, etterAreal, etterLengde];
+      rekker.forEach(function (rk) { sokMed(rk, false, PAKK_STEG); });
+      if (snu) rekker.forEach(function (rk) { sokMed(rk, true, PAKK_STEG); });
+      pakkMinne.unshift({ nokkel: nokkel, pos: beste.pos.map(function (p) { return { nr: sortert.indexOf(p.d), x: p.x, y: p.y, dreid: p.dreid }; }) });
+      pakkMinne.length = Math.min(pakkMinne.length, 6);
+    }
+    beste.pos.forEach(function (p) {
+      p.d.snudd = p.dreid;
+      plasseringer[sortert.indexOf(p.d)] = { x: p.x, y: p.y };
+    });
+  } else {
+    /* Uten format (storformat/projektor): grådig minst fotavtrykk */
+    var himmel = [{ x: 0, y: 0 }];
+    /* Poenget måles på hele arket, ikke bare på bitens
+       eget hjørne. En plassering som holder seg inne i dagens ark
+       vinner alltid over én som utvider arket – da legger små
+       deler (som nøkkelstroppen) seg i tomrommet, og arket blir
+       ikke bredere: vesken holder størrelsen sin i designvinduet.
+       Må arket først vokse, straffes smale og lange ark, så
+       arket holder en passe form. */
+    var grenB = 0, grenH = 0;
+    sortert.forEach(function (d) {
+      var w = d.b.w + gap, h = d.b.h + gap;
+      var bestX = 0, bestY = Infinity, bestPoeng = Infinity;
+      for (var i = 0; i < himmel.length; i++) {
+        var x = himmel[i].x;
+        var topp = himmelTopp(himmel, x, w);
+        var nb = Math.max(grenB, x + d.b.w), nh = Math.max(grenH, topp + d.b.h);
+        var poeng;
+        if (nb > grenB + 0.01 || nh > grenH + 0.01) {
+          var side = Math.max(nb, nh) / Math.max(1, Math.min(nb, nh));
+          poeng = 1e12 + nb * nh * (1 + side / 4);
+        } else {
+          poeng = (x + w) * (topp + h);
+        }
+        if (poeng < bestPoeng || (poeng === bestPoeng && (topp < bestY || (topp === bestY && x < bestX)))) {
+          bestPoeng = poeng; bestX = x; bestY = topp;
+        }
+      }
+      plasseringer.push({ x: bestX, y: bestY });
+      grenB = Math.max(grenB, bestX + d.b.w);
+      grenH = Math.max(grenH, bestY + d.b.h);
+      himmel = himmelOppdater(himmel, bestX, bestY, w, h);
+    });
+  }
+
+  var maksB = 0, maksH = 0;
+  sortert.forEach(function (d, i) {
+    d.pos = { x: plasseringer[i].x + margin, y: plasseringer[i].y + margin };
+    maksB = Math.max(maksB, plasseringer[i].x + (d.snudd ? d.b.h : d.b.w));
+    maksH = Math.max(maksH, plasseringer[i].y + (d.snudd ? d.b.w : d.b.h));
+  });
+  /* Mållinjene står til høyre for og under delene. Ved flislegging
+     trenger de plass der, selv om margen er liten. */
+  var ytre = papir ? 30 : margin;
+  return { w: maksB + margin + ytre, h: maksH + margin + ytre };
+}
+
+/* ---------- Lag i tegningen ---------- */
+var LAG = [
+  { id: 'layer-cut',         label: 'Klippelinje', farge: '#000000', stil: '',        bredde: 0.5 },
+  { id: 'layer-seam',        label: 'Sømlinje',   farge: '#0055cc', stil: '4,2',     bredde: 0.3 },
+  { id: 'layer-fold',        label: 'Brett/trådretning', farge: '#008844', stil: '6,2,1,2', bredde: 0.3 },
+  { id: 'layer-notches',     label: 'Klippemerker', farge: '#cc0000', stil: '',      bredde: 0.4 },
+  { id: 'layer-decoration',  label: 'Dekorasjonsfelt', farge: '#8800aa', stil: '1.5,1.5', bredde: 0.3 },
+  { id: 'layer-branding',    label: 'Logo og merking', farge: '#222222', stil: '',   bredde: 0.3 },
+  { id: 'layer-grid',        label: 'Rutenett',   farge: '#cccccc', stil: '',        bredde: 0.2 },
+  { id: 'layer-dimension',   label: 'Målesjekk (mållinjer)', farge: '#cc6600', stil: '',   bredde: 0.25 },
+  { id: 'layer-text',        label: 'Tekst',      farge: '#333333', stil: '',        bredde: 0.3 },
+  { id: 'layer-instructions', label: 'Syveiledning', farge: '#444444', stil: '',     bredde: 0.3 }
+];
+
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+/* Saks-symbol (ca. 6 mm) som peker langs klippekanten (ux,uy = retning).
+   Midtpunkt (mx,my) settes på delens lengste klippekant. Tegnes på
+   layer-instructions (pen/utskrift – ikke klipp). */
+function sirkelPunkter(cx, cy, r, n) {
+  n = n || 8;
+  var ut = [];
+  for (var i = 0; i < n; i++) {
+    var v = -Math.PI / 2 + 2 * Math.PI * i / n;
+    ut.push([cx + r * Math.cos(v), cy + r * Math.sin(v)]);
+  }
+  return ut;
+}
+
+function saksPunkter(mx, my, ux, uy) {
+  function tilVerden(p) { return [mx + p[0] * ux - p[1] * uy, my + p[0] * uy + p[1] * ux]; }
+  return [
+    [[1.5, -1.1], [6.0, 0.5]].map(tilVerden),                     /* blad 1 */
+    [[1.5, 1.1], [6.0, -0.5]].map(tilVerden),                     /* blad 2 */
+    [[0.9, -2.05], [0.15, -1.3], [0.9, -0.55], [1.65, -1.3], [0.9, -2.05]].map(tilVerden), /* fingerring 1 */
+    [[0.9, 2.05], [0.15, 1.3], [0.9, 0.55], [1.65, 1.3], [0.9, 2.05]].map(tilVerden)      /* fingerring 2 */
+  ];
+}
+
+/* Delens lengste klippekant: midtpunkt + normalisert retning */
+function lengsteKant(d) {
+  var beste = null;
+  kantListe(d).forEach(function (k) {
+    if (!beste || k.lengde > beste.lengde) beste = k;
+  });
+  return beste;
+}
+
+var PDF_PT = 72 / 25.4; /* 2.834645669 */
+
+var ACI_FARGER = {
+  'layer-cut': 7, 'layer-seam': 5, 'layer-fold': 3, 'layer-notches': 1,
+  'layer-decoration': 6, 'layer-branding': 8, 'layer-grid': 251,
+  'layer-dimension': 30, 'layer-text': 4, 'layer-instructions': 30
+};
+
+var PAPIR = { A4: { w: 210, h: 297 }, A3: { w: 297, h: 420 }, A2: { w: 420, h: 594 } };
+function arkFlate(format) {
+  return format ? { w: PAPIR[format].w - 2 * PDF_MARG, h: PAPIR[format].h - 2 * PDF_MARG } : null;
+}
+var PDF_MARG = 10; /* 10 mm marger ved flislegging */
+
+/* ---------- Hjelpefunksjoner ---------- */
+function hexTilRgb(hex) {
+  var h = hex.replace('#', '');
+  return [parseInt(h.slice(0, 2), 16) / 255, parseInt(h.slice(2, 4), 16) / 255, parseInt(h.slice(4, 6), 16) / 255];
+}
+
+/* Urtica design-logoen som lukkede omriss, plassert på arket */
+function logoPunkter(plass) {
+  return URTICA_LOGO.polys.map(function (l) { return l.map(function (p) { return [plass.x + p[0] * plass.h / 100, plass.y + p[1] * plass.h / 100]; }); });
+}
+
+/* Stiplede linjer som ekte korte segmenter (DXF og SVG til Cricut/ScanNCut) */
+function kuttDashPolyline(punkter, lukket, monster) {
+  var segmenter = [];
+  var pts = punkter.slice();
+  if (lukket && pts.length > 2) pts.push(pts[0]);
+  var idx = 0, total = 0;
+  for (var i = 0; i < pts.length - 1; i++) {
+    var ax = pts[i][0], ay = pts[i][1];
+    var dx = pts[i + 1][0] - ax, dy = pts[i + 1][1] - ay;
+    var lengde = Math.sqrt(dx * dx + dy * dy);
+    if (lengde < 1e-9) continue;
+    /* T er en avstand langs linjen, ikke et
+       brøktall av hele linjen. Posisjonene må derfor gå via
+       retningsenheten (ux, uy), ellers ble segmentene tegnet
+       hundredeler for lange i SVG/DXF til Cricut og ScanNCut. */
+    var ux = dx / lengde, uy = dy / lengde;
+    var t = 0;
+    while (t < lengde - 1e-9) {
+      var fase = idx % monster.length;
+      var faseRest = Math.max(1e-6, monster[fase] - total);
+      var bruk = Math.min(lengde - t, faseRest);
+      if (fase % 2 === 0 && bruk > 1e-6) {
+        segmenter.push([[ax + ux * t, ay + uy * t], [ax + ux * (t + bruk), ay + uy * (t + bruk)]]);
+      }
+      t += bruk; total += bruk;
+      if (bruk >= faseRest - 1e-9) { total = 0; idx++; }
+    }
+  }
+  return segmenter;
+}
+
+/* Segmentklipping mot rektangel (Liang-Barsky), brukes ved PDF-flislegging */
+function klippSegment(x1, y1, x2, y2, rx, ry, rw, rh) {
+  var t0 = 0, t1 = 1, dx = x2 - x1, dy = y2 - y1;
+  var p = [-dx, dx, -dy, dy];
+  var q = [x1 - rx, rx + rw - x1, y1 - ry, ry + rh - y1];
+  for (var i = 0; i < 4; i++) {
+    if (p[i] === 0) { if (q[i] < 0) return null; }
+    else {
+      var r = q[i] / p[i];
+      if (p[i] < 0) { if (r > t1) return null; if (r > t0) t0 = r; }
+      else { if (r < t0) return null; if (r < t1) t1 = r; }
+    }
+  }
+  return [x1 + t0 * dx, y1 + t0 * dy, x1 + t1 * dx, y1 + t1 * dy];
+}
+
+function rektPunkter(x, y, w, h) {
+  return [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]];
+}
+
+function asciiSafe(s) {
+  return String(s)
+    .replace(/[æÆ]/g, 'ae').replace(/[øØ]/g, 'o').replace(/[åÅ]/g, 'a')
+    .replace(/[«»]/g, '"').replace(/[^\x20-\x7E]/g, ' ');
+}
+
+/* ---------- Tegningsmodell (delt kilde for SVG/PDF/DXF) ---------- */
+/* Plassering av 50 x 50 mm-kontrollruten. Den regnes ut på
+   nytt hver gang tegningen endres. Ved utskrift på flere ark ligger
+   hele ruten på ett ark, og bare på et ark som skrives ut uansett.
+   Ruten kan derfor aldri føre til flere ark.
+*/
+var KONTROLL_S = 50;
+/* Arkene som har noe av mønsteret på seg. PDF, SVG per ark og
+   forhåndsvisningen bruker alle denne listen. */
+function brukteFliser(lagLinjer, papir, arkW, arkH) {
+  if (!papir) return [{ x: 0, y: 0, w: arkW, h: arkH }];
+  var sett = {}, ut = [];
+  MONSTER_LAG.forEach(function (id) {
+    lagLinjer[id].forEach(function (l) {
+      var n = l.lukket ? l.p.length : l.p.length - 1;
+      for (var i = 0; i < n; i++) {
+        var a = l.p[i], b = l.p[(i + 1) % l.p.length];
+        /* litt slingring, så en strek nøyaktig på grensen telles på begge ark */
+        var c1 = Math.floor((Math.max(a[0], b[0]) + 0.01) / papir.w), r1 = Math.floor((Math.max(a[1], b[1]) + 0.01) / papir.h);
+        for (var c = Math.max(0, Math.floor((Math.min(a[0], b[0]) - 0.01) / papir.w)); c <= c1; c++) {
+          for (var r = Math.max(0, Math.floor((Math.min(a[1], b[1]) - 0.01) / papir.h)); r <= r1; r++) {
+            if (sett[c + ',' + r] || !klippSegment(a[0], a[1], b[0], b[1], c * papir.w, r * papir.h, papir.w, papir.h)) continue;
+            sett[c + ',' + r] = true;
+            ut.push({ x: c * papir.w, y: r * papir.h, w: papir.w, h: papir.h, c: c, r: r, merke: flisMerke(c, r) });
+          }
+        }
+      }
+    });
+  });
+  return ut.sort(function (f, g) { return f.r - g.r || f.c - g.c; });
+}
+/* Tallet står først («1A»), så merket ikke kan leses som et papirformat */
+function flisMerke(c, r) { return (r + 1) + String.fromCharCode(65 + c); }
+
+/* En del som er dreid en kvart omgang med klokken. Punktet
+   (x, y) på delen havner i (høyden - y, x). Alt som står på delen
+   dreies likt, også trådretning og tekst, så delen klippes riktig vei
+   på stoffet. dreidDel lager delen slik den ligger på arket. */
+function dreidDel(d) {
+  if (!d.snudd) return d;
+  var H = d.b.h;
+  function vend(p) { return [H - p[1], p[0]]; }
+  function rute(f) { return { x: H - f.y - f.h, y: f.x, w: f.h, h: f.w }; }
+  return { id: d.id, navn: d.navn, klippTekst: d.klippTekst, klippAntall: d.klippAntall, snudd: true, pos: d.pos, maal: d.b,
+           b: { w: H, h: d.b.w }, soem: rute(d.soem), merkelapper: d.merkelapper.map(rute),
+           poly: d.poly.map(vend), soemPoly: d.soemPoly.map(vend) };
+}
+function innenforPoly(poly, x, y) {
+  var inne = false;
+  for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    var a = poly[i], b = poly[j];
+    if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) inne = !inne;
+  }
+  return inne;
+}
+/* Ligger ruten (i delens egne mål) på stoffet, også i runde hjørner? */
+function ruteIDel(d, x, y) {
+  return [[x, y], [x + KONTROLL_S, y], [x, y + KONTROLL_S], [x + KONTROLL_S, y + KONTROLL_S]].every(function (q) {
+    return innenforPoly(d.poly, q[0], q[1]);
+  });
+}
+function finnKontrollplass(deler, tekster, fliser, tittelHoyde) {
+  var S = KONTROLL_S, M = 4, T = 6; /* T: plass til teksten over ruten */
+  function rom(d) { return { x: d.soem.x + M, y: d.soem.y + T, w: d.soem.w - S - 2 * M, h: d.soem.h - S - T - M }; }
+
+  /* Automatisk. Rekkefølge: tom plass inne på en mønsterdel, tom plass
+     mellom delene, og til slutt oppå merker på en mønsterdel. */
+  var hinder = [];
+  deler.forEach(function (d) {
+    d.merkelapper.forEach(function (h) {
+      hinder.push({ x: d.pos.x + h.x, y: d.pos.y + tittelHoyde + h.y, w: h.w, h: h.h });
+    });
+  });
+  tekster.forEach(function (t) {
+    hinder.push(tekstRute(t));
+  });
+  function krasj(x, y, h, l) { return x < h.x + h.w + l && x + S > h.x - l && y - T < h.y + h.h + l && y + S > h.y - l; }
+  var beste = null;
+  function vurder(x, y, poeng) { if (!beste || poeng > beste.poeng) beste = { x: x, y: y, poeng: poeng }; }
+  deler.forEach(function (d) {
+    var re = rom(d), nx = d.pos.x, ny = d.pos.y + tittelHoyde;
+    if (re.w < 0 || re.h < 0) return;
+    fliser.forEach(function (f) {
+      var x1 = Math.min(re.x + re.w, f.x + f.w - S - 2 - nx), y1 = Math.min(re.y + re.h, f.y + f.h - S - 2 - ny);
+      var x0 = Math.max(re.x, f.x + 2 - nx), y0 = Math.max(re.y, f.y + T - ny);
+      for (var y = y1; y >= y0; y -= 5) for (var x = x1; x >= x0; x -= 5) {
+        if (!ruteIDel(d, x, y)) continue;
+        var antall = [[x, y], [x + S, y], [x, y + S], [x + S, y + S]].every(function (q) { return innenforPoly(d.soemPoly, q[0], q[1]); }) ? 0 : 1;
+        for (var h = 0; h < hinder.length; h++) if (krasj(nx + x, ny + y, hinder[h], 0)) antall++;
+        /* størst del først, så nærmest nederste høyre hjørne */
+        vurder(nx + x, ny + y, (antall ? 1e6 - antall * 1e4 : 3e9 + d.b.w * d.b.h * 10) + x / d.b.w + y / d.b.h);
+        if (!antall) return;
+      }
+    });
+  });
+  if (beste && beste.poeng >= 3e9) return beste;
+  fliser.forEach(function (f) {
+    for (var y = f.y + T; y <= f.y + f.h - S - 2; y += 5) for (var x = f.x + 2; x <= f.x + f.w - S - 2; x += 5) {
+      var fri = !deler.some(function (d) { /* mållinjene står under og til høyre for delen */
+        return krasj(x, y, { x: d.pos.x, y: d.pos.y + tittelHoyde, w: d.b.w + 8, h: d.b.h + 15 }, 2);
+      }) && !hinder.some(function (h) { return krasj(x, y, h, 0); });
+      if (fri) { vurder(x, y, 2e9 - x - y); return; }
+    }
+  });
+  return beste;
+}
+
+/* Tekst som skal holde seg inne på en mønsterdel. Bredden er
+   et anslag for vanlig skrift, regnet litt romslig, fordi PDF og DXF
+   ikke kan måle teksten. */
+function tekstBredde(str, size, fet, font) {
+  return str.length * size * (font === 'monospace' ? 0.62 : fet ? 0.6 : 0.53);
+}
+function delTekst(str, size, fet, font, maks) {
+  var linjer = [], linje = '';
+  str.split(' ').forEach(function (ord) {
+    var ny = linje ? linje + ' ' + ord : ord;
+    if (linje && tekstBredde(ny, size, fet, font) > maks) { linjer.push(linje); linje = ord; }
+    else linje = ny;
+  });
+  linjer.push(linje);
+  return linjer;
+}
+/* Setter tekstene i blokken under hverandre i feltet. Den prøver på
+   tvers og på langs, og velger den retningen som gir færrest linjer.
+   Får teksten fortsatt ikke plass, blir den mindre – filnavnet først.
+   retning: 'auto', 'tvers' eller 'langs'. */
+function leggTekst(blokk, felt, xPst, yPst, retning, font) {
+  var valg = null, skalaer = [1, 0.85, 0.7, 0.55, 0.45, 0.36, 0.28, 0.2];
+  for (var i = 0; i < skalaer.length && !valg; i++) {
+    (retning === 'tvers' ? [false] : retning === 'langs' ? [true] : [false, true]).forEach(function (langs) {
+      var w = langs ? felt.h : felt.w, h = langs ? felt.w : felt.h, linjer = [], hoyde = 0, bredde = 0;
+      blokk.forEach(function (b, nr) {
+        var size = Math.round(b.size * (b.stor ? skalaer[i] : Math.min(1, skalaer[i] / 0.55)) * 10) / 10;
+        delTekst(b.str, size, b.fet, font, w).forEach(function (str, k) {
+          hoyde += size * (k ? 1.15 : nr ? 1.4 : 0.85);
+          bredde = Math.max(bredde, tekstBredde(str, size, b.fet, font));
+          linjer.push({ str: str, size: size, fet: b.fet, y: hoyde });
+        });
+      });
+      hoyde += linjer[linjer.length - 1].size * 0.25;
+      var passer = bredde <= w && hoyde <= h;
+      if (!passer && !(i === skalaer.length - 1 && !valg)) return;
+      if (!valg || (passer && linjer.length < valg.linjer.length)) valg = { linjer: linjer, langs: langs, w: bredde, h: hoyde };
+    });
+  }
+  var bw = valg.langs ? valg.h : valg.w, bh = valg.langs ? valg.w : valg.h;
+  function klem(pst, fra, lengde, blokkL) { return fra + Math.max(blokkL / 2, Math.min(lengde - blokkL / 2, lengde * pst / 100)); }
+  var cx = klem(xPst, felt.x, felt.w, Math.min(bw, felt.w)), cy = klem(yPst, felt.y, felt.h, Math.min(bh, felt.h));
+  return valg.linjer.map(function (l) {
+    var fra = l.y - valg.h / 2;
+    return { x: valg.langs ? cx + fra : cx, y: valg.langs ? cy : cy + fra, rot: valg.langs ? -90 : 0, str: l.str, size: l.size, fet: l.fet, lag: 'layer-text', anker: 'middle', font: font };
+  });
+}
+/* Liten tekst ved et merke: flyttes, deles og krymper så den holder
+   seg inne på delen. x, y er ønsket plass, målt på delen. */
+function leggMerketekst(str, size, x, y, d) {
+  var maks = d.b.w - 6, linjer, s = size;
+  if (tekstBredde(str, s) <= d.b.w - 3 - x) linjer = [str];
+  else {
+    for (; ; s *= 0.85) {
+      linjer = delTekst(str, s, false, '', maks);
+      if (s < 1.6 || linjer.every(function (l) { return tekstBredde(l, s) <= maks; })) break;
+    }
+    x = Math.max(3, Math.min(x, d.b.w - 3 - Math.max.apply(null, linjer.map(function (l) { return tekstBredde(l, s); }))));
+  }
+  y = Math.min(y, Math.max(s, d.b.h - 1 - (linjer.length - 1) * s * 1.15));
+  return linjer.map(function (l, i) { return { x: x, y: y + i * s * 1.15, str: l, size: Math.round(s * 10) / 10, lag: 'layer-text' }; });
+}
+/* Rammen rundt en tekst på arket */
+function tekstRute(t) {
+  var w = tekstBredde(t.str, t.size, t.fet, t.font), fra = t.anker === 'middle' ? -w / 2 : 0;
+  if (!t.rot) return { x: t.x + fra, y: t.y - t.size, w: w, h: t.size * 1.25 };
+  if (t.rot > 0) return { x: t.x - t.size * 0.25, y: t.y + fra, w: t.size * 1.25, h: w };
+  return { x: t.x - t.size, y: t.y - fra - w, w: t.size * 1.25, h: w };
+}
+/* Teksten tegnes på alle arkene den går over, så ikke noe blir borte */
+function tekstPaaFlis(t, f) {
+  var q = tekstRute(t);
+  return q.x < f.x + f.w && q.x + q.w > f.x && q.y < f.y + f.h && q.y + q.h > f.y;
+}
+
+/* Ledig plass til logo og navn på et ark som skrives ut: helst utenfor delene */
+function finnTittelplass(deler, tekster, fliser, tittelHoyde, kontroll, w, h) {
+  var hinder = tekster.map(tekstRute), inne = null;
+  if (kontroll) hinder.push({ x: kontroll.x, y: kontroll.y, w: kontroll.s, h: kontroll.s });
+  deler.forEach(function (d) { d.merkelapper.forEach(function (m) { hinder.push({ x: d.pos.x + m.x, y: d.pos.y + tittelHoyde + m.y, w: m.w, h: m.h }); }); });
+  for (var i = 0; i < fliser.length; i++) for (var f = fliser[i], y = f.y + 2; y + h <= f.y + f.h; y += 4) for (var x = f.x + 14; x + w <= f.x + f.w; x += 4) {
+    if (hinder.some(function (r) { return x < r.x + r.w + 2 && x + w > r.x - 2 && y < r.y + r.h + 2 && y + h > r.y - 2; })) continue;
+    var hjorner = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]], fri = true;
+    deler.forEach(function (d) {
+      var ox = d.pos.x, oy = d.pos.y + tittelHoyde;
+      if (x < ox + d.b.w + 9 && x + w > ox && y < oy + d.b.h + 15 && y + h > oy) {
+        fri = false;
+        if (!inne && hjorner.every(function (p) { return innenforPoly(d.soemPoly, p[0] - ox, p[1] - oy); })) inne = { x: x, y: y };
+      }
+    });
+    if (fri) return { x: x, y: y };
+  }
+  return inne;
+}
+
+function byggTegning(state, deler, opts) {
+  opts = opts || {};
+  var tittelHoyde = 14, S = { delnavn: 6, etikett: 3, merker: 3, tittel: 4.5 };
+  /* papir.dy = tittelhøyden, slik at flisberegningen treffer nøyaktig */
+  var ytterkant = opts.papir ? 3 : (opts.tett ? 10 : 30);
+  var ark = pakkDeler(deler, ytterkant, 20, opts.papir ? { w: opts.papir.w, h: opts.papir.h, dy: tittelHoyde } : null, state.ui.snuDeler);
+  var arkW = ark.w, arkH = ark.h + tittelHoyde + 16;
+  var lagLinjer = {}, lagOppsett = {}, tekster = [];
+  LAG.forEach(function (l) { lagLinjer[l.id] = []; lagOppsett[l.id] = { farge: l.farge, stil: l.stil, aci: ACI_FARGER[l.id] }; });
+
+  deler.forEach(function (d) {
+    var ox = d.pos.x, oy = d.pos.y + tittelHoyde, linjerFor = {}, teksterFor = tekster.length;
+    LAG.forEach(function (l) { linjerFor[l.id] = lagLinjer[l.id].length; });
+    function strek(lag, p, lukket) { lagLinjer[lag].push({ p: p.map(function (q) { return [q[0] + ox, q[1] + oy]; }), lukket: !!lukket }); }
+    function skriv(str, x, y, ekstra) { tekster.push(Object.assign({ x: ox + x, y: oy + y, str: str, size: S.merker, lag: 'layer-text', anker: 'middle' }, ekstra)); }
+
+    strek('layer-cut', d.poly, true);
+    strek('layer-seam', d.soemPoly, true);
+    d.brettStreker.forEach(function (l) { strek('layer-fold', l); });
+    d.soemStreker.forEach(function (l) { strek('layer-seam', l); });
+    d.hakk.forEach(function (l) { strek('layer-notches', l); });
+
+    d.symboler.forEach(function (m) {
+      var x = m.p[0], y = m.p[1], over = y > d.b.h / 2, hoyde = 5;
+      if (m.type === 'tekst') {
+        if (m.midt) skriv(m.tekst, x, y + 2);
+        else if (Math.abs(m.p[0] - d.soem.x - d.soem.w + 5) < 1) skriv(m.tekst, x, y, { rot: -90 });
+        else skriv(m.tekst, x - tekstBredde(m.tekst, S.merker) / 2, y);
+        return;
+      }
+      if (m.type === 'knapp') {
+        strek('layer-decoration', sirkelPunkter(x, y, 5, 16), true);
+        strek('layer-decoration', [[x - 2, y], [x + 2, y]]);
+        strek('layer-decoration', [[x, y - 2], [x, y + 2]]);
+      } else if (m.type === 'knapphull') {
+        strek('layer-decoration', [[x, y - 2], [x, y + 18]]);
+        strek('layer-decoration', [[x - 2, y - 2], [x + 2, y - 2]]);
+        strek('layer-decoration', [[x - 2, y + 18], [x + 2, y + 18]]);
+        hoyde = 18;
+      } else if (m.type === 'felt') {
+        strek('layer-decoration', rektPunkter(x - m.w / 2, y - m.h / 2, m.w, m.h).slice(0, 4), true);
+        hoyde = m.h / 2;
+      } else {
+        strek('layer-decoration', [[x - 3, y - 3], [x + 3, y + 3]]);
+        strek('layer-decoration', [[x - 3, y + 3], [x + 3, y - 3]]);
+      }
+      if (m.tekst) skriv(m.tekst, x, over ? y - hoyde - 2 : y + hoyde + 4.5);
+    });
+
+    /* Trådretning ved siden av teksten */
+    var f = d.tekstFelt || { x: d.soem.x + 2, y: d.soem.y + 6, w: d.soem.w - 4, h: d.soem.h - 12 };
+    var gx = f.x + Math.min(6, f.w / 5), pil = Math.min(30, f.h - 8), gy = f.y + f.h / 2;
+    strek('layer-fold', [[gx, gy - pil / 2], [gx, gy + pil / 2]]);
+    strek('layer-fold', [[gx - 2, gy - pil / 2 + 4], [gx, gy - pil / 2], [gx + 2, gy - pil / 2 + 4]]);
+    strek('layer-fold', [[gx - 2, gy + pil / 2 - 4], [gx, gy + pil / 2], [gx + 2, gy + pil / 2 - 4]]);
+
+    d.merkelapper.push({ x: gx - 2, y: gy - pil / 2, w: 4, h: pil });
+
+    /* Saks ved den lengste klippekanten */
+    var lk = lengsteKant(d);
+    saksPunkter(lk.mx, lk.my, lk.ux, lk.uy).forEach(function (l) { strek('layer-instructions', l); });
+
+    /* Delens navn: flyttes når det ellers dekker teksten til et merke */
+    var blokk = [{ str: d.navn, size: S.delnavn, fet: true }, { str: state.designNavn + ' · ' + d.klippTekst + ' · Sømrom ' + fmtMaal(state.base.soemrom) + ' mm', size: S.etikett }];
+    if (d.klippTillegg) blokk.push({ str: d.klippTillegg, size: S.etikett });
+    var opptatt = tekster.slice(teksterFor).map(tekstRute), navn = null, x0 = gx + 4;
+    d.symboler.forEach(function (m) {
+      if (m.type !== 'tekst') { var bw = (m.w || 12) / 2, bh = m.type === 'knapphull' ? 20 : (m.h || 12) / 2; d.merkelapper.push({ x: m.p[0] - bw, y: m.p[1] - bh, w: 2 * bw, h: 2 * bh }); }
+    });
+    d.merkelapper.forEach(function (r) { opptatt.push({ x: r.x + ox, y: r.y + oy, w: r.w, h: r.h }); });
+    [50, 65, 35, 80, 20].some(function (pst) {
+      var ny = leggTekst(blokk, { x: ox + x0, y: oy + f.y, w: f.x + f.w - x0, h: f.h }, 50, pst, 'auto', 'sans-serif');
+      var dekker = ny.map(tekstRute).some(function (a) {
+        return opptatt.some(function (b) { return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h; });
+      });
+      if (!navn || !dekker) navn = ny;
+      return !dekker;
+    });
+    tekster = tekster.concat(navn);
+
+    if (d.snudd) {
+      /* alt som nå er tegnet for delen, dreies samlet */
+      LAG.forEach(function (l) {
+        lagLinjer[l.id].slice(linjerFor[l.id]).forEach(function (li) {
+          li.p = li.p.map(function (p) { return [ox + d.b.h - (p[1] - oy), oy + (p[0] - ox)]; });
+        });
+      });
+      tekster.slice(teksterFor).forEach(function (q) {
+        var tx = q.x, ty = q.y;
+        q.x = ox + d.b.h - (ty - oy); q.y = oy + (tx - ox); q.rot = (q.rot || 0) + 90;
+      });
+    }
+
+    /* Mållinjer: klippestørrelsen, så utskriften kan sjekkes med linjal */
+    if (opts.maalSjekk !== false) {
+      var mB = d.snudd ? d.b.h : d.b.w, mH = d.snudd ? d.b.w : d.b.h;
+      [[[0, mH + 1], [0, mH + 14]], [[mB, mH + 1], [mB, mH + 14]], [[0, mH + 12], [mB, mH + 12]],
+       [[mB + 1, 0], [mB + 8, 0]], [[mB + 1, mH], [mB + 8, mH]], [[mB + 5, 0], [mB + 5, mH]]].forEach(function (l) { strek('layer-dimension', l); });
+      skriv((d.snudd ? 'H: ' : 'B: ') + fmtMaal(mB) + ' mm', mB / 2, mH + 10, { lag: 'layer-dimension' });
+      skriv((d.snudd ? 'B: ' : 'H: ') + fmtMaal(mH) + ' mm', mB + 9, mH / 2, { lag: 'layer-dimension', rot: 90 });
+    }
+  });
+
+  /* Tomme rader med ark øverst tas bort, så arkene starter på 1A */
+  var foerste = opts.papir ? brukteFliser(lagLinjer, opts.papir, arkW, arkH)[0].r * opts.papir.h : 0;
+  if (foerste) {
+    LAG.forEach(function (l) { lagLinjer[l.id].forEach(function (li) { li.p = li.p.map(function (p) { return [p[0], p[1] - foerste]; }); }); });
+    tekster.forEach(function (q) { q.y -= foerste; });
+    deler.forEach(function (d) { d.pos.y -= foerste; });
+    arkH -= foerste;
+  }
+  var kontroll = null, viste = deler.map(dreidDel);
+  if (opts.kontrollrute !== false) {
+    kontroll = finnKontrollplass(viste, tekster, brukteFliser(lagLinjer, opts.papir, arkW, arkH), tittelHoyde);
+    if (!kontroll) {
+      /* ingen plass: arket blir litt høyere */
+      kontroll = { x: ytterkant, y: arkH - 10 };
+      arkH += 60;
+    }
+    kontroll = { x: kontroll.x, y: kontroll.y, s: KONTROLL_S };
+    arkW = Math.max(arkW, kontroll.x + KONTROLL_S + 2);
+    arkH = Math.max(arkH, kontroll.y + KONTROLL_S + 2);
+    lagLinjer['layer-text'].push({ p: rektPunkter(kontroll.x, kontroll.y, KONTROLL_S, KONTROLL_S), lukket: true });
+    tekster.push({ x: kontroll.x, y: kontroll.y - 2, str: 'Kontroll: 50 × 50 mm', size: S.merker, lag: 'layer-text' });
+  }
+  /* Logo og navn: øverst på arket, eller på en ledig plass når delen går helt opp */
+  var tittel = state.designNavn + ' · Urtica OpenPouchDesigner ' + UOPD_VERSJON, logo = { x: opts.papir ? 14 : ytterkant, y: 1.5, h: 11 };
+  var logoB = logo.h * URTICA_LOGO.w / 100 + 3, tittelB = logoB + tekstBredde(tittel, S.tittel);
+  if (foerste) {
+    var ledig = function (b) { return finnTittelplass(viste, tekster, brukteFliser(lagLinjer, opts.papir, arkW, arkH), tittelHoyde, kontroll, b, logo.h + 1); };
+    var plass = ledig(tittelB);
+    if (!plass) { tittel = ''; tittelB = logoB; plass = ledig(logoB); } /* navnet står også på delen */
+    if (plass) { logo.x = plass.x; logo.y = plass.y; } else { logo = null; }
+  }
+  if (logo) {
+    if (tittel) tekster.push({ x: logo.x + logoB, y: logo.y + 7.5, str: tittel, size: S.tittel, lag: 'layer-text' });
+    arkW = Math.max(arkW, logo.x + tittelB + 3);
+    logoPunkter(logo).forEach(function (p) { lagLinjer['layer-branding'].push({ p: p, lukket: true }); });
+  }
+  tekster.push({ x: opts.papir ? 16 : ytterkant, y: arkH - 3, str: 'Sømrom ' + fmtMaal(state.base.soemrom) + ' mm · Skala 1:1 · Alle mål i mm · Mønster: CC0', size: S.merker, lag: 'layer-text' });
+
+  if (opts.grid) {
+    for (var rx = ytterkant % 10; rx <= arkW; rx += 10) lagLinjer['layer-grid'].push({ p: [[rx, 0], [rx, arkH]], lukket: false });
+    for (var ry = (ytterkant + tittelHoyde) % 10; ry <= arkH; ry += 10) lagLinjer['layer-grid'].push({ p: [[0, ry], [arkW, ry]], lukket: false });
+  }
+  return { arkW: arkW, arkH: arkH, lagLinjer: lagLinjer, tekster: tekster, kontroll: kontroll, logo: logo,
+           deler: viste, tittelHoyde: tittelHoyde, papir: opts.papir || null,
+           fliser: opts.papir ? brukteFliser(lagLinjer, opts.papir, arkW, arkH) : [], maalSjekk: opts.maalSjekk !== false,
+           lagOppsett: lagOppsett };
+}
+
+/* ---------- SVG fra modell ---------- */
+function genererSVGFraTegning(tegning, opts) {
+  opts = opts || {};
+  var lagTekst = opts.tekst !== false;
+  var lagGrid = opts.grid === true;
+  var dashSeg = opts.dashSegmenter === true;
+  var lagStr = '';
+
+  LAG.forEach(function (l) {
+    var linjer = tegning.lagLinjer[l.id] || [];
+    if (l.id === 'layer-grid' && !lagGrid) linjer = [];
+    var innhold = '';
+    var lo = (tegning.lagOppsett && tegning.lagOppsett[l.id]) || l;
+    if (l.id === 'layer-branding' && opts.fyllLogo) {
+      innhold = '<path fill="' + lo.farge + '" fill-rule="evenodd" stroke="none" d="' + linjer.map(function (li) { return stiTilD(li.p, true); }).join(' ') + '"/>';
+      linjer = [];
+    }
+    linjer.forEach(function (li) {
+      if (dashSeg && lo.stil) {
+        kuttDashPolyline(li.p, li.lukket, lo.stil.split(',').map(Number)).forEach(function (seg) {
+          innhold += '<path d="M' + fmt(seg[0][0]) + ',' + fmt(seg[0][1]) + ' L' + fmt(seg[1][0]) + ',' + fmt(seg[1][1]) + '"/>';
+        });
+      } else {
+        innhold += '<path d="' + stiTilD(li.p, li.lukket) + '"/>';
+      }
+    });
+    var lagTekster = tegning.tekster.filter(function (t) { return (t.lag || 'layer-text') === l.id; });
+    if (!lagTekst) lagTekster = [];
+    lagTekster.forEach(function (t) {
+      /* Delnavn i fet skrift */
+      innhold += '<text x="' + fmt(t.x) + '" y="' + fmt(t.y) + '" font-family="' + (t.font || 'sans-serif') + '" font-size="' + t.size + '"' + (t.fet ? ' font-weight="bold"' : '') + (t.anker ? ' text-anchor="' + t.anker + '"' : '') + (t.rot ? ' transform="rotate(' + t.rot + ' ' + fmt(t.x) + ' ' + fmt(t.y) + ')"' : '') + ' fill="' + lo.farge + '" stroke="none">' + esc(t.str) + '</text>';
+    });
+    var dash = (!dashSeg && lo.stil) ? ' stroke-dasharray="' + lo.stil + '"' : '';
+    lagStr += '<g id="' + l.id + '" inkscape:groupmode="layer" inkscape:label="' + esc(l.label) + '" fill="none" stroke="' + lo.farge + '" stroke-width="' + l.bredde + '"' + dash + '>' + innhold + '</g>';
+  });
+
+  /* Bare i forhåndsvisningen: arkene som skrives ut, med merket fra hjørnet */
+  if (opts.visArk) {
+    lagStr += '<g fill="none">' + tegning.fliser.map(function (f) {
+      return '<rect x="' + f.x + '" y="' + f.y + '" width="' + f.w + '" height="' + f.h + '" stroke="#8a94a6" stroke-width="0.8" stroke-dasharray="6,4"/>' +
+        '<text x="' + (f.x + f.w - 4) + '" y="' + (f.y + f.h - 5) + '" text-anchor="end" font-family="sans-serif" font-size="9" fill="#5b6577">' + f.merke + '</text>';
+    }).join('') + '</g>';
+  }
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" ' +
+    'width="' + tegning.arkW.toFixed(2) + 'mm" height="' + tegning.arkH.toFixed(2) + 'mm" ' +
+    'viewBox="0 0 ' + tegning.arkW.toFixed(2) + ' ' + tegning.arkH.toFixed(2) + '">' + lagStr + '</svg>';
+}
+
+/* Ett ark av mønsteret som egen tegning, til penplotter.
+   Streker klippes ved arkets marg, og hjørnekryssene viser hvor
+   arkene skal møtes. */
+function flisTegning(tegning, format, f) {
+  var papir = PAPIR[format], M = PDF_MARG, lag = {};
+  function flytt(x, y) { return [x - f.x + M, y - f.y + M]; }
+  LAG.forEach(function (l) {
+    lag[l.id] = [];
+    (tegning.lagLinjer[l.id] || []).forEach(function (li) {
+      var pts = li.lukket && li.p.length > 2 ? li.p.concat([li.p[0]]) : li.p, sti = null;
+      for (var i = 0; i < pts.length - 1; i++) {
+        var k = klippSegment(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], f.x, f.y, f.w, f.h);
+        if (!k) { sti = null; continue; }
+        var a = flytt(k[0], k[1]), b = flytt(k[2], k[3]), siste = sti && sti[sti.length - 1];
+        if (siste && Math.hypot(siste[0] - a[0], siste[1] - a[1]) < 0.001) sti.push(b);
+        else { sti = [a, b]; lag[l.id].push({ p: sti, lukket: false }); }
+      }
+    });
+  });
+  var tekster = tegning.tekster.filter(function (t) {
+    return tekstPaaFlis(t, f);
+  }).map(function (t) {
+    var p = flytt(t.x, t.y);
+    return Object.assign({}, t, { x: p[0], y: p[1] });
+  });
+  [M, papir.w - M].forEach(function (x) {
+    [M, papir.h - M].forEach(function (y) {
+      lag['layer-text'].push({ p: [[x - 4, y], [x + 4, y]], lukket: false }, { p: [[x, y - 4], [x, y + 4]], lukket: false });
+    });
+  });
+  tekster.push({ x: M + 2, y: M + 8, str: f.merke, size: 6, lag: 'layer-text' });
+  return { arkW: papir.w, arkH: papir.h, lagLinjer: lag, tekster: tekster, lagOppsett: tegning.lagOppsett };
+}
+
+/* Flere filer i én ZIP, uten komprimering. Navnene er ASCII. */
+function lagZip(filer) {
+  var tabell = [], koder = new TextEncoder(), deler = [], katalog = [], pos = 0;
+  for (var n = 0; n < 256; n++) {
+    var v = n;
+    for (var b = 0; b < 8; b++) v = v & 1 ? 0xEDB88320 ^ (v >>> 1) : v >>> 1;
+    tabell[n] = v >>> 0;
+  }
+  function tall(liste) { /* par av [verdi, antall byte], minste byte først */
+    var ut = [];
+    liste.forEach(function (p) { for (var i = 0; i < p[1]; i++) ut.push(Math.floor(p[0] / Math.pow(256, i)) & 255); });
+    return new Uint8Array(ut);
+  }
+  var naa = new Date();
+  var tid = naa.getHours() << 11 | naa.getMinutes() << 5 | naa.getSeconds() >> 1;
+  var dato = (naa.getFullYear() - 1980) << 9 | (naa.getMonth() + 1) << 5 | naa.getDate();
+  filer.forEach(function (f) {
+    var navn = koder.encode(f.navn), data = koder.encode(f.innhold), crc = 0xFFFFFFFF;
+    for (var i = 0; i < data.length; i++) crc = tabell[(crc ^ data[i]) & 255] ^ (crc >>> 8);
+    crc = (crc ^ 0xFFFFFFFF) >>> 0;
+    var felles = [[20, 2], [0, 2], [0, 2], [tid, 2], [dato, 2], [crc, 4], [data.length, 4], [data.length, 4], [navn.length, 2], [0, 2]];
+    var hode = tall([[0x04034b50, 4]].concat(felles));
+    katalog.push(tall([[0x02014b50, 4], [20, 2]].concat(felles, [[0, 2], [0, 2], [0, 2], [0, 4], [pos, 4]])), navn);
+    deler.push(hode, navn, data);
+    pos += hode.length + navn.length + data.length;
+  });
+  var kStr = katalog.reduce(function (sum, d) { return sum + d.length; }, 0);
+  var alle = deler.concat(katalog, [tall([[0x06054b50, 4], [0, 2], [0, 2], [filer.length, 2], [filer.length, 2], [kStr, 4], [pos, 4], [0, 2]])]);
+  var ut = new Uint8Array(alle.reduce(function (sum, d) { return sum + d.length; }, 0)), o = 0;
+  alle.forEach(function (d) { ut.set(d, o); o += d.length; });
+  return ut;
+}
+
+function fmt(v) { return (+v).toFixed(2); }
+function fmtMaal(mm) {
+  var r = Math.round(mm * 10) / 10;
+  return (r % 1 === 0) ? String(r) : String(r).replace('.', ',');
+}
+function stiTilD(punkter, lukket) {
+  var d = 'M' + punkter.map(function (p) { return fmt(p[0]) + ',' + fmt(p[1]); }).join(' L');
+  return lukket ? d + ' Z' : d;
+}
+
+/* ---------- PDF 1.4 ---------- */
+function pdfEsc(s) {
+  var ut = '';
+  s = String(s);
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charCodeAt(i);
+    if (c === 0x2013) c = 0x96; /* – → WinAnsi endash */
+    else if (c === 0x2014) c = 0x97; /* — → WinAnsi emdash */
+    else if (c > 255) c = 63; /* '?' – WinAnsi dekker æøå, resten erstattes */
+    var ch = String.fromCharCode(c);
+    if (ch === '(' || ch === ')' || ch === '\\') ut += '\\' + ch; else ut += ch;
+  }
+  return ut;
+}
+
+function pdfTekstOp(xMm, yMm, str, sizeMm, sideHoydeMm, font, dreid) {
+  /* Delnavn kan tegnes i fet skrift (font F2 = Helvetica-Bold) */
+  return 'BT /' + (font || 'F1') + ' ' + (sizeMm * PDF_PT).toFixed(2) + ' Tf ' + (!dreid ? '1 0 0 1 ' : dreid > 0 ? '0 -1 1 0 ' : '0 1 -1 0 ') + (xMm * PDF_PT).toFixed(2) + ' ' +
+    ((sideHoydeMm - yMm) * PDF_PT).toFixed(2) + ' Tm (' + pdfEsc(str) + ') Tj ET\n';
+}
+
+/* Tegner alle lag på én side. prosj: mønster-mm → side-mm (y nedover).
+   Returnerer {ops, harInnhold}. */
+/* Mønsterlag = delenes egne geometri (klipp, søm, brett, merker, dekor).
+   Alt annet (rutenett, målesjekk, tekst, logo) er hjelpeinnhold som
+   ikke skal gjøre en tom flis til et utskriftsark. */
+var MONSTER_LAG = ['layer-cut', 'layer-seam', 'layer-fold', 'layer-notches', 'layer-decoration'];
+
+function pdfSideOps(tegning, prosj, sideHoydeMm, klippRekt, skala, inkluderTekster) {
+  var ops = [], harInnhold = false, harMonster = false;
+  LAG.forEach(function (l) {
+    var linjer = tegning.lagLinjer[l.id] || [];
+    if (!linjer.length) return;
+    var lo = (tegning.lagOppsett && tegning.lagOppsett[l.id]) || l;
+    var rgb = hexTilRgb(lo.farge);
+    var breddePt = Math.max(0.2, l.bredde * PDF_PT * skala);
+    var dashOp = '[] 0 d';
+    if (lo.stil) {
+      var monster = lo.stil.split(',').map(function (v) { return (v * PDF_PT * skala).toFixed(2); });
+      dashOp = '[' + monster.join(' ') + '] 0 d';
+    }
+    var stier = '', forrige = null, fyll = l.id === 'layer-branding' && skala === 1;
+    function tall(p) { return (p[0] * PDF_PT).toFixed(2) + ' ' + ((sideHoydeMm - p[1]) * PDF_PT).toFixed(2); }
+    if (fyll) {
+      /* logoen fylles, og ligger hel på ett ark */
+      if (!tegning.logo) return;
+      if (klippRekt && !(tegning.logo.x >= klippRekt.x && tegning.logo.x < klippRekt.x + klippRekt.w && tegning.logo.y >= klippRekt.y && tegning.logo.y < klippRekt.y + klippRekt.h)) return;
+      linjer.forEach(function (li) { li.p.forEach(function (p, nr) { stier += tall(prosj(p)) + (nr ? ' l\n' : ' m\n'); }); stier += 'h\n'; });
+      ops.push(rgb.map(function (v) { return v.toFixed(3); }).join(' ') + ' rg\n' + stier + 'f*\n0 0 0 rg\n');
+      harInnhold = true;
+      return;
+    }
+    linjer.forEach(function (li) {
+      /* lukkede former tegnes helt rundt, som én sammenhengende sti */
+      var pts = li.lukket && li.p.length > 2 ? li.p.concat([li.p[0]]) : li.p;
+      forrige = null;
+      for (var i = 0; i < pts.length - 1; i++) {
+        var s = klippRekt ? klippSegment(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], klippRekt.x, klippRekt.y, klippRekt.w, klippRekt.h)
+                          : [pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]];
+        if (!s) continue;
+        var a = tall(prosj([s[0], s[1]])), b = tall(prosj([s[2], s[3]]));
+        if (a !== forrige) stier += (forrige ? 'S\n' : '') + a + ' m\n';
+        stier += b + ' l\n';
+        forrige = b;
+      }
+      if (forrige) stier += 'S\n';
+    });
+    if (stier) {
+      harInnhold = true;
+      if (MONSTER_LAG.indexOf(l.id) >= 0) harMonster = true;
+      ops.push(rgb[0].toFixed(3) + ' ' + rgb[1].toFixed(3) + ' ' + rgb[2].toFixed(3) + ' RG ' +
+               breddePt.toFixed(2) + ' w ' + dashOp + '\n' + stier);
+    }
+  });
+  var tekstOps = '';
+  if (inkluderTekster) {
+    tegning.tekster.forEach(function (t) {
+      if (klippRekt && !tekstPaaFlis(t, klippRekt)) return;
+      var p = prosj([t.x, t.y]);
+      /* Tekster med midt-anker sentreres med et estimert
+         halv-bredde-trekk (PDF har ikke text-anchor). */
+      var pdfX = p[0], pdfY = p[1];
+      var halv = t.anker === 'middle' ? t.str.length * t.size * skala * (t.fet ? 0.28 : 0.25) : 0;
+      if (t.rot) pdfY += t.rot > 0 ? -halv : halv; else pdfX -= halv;
+      var fRef = (t.font === 'serif') ? (t.fet ? 'F4' : 'F3') : (t.font === 'monospace') ? (t.fet ? 'F6' : 'F5') : (t.fet ? 'F2' : 'F1');
+      tekstOps += pdfTekstOp(pdfX, pdfY, t.str, t.size * skala, sideHoydeMm, fRef, t.rot);
+      harInnhold = true;
+    });
+  }
+  return { ops: ops.join('') + tekstOps, harInnhold: harInnhold, harMonster: harMonster };
+}
+
+function byggPDFSider(tegning, innst) {
+  var sider = [];
+  var inklTekst = innst.tekst !== false; /* cTekst: tekst i PDF som i SVG/DXF */
+  if (!innst.flislagt) {
+    /* Hel side 1:1 (storformat/projektor/penplotter) */
+    var r = pdfSideOps(tegning, function (p) { return p; }, tegning.arkH, null, 1, inklTekst);
+    sider.push({ w: tegning.arkW, h: tegning.arkH, ops: r.ops });
+    return sider;
+  }
+  var papir = PAPIR[innst.format] || PAPIR.A4;
+  var ix = papir.w - 2 * PDF_MARG, iy = papir.h - 2 * PDF_MARG;
+  var kol = Math.max(1, Math.ceil(tegning.arkW / ix));
+  var rad = Math.max(1, Math.ceil(tegning.arkH / iy));
+  var flisMerk = flisMerke;
+
+  /* Flis-sider: bare ark som inneholder mønsterdeler skrives ut.
+     Ark med bare hjelpeinnhold (målesjekk, tekst, kontrollrute) utelates –
+     det sparer papir. Målene står i deloversikten på oversiktskartet. */
+  var flisSider = [];
+  for (var r2 = 0; r2 < rad; r2++) {
+    for (var c = 0; c < kol; c++) {
+      var rekt = { x: c * ix, y: r2 * iy, w: ix, h: iy };
+      var proj = function (rr) { return function (p) { return [p[0] - rr.x + PDF_MARG, p[1] - rr.y + PDF_MARG]; }; }(rekt);
+      var side = pdfSideOps(tegning, proj, papir.h, rekt, 1, inklTekst);
+      if (!side.harMonster) continue;
+      var ops = side.ops;
+      /* koordinatmerke + hjørnekryss */
+      ops += pdfTekstOp(PDF_MARG + 2, PDF_MARG + 8, flisMerk(c, r2), 6, papir.h);
+      ops += sirkelOps(PDF_MARG + 6.4, PDF_MARG + 6.3, 5.6, papir.h);
+      [[PDF_MARG, PDF_MARG], [papir.w - PDF_MARG, PDF_MARG], [PDF_MARG, papir.h - PDF_MARG], [papir.w - PDF_MARG, papir.h - PDF_MARG]].forEach(function (hj) {
+        ops += korsOps(hj[0], hj[1], 4, papir.h);
+      });
+      flisSider.push({ w: papir.w, h: papir.h, ops: ops, merkelapp: flisMerk(c, r2) });
+    }
+  }
+
+  /* Sidetall på alle utskriftsark, nederst i margen (utenfor mønsteret):
+     oversiktskart = side 1, deretter flisene, kalibrering til slutt. */
+  var antSider = (innst.oversiktskart !== false ? 1 : 0) + flisSider.length + (innst.kalibrering !== false ? 1 : 0);
+  var sideNr = 0;
+
+  /* Side 1: oversiktskart (monteringskart) med deloversikt i tekst */
+  if (innst.oversiktskart !== false) {
+    var delerPa = tegning.deler || [];
+    var notater = [];
+    if (!tegning.maalSjekk) notater.push('Målesjekken er slått av: delenes mål står i deloversikten.');
+    if (!tegning.kontroll) notater.push('Kontrollruten på mønsterarket er slått av: kontroller målestokken med kalibreringssiden eller en mållinje.');
+    if (innst.kalibrering === false) notater.push('Kalibreringssiden er slått av: skriv ut i 100 % og mål en B-/H-mållinje med linjal for å sjekke 1:1.');
+    var nLinjer = delerPa.length + notater.length + 1;
+    var listeHoyde = (nLinjer + 1) * 4.5 + 8;
+    var s = Math.min(ix / tegning.arkW, (iy - 20 - listeHoyde) / tegning.arkH);
+    if (s <= 0) s = Math.min(ix / tegning.arkW, (iy - 20) / tegning.arkH);
+    var oversikt = pdfSideOps(tegning, function (p) { return [PDF_MARG + p[0] * s, PDF_MARG + 10 + p[1] * s]; }, papir.h, null, s, false);
+    var oOps = oversikt.ops +
+      pdfTekstOp(PDF_MARG, PDF_MARG + 6, 'Oversiktskart (montering) · flislegging ' + kol + ' x ' + rad + ' ark · ' + flisSider.length + ' ark skrives ut', 5, papir.h);
+    /* rutenett for flisene på oversiktskartet */
+    for (var c2 = 0; c2 <= kol; c2++) {
+      var lx = PDF_MARG + Math.min(c2 * ix, tegning.arkW) * s;
+      oOps += '0.8 0.8 0.8 RG 0.5 w [] 0 d\n' +
+        (lx * PDF_PT).toFixed(2) + ' ' + ((papir.h - PDF_MARG - 10) * PDF_PT).toFixed(2) + ' m ' +
+        (lx * PDF_PT).toFixed(2) + ' ' + ((papir.h - PDF_MARG - 10 - tegning.arkH * s) * PDF_PT).toFixed(2) + ' l S\n';
+    }
+    for (var r3 = 0; r3 <= rad; r3++) {
+      var ly = PDF_MARG + 10 + Math.min(r3 * iy, tegning.arkH) * s;
+      oOps += '0.8 0.8 0.8 RG 0.5 w [] 0 d\n' +
+        (PDF_MARG * PDF_PT).toFixed(2) + ' ' + ((papir.h - ly) * PDF_PT).toFixed(2) + ' m ' +
+        ((PDF_MARG + tegning.arkW * s) * PDF_PT).toFixed(2) + ' ' + ((papir.h - ly) * PDF_PT).toFixed(2) + ' l S\n';
+    }
+    for (c2 = 0; c2 < kol; c2++) for (r3 = 0; r3 < rad; r3++) {
+      var merk = flisMerk(c2, r3);
+      if (!flisSider.some(function (fs) { return fs.merkelapp === merk; })) continue;
+      var mx = PDF_MARG + (c2 * ix + ix / 2) * s, my = PDF_MARG + 10 + (r3 * iy + iy / 2) * s;
+      var ms = Math.max(2, 4 * s);
+      oOps += pdfTekstOp(mx, my, merk, ms, papir.h);
+      oOps += sirkelOps(mx, my - 0.35 * ms, Math.max(2.5, 1.05 * ms), papir.h);
+    }
+    /* Deloversikt: navn, klippestørrelse og hvilke fliser hver del ligger på */
+    var yTekst = papir.h - PDF_MARG - listeHoyde + 6;
+    oOps += pdfTekstOp(PDF_MARG, yTekst, 'Deloversikt (klippestørrelse):', 4, papir.h);
+    yTekst += 4.5;
+    delerPa.forEach(function (d) {
+      var cf = Math.min(kol - 1, Math.max(0, Math.floor((d.pos.x - 0.01) / ix)));
+      var ct = Math.min(kol - 1, Math.max(0, Math.floor((d.pos.x + d.b.w + 0.01) / ix)));
+      var rf = Math.min(rad - 1, Math.max(0, Math.floor((d.pos.y + tegning.tittelHoyde - 0.01) / iy)));
+      var rt = Math.min(rad - 1, Math.max(0, Math.floor((d.pos.y + tegning.tittelHoyde + d.b.h + 0.01) / iy)));
+      var span = (cf === ct && rf === rt) ? flisMerk(cf, rf) : flisMerk(cf, rf) + '-' + flisMerk(ct, rt);
+      oOps += pdfTekstOp(PDF_MARG, yTekst, d.navn + ': ' + fmtMaal((d.maal || d.b).w) + ' x ' + fmtMaal((d.maal || d.b).h) + ' mm' + (d.snudd ? ', snudd' : '') + ', flis ' + span + ' (' + (d.klippTekst || 'Klipp ' + d.klippAntall + 'x').toLowerCase() + ')', 3.5, papir.h);
+      yTekst += 4.5;
+    });
+    oOps += pdfTekstOp(PDF_MARG, yTekst, 'Bare de ' + flisSider.length + ' arkene som inneholder mønsterdeler skrives ut (' + flisSider.map(function (fs) { return fs.merkelapp; }).join(', ') + ').', 3.5, papir.h);
+    yTekst += 4.5;
+    notater.forEach(function (n) {
+      oOps += pdfTekstOp(PDF_MARG, yTekst, n, 3.5, papir.h);
+      yTekst += 4.5;
+    });
+    oOps += pdfTekstOp(PDF_MARG, papir.h - PDF_MARG, 'Dette kartet er ikke 1:1. Klipp mønsterarkene og lim dem sammen etter koordinatene (1A, 2B ...).', 3.5, papir.h);
+    sideNr = 1;
+    oOps += pdfTekstOp(PDF_MARG, papir.h - 4, 'Side ' + sideNr + ' av ' + antSider, 3, papir.h);
+    sider.push({ w: papir.w, h: papir.h, ops: oOps, oversikt: true });
+  }
+
+  flisSider.forEach(function (fs) {
+    sideNr++;
+    fs.ops += pdfTekstOp(PDF_MARG, papir.h - 4, 'Side ' + sideNr + ' av ' + antSider, 3, papir.h);
+    sider.push(fs);
+  });
+
+  /* Siste side: kalibrering med 1:1-kontrollrute */
+  if (innst.kalibrering !== false) {
+    var kOps = pdfTekstOp(PDF_MARG, PDF_MARG + 8, 'Kalibrering: skriv ut denne siden i 100 % (ingen «tilpass til side»)', 5, papir.h);
+    kOps += '0.2 0.2 0.2 RG 1 w [] 0 d\n';
+    var kx = (papir.w - 50) / 2, ky = (papir.h - 50) / 2;
+    [[kx, ky], [kx + 50, ky], [kx + 50, ky + 50], [kx, ky + 50], [kx, ky]].forEach(function (p, i, arrr) {
+      if (i === 0) return;
+      var a = arrr[i - 1], b = arrr[i];
+      kOps += (a[0] * PDF_PT).toFixed(2) + ' ' + ((papir.h - a[1]) * PDF_PT).toFixed(2) + ' m ' +
+              (b[0] * PDF_PT).toFixed(2) + ' ' + ((papir.h - b[1]) * PDF_PT).toFixed(2) + ' l S\n';
+    });
+    kOps += pdfTekstOp(kx, ky - 3, 'Kontrollrute: 50 × 50 mm – mål med linjal', 4, papir.h);
+    kOps += pdfTekstOp(PDF_MARG, papir.h - PDF_MARG, 'Urtica OpenPouchDesigner ' + UOPD_VERSJON, 3.5, papir.h);
+    if (antSider) {
+      sideNr++;
+      kOps += pdfTekstOp(PDF_MARG, papir.h - 4, 'Side ' + sideNr + ' av ' + antSider, 3, papir.h);
+    }
+    sider.push({ w: papir.w, h: papir.h, ops: kOps, kalibrering: true });
+  }
+
+  return sider;
+}
+
+function korsOps(cx, cy, arm, sideHoydeMm) {
+  return '0.2 0.2 0.2 RG 0.4 w [] 0 d\n' +
+    ((cx - arm) * PDF_PT).toFixed(2) + ' ' + ((sideHoydeMm - cy) * PDF_PT).toFixed(2) + ' m ' +
+    ((cx + arm) * PDF_PT).toFixed(2) + ' ' + ((sideHoydeMm - cy) * PDF_PT).toFixed(2) + ' l S\n' +
+    (cx * PDF_PT).toFixed(2) + ' ' + ((sideHoydeMm - cy - arm) * PDF_PT).toFixed(2) + ' m ' +
+    (cx * PDF_PT).toFixed(2) + ' ' + ((sideHoydeMm - cy + arm) * PDF_PT).toFixed(2) + ' l S\n';
+}
+
+/* Ring rundt flis-koordinatmerkene (1A, 2B ...) på
+   utskriftsarkene og oversiktskartet. Uten ring kan et merke som
+   «A4» eller «A3» leses som et papirformat – ringen gjør det helt
+   tydelig at dette er koordinater for flisleggingen. Sirkelen
+   tegnes med fire Bézier-buer (k = r * 0,5523). */
+function sirkelOps(cx, cy, r, sideHoydeMm) {
+  var k = r * 0.5523;
+  var px = function (v) { return (v * PDF_PT).toFixed(2); };
+  var py = function (v) { return ((sideHoydeMm - v) * PDF_PT).toFixed(2); };
+  return '0.2 0.2 0.2 RG 0.5 w [] 0 d\n' +
+    px(cx + r) + ' ' + py(cy) + ' m\n' +
+    px(cx + r) + ' ' + py(cy + k) + ' ' + px(cx + k) + ' ' + py(cy + r) + ' ' + px(cx) + ' ' + py(cy + r) + ' c\n' +
+    px(cx - k) + ' ' + py(cy + r) + ' ' + px(cx - r) + ' ' + py(cy + k) + ' ' + px(cx - r) + ' ' + py(cy) + ' c\n' +
+    px(cx - r) + ' ' + py(cy - k) + ' ' + px(cx - k) + ' ' + py(cy - r) + ' ' + px(cx) + ' ' + py(cy - r) + ' c\n' +
+    px(cx + k) + ' ' + py(cy - r) + ' ' + px(cx + r) + ' ' + py(cy - k) + ' ' + px(cx + r) + ' ' + py(cy) + ' c\n' +
+    'S\n';
+}
+
+function genererPDF(tegning, innst) {
+  var sider = byggPDFSider(tegning, innst || { flislagt: false, format: 'A4' });
+  var objekter = [], barn = [], neste = 9;
+  sider.forEach(function (side) {
+    var pNr = neste++, iNr = neste++;
+    barn.push(pNr + ' 0 R');
+    objekter[pNr] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + (side.w * PDF_PT).toFixed(2) + ' ' + (side.h * PDF_PT).toFixed(2) + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R /F6 8 0 R >> >> /Contents ' + iNr + ' 0 R >>';
+    objekter[iNr] = '<< /Length ' + side.ops.length + ' >>\nstream\n' + side.ops + 'endstream';
+  });
+  objekter[1] = '<< /Type /Catalog /Pages 2 0 R >>';
+  objekter[2] = '<< /Type /Pages /Kids [' + barn.join(' ') + '] /Count ' + sider.length + ' >>';
+  objekter[3] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  /* Fet skrift til delnavnene */
+  objekter[4] = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  /* Skrifttypene fra «Tekst på arket» følger med i PDF-en –
+     vanlig skrift, med føtter (Times) og skrivemaskin (Courier),
+     i tynt og fet, pennt til penplotter */
+  objekter[5] = '<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>';
+  objekter[6] = '<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>';
+  objekter[7] = '<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>';
+  objekter[8] = '<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>';
+
+  var ut = '%PDF-1.4\n%\xE2\xE3\xCF\xD3\n';
+  var offsets = [];
+  for (var i = 1; i < objekter.length; i++) {
+    offsets[i] = ut.length;
+    ut += i + ' 0 obj\n' + objekter[i] + '\nendobj\n';
+  }
+  var xrefPos = ut.length;
+  ut += 'xref\n0 ' + objekter.length + '\n0000000000 65535 f \n';
+  for (i = 1; i < objekter.length; i++) {
+    ut += ('0000000000' + offsets[i]).slice(-10) + ' 00000 n \n';
+  }
+  ut += 'trailer\n<< /Size ' + objekter.length + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF';
+  return ut;
+}
+
+/* ---------- DXF R12 (ASCII) ---------- */
+function genererDXF(tegning, innst) {
+  innst = innst || {};
+  var arkH = tegning.arkH;
+  var linjer = [];
+  var tekster = [];
+
+  LAG.forEach(function (l) {
+    var polys = tegning.lagLinjer[l.id] || [];
+    if (l.id === 'layer-grid' && !innst.grid) return;
+    var lo = (tegning.lagOppsett && tegning.lagOppsett[l.id]) || l;
+    polys.forEach(function (li) {
+      /* lukkede former tegnes helt rundt (siste kant tilbake til start) */
+      var pts = li.lukket && li.p.length > 2 ? li.p.concat([li.p[0]]) : li.p;
+      if (lo.stil && innst.dashSegmenter !== false) {
+        kuttDashPolyline(pts, false, lo.stil.split(',').map(Number)).forEach(function (seg) {
+          linjer.push({ lag: l.id, x1: seg[0][0], y1: arkH - seg[0][1], x2: seg[1][0], y2: arkH - seg[1][1] });
+        });
+      } else {
+        for (var i = 0; i < pts.length - 1; i++) {
+          linjer.push({ lag: l.id, x1: pts[i][0], y1: arkH - pts[i][1], x2: pts[i + 1][0], y2: arkH - pts[i + 1][1] });
+        }
+      }
+    });
+  });
+
+  if (innst.tekst !== false) {
+    tegning.tekster.forEach(function (t) {
+      /* Tekster med midt-anker flyttes til venstre for
+         halv bredde (estimat), slik navnet står midt på delen */
+      var halv = t.anker === 'middle' ? t.str.length * t.size * 0.25 : 0;
+      tekster.push({ lag: t.lag || 'layer-text', x: t.rot ? t.x : t.x - halv, y: arkH - t.y + (t.rot ? (t.rot > 0 ? halv : -halv) : 0), rot: t.rot ? (360 - t.rot) % 360 : 0, h: t.size, str: asciiSafe(t.str), font: t.font || 'sans-serif' });
+    });
+  }
+
+  var f = [];
+  f.push('0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n9\n$INSUNITS\n70\n4\n9\n$EXTMIN\n10\n0.0\n20\n0.0\n9\n$EXTMAX\n10\n' + tegning.arkW.toFixed(2) + '\n20\n' + tegning.arkH.toFixed(2) + '\n0\nENDSEC');
+  f.push('0\nSECTION\n2\nTABLES\n0\nTABLE\n2\nLAYER\n70\n' + LAG.length);
+  LAG.forEach(function (l) {
+    var lo = (tegning.lagOppsett && tegning.lagOppsett[l.id]) || {};
+    f.push('0\nLAYER\n2\n' + l.id + '\n70\n0\n62\n' + (lo.aci || ACI_FARGER[l.id]) + '\n6\nCONTINUOUS');
+  });
+  f.push('0\nENDTAB');
+  /* Skrifttyper til penplotter – STANDARD (vanlig skrift),
+     ROMANS (med føtter) og MONOTXT (skrivemaskin) */
+  f.push('0\nTABLE\n2\nSTYLE\n70\n3');
+  f.push('0\nSTYLE\n2\nSTANDARD\n70\n0\n40\n0.0\n41\n1.0\n50\n0.0\n71\n0\n42\n2.5\n3\ntxt.shx\n4\n');
+  f.push('0\nSTYLE\n2\nROMANS\n70\n0\n40\n0.0\n41\n1.0\n50\n0.0\n71\n0\n42\n2.5\n3\nromans.shx\n4\n');
+  f.push('0\nSTYLE\n2\nMONOTXT\n70\n0\n40\n0.0\n41\n1.0\n50\n0.0\n71\n0\n42\n2.5\n3\nmonotxt.shx\n4\n');
+  f.push('0\nENDTAB\n0\nENDSEC');
+  f.push('0\nSECTION\n2\nENTITIES');
+  linjer.forEach(function (li) {
+    var lo = (tegning.lagOppsett && tegning.lagOppsett[li.lag]) || {};
+    f.push('0\nLINE\n8\n' + li.lag + '\n62\n' + (lo.aci || ACI_FARGER[li.lag]) + '\n10\n' + li.x1.toFixed(2) + '\n20\n' + li.y1.toFixed(2) + '\n11\n' + li.x2.toFixed(2) + '\n21\n' + li.y2.toFixed(2));
+  });
+  tekster.forEach(function (t) {
+    var skrift = (t.font === 'serif') ? 'ROMANS' : (t.font === 'monospace') ? 'MONOTXT' : 'STANDARD';
+    f.push('0\nTEXT\n8\n' + t.lag + '\n7\n' + skrift + '\n10\n' + t.x.toFixed(2) + '\n20\n' + t.y.toFixed(2) + '\n40\n' + t.h.toFixed(2) + (t.rot ? '\n50\n' + t.rot : '') + '\n1\n' + t.str);
+  });
+  f.push('0\nENDSEC\n0\nEOF');
+  return f.join('\n');
+}
+
+
+/* KJERNE SLUTT */
+/* ============================================================
+   SKJERMBILDET. Leser og endrer state, og tegner på nytt.
+   Brukerens tekst settes med textContent, aldri som HTML.
+   ============================================================ */
+(function () {
+  var LAGER = 'urtica-openpouchdesigner-design', ENHETSNAVN = { cm: 'cm', mm: 'mm', inch: 'in' }, VISES_IKKE = ['designNavn', 'enhet', 'nivaa', 'base.type'];
+  var state = standardState(), felter = [], tegning = null, vis = { z: 1, x: 0, y: 0, tilpasset: true }, tidsur = 0;
+  function $(id) { return document.getElementById(id); }
+  function el(navn, attr, barn) {
+    var e = document.createElement(navn);
+    Object.keys(attr || {}).forEach(function (k) { if (k === 'tekst') e.textContent = attr[k]; else e.setAttribute(k, attr[k]); });
+    (barn || []).forEach(function (b) { e.appendChild(b); });
+    return e;
+  }
+  function svgFra(str) { return document.importNode(new DOMParser().parseFromString(str, 'image/svg+xml').documentElement, true); }
+  function melding(tekst) {
+    $('melding').textContent = tekst; $('melding').hidden = false;
+    clearTimeout(tidsur); tidsur = setTimeout(function () { $('melding').hidden = true; }, 5000);
+  }
+
+  /* ---------- Tall ---------- */
+  function visTall(f, v) {
+    if (f.type === 'tall') return String(Math.round(v));
+    var des = state.enhet === 'mm' ? 1 : 2, p = Math.pow(10, des);
+    return String(Math.round(mmTilEnhet(v, state.enhet) * p) / p).replace('.', ',');
+  }
+  function lesTall(f, str) {
+    var ren = str.trim().replace(',', '.');
+    if (!/^\d*\.?\d+$|^\d+\.$/.test(ren)) return NaN;
+    return f.type === 'tall' ? Number(ren) : enhetTilMm(Number(ren), state.enhet);
+  }
+  function maksFor(f) { return f.dynMaks ? Math.max(f.min, Math.min(f.maks, f.dynMaks(state))) : f.maks; }
+  function maalTekst(liste) { return liste.map(function (v) { return visTall({ type: 'mm' }, v); }).join(' × ') + ' ' + ENHETSNAVN[state.enhet]; }
+
+  /* ---------- Skjemaet ---------- */
+  function byggFelt(f) {
+    var id = 'f-' + f.sti.replace(/\./g, '-'), rot = el('div', { class: 'felt' }), oppdater, label = el('label', { for: id, tekst: t(f.navn) });
+    function endre(v) { settSti(state, f.sti, v); tegnAlt(); }
+    if (f.type === 'mm' || f.type === 'tall') {
+      var inn = el('input', { type: 'text', inputmode: 'decimal', id: id, autocomplete: 'off' }), enhet = el('span'), dra = el('input', { type: 'range', 'aria-label': t(f.navn) });
+      rot.append(el('div', { class: 'rad' }, [label, el('span', { class: 'maal' }, [inn, enhet])]), dra);
+      inn.addEventListener('input', function () {
+        var v = lesTall(f, inn.value), ok = v >= f.min - 0.01 && v <= maksFor(f) + 0.01;
+        inn.setAttribute('aria-invalid', String(!ok));
+        if (ok) endre(v);
+      });
+      inn.addEventListener('change', function () {
+        var v = lesTall(f, inn.value), maks = maksFor(f);
+        if (isNaN(v)) melding(t('Skriv et tall.'));
+        else if (v < f.min - 0.01 || v > maks + 0.01) {
+          melding(t(f.navn) + ': ' + t('velg mellom') + ' ' + visTall(f, f.min) + ' ' + t('og') + ' ' + visTall(f, maks) + '.');
+          settSti(state, f.sti, Math.max(f.min, Math.min(maks, v)));
+        }
+        inn.blur(); tegnAlt();
+      });
+      inn.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+        e.preventDefault();
+        var v = hentSti(state, f.sti) + (e.key === 'ArrowUp' ? 1 : -1);
+        endre(Math.max(f.min, Math.min(maksFor(f), v))); inn.value = visTall(f, hentSti(state, f.sti));
+      });
+      dra.addEventListener('input', function () { endre(Number(dra.value)); });
+      var hurtig = (f.hurtig || []).map(function (v) {
+        var b = el('button', { type: 'button', class: 'knapp' });
+        b.addEventListener('click', function () { endre(v); });
+        return { b: b, v: v };
+      });
+      if (hurtig.length) rot.append(el('div', { class: 'hurtig' }, hurtig.map(function (h) { return h.b; })));
+      oppdater = function () {
+        var v = hentSti(state, f.sti), maks = maksFor(f);
+        if (document.activeElement !== inn) { inn.value = visTall(f, Math.min(v, maks)); inn.removeAttribute('aria-invalid'); }
+        enhet.textContent = f.type === 'tall' ? '%' : ENHETSNAVN[state.enhet];
+        dra.min = f.min; dra.max = maks; dra.step = maks - f.min < 40 ? 0.5 : 1; dra.value = Math.min(v, maks);
+        dra.setAttribute('aria-valuetext', visTall(f, Math.min(v, maks)) + ' ' + enhet.textContent);
+        hurtig.forEach(function (h) { h.b.textContent = maalTekst([h.v]); });
+        if (f.navnTo) label.textContent = t(state.base.klaff.symmetrisk ? f.navn : f.navnTo);
+      };
+    } else if (f.type === 'ja') {
+      var boks = el('input', { type: 'checkbox', id: id });
+      rot.append(el('div', { class: 'sjekk' }, [boks, label]));
+      boks.addEventListener('change', function () { endre(boks.checked); });
+      oppdater = function () { boks.checked = hentSti(state, f.sti); };
+    } else {
+      var velg = el('select', { id: id }, Object.keys(f.valg).map(function (k) { return el('option', { value: k, tekst: t(f.valg[k]) }); }));
+      rot.append(label, velg);
+      velg.addEventListener('change', function () { endre(f.tall ? Number(velg.value) : velg.value); });
+      oppdater = function () { velg.value = String(hentSti(state, f.sti)); };
+    }
+    if (f.hint) rot.append(el('p', { class: 'hint', tekst: t(f.hint) }));
+    $('gr-' + f.gr).append(rot);
+    felter.push({ f: f, rot: rot, oppdater: oppdater });
+  }
+  function oppdaterSkjema() {
+    felter.forEach(function (x) {
+      x.rot.hidden = !!(x.f.vis && !x.f.vis(state)) || (!!x.f.avansert && state.nivaa !== 'erfaren');
+      if (!x.rot.hidden) x.oppdater();
+    });
+    document.body.className = state.nivaa;
+    $('nivaa').value = state.nivaa; $('enhet').value = state.enhet;
+    if (document.activeElement !== $('navn')) $('navn').value = state.designNavn;
+    document.querySelectorAll('#baser button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.base === state.base.type)); });
+  }
+
+  /* ---------- Tegning ---------- */
+  function lagTegning(forPlotter) {
+    var f = { a4: 'A4', a3: 'A3', a2: 'A2' }[forPlotter ? state.ui.plotterArk : state.ui.papir] || null;
+    var g = byggTegning(state, bygg(state).deler, { papir: arkFlate(f), tett: forPlotter, maalSjekk: state.ui.maalSjekk, kontrollrute: state.ui.kontrollrute });
+    g.format = f;
+    return g;
+  }
+  function figur(s, hoyde) {
+    var f = ferdigFigur(s), m = Math.max(f.b, f.h) * 0.04;
+    function sti(l, lukket, ekstra) { return '<path d="' + stiTilD(l, lukket) + '" ' + (ekstra || '') + '/>'; }
+    return svgFra('<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="' + [-m, -m, f.b + 2 * m, f.h + 2 * m].join(' ') + '" fill="#e8f2fb" stroke="#2563a8" stroke-linejoin="round" stroke-width="' + Math.max(f.b / 1.3, f.h) * 1.6 / hoyde + '">' +
+      f.flater.map(function (l) { return sti(l, true); }).join('') + f.hel.map(function (l) { return sti(l); }).join('') +
+      f.stiplet.map(function (l) { return sti(l, false, 'stroke-dasharray="3,2"'); }).join('') + '</svg>');
+  }
+  function tegnAlt() {
+    var m = bygg(state);
+    oppdaterSkjema();
+    tegning = lagTegning(false);
+    $('ark').replaceChildren(svgFra(genererSVGFraTegning(tegning, { visArk: true, fyllLogo: true })));
+    $('varsler').replaceChildren.apply($('varsler'), m.varsler.map(function (v) { return el('p', { tekst: t(v) }); }));
+    $('ferdig').replaceChildren(figur(state, 110));
+    var info = m.info.concat(m.deler.map(function (d) { return [t('Klipp') + ': ' + t(d.navn), [d.b.w, d.b.h]]; }));
+    $('maal').replaceChildren.apply($('maal'), info.reduce(function (a, i) { return a.concat(el('dt', { tekst: t(i[0]) }), el('dd', { tekst: maalTekst(i[1]) })); }, []));
+    $('sy').replaceChildren.apply($('sy'), syrekkefolge(state).map(function (s) { return el('li', { tekst: t(s) }); }));
+    $('arkinfo').textContent = tegning.format ? tegning.fliser.length + ' ' + t('ark med mønster på') + ' ' + tegning.format : t('Én hel side');
+    if (vis.tilpasset) tilpass(); else plasser();
+    try { localStorage.setItem(LAGER, JSON.stringify(state)); } catch (e) { /* privat nettleservindu: designet huskes ikke */ }
+  }
+  function plasser() {
+    var a = $('ark').style;
+    a.width = tegning.arkW * vis.z + 'px'; a.height = tegning.arkH * vis.z + 'px';
+    a.transform = 'translate(' + vis.x + 'px,' + vis.y + 'px)';
+  }
+  function tilpass() {
+    var r = $('lerret'), w = r.clientWidth, h = r.clientHeight;
+    vis.z = Math.min((w - 16) / tegning.arkW, (h - 16) / tegning.arkH);
+    vis.x = (w - tegning.arkW * vis.z) / 2; vis.y = (h - tegning.arkH * vis.z) / 2; vis.tilpasset = true;
+    plasser();
+  }
+  function zoom(faktor, px, py) {
+    var r = $('lerret'), ny = Math.max(0.2, Math.min(20, vis.z * faktor));
+    if (px === undefined) { px = r.clientWidth / 2; py = r.clientHeight / 2; }
+    vis.x = px - (px - vis.x) * ny / vis.z; vis.y = py - (py - vis.y) * ny / vis.z; vis.z = ny; vis.tilpasset = false;
+    plasser();
+  }
+  function kobleLerret() {
+    var r = $('lerret'), fingre = {};
+    function avstand() { var p = Object.values(fingre); return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); }
+    r.addEventListener('pointerdown', function (e) { fingre[e.pointerId] = { x: e.clientX, y: e.clientY }; r.setPointerCapture(e.pointerId); });
+    r.addEventListener('pointermove', function (e) {
+      var p = fingre[e.pointerId]; if (!p) return;
+      var to = Object.keys(fingre).length === 2, for_ = to ? avstand() : 0;
+      if (!to) { vis.x += e.clientX - p.x; vis.y += e.clientY - p.y; vis.tilpasset = false; plasser(); }
+      p.x = e.clientX; p.y = e.clientY;
+      if (to && for_ > 0) { var b = r.getBoundingClientRect(), q = Object.values(fingre); zoom(avstand() / for_, (q[0].x + q[1].x) / 2 - b.left, (q[0].y + q[1].y) / 2 - b.top); }
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) { r.addEventListener(n, function (e) { delete fingre[e.pointerId]; }); });
+    r.addEventListener('wheel', function (e) { e.preventDefault(); var b = r.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * 0.0015), e.clientX - b.left, e.clientY - b.top); }, { passive: false });
+    r.addEventListener('keydown', function (e) { if (e.key === '+') zoom(1.25); else if (e.key === '-') zoom(0.8); else if (e.key === '0') tilpass(); });
+    $('inn').addEventListener('click', function () { zoom(1.25); });
+    $('ut').addEventListener('click', function () { zoom(0.8); });
+    $('hele').addEventListener('click', tilpass);
+    new ResizeObserver(function () { if (vis.tilpasset) tilpass(); }).observe(r);
+  }
+
+  /* ---------- Filer ---------- */
+  function filnavn(slutt) {
+    var n = asciiSafe(state.designNavn).trim().replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase() || 'lommebok';
+    return n + slutt;
+  }
+  function last(navn, innhold, type) {
+    var a = el('a', { download: navn, href: URL.createObjectURL(new Blob([innhold], { type: type })) });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+    melding(t('Lastet ned:') + ' ' + navn);
+  }
+  function lastPDF() {
+    var g = lagTegning(false), str = genererPDF(g, { flislagt: !!g.format, format: g.format || 'A4', oversiktskart: state.ui.oversiktskart, kalibrering: state.ui.kalibrering }), b = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) b[i] = str.charCodeAt(i) & 255;
+    last(filnavn('.pdf'), b, 'application/pdf');
+  }
+  function lastSVG() { last(filnavn('.svg'), genererSVGFraTegning(lagTegning(true), {}), 'image/svg+xml'); }
+  function lastArk() {
+    var g = lagTegning(true);
+    if (!g.format) { lastSVG(); return; }
+    last(filnavn('-ark.zip'), lagZip(g.fliser.map(function (f) { return { navn: filnavn('-' + f.merke + '.svg'), innhold: genererSVGFraTegning(flisTegning(g, g.format, f), {}) }; })), 'application/zip');
+  }
+  function lastDXF() { last(filnavn('.dxf'), genererDXF(lagTegning(true), {}), 'application/dxf'); }
+  function lagre() { last(filnavn('.json'), JSON.stringify(state, null, 2), 'application/json'); }
+  function aapne() {
+    var fil = $('fil').files[0];
+    if (!fil) return;
+    fil.text().then(function (tekst) { state = lesDesignfil(tekst); vis.tilpasset = true; tegnAlt(); melding(t('Designet er åpnet.')); })
+      .catch(function (e) { melding(e instanceof SyntaxError ? t('Filen kan ikke leses. Velg en designfil (.json) fra denne appen.') : t(e.message)); });
+    $('fil').value = '';
+  }
+
+  /* ---------- Oppstart ---------- */
+  var logo = '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Urtica design" viewBox="0 0 ' + URTICA_LOGO.w + ' 100"><path fill="#111" fill-rule="evenodd" d="' + URTICA_LOGO.d + '"/></svg>';
+  $('logo').append(svgFra(logo));
+  $('versjon').textContent = UOPD_VERSJON + ' · ' + t('testversjon');
+  Object.keys(BASENAVN).forEach(function (type) {
+    var s = standardState(); s.base.type = type;
+    var b = el('button', { type: 'button', 'data-base': type }, [figur(s, 46), el('span', { tekst: t(BASENAVN[type]) })]);
+    b.addEventListener('click', function () { state.base.type = type; vis.tilpasset = true; tegnAlt(); });
+    $('baser').append(b);
+  });
+  Object.keys(MALER).forEach(function (id) { $('mal').append(el('option', { value: id, tekst: t(MALER[id].navn) })); });
+  $('mal').addEventListener('change', function () {
+    if (!this.value) return;
+    state = brukMal(state, this.value); this.value = ''; vis.tilpasset = true; tegnAlt();
+  });
+  FELT.forEach(function (f) { if (VISES_IKKE.indexOf(f.sti) < 0) byggFelt(f); });
+  var faner = Array.from(document.querySelectorAll('#faner button'));
+  function velgFane(fane) {
+    faner.forEach(function (b) { var paa = b === fane; b.setAttribute('aria-selected', String(paa)); b.tabIndex = paa ? 0 : -1; $(b.getAttribute('aria-controls')).hidden = !paa; });
+  }
+  faner.forEach(function (b, i) {
+    b.addEventListener('click', function () { velgFane(b); });
+    b.addEventListener('keydown', function (e) {
+      var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? 2 : 0;
+      if (n) { var ny = faner[(i + n) % 3]; velgFane(ny); ny.focus(); }
+    });
+  });
+  $('enhet').addEventListener('change', function () { state.enhet = this.value; tegnAlt(); });
+  $('nivaa').addEventListener('change', function () { state.nivaa = this.value; tegnAlt(); });
+  $('navn').addEventListener('input', function () { state.designNavn = this.value; tegnAlt(); });
+  $('nytt').addEventListener('click', function () {
+    var forrige = state;
+    state = standardState(); state.enhet = forrige.enhet; state.nivaa = forrige.nivaa; vis.tilpasset = true; tegnAlt();
+  });
+  [['pdf', lastPDF], ['pdf2', lastPDF], ['svg', lastSVG], ['arkzip', lastArk], ['dxf', lastDXF], ['lagre', lagre]].forEach(function (k) { $(k[0]).addEventListener('click', k[1]); });
+  $('aapne').addEventListener('click', function () { $('fil').click(); });
+  $('fil').addEventListener('change', aapne);
+  $('om').addEventListener('click', function () { $('omBoks').showModal(); });
+  $('lukk').addEventListener('click', function () { $('omBoks').close(); });
+  try { var lagret = localStorage.getItem(LAGER); if (lagret) state = lesDesignfil(lagret); } catch (e) { /* ødelagt eller utilgjengelig lager: start med standard */ }
+  new ResizeObserver(function () { document.documentElement.style.setProperty('--topp', $('topp').offsetHeight + 'px'); }).observe($('topp'));
+  kobleLerret();
+  tegnAlt();
+})();
+</script>
+</body>
+</html>

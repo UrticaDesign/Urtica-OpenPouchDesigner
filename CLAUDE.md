@@ -1,0 +1,23 @@
+# Urtica OpenPouchDesigner
+
+Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kildekode og ferdig app. `index.html` sender bare videre.
+
+## Faste regler
+
+- Én selvstendig HTML-fil som virker via `file://`. Ingen biblioteker, nettkall, `eval` eller `innerHTML`.
+- Skriv norsk til brukeren. Bruk «lommebok», aldri «pung».
+- All synlig tekst går gjennom `t()` med norsk tekst som nøkkel. Teksten i selve HTML-en og på mønsterarket mangler dette ennå.
+- Mål er alltid mm internt. cm er standard på skjermen, og komma er desimaltegn.
+- Kode er GPL-3.0, mønstre er CC0.
+
+## Oppbygning
+
+- Mellom `/* KJERNE START */` og `/* KJERNE SLUTT */`: `FELT` (alle innstillinger, grenser og når de vises), én funksjon per base (`byggKlaff`, `byggKonvolutt`, `byggGlidelaas`), `lagDel` (omriss, klippelinje, hakk) og eksporten fra OpenBagDesigner v0.6.38. Ingen DOM her.
+- Etter kjernen: skjermbildet.
+- Omriss går med klokken, y peker ned. `lagOmriss` tar hjørner `[x, y, radius]`.
+- En ny innstilling: legg den i `standardState()` og `FELT`. Skjema, lagring og kontroll av designfiler følger da med.
+- En base melder kanter som sys sammen i `par`. Er de mer enn 0,5 mm ulike, får brukeren et varsel.
+
+## Tester
+
+`node --test tests/*.test.js`. Regneeksemplene i `docs/plan.md` er fasit.
