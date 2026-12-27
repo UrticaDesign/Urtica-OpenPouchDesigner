@@ -1,0 +1,28 @@
+# Kopierer mappen wiki/ til wikien når den endres på main.
+# Sider som bare finnes i wikien, får stå. Sider med samme navn som i mappen, blir skrevet over.
+name: Oppdater wikien
+on:
+  push:
+    branches: [main]
+    paths: ['wiki/**', '.github/workflows/wiki.yml']
+permissions:
+  contents: write
+concurrency: wiki
+jobs:
+  wiki:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kopier sidene
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git" ../wikien
+          # En tom prøveside som ble laget da wikien ble slått på
+          if [ "$(tr -d '[:space:]' < ../wikien/Test.md 2>/dev/null)" = "Test" ]; then rm ../wikien/Test.md; fi
+          cp wiki/* ../wikien/
+          cd ../wikien
+          git add -A
+          if git diff --cached --quiet; then echo "Wikien er lik fra før."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Oppdatert fra wiki/ i repoet"
+          git push

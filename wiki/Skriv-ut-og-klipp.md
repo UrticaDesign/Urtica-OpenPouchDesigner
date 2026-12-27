@@ -1,0 +1,83 @@
+# Skriv ut og klipp
+
+<!-- innhold -->
+**På denne siden**
+
+- [Matchende sett](#matchende-sett)
+- [Printer](#printer)
+- [Projektor](#projektor)
+- [Penplotter](#penplotter)
+- [Vinylkutter](#vinylkutter)
+- [Navn, versjon og dato](#navn-versjon-og-dato)
+- [Mønstervinduet](#mønstervinduet)
+- [Linjene](#linjene)
+- [Hakk på runde kanter](#hakk-på-runde-kanter)
+- [Del et design](#del-et-design)
+
+<!-- /innhold -->
+
+Under **Eksport** velger du hvor mønsteret skal ut: printer, projektor, penplotter eller vinylkutter. Syveiledningen følger med, og kan slås av.
+
+## Matchende sett
+
+Under Eksport kan du lage det samme designet i opptil fem størrelser. Du velger forskjellen i prosent, og laster ned én eller alle.
+
+## Printer
+
+1. Velg A4 eller A3 og last ned PDF-en.
+2. Skriv ut i 100 % eller «Faktisk størrelse». Ikke velg «Tilpass til side».
+3. Mål kontrollruten før du klipper. Det er den grå firkanten ved siden av delene, eller inne i en del når arket er fullt. Den skal være nøyaktig 50 × 50 mm.
+4. Legg arkene etter oversiktskartet. Merkene 1A, 1B, 2A viser rad og kolonne. Kryssene i hjørnene skal ligge oppå hverandre.
+
+## Projektor
+
+1. Velg farger og linjetykkelse. Lyse linjer på svart synes ofte best på mørkt stoff.
+2. Åpne PDF-en i fullskjerm.
+3. Still inn projektoren til rutene er 5 × 5 cm på bordet. Mål både på langs og på tvers.
+
+## Penplotter
+
+Velg A4, A3, A2 eller én samlet fil. Du får SVG i full størrelse, så ikke skaler den. Går mønsteret over flere ark, får du én SVG-fil per ark. Du kan også laste ned ett ark om gangen.
+
+## Vinylkutter
+
+Arket er 12 × 12 inch (30,5 × 30,5 cm). Margen er 6,5 mm rundt, og kan endres. Den bygger på [Cricut](https://help.cricut.com/hc/en-us/articles/360009504333), som oppgir 11,5 × 11,5 inch som største skjæreflate på denne matten. Du får SVG med bare klippelinjen, og kan slå på resten av linjene. Deler som er større enn arket, blir delt på flere ark og må teipes sammen.
+
+## Navn, versjon og dato
+
+Skriv navnet på designet øverst. Navn, versjon og dato står på mønsteret, i syveiledningen og i filnavnet, for eksempel `brilleetui-v2-2026-12-27-a4.pdf`. Endrer du designet etter at du har lastet ned en fil, får det neste nummer. Datoen viser når versjonen ble laget. Under **Eksport** kan du sette nummeret selv.
+
+## Mønstervinduet
+
+- **Vis og skjul:** rutenett med tynne og tykke linjer, hva som vises, mål på linjene, tykkelse og linjeformat. «Tilbakestill til standard» setter alt tilbake.
+- **Tilpass til:** hele arket eller én del.
+- **Målebånd:** trykk på to punkter.
+- **Angre og gjør om:** pilene, eller Ctrl+Z og Ctrl+Y.
+
+## Linjene
+
+Fargene er faste. Linjeformatet kan du endre, og dette er standarden.
+
+| Farge | Betyr |
+|---|---|
+| Svart | Her klipper du |
+| Blå, stiplet | Her syr du |
+| Grønn, strek og prikk | Fjellbrett: brettet stikker ut mot deg. Pilen er trådretningen |
+| Grønn, lange streker | Dalbrett: brettet går inn, bort fra deg |
+| Rød | Hakk, hjørner som klippes og vrengeåpning |
+| Lilla | Lukking, lommer, quiltesømmer og dekor |
+| Rosa | Sashiko |
+| Turkis | Pyntesøm og broderimotiv |
+| Grå | Kontrollruten |
+
+Fjellbrett og dalbrett er sett fra retten av ytterstoffet. På fôret i samme del blir det motsatt.
+
+Sømrommet er med i mønsteret. Pilen for trådretning skal ligge langs kanten som ikke rakner, jarekanten.
+
+## Hakk på runde kanter
+
+Hakkene gjør at buen legger seg pent når du vender. Klipp dem etter at du har sydd, og stopp 2–3 mm før sømmen. Jo større buen er, desto tettere står hakkene. Du kan også velge avstanden selv.
+
+## Del et design
+
+Trykk «Del design» under Eksport. Lenken åpner nøyaktig samme design, med mål, valg, navn og versjon. Alt ligger i selve lenken, og ingenting lagres på nett. Lenken kan også limes inn i en nedlastet utgave av appen, under Eksport, «Åpne en delt lenke eller kode». Et design med en stor tegning må sendes som designfil.
