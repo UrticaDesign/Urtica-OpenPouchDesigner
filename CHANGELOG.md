@@ -1,5 +1,20 @@
 # Endringer
 
+## v0.3.0 (2026-12-27), testversjon
+
+- Eksport til printer, projektor, penplotter og vinylkutter på 12 × 12 inch. Projektorfilen har valgfri linjetykkelse, lyse linjer på svart og rutenett på 5 × 5 cm
+- Syveiledningen følger med i PDF-en, og kan slås av
+- Ny glidelåsbase: glidelåsen sitter midt på forsiden. Under Erfaren kan den flyttes mot langsiden, stå på skrå eller sitte i overkanten
+- Sidene, bunnen og hjørnene på glidelåsbasen formes hver for seg
+- Firkantene i hjørnene kan justeres direkte, og dybden følger med
+- Dalbrett og fjellbrett har hver sin strek, og er forklart i appen, syveiledningen og fagordboken
+- Malene er sortert etter base, og hver base har en knapp for tilfeldig design
+- Mellomlegg og quilting er to egne valg. Delene grovklippes større når de skal quiltes, med kilder til tallene
+- Penplotteren får rene SVG-filer, én per ark
+- Målene vises i cm eller mm. Tommer er tatt bort
+- «Skjæremaskin» heter nå «vinylkutter»
+- Mønstre med skrå klaff eller skrå glidelås sier fra at fôret klippes speilvendt
+
 ## v0.2.2 (2026-12-27), testversjon
 
 - Flat og rund lommebok med glidelås er tilbake i Nybegynner. Innsydde hjørner og tetraeder ligger under Erfaren

@@ -23,7 +23,9 @@ Listen ligger også i appen, med søk.
 |---|---|---|---|---|
 | Ytterstoff | Yderstof | Yttertyg | Außenstoff | Outer fabric / exterior |
 | Fôr / innerstoff | For / inderstof | Foder | Futter / Innenstoff | Lining |
-| Mellomlegg / stabilisator | Indlæg / stabilisator | Mellanlägg | Einlage / Vlieseline | Interfacing / stabilizer |
+| Stabilisator | Indlæg / stabilisator | Mellanlägg | Einlage / Vlieseline | Interfacing / stabilizer |
+| Mellomlegg (vatt eller gjenbrukt stoff mellom lagene) | Mellemlag / pladevat | Vadd | Volumenvlies | Batting / wadding |
+| Quilting (søm gjennom lagene) | Quiltning | Quiltning | Quilten | Quilting |
 | Klaff | Klap | Lock / klaff | Klappe / Überschlag | Flap |
 | Kile / bunnkile | Kile / bundkile | Kil / bottenkil | Bodenfalte / Keil / Zwickel | Gusset / base gusset |
 | Innsydde hjørner | Hjørnefolder / kassehjørner | Insydda hörn | Abgenähte Ecken | Boxed corners |
@@ -47,6 +49,8 @@ Listen ligger også i appen, med søk.
 | Vrengeåpning | Vendehul | Vändöppning | Wendeöffnung | Turning gap / turning opening |
 | Hakk / kontrollmerke | Hak / kontrolhak | Jack / kontrollmärke | Knips / Passzeichen | Notch |
 | Brettelinje | Foldelinje | Viklinje | Faltlinie / Bruchlinie | Fold line |
+| Dalbrett (brettet går inn) | Dalfold | Dalveck | Talfalte | Valley fold |
+| Fjellbrett (brettet stikker ut mot deg) | Bjergfold | Bergveck | Bergfalte | Mountain fold |
 | Trådretning | Trådretning | Trådriktning | Fadenlauf | Grainline |
 | Midtlinje | Midtlinje | Mittlinje | Mittellinie | Center line |
 | Klipp mot brett | Klip på fold | Klipp mot vikt kant | Im Stoffbruch zuschneiden | Cut on fold |
@@ -102,6 +106,6 @@ Listen ligger også i appen, med søk.
 | Flislagt utskrift (A4/A3) | Fliselagt udskrift (A4/A3) | Kaklad utskrift (A4/A3) | Gekachelter Druck (A4/A3) | Tiled print (A4/A3) |
 | Hel side / projektorfil | Hel side / projektorfil | Helsida / projektorfil | Großformat / Beamerdatei | Full-size / projector file |
 | Penplotter | Penplotter | Pennplotter | Stiftplotter | Pen plotter |
-| Skjæremaskin | Skæremaskine | Skärmaskin | Schneideplotter | Cutting machine |
+| Vinylkutter | Vinylcutter | Skärplotter | Schneideplotter | Vinyl cutter |
 | Lag | Lag | Lager | Ebene | Layer |
 | Skala 1:1 (100 %) | Skala 1:1 (100 %) | Skala 1:1 (100 %) | Maßstab 1:1 (100 %) | Scale 1:1 (100%) |

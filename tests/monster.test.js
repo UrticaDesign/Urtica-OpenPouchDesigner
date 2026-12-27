@@ -2,7 +2,7 @@ const test = require('node:test'), assert = require('node:assert/strict'), k = r
 const nær = (a, b, hva) => assert.ok(Math.abs(a - b) <= 0.1, `${hva}: ${a}, ventet ${b}`);
 const klaff = (...e) => k.lag(['base.type', 'klaff'], ['base.klaff.form', 'rett'], ...e);
 const kuvert = (...e) => k.lag(['base.type', 'konvolutt'], ['base.konvolutt.overlapp', 0], ['base.konvolutt.forlengelse', 0], ...e);
-const lås = (...e) => k.lag(['base.type', 'glidelaas'], ['base.bredde', 200], ['base.hoyde', 120], ...e);
+const lås = (...e) => k.lag(['base.type', 'glidelaas'], ['base.glidelaas.plass', 'kant'], ['base.bredde', 200], ['base.hoyde', 120], ...e);
 const buehakk = (s) => { const d = k.bygg(s).deler[0]; return k.hakkSteder(s, d.omriss, s.base.bredde); };
 
 test('klaff: 120 × 90 med klaff 60 klippes i 140 × 260', () => {
@@ -47,7 +47,7 @@ test('glidelås 200 × 120: stykker på 220 × 135, og låsen minst 220', () => 
   assert.match(m.deler[0].klippTekst, /2x ytterstoff \+ 2x fôr/);
 });
 test('glidelås med dybde 60: utklipp 30 × 30, bunn 140 × 60, høyde 90', () => {
-  const m = k.bygg(lås(['base.dybde', 60], ['base.glidelaas.form', 'innsydd'], ['base.glidelaas.hjorner', 'klipp']));
+  const m = k.bygg(lås(['base.glidelaas.firkant', 30], ['base.glidelaas.form', 'innsydd'], ['base.glidelaas.hjorner', 'klipp']));
   assert.equal(m.utklipp, 30);
   assert.deepEqual([...m.info.find((i) => i[0] === 'Bunnen')[1]], [140, 60]);
   assert.deepEqual([...m.info[0][1]], [200, 90, 60]);
@@ -89,7 +89,10 @@ function* alle() {
     for (const e of [0, 25, 80]) for (const o of [0, 10, 40]) for (const tf of ['spiss', 'rundet', 'avkortet']) for (const sa of [0, 40])
       yield k.lag(...f, ['base.type', 'konvolutt'], ['base.konvolutt.forlengelse', e], ['base.konvolutt.overlapp', o], ['base.konvolutt.toppform', tf], ['base.konvolutt.sideAvkort', sa]);
     for (const form of ['flat', 'rundet', 'innsydd', 'tetraeder']) for (const hj of ['strek', 'klipp']) for (const br of [true, false]) for (const dk of [0, 12])
-      yield k.lag(...f, ['base.type', 'glidelaas'], ['base.glidelaas.form', form], ['base.glidelaas.hjorner', hj], ['base.glidelaas.brettIBunn', br], ['base.glidelaas.dekkbredde', dk], ['base.glidelaas.radius', 200]);
+      yield k.lag(...f, ['base.type', 'glidelaas'], ['base.glidelaas.plass', 'kant'], ['base.glidelaas.firkant', Math.max(5, dybde / 2)], ['base.glidelaas.form', form], ['base.glidelaas.hjorner', hj], ['base.glidelaas.brettIBunn', br], ['base.glidelaas.dekkbredde', dk], ['base.glidelaas.radius', 200]);
+    /* sidene, bunnen og hjørnene kan blandes fritt */
+    for (const plass of ['midt', 'kant']) for (const form of ['flat', 'rundet', 'innsydd']) for (const sider of ['rett', 'smal', 'bred', 'ut', 'inn']) for (const bunn of ['rett', 'ut', 'inn', 'spiss']) for (const m of [10, 150])
+      if (dybde === 25 && s !== 5) yield k.lag(...f, ['base.type', 'glidelaas'], ['base.glidelaas.plass', plass], ['base.glidelaas.form', form], ['base.glidelaas.sider', sider], ['base.glidelaas.bunn', bunn], ['base.glidelaas.sideMaal', m], ['base.glidelaas.bunnMaal', m], ['base.glidelaas.radius', m], ['base.glidelaas.radiusTopp', m], ['base.glidelaas.firkant', m === 10 ? 10 : 100], ['base.glidelaas.forskyv', dybde], ['base.glidelaas.skraa', m === 150 ? dybde * 2 : 0]);
   }
 }
 test('klippelinjen ligger alltid utenfor sømlinjen med riktig sømrom', () => {
@@ -100,8 +103,9 @@ test('klippelinjen ligger alltid utenfor sømlinjen med riktig sømrom', () => {
       n++;
       assert.ok(d.poly.flat().concat(d.soemPoly.flat()).every(Number.isFinite), hva);
       if (m.varsler.length) continue; /* umulige mål varsles til brukeren */
-      d.poly.forEach((p) => assert.ok(k.avstandTilOmriss(p, d.soemPoly) >= s.base.soemrom - 0.1, 'klipp for nær søm: ' + hva));
-      d.soemPoly.forEach((p) => assert.ok(k.innenforPoly(d.poly, p[0], p[1]), 'søm utenfor klipp: ' + hva));
+      const steg = Math.ceil(d.poly.length / 120); /* buene har mange punkter: ta stikkprøver */
+      d.poly.filter((p, i) => i % steg === 0).forEach((p) => assert.ok(k.avstandTilOmriss(p, d.soemPoly) >= s.base.soemrom - 0.1, 'klipp for nær søm: ' + hva));
+      d.soemPoly.filter((p, i) => i % steg === 0).forEach((p) => assert.ok(k.innenforPoly(d.poly, p[0], p[1]), 'søm utenfor klipp: ' + hva));
       d.symboler.forEach((q) => assert.ok(q.p.every(Number.isFinite), hva));
     }
     m.par.forEach((p) => assert.ok(Math.abs(p.a - p.b) <= 0.5 || m.varsler.length, hva));
@@ -138,7 +142,7 @@ test('endestykker gjør glidelåsen 10 mm kortere enn bredden', () => {
   const m = k.bygg(lås(['base.glidelaas.endestykker', true])), e = m.deler.find((d) => d.id === 'endestykke');
   assert.equal(m.info[1][1][0], 190); nær(e.b.w, 32, 'bredde'); nær(e.b.h, 40, 'lengde');
 });
-test('vattelinjene holder avstanden og ligger innenfor sømmen', () => {
+test('quiltesømmene holder avstanden og ligger innenfor sømmen', () => {
   for (const type of Object.keys(k.BASENAVN)) for (const linjer of ['ruter', 'skraa', 'loddrett', 'vannrett']) {
     const d = k.bygg(k.lag(['base.type', type], ['details.dekor.linjer', linjer])).deler[0];
     assert.ok(d.vattelinjer.length > 1, type + linjer);

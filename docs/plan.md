@@ -11,17 +11,46 @@ Alle mål i mm, sømrom 10. Testene sjekker disse med 0,1 mm toleranse.
 | Klaff | radius 20 / halvsirkel med radius 60 | 5 hakk per hjørne / 33 hakk i alt |
 | Konvolutt | 100 × 100, uten overlapp og forlengelse | søm 141,4, klipp 161,4 |
 | Konvolutt | 110 × 80 | 220 × 160, kantene som sys er 68,0 |
-| Glidelås | 200 × 120, synlig glidelås 10 | stykker på 220 × 135, glidelås minst 220 |
-| Glidelås | som over, dybde 60 | hjørner 30 × 30, bunn 140 × 60, høyde 90 |
+| Glidelås midt på | 200 × 120, synlig glidelås 10, ett stykke | klippes 220 × 250 |
+| Glidelås midt på | 200 × 200, 80 høyere i den ene enden | glidelås minst 236 |
+| Glidelås i overkanten | 200 × 120, synlig glidelås 10 | stykker på 220 × 135, glidelås minst 220 |
+| Glidelås | som over, firkant 30 i hjørnene | hjørner 30 × 30, bunn 140 × 60, høyde 90 |
 | Kortlommebok | 105 × 95 lukket, 3 kortlommer, seddelrom | ytter 230 × 115, innerdel 230 × 190, kortdel 120 × 405 |
 
 Hakk: 10 mm mellom hakkene på små buer, jevnt ned til 6 mm når radien er halve bredden. Brukeren kan sette egen avstand.
+
+## Quilting og krymping
+
+Quiltes delene etter at de er klippet, grovklippes de først: mål × (1 + krymping) + 25 mm, rundet opp til 5 mm. Så klippes de etter mønsteret.
+
+- Krymping ved quilting, tynt bomullsvatt: en forhandler i [APQS-forumet](https://forum.apqs.com/topic/40164-shrinkage-when-quilting-batiks/) oppgir ½ tomme per 36 tommer med 1½ tomme mellom sømmene (ca. 1,5 %), og det dobbelte ved tettere quilting (ca. 3 %).
+- Hvor mye større delene klippes: brukere i [Quiltingboard](https://www.quiltingboard.com/main-f1/quiltling-purse-t189509.html?nojs=1) klipper 1 til 2 tommer for stort (2,5 til 5 cm), og har målt fra ¼ til 2 tommer krymping på vesker.
+- Quilting og lagene i den: [Store norske leksikon](https://snl.no/quilting).
+- Eget anslag, ikke fra en kilde: halvparten mer krymping for tykt vatt. Gjenbrukt stoff regnes som tynt vatt.
+
+Tallene er erfaringer fra enkeltpersoner, ikke målinger, og er ikke prøvesydd her. Sy en prøvelapp med dine egne lag.
+
+## Vinylkutter
+
+[Cricut](https://help.cricut.com/hc/en-us/articles/360009504333) oppgir største skjæreflate 11,5 × 11,5 inch på en matte på 12 × 12 inch. Det gir 6,35 mm marg rundt, og appen bruker 6,5 mm.
+
+## Klart for broderimaskin (ITH)
+
+På sikt skal lommeboken kunne sys helt eller delvis i broderirammen (in-the-hoop), sammen med håndsøm og symaskin. Selve eksporten er ikke bygget. Dette tar vi hensyn til nå:
+
+- Hver søm og hvert motiv skal kunne merkes med metode: hånd, symaskin eller broderimaskin.
+- Motiver lagres som linjer i rekkefølge, ikke bare som bilde, så de kan bli sting.
+- Designfilen får plass til rammestørrelse, og til rekkefølgen plasseringssøm, festesøm og sluttsøm.
 
 ## Steg
 
 - [x] Skjermbilde, eksport og tester
 - [x] Base 1, klaff, med og uten dybde
-- [x] Base 3, glidelås: flat, rund, innsydde hjørner, tetraeder
+- [x] Base 3, glidelås midt på (Nybegynner), forskjøvet, skrå eller i overkanten (Erfaren)
+- [x] Sider og bunn på glidelåsbasen formes hver for seg, firkantede hjørner kan justeres
+- [x] Utskrift til printer, projektor, penplotter og vinylkutter (12 × 12 inch, marg kan endres), med syveiledning av og på
+- [x] Dalbrett og fjellbrett med hver sin strek
+- [x] Maler sortert etter base, og tilfeldig design på hver base
 - [x] Base 2, konvolutt
 - [x] Enkel lukking, fôr og stabilisator
 - [ ] Prøvesying av alle fire basene
@@ -31,8 +60,10 @@ Hakk: 10 mm mellom hakkene på små buer, jevnt ned til 6 mm når radien er halv
 - [x] Trekkspillsider på klaffbasen
 - [ ] Kantglidelås rundt to eller tre sider (Erfaren)
 - [ ] 3D-visning
-- [x] Vattelinjer og felt til dekor
-- [ ] Ferdige dekormotiver
+- [x] Mellomlegg og quilting hver for seg, med krympemonn, og felt til dekor
+- [ ] Sashiko tilpasset delens form (først)
+- [ ] ITH, sying i broderirammen
+- [ ] Dekormotiver: pyntesøm rundt kanten, enkle broderimotiver
 - [ ] Flere språk
 - [x] Ny base: brettet kortlommebok
 - [ ] Flere baser: snorepose og bøylelommebok
