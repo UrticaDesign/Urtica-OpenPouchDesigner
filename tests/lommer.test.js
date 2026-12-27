@@ -86,3 +86,42 @@ test('vifteform: kantene er like lange som før, så de passer til baksiden og f
 test('snorepose: firkanter i bunnen er standard i Erfaren, og flat i Nybegynner', () => {
   for (const [n, v] of [['erfaren', 'firkant'], ['nybegynner', 'flat']]) { const s = k.lag(['base.type', 'snorepose']); s.nivaa = n; k.standardBunn(s); assert.equal(s.base.snorepose.bunn, v); }
 });
+
+test('lommer på flere flater: hver flate har sin egen, og to lommer havner aldri på samme flate', () => {
+  for (const st of ['lomme', 'utelomme']) for (const a of ['bakside', 'forside', 'klaff']) for (const b of ['bakside', 'forside', 'klaff']) {
+    const s = klaff([`details.${st}.type`, 'innerlomme'], [`details.${st}.flate`, a], [`details.${st}2.type`, 'kortlommer'], [`details.${st}2.flate`, b], [`details.${st}3.type`, 'ettlag']);
+    const f = [st, st + '2', st + '3'].map((x) => k.lommeflate(s, x));
+    assert.equal(new Set(f).size, 3, f.join()); assert.equal(f[0], a); if (a !== b) assert.equal(f[1], b);
+    assert.equal(k.lommefigurer(s).length, 3);
+  }
+  /* uten klaff er det bare to flater */
+  const s = k.lag(['base.type', 'glidelaas'], ['base.bredde', 200], ['base.hoyde', 160], ['details.lomme.type', 'innerlomme'], ['details.lomme2.type', 'innerlomme'], ['details.lomme3.type', 'innerlomme']);
+  assert.equal(k.lommetype(s, 'lomme3'), 'ingen');
+});
+
+test('brettede lommer på flere flater: stoffet blir 2 × høyden lengre for hver, og åpningene vender opp', () => {
+  const g = (...e) => k.bygg(k.lag(['base.bredde', 200], ['base.hoyde', 180], ['base.klaff.hoyde', 130], ...e)), L = del(g(), 'hoveddel').b.h;
+  for (const [st, id] of [['lomme', 'for'], ['utelomme', 'hoveddel']]) {
+    const e = [['', 40], ['2', 50], ['3', 30]].flatMap(([n, h]) => [[`details.${st}${n}.type`, 'brettet'], [`details.${st}${n}.hoyde`, h]]), m = g(...e), d = del(m, id);
+    naer(d.b.h, L + 2 * (40 + 50 + 30), st);
+    assert.equal(m.varsler.length, 0, m.varsler.join());
+    assert.equal(d.symboler.filter((x) => /Åpning/.test(x.tekst)).length, 3);
+    /* vrengeåpningen går klar av alle foldene */
+    const s = k.lag(['base.bredde', 200], ['base.hoyde', 180], ['base.klaff.hoyde', 130], ...e), v = k.brettVreng(s);
+    if (!k.vrengOeverst(s)) k.brettListe(s, st).alle.forEach((q) => { const [x, y] = q.snu ? [q.p, q.p + q.h] : [q.p - q.h, q.p]; assert.ok(v[1] <= x || v[0] >= y); });
+  }
+});
+
+test('brettet lomme på siden: bare ytterstoffet blir lengre, og bare når siden er bred nok', () => {
+  const g = (D, ...e) => k.lag(['base.bredde', 200], ['base.hoyde', 180], ['base.dybde', D], ['base.klaff.vinger', 'paasatt'], ['base.klaff.hoyde', 100], ['details.sidelomme.paa', true], ...e);
+  assert.equal(k.harSidelomme(g(40)), false);
+  for (const h of [40, 90, 300]) for (const pst of [100, 80]) {
+    const s = g(70, ['details.sidelomme.hoyde', h], ['base.klaff.forsideProsent', pst]), m = k.bygg(s), a = del(m, 'side'), b = del(m, 'side-for');
+    naer(a.b.h, b.b.h + 2 * Math.min(h, k.sidelommeH(s))); naer(a.b.w, b.b.w); assert.equal(m.varsler.length, 0, m.varsler.join());
+    assert.equal(a.dalStreker.length, 2); assert.ok(k.syrekkefolge(s).some((x) => /^Sidelommene/.test(x))); k.figur3D(s, 0.5);
+  }
+});
+
+test('der brettede lommer ikke går, sier appen hvorfor', () => {
+  for (const type of Object.keys(k.BASENAVN)) { const s = k.lag(['base.type', type]); assert.equal(!k.brettGrunn(s), type === 'klaff'); }
+});

@@ -1,5 +1,15 @@
 # Endringer
 
+## v0.18.0 (2026-12-27)
+
+- Lommetypene vises som små figurer med en kort forklaring, og brettet lomme står først. Der brettede lommer ikke går, sier appen hvorfor.
+- Du kan ha lommer på baksiden, forsiden og klaffen samtidig, hver med sin type og sine mål. Det gjelder fôret og ytterstoffet hver for seg.
+- Brettet lomme på sidestykkene når dybden er minst 5 cm og sidene er påsatt.
+- Lommene vises på hver flate under «Ferdig».
+- Ny mal: Lommebok med brettede lommer.
+- Er det ikke plass til vrengeåpningen ved siden av de brettede lommene, flyttes den øverst på forsiden.
+- Kontrollruten ligger ved siden av delene når det er plass på et ark som skrives ut uansett. Ellers ligger den inne i en del. Den koster aldri et ekstra ark så lenge den får plass.
+
 ## v0.17.0 (2026-12-27)
 
 - Skrå klaff: velg mellom rett diagonal, buet inn, buet ut, bølge, skjev spiss og avkuttet hjørne, vist som små figurer.

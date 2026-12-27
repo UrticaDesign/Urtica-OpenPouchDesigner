@@ -11,7 +11,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - En D-ring sitter alltid i en stropp på lommeboken, aldri på hanken eller remmen.
 - Mål er alltid mm internt. cm er standard på skjermen, mm kan velges, tommer finnes ikke som enhet (bare i arknavnet 12 × 12 inch), og komma er desimaltegn.
 - Nivået Nybegynner viser bare flate lommebøker (`trengerErfaren`), og glidelås bare midt på forsiden. Dybde, og glidelås som er forskjøvet, skrå eller i kanten, og bøylelommebok, hører til Erfaren.
-- Kontrollruten (50 × 50 mm, grå) skal ligge inne i en mønsterdel og ikke koste et ark. Eget ark er bare siste utvei (`finnKontrollplass`).
+- Kontrollruten (50 × 50 mm, grå) skal ligge ved siden av delene når det er plass på et ark som skrives ut uansett, ellers inne i en mønsterdel. Den skal ikke koste et ark. Eget ark er bare siste utvei (`finnKontrollplass`).
 - Det heter vinylkutter på norsk og vinylcutter på dansk, aldri «skjæremaskin».
 - Fjellbrett er strek og prikk, dalbrett er lange streker (`dal()` i `brett`), sett fra retten av ytterstoffet.
 - Kode er GPL-3.0, mønstre er CC0.
@@ -42,6 +42,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Boks: `boksMaal` (to like stykker, lengde + høyde ganger dybde + høyde minus halve den synlige låsen, og firkanter på halve høyden). Komebukuro: `byggKome`. Pass, bok og lommetørklær: `omslagMaal`, med slag `bok` eller `lommetoerkle`. Baser med dybde står i `ERFARENBASER`.
 - Rulleetui: `rullMaal` regner kanaler, lommehøyde, klaff og bånd av `base.rull.t1` til `t6`. Fôret ses fra den andre siden, så alt er speilvendt på hoveddelen.
 - Mål en gjenstand: `state.ui.ting`, `etuiForslag` og `brukForslag`. I flate etuier legges tykkelsen til bredde og høyde.
+- Lommer på flere flater: `LOMMEPLASSER` har tre plasser på hvert stoff (`lomme`, `lomme2`, `lomme3` og `utelomme`, `utelomme2`, `utelomme3`), og `lommeflate` sørger for at to ikke havner på samme flate. `brettListe` samler foldene fra alle plassene på et stoff, `sideMedLomme` er brettet lomme på siden, og `lommefigurer` tegner dem under «Ferdig».
 - Lommer: `details.lomme` (fôr), `details.utelomme` (ytterstoff) og `details.vegglomme` har samme innstillinger. `lommeMaal` gir målene, `leggTilLommer` merkene og delene, `lommeSteg` teksten. Bruk `lommetype`, `lommeflate` og `lommelukking`, ikke verdiene direkte, for ikke alt passer på alle baser.
 - Brettede lommer: `brettListe` gir foldene, `brettVei` veien langs stoffet, `brettUt` omrisset og `brettedeDeler` ytterstoff og fôr hver for seg. Fôret tegnes da fra retten, speilvendt mot ytterstoffet.
 - Skillevegger: `sideMaal` er trekkspillsiden, `veggdeler` veggene.

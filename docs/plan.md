@@ -98,7 +98,8 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Komebukuro (https://extension.usu.edu/sewing/files/Japanese-Rice-Bag.pdf), boks med glidelås (https://twelvebees.blogspot.com/2015/05/how-to-make-any-size-boxy-zipper-pouch.html), lommetørkleetui (https://weallsew.com/?p=40531), passetui (ICAO Doc 9303-4), trekantpose og trekkspillommebok. Luften rundt boken (5 mm) og pakken (5 mm) er egne forslag
 - [ ] Simulering av broderiet, sting for sting, fra de samme stingene som i DST og JEF
 - [ ] «Hent tegning»: SVG fra Urtica OpenPlot som broderi, med forenkling, ruting og redigering for hånd
-- [ ] Brettede lommer: lettere å finne, med figurer og egen mal, valg for hver flate for seg, kontroll mot Urticas beskrivelse, og vurdering av konvolutt og glidelåslommebok
+- [x] Brettede lommer: figurer og egen mal, valg for hver flate for seg, og på sidene fra 5 cm dybde (grensen er eget forslag). De går ikke på konvolutten, der hjørnene brettes over hverandre
+- [ ] Brettede lommer på baksiden av glidelåslommeboken
 - [ ] Syskrin til trådrulle med runde endestykker og nåleblad i klaffen
 - [ ] Modellene gruppert i Base: lommebøker, poser, etuier og ruller, bokser og figurer
 - [ ] Fra tavlen, først: to klaffer som krysser hverandre, halvmåne med glidelås, rund myntlommebok med smal klaff, liten boks med klaff, nålebok, stoffender på glidelåsen, nøkkelring, håndleddsrem og kantbånd
