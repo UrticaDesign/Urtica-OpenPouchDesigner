@@ -6,7 +6,9 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 
 - Én selvstendig HTML-fil som virker via `file://`. Ingen biblioteker, nettkall, `eval` eller `innerHTML`.
 - Skriv norsk til brukeren. Bruk «lommebok», aldri «pung».
-- All synlig tekst går gjennom `t()` med norsk tekst som nøkkel. Teksten i selve HTML-en og på mønsterarket mangler dette ennå.
+- All synlig tekst går gjennom `t()` med norsk tekst som nøkkel. Oversettelsene (da, sv, de, en) ligger i `ORDLISTER`: tall i nøkkelen er `#`, og ord som byttes inn, er `{}`. En ny tekst må inn i alle fire, ellers feiler `tests/sprak.test.js`. Komma er desimaltegn på alle språk.
+- Appen heter «Urtica OpenPouchDesigner» overalt. Navnet oversettes ikke.
+- En D-ring sitter alltid i en stropp på lommeboken, aldri på hanken eller remmen.
 - Mål er alltid mm internt. cm er standard på skjermen, mm kan velges, tommer finnes ikke som enhet (bare i arknavnet 12 × 12 inch), og komma er desimaltegn.
 - Nivået Nybegynner viser bare flate lommebøker (`trengerErfaren`), og glidelås bare midt på forsiden. Dybde, og glidelås som er forskjøvet, skrå eller i kanten, og bøylelommebok, hører til Erfaren.
 - Kontrollruten (50 × 50 mm, grå) skal ligge inne i en mønsterdel og ikke koste et ark. Eget ark er bare siste utvei (`finnKontrollplass`).
@@ -22,11 +24,15 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - En ny innstilling: legg den i `standardState()` og `FELT`. Skjema, lagring og kontroll av designfiler følger da med.
 - Glidelåsbasen: `lagKropp` former fire kanter hver for seg, og `glidelaasMaal` gir målene som mønster, figur og tekst deler.
 - Sashiko: `SASHIKO` har motivene, og hver del melder `flater` (forside, bakside, klaff) med `snu` når de står på hodet på mønsteret. `details.metode` er symetoden.
+- Hver symetode har egen sashiko: `haandSting` (mellomrom der linjer krysser), `maskinLoep` (få, sammenhengende løp) og `broderiLoep`. `sashikoEtter` sier om den sys gjennom alle lag etter vending, og `sashikoSteg` gir teksten.
+- `details.fester` er stroppene på lommeboken (og ringen i dem), `details.stropp` er hank eller rem. `stroppSteg` gir teksten.
+- Verktøyene i mønstervinduet ligger i `state.ui` (rutenett, `vislag`, `linjestyrke`, `stil`, `linjemaal`) og teller ikke som endring av designet.
+- Versjon og dato: `sjekkVersjon` øker nummeret når designet er endret etter en nedlasting, `merkVersjon` kalles ved nedlasting, og `filstamme` lager filnavnet. Skjermen sender inn dagens dato.
 - Pyntesøm og broderimotiver: `pyntLinjer` og `MOTIV`. `leggTilMotiv` kjøres etter at delene er laget, finner plass på flaten og fjerner sashiko og quilting under motivet.
 - Skrå klaff: `klaffPunkter` gir hjørnene, `klaffTopp` avrundingen. Buer er hjørner med stor radius, og de som går innover er merket med `true` til slutt.
 - `stoffliste` gir minste stoffstykke per del. Skjermen og syveiledningen bruker samme liste.
 - `delIBiter` kjøres sist i `bygg` og deler ytterstoffet i et rutenett (`klippPoly` tåler innbuktede former). Hele delen blir stående til fôr og tilklipping, med `delt`, `biter` og `skjoeter`. Egne mønstre til bitene har `bit: true`.
-- Broderi: `broderes` sier hva som sys i broderimaskin, `broderiPlan` fordeler det på plasseringer av rammen (`rammer` på mønsteret og på delene), `broderiLoep` lager løpesting, beanstitch eller redwork (`redworkGraf`) etter `details.brosting`, `broderiOrdre` legger på hopp og festesting, og `lagDST` og `lagJEF` skriver filene. Midten av rammen er alltid midten av det som sys.
+- Broderi: `broderes` sier hva som sys i broderimaskin, `broderiPlan` fordeler det på plasseringer av rammen (`rammer` på mønsteret og på delene), `broderiLoep` lager forsting, beanstitch eller redwork (`redworkGraf`) etter `details.brosting`, `broderiOrdre` legger på hopp og festesting, og `lagDST` og `lagJEF` skriver filene. Midten av rammen er alltid midten av det som sys.
 - Tetthet: `broderiTetthet` teller stikk innen 0,5 mm, `broderiVurdering` gir grad og grunner, og `broderiForslag` prøver endringer uten å røre målene på lommeboken. Rammene står i `RAMMELISTE`.
 - ITH: `ithLag` gir sømmene i rekkefølge med `beskjed` og `stopp`, `sluttsoem` er sømlinjen uten vrengeåpningen, og `ithSteg` er teksten brukeren følger. Alt må få plass i én ramme (`ithRamme`), ellers settes `ithFeil`.
 - `utskriftRaad` er rådet om 100 % og kontrollruten. Det vises i Eksport, i boksen før nedlasting, på første side i PDF-en og i syveiledningen.

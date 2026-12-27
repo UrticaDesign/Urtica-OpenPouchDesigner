@@ -1,0 +1,50 @@
+const test = require('node:test'), assert = require('node:assert/strict'), k = require('./kjerne.js');
+const koder = Object.keys(k.SPRAAKNAVN).filter((x) => x !== 'nb');
+const tell = (s, tegn) => s.split(tegn).length;
+
+test('språk: like mange tall og ord i hver oversettelse, og bare tegn som PDF-en kan vise', () => {
+  assert.deepEqual(koder.sort(), ['da', 'de', 'en', 'sv']);
+  const antall = Object.keys(k.ORDLISTER.da).length;
+  for (const kode of koder) {
+    assert.equal(Object.keys(k.ORDLISTER[kode]).length, antall, kode);
+    for (const [n, v] of Object.entries(k.ORDLISTER[kode])) {
+      assert.ok(tell(n, '#') === tell(v, '#') && tell(n, '{}') === tell(v, '{}'), kode + ': ' + n);
+      assert.match(v, /^[\x20-\x7e\xa0-\xff€‚„…‘’“”•–—™Žž]*$/, kode + ': ' + n);
+    }
+  }
+});
+test('språk: ingen norsk tekst står igjen i skjema, syveiledning, mønster og PDF', () => {
+  let x = 12345; const r = () => (x = (x * 16807) % 2147483647) / 2147483647;
+  for (const kode of koder) {
+    k.settSpraak(kode);
+    for (const n of Object.keys(k.MANGLER)) delete k.MANGLER[n];
+    for (const f of k.FELT) { k.t(f.navn); if (f.hint) k.t(f.hint); if (f.valg) Object.values(f.valg).forEach((v) => k.t(v)); }
+    for (let i = 0; i < 48; i++) {
+      let s = k.standardState(); s.base.type = Object.keys(k.BASENAVN)[i % 6]; s.nivaa = 'erfaren'; s = k.tilfeldigDesign(s, r);
+      k.settSti(s, 'details.fester.plass', ['ingen', 'hoyre', 'begge'][i % 3]); k.settSti(s, 'details.stropp.type', ['ingen', 'haandsoem', 'haandhekte', 'skulder', 'hank'][i % 5]);
+      k.settSti(s, 'details.sashiko.motiv', Object.keys(k.SASHIKO)[i % 4]); k.settSti(s, 'details.metode.dekor', ['haand', 'maskin', 'broderi'][(i >> 2) % 3]);
+      s = k.rensState(s); s.designNavn = 'X';
+      const m = k.bygg(s), g = k.byggTegning(s, m.deler, { papir: { w: 190, h: 277 }, kontrollrute: true });
+      m.varsler.forEach((v) => k.t(v)); m.info.forEach((v) => k.t(v[0]));
+      k.genererPDF(g, { flislagt: true, format: 'A4', oversiktskart: true, raad: k.utskriftRaad(s), sy: k.syveiledning(s) });
+    }
+    const mangler = Object.keys(k.MANGLER);
+    k.settSpraak('nb');
+    assert.deepEqual(mangler, [], kode);
+  }
+});
+test('versjon: øker én gang etter nedlasting når mønsteret endres, og står i filnavn, mønster og syveiledning', () => {
+  const s = k.standardState(); s.designNavn = 'Brilleetui på tur, ø';
+  assert.equal(k.filstamme(s, 32), 'brilleetui-pa-tur-o-v1');
+  k.sjekkVersjon(s, '2026-12-27'); k.merkVersjon(s); k.sjekkVersjon(s, '2026-12-28'); assert.equal(s.versjon.dato, '2026-12-27'); s.enhet = 'mm'; s.ui.rutenett = false; k.sjekkVersjon(s, '2026-12-28');
+  assert.equal(s.versjon.nr, 1);
+  s.base.bredde = 150; k.sjekkVersjon(s, '2026-12-28'); s.base.bredde = 160; k.sjekkVersjon(s, '2026-12-28');
+  assert.equal(s.versjon.nr, 2);
+  assert.equal(k.lesDesignfil(JSON.stringify(s)).versjon.nr, 2);
+  assert.ok(k.syveiledning(s).tittel.includes('Brilleetui på tur, ø v2 · 28.12.2026'));
+  assert.ok(k.byggTegning(s, k.bygg(s).deler, { papir: null }).tekster.some((x) => x.str.includes('ø v2 ·')));
+  s.versjon.auto = false; k.merkVersjon(s); s.base.bredde = 170; k.sjekkVersjon(s, '2026-12-28');
+  assert.equal(s.versjon.nr, 2);
+  k.settSti(s, 'details.sashiko.motiv', 'kikko'); s.details.metode.dekor = 'broderi';
+  for (const f of k.broderiFiler(s, '20261227120000')) assert.match(f.navn, /^(brilleet-v2-2026-12-28-\d\d-[a-z-]+\.dst|LES-MEG\.txt)$/);
+});

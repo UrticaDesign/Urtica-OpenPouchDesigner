@@ -1,5 +1,16 @@
 # Endringer
 
+## v0.13.0 (2026-12-27)
+
+- Fire nye språk: dansk, svensk, tysk og engelsk, også på mønster, syveiledning og broderifiler. Fagordene er kontrollert mot kilder, resten bør leses av en som syr på språket.
+- D-ringer sitter i en egen stropp på lommeboken, på én eller begge sider. Hank og rem er egne deler, og remmen har hekte eller sys i sømmen.
+- Verktøy i mønstervinduet: tynt og tykt rutenett med tall, vis og skjul, tilpass til én del, mål på linjene, linjetykkelse og linjeformat, målebånd, angre og gjør om. Alt har en standard.
+- Sashiko følger symetoden: for hånd med mellomrom der linjer krysser og sydd etter vending, på symaskin i få, sammenhengende løp på flatt stoff, og i broderimaskin som før.
+- Navn, versjon og dato står på mønsteret, i syveiledningen, i broderilisten og i alle filnavn. Versjonen øker av seg selv når designet endres etter en nedlasting.
+- Klaff, bakside og forside har navn på mønsteret, målene følger valgt enhet, og kontrollruten har mer luft.
+- Base er åpen ved oppstart på nettbrett og større skjermer, og toppen er én rad på nettbrett.
+- Lange syveiledninger deles på flere sider i PDF-en.
+
 ## v0.12.0 (2026-12-27), testversjon
 
 - ITH: den flate lommeboken med klaff kan sys i broderirammen. Maskinen syr plasseringssøm, festesøm, dekor og sluttsøm med vrengeåpning, og stopper når du skal legge på mellomlegg, ytterstoff og fôr
@@ -20,7 +31,7 @@
 
 ## v0.10.0 (2026-12-27), testversjon
 
-- Still på stingene før du laster ned broderifilene: løpesting, beanstitch eller redwork, stinglengde, gjentakelser og avvik i buer, hver for seg for sashiko, pyntesøm, motiv og quilting
+- Still på stingene før du laster ned broderifilene: forsting, beanstitch eller redwork, stinglengde, gjentakelser og avvik i buer, hver for seg for sashiko, pyntesøm, motiv og quilting
 - Redwork er standard for sashiko. Hele flaten sys i ett, nesten uten trådklipp
 - Forhåndsvisning av stingene i rammen, med antall sting, trådklipp og trådfarger
 

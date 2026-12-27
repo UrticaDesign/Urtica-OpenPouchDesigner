@@ -202,13 +202,16 @@ test('stofflisten gir minste stykke til hver del, med sømrom, grovklipp og skr�
   l = liste(['base.type', 'konvolutt']);
   assert.ok(l[0].skraa && l[0].skraa[0] * l[0].skraa[1] < 0.9 * l[0].maal[0] * l[0].maal[1]);
   assert.deepEqual([...k.minsteRamme([[0, 0], [10, 10], [0, 20], [-10, 10]])].map((v) => Math.round(v * 100) / 100), [14.14, 14.14]);
-  assert.ok(liste(['details.stropp.type', 'skulder'], ['details.stropp.lengde', 1200]).some((r) => r.del === 'Remse til stropp' && r.maal[1] === 1220));
+  assert.ok(liste(['details.stropp.type', 'skulder'], ['details.stropp.lengde', 1200]).some((r) => r.del === 'Skulderrem' && r.maal[1] === 1300));
 });
-test('syveiledningen får plass på ett A4-ark', () => {
+test('syveiledningen deles på flere sider når den er lang, og ingen linje faller utenfor', () => {
   for (const mal of Object.keys(k.MALER)) {
     const s = k.brukMal(k.standardState(), mal);
     for (const [sti, v] of [['details.sashiko.motiv', 'kikko'], ['details.pynt.type', 'rett'], ['details.motiv.type', 'hjerte'], ['details.dekor.linjer', 'ruter'], ['details.stivhet.type', 'vattering'], ['details.stropp.type', 'skulder'], ['details.lomme.type', 'kortlommer']]) k.settSti(s, sti, v);
-    assert.ok(k.syBlokk(k.syveiledning(s), 180).h < 280, mal);
+    const blokk = k.syBlokk(k.syveiledning(s), 180), sider = k.sySider(blokk, 269);
+    assert.equal(sider.flatMap((x) => [...x.linjer]).length, blokk.linjer.length, mal);
+    for (const x of sider) for (const l of x.linjer) assert.ok(l.y > 0 && l.y <= 269.01, mal);
+    assert.ok(sider.length <= 2, mal);
   }
 });
 

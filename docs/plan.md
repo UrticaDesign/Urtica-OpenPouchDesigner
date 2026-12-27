@@ -89,6 +89,7 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Friere skrå klaff: lengde på hver side, lengste punkt og buet underkant
 - [x] Stoffliste: minste stoffstykke til hver mønsterdel
 - [x] Dele en mønsterdel i flere stoffbiter. ¼ tomme (6 mm) sømrom i lappeteknikk: https://www.favequilts.com/Beginner-Basics/What-Seam-Allowance-is-Used-in-Quilting
-- [ ] Flere språk
+- [x] Flere språk: dansk, svensk, tysk og engelsk. Bør leses av en som syr på språket
+- [ ] Lommer etter Urticas beskrivelse: brettede, passpolerte, påsatte med valgfri form, glidelåslommer og løse skillevegger
 - [x] Ny base: brettet kortlommebok
 - [x] Flere baser: snorepose og bøylelommebok (bøylen i Erfaren)
