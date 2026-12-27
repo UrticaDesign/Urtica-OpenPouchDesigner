@@ -1,5 +1,11 @@
 # Endringer
 
+## v0.25.0 (2026-12-27)
+
+- Del design: en lenke som åpner nøyaktig samme design, med mål, valg, navn og versjon. Alt ligger i selve lenken, og ingenting lagres på nett.
+- Lenken åpner den offentlige utgaven av appen på GitHub Pages. Den kan også limes inn i en nedlastet utgave. Er designet for stort, for eksempel med en stor tegning, foreslår appen en designfil.
+- Den som åpner en delt lenke, blir spurt før et eget design byttes ut, og kan angre.
+
 ## v0.24.0 (2026-12-27)
 
 - Snorepose, seks nye løpeganger i Erfaren: hemper i overkanten, maljer eller knapphull, buet løpegang, kanal på innsiden, hullbånd eller blonde, og trådhemper.

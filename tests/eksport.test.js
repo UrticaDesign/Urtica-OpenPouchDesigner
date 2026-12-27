@@ -5,7 +5,8 @@ const tegn = (s, format) => k.byggTegning(s, k.bygg(s).deler, { papir: k.arkFlat
 test('appen er én fil uten nettkall og uten eval', () => {
   assert.doesNotMatch(k.html, /<script[^>]+src=|<link(?! rel="(?:icon|apple-touch-icon)"[^>]* href="data:image\/png;base64,)|@import|fetch\(|XMLHttpRequest|WebSocket|sendBeacon|\beval\(|new Function|\.innerHTML/);
   const adresser = [...k.html.matchAll(/https?:\/\/[^"' )]+/g)].map((m) => m[0]).filter((a) => !/w3\.org|inkscape\.org/.test(a) && !k.html.includes(`<a href="${a}"`));
-  assert.deepEqual(adresser, []);
+  /* adressen i delingslenker. Den åpnes av mottakeren, ikke av appen */
+  assert.deepEqual(adresser, ['https://urticadesign.github.io/Urtica-OpenPouchDesigner/Urtica_OpenPouchDesigner.html']);
 });
 test('norsk tekst bruker aldri det forbudte ordet', () => {
   /* i fagordboken og de danske oversettelsene er ordet riktig dansk, så der sjekkes bare den norske kolonnen */

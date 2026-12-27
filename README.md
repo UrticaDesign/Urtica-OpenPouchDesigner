@@ -2,11 +2,11 @@
 
 Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker uten nett, uten konto og uten eksterne biblioteker.
 
-**Versjon v0.13.0, testversjon.** Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.
+**Versjon v0.25.0, testversjon.** Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.
 
 ## Kom i gang
 
-1. Last ned `Urtica_OpenPouchDesigner.html` og åpne filen i en nettleser.
+1. Åpne [appen på nett](https://urticadesign.github.io/Urtica-OpenPouchDesigner/), eller last ned `Urtica_OpenPouchDesigner.html` og åpne filen i en nettleser.
 2. Velg base og still inn målene. Under Eksport velger du printer, projektor, penplotter eller vinylkutter.
 3. Skriv ut i 100 %, og mål kontrollruten (50 × 50 mm) før du klipper.
 

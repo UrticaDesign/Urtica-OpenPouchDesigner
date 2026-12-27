@@ -97,6 +97,7 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Flere lukkinger. Mål på beslag: https://www.prym.com/en/magnetic-snaps, https://sew4home.com/how-to-insert-a-magnetic-snap/, https://www.korps.se/produkt/sybehor/somnadstillbehor/spannen/vasklas-vridlas-38-x-26mm-massingsfargat, https://store.japan-zone.com/products/kohaze-tabs-for-tabi-jikatabi. Plassering og lengder er egne forslag
 - [x] Komebukuro (https://extension.usu.edu/sewing/files/Japanese-Rice-Bag.pdf), boks med glidelås (https://twelvebees.blogspot.com/2015/05/how-to-make-any-size-boxy-zipper-pouch.html), lommetørkleetui (https://weallsew.com/?p=40531), passetui (ICAO Doc 9303-4), trekantpose og trekkspillommebok. Luften rundt boken (5 mm) og pakken (5 mm) er egne forslag
 - [x] Simulering av broderiet, sting for sting, fra de samme stingene som i DST og JEF
+- [x] «Del design»: lenke med hele designet, uten server. Lenker fra en fil peker til den offentlige utgaven på GitHub Pages (`DELINGSADRESSE`)
 - [x] «Hent tegning»: SVG fra Urtica OpenPlot som broderi, med forenkling, ruting og redigering for hånd
 - [x] Brettede lommer: figurer og egen mal, valg for hver flate for seg, og på sidene fra 5 cm dybde (grensen er eget forslag). De går ikke på konvolutten, der hjørnene brettes over hverandre
 - [ ] Brettede lommer på baksiden av glidelåslommeboken

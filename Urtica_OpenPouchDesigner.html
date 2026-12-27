@@ -147,6 +147,7 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
 #stoffboks:not(.skraa) :is(td,th):nth-child(5),#stoffboks:not(.skraa) .skraatekst{display:none}
 #treboks{flex:1;min-height:220px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--linje);border-radius:8px;overflow:hidden}
 #simboks{flex:1;min-height:300px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--linje);border-radius:8px;overflow:hidden}
+dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,monospace;padding:8px;border:1px solid var(--linje);border-radius:6px;overflow-wrap:anywhere;resize:vertical}
 #redboks{flex:1;min-height:300px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--linje);border-radius:8px;overflow:hidden}
 #redboks[hidden]{display:none}
 #redtegning{flex:1;min-height:150px;width:100%;touch-action:none;cursor:pointer}
@@ -296,6 +297,7 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
   <div id="panel">
     <button type="button" class="bolk" id="fane1" aria-expanded="false" aria-controls="side1">1 Base</button>
     <div class="side" id="side1" role="region" aria-labelledby="fane1" hidden>
+      <p class="alltid">Testversjon: Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.</p>
       <section><h2>Velg base</h2><div id="baser"></div><p class="hint">Her er de enkleste modellene. Alt med glidelås, dybde, bøyle eller mange lag, og de japanske modellene, finner du når du velger nivået Erfaren.</p></section>
       <section class="maaling"><details><summary>Mål en gjenstand, og få et etui som passer</summary><div id="gr-ting"></div><p class="alltid" id="tingrad">Velg et etui. Målene fylles inn, og du kan endre dem etterpå.</p><div id="etuier"></div></details></section>
       <section class="felt"><h2>Maler</h2><div id="maler" class="malliste"></div><details id="andre"><summary><span>Andre maler</span> (<span id="andretall"></span>)</summary><div id="andremaler"></div></details><button type="button" class="knapp" id="tilfeldig">Tilfeldig design på denne basen</button></section>
@@ -356,6 +358,8 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
         <button type="button" class="knapp" id="dxf">DXF, hele mønsteret</button>
       </section>
       <section class="nedlast"><h2>Designet</h2>
+        <button type="button" class="knapp" id="del">Del design</button>
+        <button type="button" class="knapp" id="aapnekode">Åpne en delt lenke eller kode</button>
         <button type="button" class="knapp" id="lagre">Lagre designet som fil</button>
         <button type="button" class="knapp" id="aapne">Åpne en designfil</button>
         <input type="file" id="fil" accept=".json,application/json" hidden>
@@ -430,6 +434,7 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
 </main>
 <dialog id="omBoks" aria-labelledby="omTittel">
   <h2 id="omTittel">Om Urtica OpenPouchDesigner</h2>
+  <p><strong>Testversjon: Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.</strong></p>
   <p>Velg en base, still inn målene og last ned mønsteret. Alt regnes ut på din egen maskin, og ingenting sendes over nettet.</p>
   <p>Svart er klippelinjen, blå er sømlinjen, grønn er fjellbrett, dalbrett og trådretning, rød er hakk, lilla er lukking, lommer og dekor, rosa er sashiko, turkis er pyntesøm og broderi, og grå er kontrollruten.</p>
   <p>Bruk helst vevd stoff som holder formen. Strekkstoff som isoli og jersey går an, men er vanskelig.</p>
@@ -452,6 +457,7 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
   <p>Kohaze er små japanske metallhekter fra tabisokker. De festes i trådløkker, og ble tidligere også brukt på vesker, se <a href="https://ja.wikipedia.org/wiki/%E5%B0%8F%E9%89%A4" target="_blank" rel="noopener">japansk Wikipedia</a>. Målet 13 × 16 mm er fra <a href="https://store.japan-zone.com/products/kohaze-tabs-for-tabi-jikatabi" target="_blank" rel="noopener">Japan Zone</a>.</p>
   <p>Bøylelommebok: å svinge kanten ut ved hengselet, så stoffet dekker det, er fra <a href="https://guthrie-ghani.co.uk/blogs/blog/how-to-draft-your-own-pattern-to-make-a-metal-frame-purse" target="_blank" rel="noopener">Guthrie &amp; Ghani</a>. De bruker rundt 2,5 cm på en bøyle på 10 cm. Forslaget vårt på 1,5 cm er mindre, så prøv i et billig stoff først.</p>
   <p>Sømrom mellom stoffbiter: ¼ tomme, altså rundt 6 mm, er vanlig i lappeteknikk ifølge <a href="https://www.favequilts.com/Beginner-Basics/What-Seam-Allowance-is-Used-in-Quilting" target="_blank" rel="noopener">FaveQuilts</a>.</p>
+  <p>Deling: Koden i lenken er bygd på delingskoden i <a href="https://github.com/UrticaDesign/Urtica_OpenPlot" target="_blank" rel="noopener">Urtica OpenPlot</a> (GPL-3.0). Lengste lenke, 8000 tegn, er vårt eget forslag.</p>
   <p>Egne tegninger: Lesingen av SVG er skrevet om fra <a href="https://github.com/UrticaDesign/Urtica_OpenPlot" target="_blank" rel="noopener">Urtica OpenPlot</a> (GPL-3.0). Å korte hoppene med rekkefølgen, å sette et minste sting og å velge stingtype for hver strek er løst etter ideer fra <a href="https://inkstitch.org/docs/stroke-tools/" target="_blank" rel="noopener">Ink/Stitch</a>. Koden er vår egen. Minste sting på 0,5 mm er vårt eget forslag.</p>
   <p>Broderifiler: DST og JEF er skrevet etter beskrivelsene hos <a href="https://edutechwiki.unige.ch/en/Embroidery_format_DST" target="_blank" rel="noopener">EduTechWiki</a> og <a href="https://community.kde.org/Projects/Liberty/File_Formats/Janome_Embroidery_Format" target="_blank" rel="noopener">KDE</a>, og etter <a href="https://github.com/EmbroidePy/pyembroidery" target="_blank" rel="noopener">pyembroidery</a>. Tetthetssjekken teller stikk innen 0,5 mm, som <a href="https://github.com/inkstitch/inkstitch/blob/main/templates/density_map.xml" target="_blank" rel="noopener">tetthetskartet i Ink/Stitch</a>. Grensene for tynt og kraftig stoff, og for når et design er broderiklart, er våre egne forslag. Forsting, beanstitch, redwork og standardtallene følger <a href="https://inkstitch.org/docs/stitches/running-stitch/" target="_blank" rel="noopener">Ink/Stitch</a> (se også <a href="https://inkstitch.org/docs/stroke-tools/" target="_blank" rel="noopener">Redwork</a>). Rådet om lengre sting som ligner håndsøm, kommer fra <a href="https://docs.wilcom.com/embroiderystudio/28/en/OnlineHelp/Digitizing/stitches/stitches-4.htm" target="_blank" rel="noopener">Wilcom</a>.</p>
   <p>ITH betyr «in the hoop», sydd i broderirammen. Rekkefølgen med plasseringssøm, festesøm og sluttsøm, og fôret med retten ned til slutt, følger <a href="https://emblibrary.com/blogs/projects/zipper-pouches-in-the-hoop" target="_blank" rel="noopener">Embroidery Library</a> og <a href="https://www.janome.com/wp-content/uploads/2025/03/ithappliquepouch.pdf" target="_blank" rel="noopener">Janome</a>. Avstandene mellom sømmene er våre egne forslag.</p>
@@ -459,6 +465,26 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
   <p>Krymping ved quilting: <a href="https://forum.apqs.com/topic/40164-shrinkage-when-quilting-batiks/" target="_blank" rel="noopener">APQS-forumet</a> oppgir ca. 1,5 % med 3,8 cm mellom sømmene og ca. 3 % når de er tettere, for tynt bomullsvatt. Brukere i <a href="https://www.quiltingboard.com/main-f1/quiltling-purse-t189509.html?nojs=1" target="_blank" rel="noopener">Quiltingboard</a> klipper vesker 2,5 til 5 cm for stort. Halvparten til for tykt vatt er vårt eget anslag. Tallene er erfaringer, ikke målinger, så sy en prøvelapp først. Om quilting og lagene: <a href="https://snl.no/quilting" target="_blank" rel="noopener">Store norske leksikon</a>.</p>
   <p>Programmet er fri programvare (GPL-3.0). Mønstrene du lager, er CC0 og kan brukes fritt.</p>
   <button type="button" class="knapp" id="lukk">Lukk</button>
+</dialog>
+<dialog id="delBoks" aria-labelledby="delTittel">
+  <h2 id="delTittel">Del design</h2>
+  <p id="delTekst"></p>
+  <textarea id="delKode" rows="4" readonly aria-labelledby="delTittel"></textarea>
+  <p id="delStatus" role="status"></p>
+  <div class="rad"><button type="button" class="knapp" id="delLukk">Lukk</button><button type="button" class="knapp" id="delFil">Lagre designet som fil</button><button type="button" class="knapp" id="delSend" hidden>Del</button><button type="button" class="last" id="delKopier">Kopier lenke</button></div>
+</dialog>
+<dialog id="kodeBoks" aria-labelledby="kodeTittel">
+  <h2 id="kodeTittel">Åpne en delt lenke eller kode</h2>
+  <p>Lim inn lenken eller koden du har fått.</p>
+  <textarea id="kodeInn" rows="4" aria-labelledby="kodeTittel" autocomplete="off" spellcheck="false"></textarea>
+  <p id="kodeStatus" role="status"></p>
+  <div class="rad"><button type="button" class="knapp" id="kodeAvbryt">Avbryt</button><button type="button" class="last" id="kodeAapne">Åpne</button></div>
+</dialog>
+<dialog id="mottaBoks" aria-labelledby="mottaTittel">
+  <h2 id="mottaTittel">Åpne det delte designet?</h2>
+  <p><strong id="mottaNavn"></strong><br><span id="mottaInfo"></span></p>
+  <p id="mottaEget"></p>
+  <div class="rad"><button type="button" class="knapp" id="mottaNei">Behold mitt</button><button type="button" class="knapp" id="mottaLagre">Lagre mitt som fil først</button><button type="button" class="last" id="mottaJa">Åpne det delte</button></div>
 </dialog>
 <dialog id="tegnBoks" aria-labelledby="tegnTittel">
   <h2 id="tegnTittel">Du har endret strekene</h2>
@@ -488,7 +514,7 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.24.0';
+var UOPD_VERSJON = 'v0.25.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -1416,6 +1442,55 @@ function lesDesignfil(tekst) {
   var ut = rensState(o);
   if (trengerErfaren(ut)) ut.nivaa = 'erfaren';
   return ut;
+}
+
+/* ---------- Deling ---------- */
+/* Et design som en kort kode: hele designet, pakket med deflate og skrevet som base64url. Alle valg er med, også de som
+   er standard, så en gammel kode gir samme design selv om en ny versjon har andre standardvalg.
+   Koden bygger på core/shareCode.js i Urtica OpenPlot (GPL-3.0). */
+var DELING = { start: 'UPD1-', maksKode: 60000, maksPakket: 2000000, maksLenke: 8000 }; /* lengste lenke er vårt eget forslag */
+function delingsdata(s) {
+  var o = JSON.parse(JSON.stringify(s));
+  delete o.ui; delete o.enhet; /* visning og enhet er mottakerens egne valg */
+  if (!harTegning(s)) delete o.details.tegning;
+  return o;
+}
+function delingsror(bytes, ror, maks) {
+  var leser = new Blob([bytes]).stream().pipeThrough(ror).getReader(), biter = [], n = 0;
+  function neste() {
+    return leser.read().then(function (r) {
+      if (r.done) { var ut = new Uint8Array(n), i = 0; biter.forEach(function (b) { ut.set(b, i); i += b.length; }); return ut; }
+      n += r.value.length;
+      if (n > maks) { leser.cancel().catch(function () { /* allerede stoppet */ }); throw new Error('Koden er for stor.'); }
+      biter.push(r.value); return neste();
+    });
+  }
+  return neste();
+}
+function lagKode(s) {
+  var json = new TextEncoder().encode(JSON.stringify(delingsdata(s)));
+  function ferdig(merke, bytes) {
+    var b = ''; for (var i = 0; i < bytes.length; i++) b += String.fromCharCode(bytes[i]);
+    return DELING.start + merke + btoa(b).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  if (typeof CompressionStream !== 'function') return Promise.resolve(ferdig('j', json));
+  return Promise.resolve().then(function () { return delingsror(json, new CompressionStream('deflate-raw'), Infinity); }).then(function (b) { return ferdig('z', b); }, function () { return ferdig('j', json); });
+}
+/* Leser en kode eller en hel lenke. Innholdet går gjennom samme kontroll som en designfil. */
+function lesKode(tekst) {
+  return Promise.resolve().then(function () {
+    var s = String(tekst || '').replace(/\s+/g, ''), m = /[#&]d=([A-Za-z0-9_-]+)/.exec(s);
+    if (m) s = m[1];
+    if (s.length > DELING.maksKode) throw new Error('Koden er for stor.');
+    if (!/^UPD1-[jz][A-Za-z0-9_-]+$/.test(s)) throw new Error('Dette er ikke en designkode fra Urtica OpenPouchDesigner.');
+    var merke = s[DELING.start.length], b = atob(s.slice(DELING.start.length + 1).replace(/-/g, '+').replace(/_/g, '/')), bytes = new Uint8Array(b.length);
+    for (var i = 0; i < b.length; i++) bytes[i] = b.charCodeAt(i);
+    if (merke === 'j') return bytes;
+    if (typeof DecompressionStream !== 'function') throw new Error('Nettleseren er for gammel til å åpne koden. Bruk en designfil i stedet.');
+    return delingsror(bytes, new DecompressionStream('deflate-raw'), DELING.maksPakket);
+  }).then(function (bytes) { return lesDesignfil(new TextDecoder().decode(bytes)); }).catch(function (e) {
+    throw /[.]$/.test(e.message) && !(e instanceof SyntaxError) && /^(Koden|Dette|Nettleseren|Filen er laget)/.test(e.message) ? e : new Error('Koden er skadet eller ikke komplett. Kopier hele lenken på nytt.');
+  });
 }
 
 var MALER = {
@@ -8694,7 +8769,33 @@ ORDLISTER = {
 "Sy tre eller fire løse sting på samme sted, og dekk dem med knapphullssting.": "Sy tre eller fire løse sting samme sted, og dæk dem med knaphulssting.",
 "Løkken må være så vid at snoren glir.": "Løkken skal være så vid, at snoren glider.",
 "Tre snoren ut og inn gjennom hullene.": "Træk snoren ud og ind gennem hullerne.",
-"Snoren kommer ut på innsiden ved sidesømmene, og henger over kanten.": "Snoren kommer ud på indersiden ved sidesømmene og hænger ud over kanten."
+"Snoren kommer ut på innsiden ved sidesømmene, og henger over kanten.": "Snoren kommer ud på indersiden ved sidesømmene og hænger ud over kanten.",
+"Del design": "Del design",
+"Åpne en delt lenke eller kode": "Åbn et delt link eller en kode",
+"Lim inn lenken eller koden du har fått.": "Indsæt linket eller koden, du har fået.",
+"Kopier lenke": "Kopiér link",
+"Kopiert.": "Kopieret.",
+"Teksten er merket.": "Teksten er markeret.",
+"Kopier den selv.": "Kopiér den selv.",
+"Åpne det delte designet?": "Åbn det delte design?",
+"Behold mitt": "Behold mit",
+"Lagre mitt som fil først": "Gem mit som fil først",
+"Åpne det delte": "Åbn det delte",
+"Du har allerede et design åpent:": "Du har allerede et design åbent:",
+"Det delte designet er åpnet.": "Det delte design er åbnet.",
+"Tegningen gjør designet for stort for en lenke.": "Tegningen gør designet for stort til et link.",
+"Lagre det som en fil, og send filen i stedet.": "Gem det som en fil, og send filen i stedet.",
+"Den som åpner lenken, får opp det samme designet.": "Den, der åbner linket, får det samme design frem.",
+"Alt ligger i selve lenken, og ingenting lagres på nett.": "Alt ligger i selve linket, og intet gemmes på nettet.",
+"Koden er for stor.": "Koden er for stor.",
+"Dette er ikke en designkode fra Urtica OpenPouchDesigner.": "Dette er ikke en designkode fra Urtica OpenPouchDesigner.",
+"Nettleseren er for gammel til å åpne koden.": "Browseren er for gammel til at åbne koden.",
+"Bruk en designfil i stedet.": "Brug en designfil i stedet.",
+"Koden er skadet eller ikke komplett.": "Koden er beskadiget eller ikke komplet.",
+"Kopier hele lenken på nytt.": "Kopiér hele linket igen.",
+"Deling: Koden i lenken er bygd på delingskoden i": "Deling: Koden i linket bygger på delingskoden i",
+"Testversjon: Mønstrene er regnet ut og kontrollert, men ikke prøvesydd.": "Testversion: Mønstrene er regnet ud og kontrolleret, men ikke prøvesyet.",
+"Sy en prøve i billig stoff først.": "Sy en prøve i billigt stof først."
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -9574,7 +9675,7 @@ ORDLISTER = {
 "Dra i figuren for å snu den.": "Dra i figuren för att vrida den.",
 "Ferdig": "Klar",
 "Minste stoffstykke til hver del": "Minsta tygstycke för varje del",
-"Del": "Del",
+"Del": "Dela",
 "Stoff": "Tyg",
 "Bredde × lengde": "Bredd × längd",
 "Lagt på skrå": "Lagd på snedden",
@@ -10885,7 +10986,33 @@ ORDLISTER = {
 "Sy tre eller fire løse sting på samme sted, og dekk dem med knapphullssting.": "Sy tre eller fyra lösa stygn på samma ställe och täck dem med knapphålsstygn.",
 "Løkken må være så vid at snoren glir.": "Öglan måste vara så vid att snöret glider.",
 "Tre snoren ut og inn gjennom hullene.": "Trä snöret ut och in genom hålen.",
-"Snoren kommer ut på innsiden ved sidesømmene, og henger over kanten.": "Snöret kommer ut på insidan vid sidsömmarna och hänger över kanten."
+"Snoren kommer ut på innsiden ved sidesømmene, og henger over kanten.": "Snöret kommer ut på insidan vid sidsömmarna och hänger över kanten.",
+"Del design": "Dela design",
+"Åpne en delt lenke eller kode": "Öppna en delad länk eller kod",
+"Lim inn lenken eller koden du har fått.": "Klistra in länken eller koden du har fått.",
+"Kopier lenke": "Kopiera länk",
+"Kopiert.": "Kopierat.",
+"Teksten er merket.": "Texten är markerad.",
+"Kopier den selv.": "Kopiera den själv.",
+"Åpne det delte designet?": "Öppna den delade designen?",
+"Behold mitt": "Behåll min",
+"Lagre mitt som fil først": "Spara min som fil först",
+"Åpne det delte": "Öppna den delade",
+"Du har allerede et design åpent:": "Du har redan en design öppen:",
+"Det delte designet er åpnet.": "Den delade designen är öppnad.",
+"Tegningen gjør designet for stort for en lenke.": "Teckningen gör designen för stor för en länk.",
+"Lagre det som en fil, og send filen i stedet.": "Spara den som en fil och skicka filen i stället.",
+"Den som åpner lenken, får opp det samme designet.": "Den som öppnar länken får upp samma design.",
+"Alt ligger i selve lenken, og ingenting lagres på nett.": "Allt ligger i själva länken, och inget sparas på nätet.",
+"Koden er for stor.": "Koden är för stor.",
+"Dette er ikke en designkode fra Urtica OpenPouchDesigner.": "Detta är inte en designkod från Urtica OpenPouchDesigner.",
+"Nettleseren er for gammel til å åpne koden.": "Webbläsaren är för gammal för att öppna koden.",
+"Bruk en designfil i stedet.": "Använd en designfil i stället.",
+"Koden er skadet eller ikke komplett.": "Koden är skadad eller ofullständig.",
+"Kopier hele lenken på nytt.": "Kopiera hela länken på nytt.",
+"Deling: Koden i lenken er bygd på delingskoden i": "Delning: Koden i länken bygger på delningskoden i",
+"Testversjon: Mønstrene er regnet ut og kontrollert, men ikke prøvesydd.": "Testversion: Mönstren är uträknade och kontrollerade, men inte provsydda.",
+"Sy en prøve i billig stoff først.": "Sy ett prov i billigt tyg först."
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -11765,7 +11892,7 @@ ORDLISTER = {
 "Dra i figuren for å snu den.": "Ziehe an der Figur, um sie zu drehen.",
 "Ferdig": "Fertig",
 "Minste stoffstykke til hver del": "Kleinstes Stoffstück für jedes Teil",
-"Del": "Teil",
+"Del": "Teilen",
 "Stoff": "Stoff",
 "Bredde × lengde": "Breite × Länge",
 "Lagt på skrå": "Schräg gelegt",
@@ -13076,7 +13203,33 @@ ORDLISTER = {
 "Sy tre eller fire løse sting på samme sted, og dekk dem med knapphullssting.": "Nähe drei oder vier lockere Stiche an derselben Stelle und umstich sie mit Knopflochstichen.",
 "Løkken må være så vid at snoren glir.": "Die Schlaufe muss so weit sein, dass die Kordel gleitet.",
 "Tre snoren ut og inn gjennom hullene.": "Fädle die Kordel durch die Löcher aus und ein.",
-"Snoren kommer ut på innsiden ved sidesømmene, og henger over kanten.": "Die Kordel kommt innen an den Seitennähten heraus und hängt über die Kante."
+"Snoren kommer ut på innsiden ved sidesømmene, og henger over kanten.": "Die Kordel kommt innen an den Seitennähten heraus und hängt über die Kante.",
+"Del design": "Design teilen",
+"Åpne en delt lenke eller kode": "Geteilten Link oder Code öffnen",
+"Lim inn lenken eller koden du har fått.": "Füge den Link oder Code ein, den du bekommen hast.",
+"Kopier lenke": "Link kopieren",
+"Kopiert.": "Kopiert.",
+"Teksten er merket.": "Der Text ist markiert.",
+"Kopier den selv.": "Kopiere ihn selbst.",
+"Åpne det delte designet?": "Das geteilte Design öffnen?",
+"Behold mitt": "Meines behalten",
+"Lagre mitt som fil først": "Meines zuerst als Datei speichern",
+"Åpne det delte": "Das geteilte öffnen",
+"Du har allerede et design åpent:": "Du hast bereits ein Design geöffnet:",
+"Det delte designet er åpnet.": "Das geteilte Design ist geöffnet.",
+"Tegningen gjør designet for stort for en lenke.": "Durch die Zeichnung ist das Design zu groß für einen Link.",
+"Lagre det som en fil, og send filen i stedet.": "Speichere es als Datei und schicke stattdessen die Datei.",
+"Den som åpner lenken, får opp det samme designet.": "Wer den Link öffnet, sieht dasselbe Design.",
+"Alt ligger i selve lenken, og ingenting lagres på nett.": "Alles steckt im Link selbst, und nichts wird online gespeichert.",
+"Koden er for stor.": "Der Code ist zu groß.",
+"Dette er ikke en designkode fra Urtica OpenPouchDesigner.": "Das ist kein Designcode aus Urtica OpenPouchDesigner.",
+"Nettleseren er for gammel til å åpne koden.": "Der Browser ist zu alt, um den Code zu öffnen.",
+"Bruk en designfil i stedet.": "Verwende stattdessen eine Designdatei.",
+"Koden er skadet eller ikke komplett.": "Der Code ist beschädigt oder unvollständig.",
+"Kopier hele lenken på nytt.": "Kopiere den ganzen Link noch einmal.",
+"Deling: Koden i lenken er bygd på delingskoden i": "Teilen: Der Code im Link beruht auf dem Teilen-Code in",
+"Testversjon: Mønstrene er regnet ut og kontrollert, men ikke prøvesydd.": "Testversion: Die Schnittmuster sind berechnet und geprüft, aber nicht probegenäht.",
+"Sy en prøve i billig stoff først.": "Nähe zuerst eine Probe aus günstigem Stoff."
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -13956,7 +14109,7 @@ ORDLISTER = {
 "Dra i figuren for å snu den.": "Drag the figure to turn it.",
 "Ferdig": "Done",
 "Minste stoffstykke til hver del": "Smallest piece of fabric for each part",
-"Del": "Piece",
+"Del": "Share",
 "Stoff": "Fabric",
 "Bredde × lengde": "Width × length",
 "Lagt på skrå": "Laid on the bias",
@@ -15267,7 +15420,33 @@ ORDLISTER = {
 "Sy tre eller fire løse sting på samme sted, og dekk dem med knapphullssting.": "Sew three or four loose stitches in the same place, and cover them with buttonhole stitches.",
 "Løkken må være så vid at snoren glir.": "The loop must be wide enough for the cord to slide.",
 "Tre snoren ut og inn gjennom hullene.": "Thread the cord in and out through the holes.",
-"Snoren kommer ut på innsiden ved sidesømmene, og henger over kanten.": "The cord comes out on the inside at the side seams, and hangs over the edge."
+"Snoren kommer ut på innsiden ved sidesømmene, og henger over kanten.": "The cord comes out on the inside at the side seams, and hangs over the edge.",
+"Del design": "Share design",
+"Åpne en delt lenke eller kode": "Open a shared link or code",
+"Lim inn lenken eller koden du har fått.": "Paste the link or code you have received.",
+"Kopier lenke": "Copy link",
+"Kopiert.": "Copied.",
+"Teksten er merket.": "The text is selected.",
+"Kopier den selv.": "Copy it yourself.",
+"Åpne det delte designet?": "Open the shared design?",
+"Behold mitt": "Keep mine",
+"Lagre mitt som fil først": "Save mine as a file first",
+"Åpne det delte": "Open the shared one",
+"Du har allerede et design åpent:": "You already have a design open:",
+"Det delte designet er åpnet.": "The shared design is open.",
+"Tegningen gjør designet for stort for en lenke.": "The drawing makes the design too large for a link.",
+"Lagre det som en fil, og send filen i stedet.": "Save it as a file, and send the file instead.",
+"Den som åpner lenken, får opp det samme designet.": "Anyone who opens the link gets the same design.",
+"Alt ligger i selve lenken, og ingenting lagres på nett.": "Everything is in the link itself, and nothing is stored online.",
+"Koden er for stor.": "The code is too large.",
+"Dette er ikke en designkode fra Urtica OpenPouchDesigner.": "This is not a design code from Urtica OpenPouchDesigner.",
+"Nettleseren er for gammel til å åpne koden.": "The browser is too old to open the code.",
+"Bruk en designfil i stedet.": "Use a design file instead.",
+"Koden er skadet eller ikke komplett.": "The code is damaged or incomplete.",
+"Kopier hele lenken på nytt.": "Copy the whole link again.",
+"Deling: Koden i lenken er bygd på delingskoden i": "Sharing: The code in the link is based on the share code in",
+"Testversjon: Mønstrene er regnet ut og kontrollert, men ikke prøvesydd.": "Test version: The patterns are calculated and checked, but not test-sewn.",
+"Sy en prøve i billig stoff først.": "Sew a test in cheap fabric first."
 }
 };
 /* KJERNE SLUTT */
@@ -15765,7 +15944,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   }
   function gaaTil(steg) {
     if (!historie.l[historie.nr + steg]) return;
-    historie.nr += steg; historie.tid = 0; var v = state.versjon; state = JSON.parse(historie.l[historie.nr]); state.versjon = v; skjult = null; red.valgt = []; red.punkt = null; vis.tilpasset = true; tegnAlt();
+    historie.nr += steg; historie.tid = 0; var v = state.versjon; state = JSON.parse(historie.l[historie.nr]); state.versjon = v; $('navn').blur(); skjult = null; red.valgt = []; red.punkt = null; vis.tilpasset = true; tegnAlt();
   }
   function tilpass() {
     var r = $('lerret'), w = r.clientWidth, h = r.clientHeight, d = tegning.deler[(vis.del || 0) - 1];
@@ -16228,6 +16407,62 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     var n = new Date(), tid = [n.getFullYear(), n.getMonth() + 1, n.getDate(), n.getHours(), n.getMinutes(), n.getSeconds()].map(function (v) { return String(v).padStart(2, '0'); }).join('');
     last(filnavn('-' + t('broderi') + '.zip'), lagZip(broderiFiler(state, tid)), 'application/zip');
   }
+  /* ---------- Deling ---------- */
+  /* Den offentlige utgaven av appen. Lenker fra en fil eller nettvisningen peker dit. */
+  var DELINGSADRESSE = 'https://urticadesign.github.io/Urtica-OpenPouchDesigner/Urtica_OpenPouchDesigner.html', delt = '', mottatt = null;
+  function delingsbase() {
+    return /^https?:$/.test(location.protocol) && !window.claude && !/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname) ? location.href.split('#')[0] : DELINGSADRESSE;
+  }
+  function delDesign() {
+    merkVersjon(state); lagreLokalt();
+    lagKode(state).then(function (kode) {
+      var base = delingsbase(), lang = kode.length > DELING.maksLenke;
+      delt = lang ? '' : base + '#d=' + kode;
+      $('delTekst').textContent = t(lang ? 'Tegningen gjør designet for stort for en lenke. Lagre det som en fil, og send filen i stedet.'
+        : 'Den som åpner lenken, får opp det samme designet. Alt ligger i selve lenken, og ingenting lagres på nett.');
+      $('delKode').value = delt; $('delKode').hidden = $('delKopier').hidden = lang; $('delStatus').textContent = '';
+      $('delSend').hidden = lang || window.claude || typeof navigator.share !== 'function';
+      $('delFil').className = lang ? 'last' : 'knapp';
+      if (!$('delBoks').open) $('delBoks').showModal();
+    });
+  }
+  function kopier() {
+    function ferdig() { $('delStatus').textContent = t('Kopiert.'); }
+    function selv() { var f = $('delKode'); f.focus(); f.select(); try { if (document.execCommand('copy')) return ferdig(); } catch (e) { /* teksten er merket, så brukeren kan kopiere selv */ } $('delStatus').textContent = t('Teksten er merket. Kopier den selv.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(delt).then(ferdig, selv); else selv();
+  }
+  function sendDelt() {
+    navigator.share({ title: state.designNavn, url: delt }).catch(function () { /* brukeren lukket delingsmenyen */ });
+  }
+  /* Brukeren mister aldri sitt eget design uten å bli spurt, og kan angre etterpå */
+  function motta(s, spoer) {
+    s.ui = state.ui; s.enhet = state.enhet; mottatt = s;
+    if (!spoer) return brukMottatt();
+    $('mottaNavn').textContent = s.designNavn;
+    $('mottaInfo').textContent = t(BASENAVN[s.base.type]) + ', ' + maalTxt(bygg(s).info[0][1]) + ', ' + t('versjon') + ' ' + s.versjon.nr;
+    $('mottaEget').textContent = t('Du har allerede et design åpent:') + ' ' + state.designNavn + '. ' + t('Du kan angre etterpå.');
+    $('mottaBoks').showModal();
+  }
+  function brukMottatt() { state = mottatt; mottatt = null; $('navn').blur(); /* ellers blir det gamle navnet stående i feltet */ skjult = null; red.valgt = []; vis.tilpasset = true; tegnAlt(); melding(t('Det delte designet er åpnet.')); }
+  function fraLenke(harEget) {
+    if (!/[#&]d=/.test(location.hash)) return;
+    lesKode(location.hash).then(function (s) { motta(s, harEget); }, function (e) { melding(t(e.message)); });
+    try { window.history.replaceState(null, '', location.href.split('#')[0]); } catch (e) { /* adressen blir stående */ }
+  }
+  $('del').addEventListener('click', delDesign);
+  $('delLukk').addEventListener('click', function () { $('delBoks').close(); });
+  $('delKopier').addEventListener('click', kopier);
+  $('delSend').addEventListener('click', sendDelt);
+  $('delFil').addEventListener('click', function () { $('delBoks').close(); lagre(); });
+  $('aapnekode').addEventListener('click', function () { $('kodeInn').value = ''; $('kodeStatus').textContent = ''; $('kodeBoks').showModal(); });
+  $('kodeAvbryt').addEventListener('click', function () { $('kodeBoks').close(); });
+  $('kodeAapne').addEventListener('click', function () {
+    lesKode($('kodeInn').value).then(function (s) { $('kodeBoks').close(); motta(s, true); }, function (e) { $('kodeStatus').textContent = t(e.message); });
+  });
+  $('mottaNei').addEventListener('click', function () { mottatt = null; $('mottaBoks').close(); });
+  $('mottaLagre').addEventListener('click', lagre);
+  $('mottaJa').addEventListener('click', function () { $('mottaBoks').close(); brukMottatt(); });
+  window.addEventListener('hashchange', function () { fraLenke(true); });
   function lagre() { var navn = filnavn('.json'); last(navn, JSON.stringify(state, null, 2), 'application/json'); }
   function aapne() {
     var fil = $('fil').files[0];
@@ -16372,7 +16607,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   visSpraak(spraak);
   new ResizeObserver(function () { document.documentElement.style.setProperty('--topp', $('topp').offsetHeight + 'px'); }).observe($('topp'));
   kobleLerret(); koble3D(); kobleSim(); kobleRed();
-  tegnAlt();
+  tegnAlt(); fraLenke(!!lagret);
 })();
 </script>
 </body>
