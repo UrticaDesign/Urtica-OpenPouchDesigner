@@ -1,5 +1,9 @@
 # Endringer
 
+## v0.40.0 (2026-12-27)
+
+- To nye modeller under Poser i Erfaren: pose med 4, 6 eller 8 kiler, og pose av en rynket sirkel.
+
 ## v0.39.0 (2026-12-27)
 
 - Ny modell under Poser i Erfaren: pose av ett kryss. Bunnen og de fire sidene er ett stykke, og snoren går i hemper eller i en løpegang.

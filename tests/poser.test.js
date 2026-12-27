@@ -49,3 +49,16 @@ test('snorepose med buet sidestykke: sidestykket er like langt som kanten det sy
   for (const r of [10, 40, 80]) for (const h of [150, 260]) { const s = pose(['base.hoyde', h], ['base.snorepose.bunn', 'stykke'], ['base.snorepose.runding', r]), m = k.bygg(s), d = m.deler.find((x) => x.id === 'sidestykke'); assert.equal(m.varsler.length, 0); naer(d.soem.h, m.par[0].b); naer(d.soem.w, 60); }
   assert.equal(k.bygg(pose(['base.snorepose.bunn', 'stykke'], ['base.snorepose.loep', 'hemper'])).deler.some((d) => d.id === 'sidestykke'), false);
 });
+test('pose med kiler: kilene går helt rundt posen, og sidene er like lange som halvkulen tilsier', () => {
+  for (const n of [4, 6, 8]) {
+    const s = k.brukMal(k.lag(['nivaa', 'erfaren']), 'kilepose'); s.base.kome.kiler = n; const m = k.bygg(s), d = m.deler[0];
+    assert.equal(m.varsler.length, 0, n + ' ' + m.varsler); assert.equal(d.antall.ytter, n); naer(d.soem.w * n, Math.PI * 130); naer(d.soem.h, 125 + Math.PI * 65 / 2);
+    /* halvveis ned i halvkulen er kilen så bred som omkretsen der delt på antallet */
+    const M = k.kileMaal(s), q = M.bue[30]; naer(M.w * q.x / M.R * n, 2 * Math.PI * 65 * Math.SQRT1_2); naer(q.l, Math.PI * 65 / 4);
+  }
+});
+test('pose av en rynket sirkel: diameteren er bunnen og to sider, og hullene ligger i løpegangen', () => {
+  const s = k.brukMal(k.lag(['nivaa', 'erfaren']), 'sirkelpose'), m = k.bygg(s), d = m.deler[0]; assert.equal(m.varsler.length, 0); naer(d.soem.w, 310); naer(d.soem.h, 310);
+  const lg = k.komeLoep(s), hull = d.symboler.filter((x) => x.type === 'hull').map((x) => x.p[0] - d.soem.x); assert.equal(hull.length, 2); naer(hull[0], (lg.y1 + lg.y2) / 2); naer(hull[1], 310 - (lg.y1 + lg.y2) / 2);
+  for (const id of ['kilepose', 'sirkelpose']) { const x = k.brukMal(k.lag(['nivaa', 'erfaren']), id), f = k.figur3D(x, 0); for (const l of f.flater.concat(f.linjer)) for (const p of l.p) for (const v of p) assert.ok(Number.isFinite(v), id); }
+});

@@ -138,6 +138,7 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Pose med fjærbøyle. Posen er like bred som bøylen er lang, og kanalen er 6 mm (en kvart tomme) høyere enn metallet: [So Sew Easy](https://so-sew-easy.com/?p=10092)
 - [x] Snorepose, bunn og snor: runde hjørner, spiss, rund bunnplate, snor ut foran, og perle, dusk eller stoffkule. Målene (24 mm mellom hullene, sirkel på 5 cm til kulen) er egne forslag
 - [x] Pose av ett kryss (42 × 42 cm med armer på 14 cm er kontrollmålet) og snorepose med buet sidestykke. Løpegangen på 15 mm og sidestykket på 6 cm er egne forslag
-- [ ] Snorepose satt sammen av valg: kiler, brettet firkant, rynket sirkel, og topp
+- [x] Pose med kiler (rette sider og en halvkule nederst) og pose av en rynket sirkel (diameteren er bredden pluss to ganger høyden). Formlene er egne
+- [ ] Snorepose satt sammen av valg: brettet firkant, og topp
 - [x] Ny base: brettet kortlommebok
 - [x] Flere baser: snorepose og bøylelommebok (bøylen i Erfaren)
