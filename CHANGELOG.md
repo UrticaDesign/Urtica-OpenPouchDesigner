@@ -1,5 +1,11 @@
 # Endringer
 
+## v0.28.0 (2026-12-27)
+
+- Hvert verktøy i sidepanelet har sin egen avrundede boks med ikon og overskrift. Boksene kan åpnes og lukkes, og en lukket boks viser hva du har valgt.
+- Verktøyene er ordnet i grupper, for eksempel Lukking og lommer, Stoff og sying, Dekor og Tilbehør. Bokser uten noe å velge for modellen vises ikke.
+- Knappene over mønsteret er samlet i tydelige grupper.
+
 ## v0.27.0 (2026-12-27)
 
 - Fire nye japanske modeller under Erfaren: shingen-bukuro, sukiyabukuro, tabako-ire og hakoseko.

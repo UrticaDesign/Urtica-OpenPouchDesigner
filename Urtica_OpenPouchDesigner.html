@@ -45,8 +45,8 @@ main{display:grid;grid-template-columns:auto minmax(0,1fr);height:calc(100vh - v
 .bolk[aria-expanded=true]{color:var(--blaa);border-left-color:var(--blaa);background:var(--blaa-lys)}
 .bolk:hover{background:var(--blaa-lys)}
 .bolk:focus-visible{outline-offset:-2px}
-.side{overflow-y:auto;padding:14px 18px 28px;flex:1;background:linear-gradient(#fff 30%,transparent) top/100% 28px local no-repeat,linear-gradient(transparent,#fff 70%) bottom/100% 28px local no-repeat,linear-gradient(rgba(37,99,168,.22),transparent) top/100% 10px scroll no-repeat,linear-gradient(transparent,rgba(37,99,168,.22)) bottom/100% 14px scroll no-repeat,#fff}
-.side section{margin-bottom:20px}
+.side{overflow-y:auto;padding:8px 12px 28px;flex:1;background:linear-gradient(var(--bg) 30%,transparent) top/100% 28px local no-repeat,linear-gradient(transparent,var(--bg) 70%) bottom/100% 28px local no-repeat,linear-gradient(rgba(37,99,168,.22),transparent) top/100% 10px scroll no-repeat,linear-gradient(transparent,rgba(37,99,168,.22)) bottom/100% 14px scroll no-repeat,var(--bg)}
+
 .kort{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .kort button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;background:#fff;border:1px solid var(--linje);border-radius:8px;font-size:.78rem;line-height:1.25;color:var(--ink)}
 .kort button[aria-pressed=true]{border-color:var(--blaa);background:var(--blaa-lys);box-shadow:inset 0 0 0 1px var(--blaa)}
@@ -223,7 +223,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
   .bolk{width:100%;min-height:46px}
   #fakta{order:2;margin:12px;max-height:none;grid-template-columns:110px 1fr}
   #fakta>:nth-child(n+3){grid-column:1/-1}
-  .side{padding:12px 14px 28px;overflow:visible;background:#fff;border-bottom:1px solid var(--linje)}
+  .side{padding:10px 10px 24px;overflow:visible;background:var(--bg);border-bottom:1px solid var(--linje)}
   .redigerer body{overflow:hidden}
   .redigerer main{height:calc(100vh - var(--topp,54px));height:calc(100dvh - var(--topp,54px))}
   .redigerer :is(.verktoy,#visvalg,#fakta){display:none}
@@ -249,7 +249,6 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
 @media (max-width:760px) and (pointer:coarse){input[type=text],select{font-size:16px}}
 #versjonsmerke{color:var(--myk);font-size:.8rem;white-space:nowrap}
 #etuier { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.maaling summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
 
 .malliste{display:flex;flex-wrap:wrap;gap:6px}
 .malliste .knapp{min-height:38px;padding:6px 10px;font-size:.84rem}
@@ -276,6 +275,32 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
 #ferdig figure{margin:10px 0 0}
 #ferdig figure svg{height:80px}
 #ferdig figcaption{font-size:.76rem;text-align:center}
+
+/* ett verktøy, én boks */
+.delt{margin:14px 4px 6px;font-size:.76rem;font-weight:600;color:var(--myk)}
+.boks{background:#fff;border:1px solid var(--linje);border-radius:12px;margin:0 0 10px;box-shadow:0 1px 2px rgba(20,30,40,.05)}
+.boks>summary{display:flex;align-items:center;gap:10px;min-height:46px;padding:7px 12px;cursor:pointer;list-style:none;border-radius:12px}
+.boks>summary::-webkit-details-marker{display:none}
+.boks>summary::after{content:"";width:7px;height:7px;border:solid var(--blaa);border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none;margin:0 3px}
+.boks[open]>summary::after{transform:rotate(45deg)}
+.boks>summary:hover{background:var(--blaa-lys)}
+.boks[open]>summary{border-bottom:1px solid var(--linje);border-radius:12px 12px 0 0}
+.boks .ikon{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:var(--blaa-lys);color:var(--blaa)}
+.boks .ikon svg{width:20px;height:20px}
+.btekst{flex:1;min-width:0}
+.btekst h2{margin:0;font-size:.92rem;line-height:1.3}
+.naa{display:block;font-size:.8rem;line-height:1.3;color:var(--blaa);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.naa:empty,.boks[open]>summary .naa{display:none}
+.boks>.innhold{padding:12px 14px 14px}
+.boks>.innhold>:last-child,.boks>.innhold>:last-child>.felt:last-child{margin-bottom:0}
+.boks .avdeling:first-child{border-top:0;padding-top:0}
+#nytt{width:100%;margin:0 0 10px}
+/* knappene over mønsteret, samlet i grupper */
+.gruppe{display:inline-flex;align-items:center;gap:2px;padding:3px;background:#fff;border:1px solid var(--linje);border-radius:10px;flex:none}
+.gruppe .knapp,#arkvalg .knapp,#arkvalg .knapp+.knapp{border:0;border-radius:7px}
+.verktoy .gruppe select{border:0;border-left:1px solid var(--linje);border-radius:0 7px 7px 0}
+.gruppe:not(:has(>:not([hidden]))){display:none}
+.boks .avdeling:last-child{padding-bottom:0}
 </style>
 </head>
 <body class="nybegynner">
@@ -298,52 +323,51 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
     <button type="button" class="bolk" id="fane1" aria-expanded="false" aria-controls="side1">1 Base</button>
     <div class="side" id="side1" role="region" aria-labelledby="fane1" hidden>
       <p class="alltid">Testversjon: Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.</p>
-      <section><h2>Velg base</h2><div id="baser"></div><p class="hint">Her er de enkleste modellene. Alt med glidelås, dybde, bøyle eller mange lag, og de japanske modellene, finner du når du velger nivået Erfaren.</p></section>
-      <section class="maaling"><details><summary>Mål en gjenstand, og få et etui som passer</summary><div id="gr-ting"></div><p class="alltid" id="tingrad">Velg et etui. Målene fylles inn, og du kan endre dem etterpå.</p><div id="etuier"></div></details></section>
-      <section class="felt"><h2>Maler</h2><div id="maler" class="malliste"></div><details id="andre"><summary><span>Andre maler</span> (<span id="andretall"></span>)</summary><div id="andremaler"></div></details><button type="button" class="knapp" id="tilfeldig">Tilfeldig design på denne basen</button></section>
-      <section data-uten="rull omslag skrin azuma hakoseko"><h2>Mål</h2><div id="gr-maal"></div></section>
-      <section><h2>Form</h2><div id="gr-form"></div></section>
-      <section id="innholddel"><h2>Tingene i rullen</h2><div id="gr-innhold"></div></section>
-      <section><h2>Sømrom og hakk</h2><div id="gr-soem"></div></section>
+      <h3 class="delt">Modell</h3>
+      <details class="boks" id="b-base" open><summary><span class="ikon"></span><span class="btekst"><h2>Velg base</h2><small class="naa"></small></span></summary><div class="innhold"><div id="baser"></div><p class="hint">Her er de enkleste modellene. Alt med glidelås, dybde, bøyle eller mange lag, og de japanske modellene, finner du når du velger nivået Erfaren.</p></div></details>
+      <details class="boks" id="b-maler"><summary><span class="ikon"></span><span class="btekst"><h2>Maler</h2><small class="naa"></small></span></summary><div class="innhold"><div id="maler" class="malliste"></div><details id="andre"><summary><span>Andre maler</span> (<span id="andretall"></span>)</summary><div id="andremaler"></div></details><button type="button" class="knapp" id="tilfeldig">Tilfeldig design på denne basen</button></div></details>
+      <details class="boks" id="b-ting"><summary><span class="ikon"></span><span class="btekst"><h2>Mål en gjenstand, og få et etui som passer</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-ting"></div><p class="alltid" id="tingrad">Velg et etui. Målene fylles inn, og du kan endre dem etterpå.</p><div id="etuier"></div></div></details>
+      <h3 class="delt">Mål og form</h3>
+      <details class="boks" id="b-maal" open data-felt data-uten="rull omslag skrin azuma hakoseko"><summary><span class="ikon"></span><span class="btekst"><h2>Mål</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-maal"></div></div></details>
+      <details class="boks" id="b-form" open data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Form</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-form"></div></div></details>
+      <details class="boks" id="innholddel" open><summary><span class="ikon"></span><span class="btekst"><h2>Tingene i rullen</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-innhold"></div></div></details>
+      <details class="boks" id="b-soem" data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Sømrom og hakk</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-soem"></div></div></details>
       <button type="button" class="knapp" id="nytt">Tilbake til standardmål</button>
     </div>
     <button type="button" class="bolk" id="fane2" aria-expanded="false" aria-controls="side2">2 Detaljer</button>
     <div class="side" id="side2" role="region" aria-labelledby="fane2" hidden>
-      <section id="gr-detalj"></section>
-      <section data-uten="kort rull omslag boks kome skrin azuma hakoseko"><h2>Lommer på innsiden, i fôret</h2><div id="gr-lomme"></div></section>
-      <section data-uten="kort rull omslag boks kome skrin azuma hakoseko"><h2>Lommer på utsiden, i ytterstoffet</h2><div id="gr-utelomme"></div></section>
-      <section id="veggdel"><h2>Skillevegger</h2><div id="gr-vegg"></div></section>
-      <section data-uten="kort rull omslag boks kome skrin azuma hakoseko"><h2>Stropp</h2><div id="gr-stropp"></div></section>
-      <section><h2>Sashiko</h2><div id="gr-sashiko"></div></section>
-      <section><h2>Pyntesøm og broderi</h2><div id="tegnvalg"><button type="button" class="knapp" id="hentsvg">Hent tegning (SVG)</button><input type="file" id="svgfil" accept=".svg,image/svg+xml" hidden>
-        <button type="button" class="knapp" id="redsvg" hidden>Rediger strekene</button><p class="alltid" id="tegninfo"></p></div><div id="gr-pynt"></div></section>
-      <section><h2>Quilting og dekor</h2><div id="gr-dekor"></div></section>
-      <section><h2>Stoffrester</h2><div id="gr-biter"></div></section>
-      <section><h2>Symetode</h2><div id="gr-metode"></div></section>
+      <h3 class="delt">Lukking og lommer</h3>
+      <details class="boks" id="b-lukking" open data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Lukking</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-lukking"></div></div></details>
+      <details class="boks" id="b-lomme" data-felt data-uten="kort rull omslag boks kome skrin azuma hakoseko"><summary><span class="ikon"></span><span class="btekst"><h2>Lommer på innsiden, i fôret</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-lomme"></div></div></details>
+      <details class="boks" id="b-utelomme" data-felt data-uten="kort rull omslag boks kome skrin azuma hakoseko"><summary><span class="ikon"></span><span class="btekst"><h2>Lommer på utsiden, i ytterstoffet</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-utelomme"></div></div></details>
+      <details class="boks" id="veggdel"><summary><span class="ikon"></span><span class="btekst"><h2>Skillevegger</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-vegg"></div></div></details>
+      <h3 class="delt">Stoff og sying</h3>
+      <details class="boks" id="b-stoff" data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Fôr og mellomlegg</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-stoff"></div></div></details>
+      <details class="boks" id="b-biter" data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Stoffrester</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-biter"></div></div></details>
+      <details class="boks" id="b-metode" data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Symetode</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-metode"></div></div></details>
+      <h3 class="delt">Dekor</h3>
+      <details class="boks" id="b-sashiko" data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Sashiko</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-sashiko"></div></div></details>
+      <details class="boks" id="b-pynt"><summary><span class="ikon"></span><span class="btekst"><h2>Pyntesøm og broderi</h2><small class="naa"></small></span></summary><div class="innhold"><div id="tegnvalg"><button type="button" class="knapp" id="hentsvg">Hent tegning (SVG)</button><input type="file" id="svgfil" accept=".svg,image/svg+xml" hidden>
+        <button type="button" class="knapp" id="redsvg" hidden>Rediger strekene</button><p class="alltid" id="tegninfo"></p></div><div id="gr-pynt"></div></div></details>
+      <details class="boks" id="b-dekor" data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Quilting og dekor</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-dekor"></div></div></details>
+      <h3 class="delt" data-uten="kort rull omslag boks kome skrin azuma hakoseko">Tilbehør</h3>
+      <details class="boks" id="b-stropp" data-felt data-uten="kort rull omslag boks kome skrin azuma hakoseko"><summary><span class="ikon"></span><span class="btekst"><h2>Stropp</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-stropp"></div></div></details>
     </div>
     <button type="button" class="bolk" id="fane3" aria-expanded="false" aria-controls="side3">3 Eksport</button>
     <div class="side" id="side3" role="region" aria-labelledby="fane3" hidden>
-      <section><h2>Hvor skal mønsteret ut?</h2><div id="utskrift" class="kort"></div>
+      <h3 class="delt">Skriv ut</h3>
+      <details class="boks" id="b-ut" open><summary><span class="ikon"></span><span class="btekst"><h2>Hvor skal mønsteret ut?</h2><small class="naa"></small></span></summary><div class="innhold"><div id="utskrift" class="kort"></div>
         <p class="hint" data-ut-tips="skriver" id="raad"></p>
         <p class="hint" data-ut-tips="projektor">Åpne PDF-en i fullskjerm. Still inn projektoren til rutene er 5 × 5 cm på bordet, og mål både på langs og på tvers.</p>
         <p class="hint" data-ut-tips="kutter">Filene er i full størrelse, så ikke skaler dem når du åpner dem i programmet til kutteren. Deler som er større enn arket, blir delt på flere ark og må teipes sammen.</p>
-        <p class="hint" data-ut-tips="plotter">Filene er i full størrelse, så ikke skaler dem. Hopper programmet over teksten, gjør du den om til streker først. I Inkscape heter det «Objekt til bane».</p>
-      </section>
-      <section id="gr-eksport"></section>
-      <section><h2>Navn på filene</h2><div id="gr-versjon"></div><p class="alltid" id="filvis"></p></section>
-      <section class="nedlast">
-        <button type="button" class="last" id="hoved"></button>
+        <p class="hint" data-ut-tips="plotter">Filene er i full størrelse, så ikke skaler dem. Hopper programmet over teksten, gjør du den om til streker først. I Inkscape heter det «Objekt til bane».</p></div></details>
+      <details class="boks" id="b-ned" open><summary><span class="ikon"></span><span class="btekst"><h2>Last ned mønsteret</h2><small class="naa"></small></span></summary><div class="innhold nedlast"><button type="button" class="last" id="hoved"></button>
         <div id="arkliste"></div>
-        <button type="button" class="knapp" id="syfil">Syveiledningen som PDF</button>
-      </section>
-      <section class="nedlast" id="sashikoark" hidden><h2>Sashikoark til håndsøm</h2><p class="alltid">Et eget ark i full størrelse, med bare stingene, sømlinjen og passmerker. Skriv det ut i 100 % på vannløselig ark, eller tegn av mot lys.</p>
-        <div id="gr-sashikoark"></div>
-        <button type="button" class="knapp" id="sashpdf">Sashikoark med syplan (PDF)</button>
-        <button type="button" class="knapp" id="sashsvg">Sashikoark (SVG)</button></section>
-      <section class="nedlast" id="kuttmotiv" hidden><h2>Motivet til vinylkutter</h2><p class="alltid" id="kuttinfo"></p>
-        <label class="ja"><input type="checkbox" id="kuttspeil" checked> Speilvend, til folie som strykes på</label>
-        <button type="button" class="knapp" id="kuttlast">Last ned motivet (SVG)</button></section>
-      <section class="nedlast"><h2>Broderimaskin</h2><div id="gr-ith"></div><div id="gr-broramme"></div><div id="gr-brovalg"></div><p class="hint" id="brofare" hidden></p>
+        <button type="button" class="knapp" id="syfil">Syveiledningen som PDF</button></div></details>
+      <details class="boks" id="b-eksport" data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Papir og innhold</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-eksport"></div></div></details>
+      <details class="boks" id="b-navn"><summary><span class="ikon"></span><span class="btekst"><h2>Navn på filene</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-versjon"></div><p class="alltid" id="filvis"></p></div></details>
+      <h3 class="delt">Broderi og håndsøm</h3>
+      <details class="boks" id="b-bro"><summary><span class="ikon"></span><span class="btekst"><h2>Broderimaskin</h2><small class="naa"></small></span></summary><div class="innhold nedlast"><div id="gr-ith"></div><div id="gr-broramme"></div><div id="gr-brovalg"></div><p class="hint" id="brofare" hidden></p>
         <div id="vurder" hidden><div class="rad"><b id="grad"></b><span id="gradtall"></span></div><ul id="funn"></ul><div id="gr-brovurder"></div>
           <label for="balanse">Hvor mye kan forslagene endre?</label><input type="range" id="balanse" min="0" max="2" step="1"><p class="alltid" id="balansetekst"></p>
           <button type="button" class="knapp" id="foreslaa">Foreslå forbedringer</button>
@@ -355,34 +379,37 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
         <div id="ithboks" hidden><h3>Slik gjør du i rammen</h3><p class="alltid">Maskinen stopper som ved trådbytte. Behold den samme tråden, og trykk start igjen.</p><ol id="ithsteg"></ol></div>
         <div id="gr-broderi"></div>
         <button type="button" class="knapp" id="broderi">Last ned broderifilene (ZIP)</button>
-        <p class="hint" id="brotips"></p>
-      </section>
-      <section class="nedlast"><h2>Til andre programmer</h2>
-        <button type="button" class="knapp" id="svg">SVG, hele mønsteret</button>
-        <button type="button" class="knapp" id="dxf">DXF, hele mønsteret</button>
-      </section>
-      <section class="nedlast"><h2>Designet</h2>
-        <button type="button" class="knapp" id="del">Del design</button>
+        <p class="hint" id="brotips"></p></div></details>
+      <details class="boks" id="sashikoark" hidden><summary><span class="ikon"></span><span class="btekst"><h2>Sashikoark til håndsøm</h2><small class="naa"></small></span></summary><div class="innhold nedlast"><p class="alltid">Et eget ark i full størrelse, med bare stingene, sømlinjen og passmerker. Skriv det ut i 100 % på vannløselig ark, eller tegn av mot lys.</p>
+        <div id="gr-sashikoark"></div>
+        <button type="button" class="knapp" id="sashpdf">Sashikoark med syplan (PDF)</button>
+        <button type="button" class="knapp" id="sashsvg">Sashikoark (SVG)</button></div></details>
+      <details class="boks" id="kuttmotiv" hidden><summary><span class="ikon"></span><span class="btekst"><h2>Motivet til vinylkutter</h2><small class="naa"></small></span></summary><div class="innhold nedlast"><p class="alltid" id="kuttinfo"></p>
+        <label class="ja"><input type="checkbox" id="kuttspeil" checked> Speilvend, til folie som strykes på</label>
+        <button type="button" class="knapp" id="kuttlast">Last ned motivet (SVG)</button></div></details>
+      <h3 class="delt">Designet</h3>
+      <details class="boks" id="b-del"><summary><span class="ikon"></span><span class="btekst"><h2>Del og lagre</h2><small class="naa"></small></span></summary><div class="innhold nedlast"><button type="button" class="knapp" id="del">Del design</button>
         <button type="button" class="knapp" id="aapnekode">Åpne en delt lenke eller kode</button>
         <button type="button" class="knapp" id="lagre">Lagre designet som fil</button>
         <button type="button" class="knapp" id="aapne">Åpne en designfil</button>
-        <input type="file" id="fil" accept=".json,application/json" hidden>
-      </section>
+        <input type="file" id="fil" accept=".json,application/json" hidden></div></details>
+      <details class="boks" id="b-andre"><summary><span class="ikon"></span><span class="btekst"><h2>Til andre programmer</h2><small class="naa"></small></span></summary><div class="innhold nedlast"><button type="button" class="knapp" id="svg">SVG, hele mønsteret</button>
+        <button type="button" class="knapp" id="dxf">DXF, hele mønsteret</button></div></details>
     </div>
   </div>
   <div id="visning">
     <div class="verktoy">
-      <button type="button" class="knapp" id="tilbake" aria-label="Angre">↶</button>
-      <button type="button" class="knapp" id="fram" aria-label="Gjør om">↷</button>
-      <button type="button" class="knapp" id="ut" aria-label="Zoom ut">−</button>
+      <span class="gruppe"><button type="button" class="knapp" id="tilbake" aria-label="Angre">↶</button>
+      <button type="button" class="knapp" id="fram" aria-label="Gjør om">↷</button></span>
+      <span class="gruppe"><button type="button" class="knapp" id="ut" aria-label="Zoom ut">−</button>
       <button type="button" class="knapp" id="inn" aria-label="Zoom inn">+</button>
-      <button type="button" class="knapp" id="visknapp" aria-expanded="false" aria-controls="visvalg">Vis og skjul</button>
-      <select id="tildel" aria-label="Tilpass til"></select>
-      <span id="arkvalg" role="group" aria-label="Vis utskriften på"><button type="button" class="knapp" id="visa4" aria-pressed="false">A4</button><button type="button" class="knapp" id="visa3" aria-pressed="false">A3</button></span>
+      <select id="tildel" aria-label="Tilpass til"></select></span>
+      <span id="arkvalg" class="gruppe" role="group" aria-label="Vis utskriften på"><button type="button" class="knapp" id="visa4" aria-pressed="false">A4</button><button type="button" class="knapp" id="visa3" aria-pressed="false">A3</button></span>
+      <span class="gruppe"><button type="button" class="knapp" id="visknapp" aria-expanded="false" aria-controls="visvalg">Vis og skjul</button>
       <button type="button" class="knapp" id="maaleknapp" aria-pressed="false">Målebånd</button>
       <button type="button" class="knapp" id="tre" aria-pressed="false">Vis i 3D</button>
       <button type="button" class="knapp" id="simknapp" aria-pressed="false" hidden>Simuler broderiet</button>
-      <button type="button" class="knapp" id="redferdig" hidden>Vis mønsteret</button>
+      <button type="button" class="knapp" id="redferdig" hidden>Vis mønsteret</button></span>
       <span id="arkinfo"></span>
     </div>
     <div id="visvalg" hidden>
@@ -520,7 +547,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.27.0';
+var UOPD_VERSJON = 'v0.28.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -1171,13 +1198,13 @@ var FELT = [
   { gr: 'soem', sti: 'details.hakk.avstand', navn: 'Avstand mellom hakk', type: 'mm', min: 4, maks: 30, vis: function (s) { return !s.details.hakk.auto; } },
   { gr: 'soem', sti: 'details.hakk.hjorner', navn: 'Vis hvor hjørnene klippes', type: 'ja' },
 
-  { gr: 'detalj', sti: 'details.lukning.type', navn: 'Lukking', type: 'valg', valg: LUKKENAVN, skjulValg: skjulLukking, vis: function (s) { return ['klaff', 'konvolutt', 'rull'].indexOf(s.base.type) >= 0; } },
-  { gr: 'detalj', sti: 'details.lukning.antall', navn: 'Antall', type: 'valg', tall: true, valg: { 1: '1', 2: '2', 3: '3' }, vis: function (s) { return s.base.type === 'klaff' && LUKKE.flere.indexOf(lukketype(s)) >= 0; } },
-  { gr: 'detalj', sti: 'details.lukning.snorvei', navn: 'Snoren går', type: 'valg', valg: { rundt: 'Rundt hele lommeboken', knapp: 'Rundt en knapp på forsiden' }, vis: function (s) { return harKlaff(s) && lukketype(s) === 'snor'; } },
-  { gr: 'detalj', sti: 'details.lukning.omganger', navn: 'Antall ganger rundt', type: 'valg', tall: true, valg: { 1: '1', 2: '2', 3: '3', 4: '4' }, vis: function (s) { return harKlaff(s) && lukketype(s) === 'snor' && s.details.lukning.snorvei === 'rundt'; }, hint: 'Lengden på snoren regnes ut. Den står under Mål ved siden av tegningen.' },
-  { gr: 'detalj', sti: 'details.for.paa', navn: 'Fôr', type: 'ja', vis: erBase('glidelaas') },
-  { gr: 'detalj', sti: 'details.stivhet.type', navn: 'Stabilisator eller mellomlegg', type: 'valg', valg: { ingen: 'Ingen', stabilisator: 'Stabilisator', vattering: 'Mellomlegg, tynt vatt', vattykt: 'Mellomlegg, tykt vatt', gjenbruk: 'Mellomlegg, gjenbrukt stoff (isoli eller lignende)' }, hint: 'Mellomlegget er laget mellom ytterstoffet og fôret. Det gjør resultatet mykt og fyldig.' },
-  { gr: 'detalj', sti: 'details.stivhet.soemrom', navn: 'Den klippes', type: 'valg', valg: { uten: 'Uten sømrom, langs sømlinjen', med: 'Med sømrom, som stoffet' }, vis: function (s) { return s.details.stivhet.type !== 'ingen' && !quiltes(s); } },
+  { gr: 'lukking', sti: 'details.lukning.type', navn: 'Lukking', type: 'valg', valg: LUKKENAVN, skjulValg: skjulLukking, vis: function (s) { return ['klaff', 'konvolutt', 'rull'].indexOf(s.base.type) >= 0; } },
+  { gr: 'lukking', sti: 'details.lukning.antall', navn: 'Antall', type: 'valg', tall: true, valg: { 1: '1', 2: '2', 3: '3' }, vis: function (s) { return s.base.type === 'klaff' && LUKKE.flere.indexOf(lukketype(s)) >= 0; } },
+  { gr: 'lukking', sti: 'details.lukning.snorvei', navn: 'Snoren går', type: 'valg', valg: { rundt: 'Rundt hele lommeboken', knapp: 'Rundt en knapp på forsiden' }, vis: function (s) { return harKlaff(s) && lukketype(s) === 'snor'; } },
+  { gr: 'lukking', sti: 'details.lukning.omganger', navn: 'Antall ganger rundt', type: 'valg', tall: true, valg: { 1: '1', 2: '2', 3: '3', 4: '4' }, vis: function (s) { return harKlaff(s) && lukketype(s) === 'snor' && s.details.lukning.snorvei === 'rundt'; }, hint: 'Lengden på snoren regnes ut. Den står under Mål ved siden av tegningen.' },
+  { gr: 'stoff', sti: 'details.for.paa', navn: 'Fôr', type: 'ja', vis: erBase('glidelaas') },
+  { gr: 'stoff', sti: 'details.stivhet.type', navn: 'Stabilisator eller mellomlegg', type: 'valg', valg: { ingen: 'Ingen', stabilisator: 'Stabilisator', vattering: 'Mellomlegg, tynt vatt', vattykt: 'Mellomlegg, tykt vatt', gjenbruk: 'Mellomlegg, gjenbrukt stoff (isoli eller lignende)' }, hint: 'Mellomlegget er laget mellom ytterstoffet og fôret. Det gjør resultatet mykt og fyldig.' },
+  { gr: 'stoff', sti: 'details.stivhet.soemrom', navn: 'Den klippes', type: 'valg', valg: { uten: 'Uten sømrom, langs sømlinjen', med: 'Med sømrom, som stoffet' }, vis: function (s) { return s.details.stivhet.type !== 'ingen' && !quiltes(s); } },
 
   /* Lommene: samme innstillinger på fôret, på ytterstoffet og på skilleveggene */
 ].concat(FLATELOMMER.concat('vegglomme').flatMap(function (k) {
@@ -9140,7 +9167,19 @@ ORDLISTER = {
 "Tatsumura": "Tatsumura",
 "Victoria and Albert Museum": "Victoria and Albert Museum",
 "LACMA": "LACMA",
-"Rombako": "Rombako"
+"Rombako": "Rombako",
+"Modell": "Model",
+"Mål og form": "Mål og form",
+"Lukking og lommer": "Lukning og lommer",
+"Fôr og mellomlegg": "For og mellemlæg",
+"Stoff og sying": "Stof og syning",
+"Dekor": "Dekoration",
+"Tilbehør": "Tilbehør",
+"Skriv ut": "Udskriv",
+"Last ned mønsteret": "Download mønsteret",
+"Papir og innhold": "Papir og indhold",
+"Broderi og håndsøm": "Broderi og håndsyning",
+"Del og lagre": "Del og gem"
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -11479,7 +11518,19 @@ ORDLISTER = {
 "Tatsumura": "Tatsumura",
 "Victoria and Albert Museum": "Victoria and Albert Museum",
 "LACMA": "LACMA",
-"Rombako": "Rombako"
+"Rombako": "Rombako",
+"Modell": "Modell",
+"Mål og form": "Mått och form",
+"Lukking og lommer": "Stängning och fickor",
+"Fôr og mellomlegg": "Foder och mellanlägg",
+"Stoff og sying": "Tyg och sömnad",
+"Dekor": "Dekor",
+"Tilbehør": "Tillbehör",
+"Skriv ut": "Skriv ut",
+"Last ned mønsteret": "Ladda ner mönstret",
+"Papir og innhold": "Papper och innehåll",
+"Broderi og håndsøm": "Broderi och handsömnad",
+"Del og lagre": "Dela och spara"
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -13818,7 +13869,19 @@ ORDLISTER = {
 "Tatsumura": "Tatsumura",
 "Victoria and Albert Museum": "Victoria and Albert Museum",
 "LACMA": "LACMA",
-"Rombako": "Rombako"
+"Rombako": "Rombako",
+"Modell": "Modell",
+"Mål og form": "Maße und Form",
+"Lukking og lommer": "Verschluss und Taschen",
+"Fôr og mellomlegg": "Futter und Einlage",
+"Stoff og sying": "Stoff und Nähen",
+"Dekor": "Dekor",
+"Tilbehør": "Zubehör",
+"Skriv ut": "Drucken",
+"Last ned mønsteret": "Schnitt herunterladen",
+"Papir og innhold": "Papier und Inhalt",
+"Broderi og håndsøm": "Stickerei und Handnähen",
+"Del og lagre": "Teilen und speichern"
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -16157,7 +16220,19 @@ ORDLISTER = {
 "Tatsumura": "Tatsumura",
 "Victoria and Albert Museum": "Victoria and Albert Museum",
 "LACMA": "LACMA",
-"Rombako": "Rombako"
+"Rombako": "Rombako",
+"Modell": "Model",
+"Mål og form": "Measurements and shape",
+"Lukking og lommer": "Closure and pockets",
+"Fôr og mellomlegg": "Lining and interlining",
+"Stoff og sying": "Fabric and sewing",
+"Dekor": "Decoration",
+"Tilbehør": "Accessories",
+"Skriv ut": "Print",
+"Last ned mønsteret": "Download the pattern",
+"Papir og innhold": "Paper and contents",
+"Broderi og håndsøm": "Embroidery and hand sewing",
+"Del og lagre": "Share and save"
 }
 };
 /* KJERNE SLUTT */
@@ -16365,8 +16440,53 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     $('nivaa').value = state.nivaa; $('enhet').value = state.enhet;
     if (document.activeElement !== $('navn')) $('navn').value = state.designNavn;
     $('navn').placeholder = autoNavn(state);
-    byggBaser();
+    byggBaser(); visBokser();
   }
+
+  /* ---------- Boksene i sidepanelet ---------- */
+  var BOKSIKON = { 'b-base': 'M4 9h16v10H4zM4 9l8 6 8-6', 'b-maler': 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', 'b-ting': 'M3 8h18v8H3zM7 8v4M11 8v3M15 8v4M19 8v3', 'b-maal': 'M4 4v16M20 4v16M4 12h16M8 9l-4 3 4 3M16 9l4 3-4 3', 'b-form': 'M4 20V10a8 6 0 0 1 16 0v10z',
+    innholddel: 'M6 20V8l2-4 2 4v12zM14 20V6h4v14z', 'b-soem': 'M4 6h16M4 18h16M12 6v5M9 18l3-5 3 5', 'b-lukking': 'M12 5a7 7 0 1 0 .01 0M9.5 10v.01M14.5 10v.01M9.5 14v.01M14.5 14v.01', 'b-lomme': 'M4 4h16v16H4zM8 11h8v6H8z', 'b-utelomme': 'M4 4h16v16H4zM4 12h16',
+    veggdel: 'M4 6v14h16V6M9.5 8v12M14.5 8v12', 'b-stoff': 'M4 7l8-3 8 3-8 3zM4 12l8 3 8-3M4 17l8 3 8-3', 'b-biter': 'M4 4h9v7H4zM13 4h7v11h-7zM4 11h9v9H4zM13 15h7v5h-7z', 'b-metode': 'M4 20h16M6 20V7h12v4h-3v5M9 7V4M15 16v2', 'b-sashiko': 'M3 18a5 5 0 0 1 9 0M12 18a5 5 0 0 1 9 0M7.5 10a5 5 0 0 1 9 0',
+    'b-pynt': 'M4 20L18 6M18 6l2-2M4 20c5 1 4-5 8-4s3 4 8 3', 'b-dekor': 'M4 4h16v16H4zM4 12l8-8M4 20L20 4M12 20l8-8', 'b-stropp': 'M9 4h6v7H9zM7 11h10a5 5 0 0 1-10 0z', 'b-ut': 'M7 9V4h10v5M4 9h16v8H4zM7 14h10v6H7z', 'b-ned': 'M12 4v11M8 11l4 4 4-4M4 20h16', 'b-eksport': 'M6 3h9l4 4v14H6zM9 11h7M9 15h7',
+    'b-navn': 'M4 7h9l7 5-7 5H4zM8 12v.01', 'b-bro': 'M4 12a8 6 0 1 0 16 0 8 6 0 1 0-16 0M12 6V3M9 12l3-2 3 2-3 2z', sashikoark: 'M5 3h14v18H5zM8 8h2M12 8h2M8 12h2M12 12h2M8 16h2M12 16h2', kuttmotiv: 'M12 20l-7-8a4 4 0 0 1 7-5 4 4 0 0 1 7 5z', 'b-del': 'M6 12a2 2 0 1 0 .01 0M18 5a2 2 0 1 0 .01 0M18 17a2 2 0 1 0 .01 0M8 13l8-5M8 15l8 4', 'b-andre': 'M8 7l-5 5 5 5M16 7l5 5-5 5' };
+  document.querySelectorAll('.boks').forEach(function (d) {
+    d.querySelector('.ikon').append(svgFra('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="' + BOKSIKON[d.id] + '"/></svg>'));
+    d.addEventListener('toggle', huskSnart);
+  });
+  /* Et valg som en kort tekst, til linjen under overskriften når boksen er lukket */
+  function kortVerdi(x) {
+    var f = x.f, v = lesFelt(f);
+    if (f.valg) {
+      var k = String(v), skjul = f.skjulValg ? f.skjulValg(state) : [];
+      if (skjul.indexOf(k) >= 0) k = Object.keys(f.valg).filter(function (n) { return skjul.indexOf(n) < 0; })[0];
+      return t(f.valg[k]);
+    }
+    return f.type === 'mm' ? t(f.navn) + ' ' + maalTxt([v]) : '';
+  }
+  function boksverdi(d, l) {
+    var ui = state.ui;
+    if (d.id === 'b-base') { var b = $('baser').querySelector('[aria-pressed=true] span'); return b ? b.textContent : t(BASENAVN[state.base.type]); }
+    if (d.id === 'b-maal') return maalTxt(l.filter(function (x) { return x.f.type === 'mm' && lesFelt(x.f) > 0; }).map(function (x) { return lesFelt(x.f); }));
+    if (d.id === 'b-ting') return '';
+    if (d.id === 'b-ut') return t(UTSKRIFT[ui.utskrift]);
+    if (d.id === 'b-bro') return ui.broderiFormat.toUpperCase();
+    if (d.id === 'b-pynt') l = l.filter(function (x) { return /^details\.(pynt|motiv)\.type$/.test(x.f.sti); });
+    if (d.id === 'b-lomme' || d.id === 'b-utelomme') l = l.filter(function (x) { return x.f.kort; });
+    else if (d.id !== 'b-pynt') l = l.slice(0, 1);
+    var ut = l.map(kortVerdi).filter(function (s, i, a) { return s && a.indexOf(s) === i; });
+    if (ut.length > 1) ut = ut.filter(function (s) { return s !== t('Ingen'); });
+    return ut.join(', ');
+  }
+  /* Bokser uten noe å velge for denne modellen vises ikke */
+  function visBokser() {
+    document.querySelectorAll('.boks').forEach(function (d) {
+      var l = felter.filter(function (x) { return !x.rot.hidden && d.contains(x.rot); });
+      if (d.hasAttribute('data-felt') && !l.length) d.hidden = true;
+      else if (d.hasAttribute('data-felt') && !d.dataset.uten) d.hidden = false;
+      d.querySelector('.naa').textContent = d.hidden ? '' : boksverdi(d, l);
+    });
+  }
+  function huskSnart() { clearTimeout(oktKlokke); oktKlokke = setTimeout(huskOkt, 300); }
 
   /* ---------- Tegning ---------- */
   /* Tegningen til det brukeren har valgt: printer, projektor eller penplotter */
@@ -16666,7 +16786,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     while (nr > 0 && l.join('').length > 1500000) { l.shift(); nr--; } /* en stor tegning ligger i hvert trinn */
     try {
       sessionStorage.setItem(OKTLAGER, JSON.stringify({ fane: faner.findIndex(function (b) { return b.getAttribute('aria-expanded') === 'true'; }), rull: rulleflater().map(function (e) { return e.scrollTop; }),
-        aapne: Array.from(document.querySelectorAll('#panel details')).map(function (d) { return d.open; }), l: l, nr: nr, del: vis.del || 0 }));
+        bokser: Array.from(document.querySelectorAll('#panel details')).map(function (d) { return d.open; }), l: l, nr: nr, del: vis.del || 0 }));
     } catch (e) { /* uten plass eller lager starter appen bare med Base åpen */ }
   }
   function hentOkt() {
@@ -16679,7 +16799,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       historie.l = l; historie.nr = o.nr;
       faner.forEach(function (b, i) { if ((b.getAttribute('aria-expanded') === 'true') !== (i === o.fane)) { if (i === o.fane || o.fane < 0) velgFane(b); } });
       tegnAlt();
-      document.querySelectorAll('#panel details').forEach(function (d, i) { if (typeof o.aapne[i] === 'boolean') d.open = o.aapne[i]; });
+      document.querySelectorAll('#panel details').forEach(function (d, i) { if (o.bokser && typeof o.bokser[i] === 'boolean') d.open = o.bokser[i]; });
       requestAnimationFrame(function () { rulleflater().forEach(function (e, i) { e.scrollTop = Number(o.rull[i]) || 0; }); });
       return true;
     } catch (e) { return false; }
@@ -17346,7 +17466,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   $('brukforslag').addEventListener('click', function () { foerForslag = JSON.stringify(state); state = forslag.state; tegnAlt(); melding(t('Forslaget er brukt. Du kan angre det.')); });
   $('avvis').addEventListener('click', function () { $('forslag').hidden = true; });
   $('angre').addEventListener('click', function () { var v = state.versjon; state = JSON.parse(foerForslag); state.versjon = v; foerForslag = null; tegnAlt(); });
-  $('brostatus').addEventListener('click', function () { if ($('side3').hidden) velgFane($('fane3')); $('vurder').scrollIntoView({ block: 'start' }); });
+  $('brostatus').addEventListener('click', function () { if ($('side3').hidden) velgFane($('fane3')); $('b-bro').open = true; $('vurder').scrollIntoView({ block: 'start' }); });
   $('broforrige').addEventListener('click', function () { broNr--; visBroderi(); if (sim.paa) lastSim(); });
   $('broneste').addEventListener('click', function () { broNr++; visBroderi(); if (sim.paa) lastSim(); });
   $('aapne').addEventListener('click', function () { $('fil').click(); });
