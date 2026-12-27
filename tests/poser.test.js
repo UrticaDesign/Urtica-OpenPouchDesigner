@@ -62,3 +62,19 @@ test('pose av en rynket sirkel: diameteren er bunnen og to sider, og hullene lig
   const lg = k.komeLoep(s), hull = d.symboler.filter((x) => x.type === 'hull').map((x) => x.p[0] - d.soem.x); assert.equal(hull.length, 2); naer(hull[0], (lg.y1 + lg.y2) / 2); naer(hull[1], 310 - (lg.y1 + lg.y2) / 2);
   for (const id of ['kilepose', 'sirkelpose']) { const x = k.brukMal(k.lag(['nivaa', 'erfaren']), id), f = k.figur3D(x, 0); for (const l of f.flater.concat(f.linjer)) for (const p of l.p) for (const v of p) assert.ok(Number.isFinite(v), id); }
 });
+test('pose av en brettet firkant: brettene møtes midt på sidene, og avstanden mellom dem er bunnen og to sider', () => {
+  const s = k.brukMal(k.lag(['nivaa', 'erfaren']), 'brettetpose'), m = k.bygg(s), d = m.deler[0]; assert.equal(m.varsler.length, 0); naer(d.soem.w, 270 * Math.SQRT2);
+  const l = d.brettStreker; assert.equal(l.length, 4); naer(Math.hypot(l[0][0][0] - l[0][1][0], l[0][0][1] - l[0][1][1]), 270);
+});
+test('blader og ører: like brede som plassen, merkene er med på riktig side, og Nybegynner får dem ikke', () => {
+  for (const pynt of ['opp', 'ned', 'kanin', 'katt', 'bjoern']) for (const bunn of ['flat', 'rund', 'sirkel', 'stykke', 'firkant']) {
+    const s = pose(['base.snorepose.bunn', bunn], ['base.snorepose.pynt', pynt], ['base.snorepose.blader', 4], ['base.snorepose.pynthoyde', 60]), m = k.bygg(s), py = k.posepynt(s), d = m.deler.find((x) => x.id === 'pynt'), navn = pynt + ' ' + bunn;
+    assert.equal(m.varsler.length, 0, navn + m.varsler); assert.equal(d.antall.ytter, py.oere ? 2 : 8, navn); assert.ok(d.soem.h <= py.h + 0.1 && d.soem.h > py.h - 6, navn + d.soem.h); if (!py.oere) naer(d.soem.w * 4, 190, navn);
+    if (bunn === 'rund') { const n = (x) => x.loepStreker.filter((l) => l.length === 2 && Math.abs(l[0][0] - l[1][0]) < 0.01 && Math.max(l[0][1], l[1][1]) < x.soem.y + 0.1).length; assert.equal(n(m.deler[0]) > 0, !py.oere, navn); assert.ok(n(m.deler[1]) > 0, navn); }
+    assert.match(k.syrekkefolge(s).join(' '), py.oere ? /Legg ørene/ : /Legg bladene/); for (const x of k.forNybegynner(s)) k.settSti(s, x[0], x[1]); assert.equal(k.posepynt(s), null);
+  }
+  for (const loep of ['kanal', 'fjaer', 'hemper', 'bue']) assert.equal(k.posepynt(pose(['base.snorepose.loep', loep], ['base.snorepose.pynt', 'opp'])), null);
+});
+test('figurposene har ansikt på forsiden og starter uten varsler', () => {
+  for (const id of ['kaninpose', 'kattepose', 'bjoernepose', 'jordbaerpose', 'gulrotpose', 'kakipose', 'blomsterpose']) { const s = k.brukMal(k.lag(['nivaa', 'erfaren']), id), m = k.bygg(s); assert.equal(m.varsler.length, 0, id + m.varsler); if (/kanin|katte|bjoern/.test(id)) assert.ok(m.deler[0].motiv.length > 5, id); }
+});

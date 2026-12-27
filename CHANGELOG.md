@@ -1,5 +1,11 @@
 # Endringer
 
+## v0.41.0 (2026-12-27)
+
+- Snorepose: pynt i overkanten i Erfaren. Blader som står opp eller henger ned, og ører til kanin, katt og bjørn.
+- Nye modeller under Poser i Erfaren: kanin, katt, bjørn, jordbær, gulrot, kakifrukt, blomst, og pose av en brettet firkant.
+- Tre ansikter som broderimotiv (Erfaren).
+
 ## v0.40.0 (2026-12-27)
 
 - To nye modeller under Poser i Erfaren: pose med 4, 6 eller 8 kiler, og pose av en rynket sirkel.
