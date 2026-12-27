@@ -86,7 +86,7 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] ITH for den flate lommeboken med klaff. Ikke prøvd i en maskin
 - [ ] ITH med glidelås
 - [x] Dekormotiver: pyntesøm rundt kanten, enkle broderimotiver
-- [x] Friere skrå klaff: lengde på hver side, lengste punkt og buet underkant
+- [x] Friere skrå klaff: lengde på hver side, lengste punkt og buet underkant. Seks ferdige former, mål i cm og punkter å dra i
 - [x] Stoffliste: minste stoffstykke til hver mønsterdel
 - [x] Dele en mønsterdel i flere stoffbiter. ¼ tomme (6 mm) sømrom i lappeteknikk: https://www.favequilts.com/Beginner-Basics/What-Seam-Allowance-is-Used-in-Quilting
 - [x] Flere språk: dansk, svensk, tysk og engelsk. Bør leses av en som syr på språket
@@ -98,6 +98,12 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Komebukuro (https://extension.usu.edu/sewing/files/Japanese-Rice-Bag.pdf), boks med glidelås (https://twelvebees.blogspot.com/2015/05/how-to-make-any-size-boxy-zipper-pouch.html), lommetørkleetui (https://weallsew.com/?p=40531), passetui (ICAO Doc 9303-4), trekantpose og trekkspillommebok. Luften rundt boken (5 mm) og pakken (5 mm) er egne forslag
 - [ ] Simulering av broderiet, sting for sting, fra de samme stingene som i DST og JEF
 - [ ] «Hent tegning»: SVG fra Urtica OpenPlot som broderi, med forenkling, ruting og redigering for hånd
+- [ ] Brettede lommer: lettere å finne, med figurer og egen mal, valg for hver flate for seg, kontroll mot Urticas beskrivelse, og vurdering av konvolutt og glidelåslommebok
+- [ ] Syskrin til trådrulle med runde endestykker og nåleblad i klaffen
+- [ ] Modellene gruppert i Base: lommebøker, poser, etuier og ruller, bokser og figurer
+- [ ] Fra tavlen, først: to klaffer som krysser hverandre, halvmåne med glidelås, rund myntlommebok med smal klaff, liten boks med klaff, nålebok, stoffender på glidelåsen, nøkkelring, håndleddsrem og kantbånd
+- [ ] Fra tavlen, etter snoreposene: mandelform uten glidelås, etui av et parallellogram, trekkspill av én strimmel, skål som knappes sammen, mini uten søm, etui av trekant eller bukselomme, halvkule med glidelås, pennebånd og etui til perm, stoffboks med klaff, tannbørsteetui, lommeorganiser, toalettmappe, håndleddslomme, lommebok av baklomme, glidelås i spiral, overkant som slås ned, lomme med klart vindu, glidelås rundt hjørnet, blonder og merkelapper
+- [ ] Figurer fra tavlen: ugle, katt, fugl, fisk, blad, hjerte, tekopp og monster med glidelås som munn
 - [ ] Snoreposer med figur
 - [ ] Rulletopp og fjærbøyle, sammen med snoreposene
 - [ ] Snorepose satt sammen av valg: bunn, kropp, topp og snor

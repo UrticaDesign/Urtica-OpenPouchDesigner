@@ -12,7 +12,7 @@ Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker ut
 
 ## Baser
 
-- **Brettet lommebok med klaff:** rett, avrundet, spiss eller skrå klaff, eller uten klaff. Kan få dybde.
+- **Brettet lommebok med klaff:** rett, avrundet, spiss eller skrå klaff, eller uten klaff. Den skrå klaffen har seks former, og kan formes ved å dra i punkter på mønsteret. Kan få dybde.
 - **Konvolutt-lommebok:** alle fire hjørner brettes mot midten.
 - **Lommebok med glidelås:** glidelåsen sitter midt på, forskjøvet, på skrå eller i overkanten. Sidene, bunnen og hjørnene formes hver for seg. I Erfaren kan den også gå rundt to eller tre sider.
 - **Snorepose:** flat eller med bunn, med én eller to snorer.

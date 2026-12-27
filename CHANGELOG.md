@@ -1,5 +1,13 @@
 # Endringer
 
+## v0.17.0 (2026-12-27)
+
+- Skrå klaff: velg mellom rett diagonal, buet inn, buet ut, bølge, skjev spiss og avkuttet hjørne, vist som små figurer.
+- Lengden på hver side settes i cm eller mm i stedet for prosent, og en knapp speilvender klaffen.
+- Dra i punkter på mønsteret for å endre lengde, spiss og bue, med mus, finger eller piltaster. Punktene er merket med venstre og høyre på den ferdige lommeboken, og kan slås av under «Vis og skjul».
+- Lukkingen sitter ute i spissen. Den kan også settes midt på.
+- Gamle design beholder formen og lukkingen de hadde.
+
 ## v0.16.2 (2026-12-27)
 
 - Ingen modell starter med varsler. Hver modell har egne startmål, og dine egne mål følger med når de passer. En test bytter mellom alle modeller, maler og nivåer.

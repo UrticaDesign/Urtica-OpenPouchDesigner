@@ -208,6 +208,13 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
 .malgruppe{margin:6px 0 12px}
 .malgruppe b{display:block;font-size:.8rem;color:var(--myk);margin-bottom:4px}
 #varsler .knapp{justify-self:start;margin-top:2px}
+.ledetekst{margin:0 0 6px;font-size:.88rem}
+.kort.former{grid-template-columns:repeat(3,1fr)}
+#punkter button{position:absolute;left:-22px;top:-22px;width:44px;height:44px;padding:0;border:0;background:none;touch-action:none;cursor:grab;color:var(--blaa)}
+#punkter i{position:absolute;left:14px;top:14px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--blaa);box-shadow:0 1px 3px rgba(0,0,0,.35)}
+#punkter .drar i{background:var(--blaa)}
+#punkter span{position:absolute;left:50%;top:32px;transform:translateX(-50%);font-size:.72rem;font-weight:600;background:rgba(255,255,255,.9);padding:0 4px;border-radius:4px;white-space:nowrap;pointer-events:none}
+#punkter .lav span{top:47px}
 </style>
 </head>
 <body class="nybegynner">
@@ -310,7 +317,7 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
     </div>
     <div id="varsler" role="status"></div>
     <button type="button" id="brostatus" hidden></button>
-    <div id="lerret" tabindex="0" role="img" aria-label="Mønsterarket. Zoom med pluss og minus."><div id="rute"></div><div id="ark"></div><div id="over"></div><p id="maaletekst" hidden></p></div>
+    <div id="lerret" tabindex="0" role="img" aria-label="Mønsterarket. Zoom med pluss og minus."><div id="rute"></div><div id="ark"></div><div id="over"></div><div id="punkter"></div><p id="maaletekst" hidden></p></div>
     <div id="treboks" hidden>
       <canvas id="tretegning" tabindex="0" role="img" aria-label="Modellen i 3D. Snu den med piltastene."></canvas>
       <div class="trefot"><label for="aapning" id="aapningTekst">Åpne</label><input type="range" id="aapning" min="0" max="100" value="0"><span class="alltid">Dra i figuren for å snu den.</span></div>
@@ -380,7 +387,7 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.16.2';
+var UOPD_VERSJON = 'v0.17.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -457,7 +464,7 @@ function standardState() {
     app: APP_ID, schemaVersion: 1, nivaa: 'nybegynner', enhet: 'cm', designNavn: BASENAVN.klaff, navnFra: 'base', egetNavn: false, versjon: { nr: 1, auto: true, avtrykk: '', dato: '' },
     base: {
       type: 'klaff', bredde: 120, hoyde: 90, dybde: 0, soemrom: 10, vrengeaapning: 50,
-      klaff: { hoyde: 60, form: 'rundet', symmetrisk: true, radiusV: 20, radiusH: 20, radiusL: 20, spissRadius: 0, skraaV: 60, skraaH: 60, skraaLavest: 100, skraaKant: 'rett', skraaBue: 60, bredde: 120, tunge: false,
+      klaff: { hoyde: 60, form: 'rundet', symmetrisk: true, radiusV: 20, radiusH: 20, radiusL: 20, spissRadius: 0, skraaV: 25, skraaH: 25, skraaLavest: 100, skraaLukk: 'spiss', skraaKant: 'rett', skraaBue: 60, bredde: 120, tunge: false,
         forsideProsent: 100, tillegg: 'auto', sidesoem: 'retten', vinger: 'integrert', trekkslutt: 10, vifte: 0, vrengplass: 'auto' },
       konvolutt: { overlapp: 10, forlengelse: 25, toppform: 'spiss', toppRadius: 10, sideAvkort: 0 },
       glidelaas: { plass: 'midt', forskyv: 0, skraa: 0, skraaVei: 'hoyre', ettStykke: true, synligBredde: 10, form: 'flat', radius: 30, radiusTopp: 30, radiusRundt: 25, sider: 'rett', sideMaal: 15, bunn: 'rett', bunnMaal: 20, firkant: 30, hjorner: 'klipp', brettIBunn: false, dekkbredde: 0, endestykker: false },
@@ -490,7 +497,7 @@ function standardState() {
     },
     ui: { ting: { form: 'flat', lengde: 150, bredde: 75, tykkelse: 10, diameter: 30, rom: 10, vei: 'lang' }, utskrift: 'skriver', papir: 'a4', plotterArk: 'a3', kuttMarg: 6.5, bareKlipp: true, projFarge: 'lys', projStrek: 2, projRuter: true, syveiledning: true, oversiktskart: true, kontrollrute: true, maalSjekk: true, snuDeler: true, broderiFormat: 'dst', brovalg: 'sashiko',
       rutenett: true, ruteTall: true, ruteStrek: 'vanlig', linjemaal: false, linjestyrke: 'vanlig',
-      vislag: { soem: true, hakk: true, brett: true, dekor: true, broderi: true, tekst: true, maal: true, ark: true },
+      vislag: { soem: true, hakk: true, brett: true, dekor: true, broderi: true, tekst: true, maal: true, ark: true, punkter: true },
       stil: { klipp: 'hel', soem: 'stiplet', fjell: 'strekprikk', dal: 'lange', loep: 'prikket', hakk: 'hel', dekor: 'korte', sashiko: 'hel', broderi: 'hel' } }
   };
 }
@@ -515,7 +522,7 @@ function klaffPunkter(s) {
   if (k.form !== 'skraa') return [{ p: [0, 0], k: 'v' }, { p: [w, 0], k: 'h' }];
   for (var n = 0; n < 12; n++) {
     ut = skraaPunkter(s, K, w, skala);
-    if (k.skraaKant !== 'ut') break;
+    if (k.skraaKant !== 'ut' && k.skraaKant !== 'boelge') break;
     var topp = Math.min.apply(null, lagOmriss([[0, K]].concat(klaffTopp(s, ut), [[w, K]])).pkt.map(function (p) { return p[1]; }));
     if (topp > -0.02) break;
     skala *= K / (K - topp); /* buen skal ikke gjøre klaffen lengre enn valgt */
@@ -540,12 +547,21 @@ function skraaPunkter(s, K, w, skala) {
   if (lav > 0.05) hj.push({ p: [0, K * (1 - skala * k.skraaV / 100)], k: 'v' });
   hj.push({ p: [lav > 0.95 ? w : lav > 0.05 ? w * lav : 0, K * (1 - skala)], k: lav > 0.95 ? 'h' : lav > 0.05 ? 'l' : 'v' });
   if (lav < 0.95) hj.push({ p: [w, K * (1 - skala * k.skraaH / 100)], k: 'h' });
-  if (k.skraaKant === 'rett' || k.skraaBue < 1) return hj;
+  if (k.skraaKant === 'rett' || k.skraaBue < 1 || (k.skraaKant === 'boelge' && hj.length > 2)) return hj;
   function snu(i) {
     var e1 = enhetsvektor(minus(hj[i].p, i ? hj[i - 1].p : [0, K])), e2 = enhetsvektor(minus(i < hj.length - 1 ? hj[i + 1].p : [w, K], hj[i].p));
     return Math.atan2(kryss(e1, e2), prikk(e1, e2));
   }
   var ut = [hj[0]];
+  if (k.skraaKant === 'boelge') {
+    /* to like buer som møtes midt på: innover ved den korte siden og utover ved den lange */
+    var fra = hj[0].p, til = hj[1].p, midt = pluss(fra, minus(til, fra), 0.5), n = utover(enhetsvektor(minus(til, fra))), lh = lengde(fra, midt), langH = til[1] < fra[1];
+    var vb = Math.min(0.6, 0.85 * snu(langH ? 1 : 0), 2.6 - snu(langH ? 0 : 1), 2 * Math.atan(1.4 * (K - Math.max(fra[1], til[1])) / lh)) * k.skraaBue / 100;
+    while (vb > 0.02 && lh / 4 / Math.cos(vb) / Math.tan(vb) < s.base.soemrom + 5) vb *= 0.9;
+    if (vb <= 0.02) return hj;
+    var bue = function (a, b, f) { return { p: pluss(pluss(a, minus(b, a), 0.5), n, f * lh / 2 * Math.tan(vb)), bue: vb }; };
+    return [hj[0], bue(fra, midt, langH ? -1 : 1), { p: midt }, bue(midt, til, langH ? 1 : -1), hj[1]];
+  }
   for (var i = 1; i < hj.length; i++) {
     var a = hj[i - 1], b = hj[i], L = lengde(a.p, b.p), da = i > 1 ? 2 : 1, db = i < hj.length - 1 ? 2 : 1, maks;
     /* buen kan ikke være så stor at hjørnene forsvinner, eller at kanten når klaffbretten */
@@ -568,13 +584,94 @@ function maksRadius(s, side, punkter) {
     if (!q.k || (!k.symmetrisk && q.k !== side)) return;
     [i - 1, i + 1].forEach(function (j) {
       var n = alle[j], L = lengde(q.p, n.p), t = bruk(i);
-      if (n.bue) L *= k.skraaKant === 'inn' ? 0.5 : 0.8;
+      if (n.bue) L *= k.skraaKant === 'ut' ? 0.8 : 0.5;
       else if (n.k && k.symmetrisk) t += bruk(j);
       else if (n.k && rang.indexOf(n.k) < rang.indexOf(side)) L -= Math.min(klaffRadius(k, n.k), maksRadius(s, n.k, pkt)) * bruk(j);
       maks = Math.min(maks, L / t);
     });
   });
   return maks === Infinity ? 0 : Math.max(0, maks);
+}
+/* Ferdige former på den skrå klaffen. De er bare snarveier til de samme innstillingene, så gamle design er uendret. */
+var SKRAAFORM = { diagonal: 'Rett diagonal', bueinn: 'Buet inn', bueut: 'Buet ut', boelge: 'Bølge', spiss: 'Skjev spiss', avkuttet: 'Avkuttet hjørne' };
+var SKRAAKANT = { diagonal: 'rett', bueinn: 'inn', bueut: 'ut', boelge: 'boelge', spiss: 'rett', avkuttet: 'rett' };
+function skraaTopp(k) { return k.skraaLavest > 5 && k.skraaLavest < 95; }
+function skraaForm(s) {
+  var k = s.base.klaff;
+  if (skraaTopp(k)) return Math.max(k.skraaV, k.skraaH) >= 99.5 ? 'avkuttet' : 'spiss';
+  return Object.keys(SKRAAKANT).filter(function (n) { return SKRAAKANT[n] === k.skraaKant; })[0];
+}
+function settSkraaForm(s, form) {
+  var k = s.base.klaff, topp = skraaTopp(k), venstreKort = topp ? k.skraaV <= k.skraaH : k.skraaLavest >= 95, kort = Math.min(topp ? Math.min(k.skraaV, k.skraaH) : venstreKort ? k.skraaV : k.skraaH, 75), lang = 100;
+  if (form === 'spiss') { k.skraaLavest = venstreKort ? 68 : 32; lang = Math.min(90, kort + 25); }
+  else if (form === 'avkuttet') k.skraaLavest = venstreKort ? 72 : 28;
+  else k.skraaLavest = venstreKort ? 100 : 0;
+  k.skraaV = venstreKort ? kort : lang; k.skraaH = venstreKort ? lang : kort;
+  if (SKRAAKANT[form] !== 'rett' && k.skraaKant === 'rett') k.skraaBue = 60;
+  k.skraaKant = SKRAAKANT[form]; k.skraaLukk = 'spiss';
+  /* en ny form skal ikke starte med for store avrundinger */
+  [['radiusV', 'v'], ['radiusH', 'h'], ['radiusL', 'l']].forEach(function (r) { if (r[1] !== 'l' || skraaTopp(k)) k[r[0]] = Math.min(k[r[0]], Math.floor(maksRadius(s, r[1]))); });
+}
+/* Lukkingen på den skrå klaffen: ute i spissen, målt fra venstre på mønsteret, der klaffen er speilvendt */
+function skraaLukkX(s, bredde) {
+  var k = s.base.klaff, w = klaffBredde(s), x;
+  if (k.skraaLukk !== 'spiss') return skraaTopp(k) ? w * (1 - Math.max(0.2, Math.min(0.8, k.skraaLavest / 100))) : w / 2;
+  var hoyre = skraaTopp(k) ? k.skraaH >= k.skraaV : k.skraaLavest >= 95, inn = Math.min(w / 2, Math.max(18, Math.min(30, 0.2 * w), bredde / 2 + 12));
+  if (skraaForm(s) === 'spiss') x = w * k.skraaLavest / 100;
+  else if (skraaTopp(k)) x = w * (hoyre ? 1 + k.skraaLavest / 100 : k.skraaLavest / 100) / 2;
+  else x = hoyre ? w : 0;
+  return w - Math.max(inn, Math.min(w - inn, x));
+}
+function speilKlaff(s) {
+  var k = s.base.klaff, v = k.skraaV, r = k.radiusV;
+  k.skraaV = k.skraaH; k.skraaH = v; k.skraaLavest = 100 - k.skraaLavest;
+  if (!k.symmetrisk) { k.radiusV = k.radiusH; k.radiusH = r; }
+}
+/* Lengden på siden 'V' eller 'H' i mm. På en klaff uten topp er den lange siden hele lengden. */
+function skraaSide(s, side) {
+  var k = s.base.klaff;
+  return k.hoyde * (!skraaTopp(k) && (side === 'V' ? k.skraaLavest <= 5 : k.skraaLavest >= 95) ? 100 : k['skraa' + side]) / 100;
+}
+function settSkraaSide(s, side, mm) {
+  var k = s.base.klaff, topp = skraaTopp(k), kuttet = topp && skraaForm(s) === 'avkuttet', l = { V: skraaSide(s, 'V'), H: skraaSide(s, 'H') }, K;
+  l[side] = Math.max(10, Math.min(350, mm));
+  K = Math.max(l.V, l.H, topp && !kuttet ? k.hoyde : 0);
+  k.hoyde = K;
+  if (!topp && l.V !== l.H) k.skraaLavest = l.V > l.H ? 0 : 100;
+  if (kuttet && (l.V > l.H) !== (k.skraaV > k.skraaH) && l.V !== l.H) k.skraaLavest = 100 - k.skraaLavest;
+  ['V', 'H'].forEach(function (n) { k['skraa' + n] = Math.max(10, 100 * l[n] / K); });
+}
+/* Punktene brukeren kan dra i, der de ligger på mønsteret. Det er speilvendt av den ferdige klaffen. */
+function klaffHaandtak(s) {
+  var k = s.base.klaff, w = klaffBredde(s), x0 = (s.base.bredde - w) / 2;
+  if (!harKlaff(s) || harBrettet(s) || harBiter(s)) return [];
+  function pkt(id, navn, p) { return { id: id, navn: navn, p: [x0 + w - p[0], p[1]] }; }
+  if (k.form !== 'skraa') return [pkt('K', 'Lengde', [w / 2, 0])];
+  var ut = [pkt('V', 'Venstre', [0, k.hoyde - skraaSide(s, 'V')]), pkt('H', 'Høyre', [w, k.hoyde - skraaSide(s, 'H')])];
+  if (skraaTopp(k)) ut.push(pkt('L', 'Topp', [w * k.skraaLavest / 100, 0]));
+  else if (k.skraaKant !== 'boelge') {
+    var o = lagOmriss([[0, k.hoyde]].concat(klaffTopp(s, klaffPunkter(s)), [[w, k.hoyde]])).pkt, y = 0;
+    for (var i = 1; i < o.length; i++) if (o[i - 1][0] <= w / 2 && o[i][0] >= w / 2 && o[i][0] > o[i - 1][0]) y = o[i - 1][1] + (o[i][1] - o[i - 1][1]) * (w / 2 - o[i - 1][0]) / (o[i][0] - o[i - 1][0]);
+    ut.push(pkt('B', 'Bue', [w / 2, y]));
+  }
+  return ut;
+}
+/* Flytter et punkt fra designet slik det var da brukeren tok tak: opp er lengre klaff, hoyre er mot høyre på den ferdige */
+function draKlaff(s, id, foer, opp, hoyre) {
+  var k = s.base.klaff, halv = function (v) { return Math.round(v * 2) / 2; };
+  Object.assign(k, foer);
+  if (id === 'K') k.hoyde = Math.max(10, Math.min(350, halv(k.hoyde + opp)));
+  else if (id === 'V' || id === 'H') settSkraaSide(s, id, halv(skraaSide(s, id) + opp));
+  else if (id === 'L') {
+    var v = skraaSide(s, 'V'), h = skraaSide(s, 'H'), kuttet = skraaForm(s) === 'avkuttet', K = Math.max(kuttet ? 10 : Math.max(v, h) + 1, Math.min(350, halv(k.hoyde + opp)));
+    if (kuttet) { if (v >= h) v = K; else h = K; v = Math.min(v, K); h = Math.min(h, K); }
+    k.hoyde = K; k.skraaV = Math.max(10, 100 * v / K); k.skraaH = Math.max(10, 100 * h / K);
+    k.skraaLavest = Math.max(6, Math.min(94, k.skraaLavest + 100 * hoyre / klaffBredde(s)));
+  } else {
+    var bue = (k.skraaKant === 'rett' ? 0 : k.skraaKant === 'ut' ? k.skraaBue : -k.skraaBue) + 100 * opp / (0.2 * klaffBredde(s));
+    k.skraaKant = Math.abs(bue) < 4 ? 'rett' : bue > 0 ? 'ut' : 'inn';
+    if (k.skraaKant !== 'rett') k.skraaBue = Math.min(100, Math.round(Math.abs(bue)));
+  }
 }
 function klaffRadius(k, side) { return k.symmetrisk || side === 'v' ? k.radiusV : side === 'h' ? k.radiusH : k.radiusL; }
 /* Det laveste punktet på en skrå klaff ligger et sted mellom sidene */
@@ -722,12 +819,19 @@ var FELT = [
   { gr: 'maal', sti: 'base.hoyde', navn: 'Høyde, lukket', type: 'mm', min: 40, maks: 350, vis: ikkeRull, hint: 'Høyden når den er lukket.' },
   { gr: 'maal', sti: 'base.dybde', navn: 'Dybde', type: 'mm', min: 0, maks: 150, avansert: true, vis: function (s) { return s.base.type === 'klaff'; }, hint: 'Hvor tykk lommeboken blir. 0 gir en flat lommebok.' },
 
-  { gr: 'form', sti: 'base.klaff.hoyde', navn: 'Klaffens lengde på forsiden', type: 'mm', min: 0, maks: 350, vis: erBase('klaff'), hint: 'Hvor langt klaffen går ned på forsiden. 0 gir en lommebok uten klaff.' },
+  { gr: 'form', sti: 'base.klaff.hoyde', navn: 'Klaffens lengde på forsiden', type: 'mm', min: 0, maks: 350, vis: function (s) { return s.base.type === 'klaff' && (!erSkraa(s) || skraaForm(s) === 'spiss'); }, hint: 'Hvor langt klaffen går ned på forsiden. 0 gir en lommebok uten klaff.' },
   { gr: 'form', sti: 'base.klaff.form', navn: 'Klaffens form', type: 'valg', valg: { rett: 'Rett', rundet: 'Avrundet', spiss: 'Spiss', skraa: 'Skrå' }, vis: harKlaff },
+  { gr: 'form', sti: 'klaffvalg.form', navn: 'Formen på skråen', type: 'figur', valg: SKRAAFORM, vis: erSkraa, les: skraaForm, skriv: settSkraaForm,
+    figur: function (n) { var s = standardState(), k = s.base.klaff; s.base.hoyde = 85; s.details.lukning.type = 'ingen'; k.form = 'skraa'; k.radiusV = 12; settSkraaForm(s, n); if (k.skraaKant !== 'rett') k.skraaBue = 100; return s; } },
+  { gr: 'form', sti: 'base.klaff.skraaLukk', navn: 'Lukkingen på den skrå klaffen', type: 'valg', valg: { spiss: 'Ute i spissen', midt: 'Midt på' }, vis: function (s) { return erSkraa(s) && !skraaTopp(s.base.klaff) && lukketype(s) !== 'ingen' && lukkeantall(s) === 1; } },
+  { gr: 'form', sti: 'klaffvalg.speil', navn: 'Speilvend klaffen', type: 'handling', vis: erSkraa, skriv: speilKlaff },
+  { gr: 'form', sti: 'klaffvalg.v', navn: 'Klaffens lengde på venstre side', type: 'mm', min: 10, maks: 350, vis: erSkraa, les: function (s) { return skraaSide(s, 'V'); }, skriv: function (s, v) { settSkraaSide(s, 'V', v); }, hint: 'Venstre og høyre er på den ferdige lommeboken. På mønsteret er klaffen speilvendt.' },
+  { gr: 'form', sti: 'klaffvalg.h', navn: 'Klaffens lengde på høyre side', type: 'mm', min: 10, maks: 350, vis: erSkraa, les: function (s) { return skraaSide(s, 'H'); }, skriv: function (s, v) { settSkraaSide(s, 'H', v); } },
+  { gr: 'form', sti: 'klaffvalg.topp', navn: 'Fra venstre kant til klaffens lengste punkt', type: 'mm', min: 3, maks: 400, dynMaks: function (s) { return Math.floor(0.94 * klaffBredde(s)); }, vis: skraaSpiss, les: function (s) { return klaffBredde(s) * s.base.klaff.skraaLavest / 100; }, skriv: function (s, v) { s.base.klaff.skraaLavest = Math.max(6, Math.min(94, 100 * v / klaffBredde(s))); } },
   { gr: 'form', sti: 'base.klaff.skraaV', navn: 'Lengde på venstre side av klaffen', type: 'tall', min: 10, maks: 100, vis: function (s) { return erSkraa(s) && s.base.klaff.skraaLavest > 5; }, hint: 'I prosent av klaffens lengde.' },
   { gr: 'form', sti: 'base.klaff.skraaH', navn: 'Lengde på høyre side av klaffen', type: 'tall', min: 10, maks: 100, vis: function (s) { return erSkraa(s) && s.base.klaff.skraaLavest < 95; }, hint: 'I prosent av klaffens lengde.' },
   { gr: 'form', sti: 'base.klaff.skraaLavest', navn: 'Hvor klaffen er lengst', type: 'tall', min: 0, maks: 100, vis: erSkraa, hint: '0 er helt til venstre, 50 er midt på og 100 er helt til høyre.' },
-  { gr: 'form', sti: 'base.klaff.skraaKant', navn: 'Underkanten på klaffen', type: 'valg', valg: { rett: 'Rett', ut: 'Buet ut', inn: 'Buet inn' }, vis: erSkraa },
+  { gr: 'form', sti: 'base.klaff.skraaKant', navn: 'Underkanten på klaffen', type: 'valg', valg: { rett: 'Rett', ut: 'Buet ut', inn: 'Buet inn', boelge: 'Bølge' }, skjulValg: function (s) { return skraaTopp(s.base.klaff) ? ['boelge'] : []; }, vis: skraaSpiss },
   { gr: 'form', sti: 'base.klaff.skraaBue', navn: 'Hvor mye underkanten buer', type: 'tall', min: 0, maks: 100, vis: function (s) { return erSkraa(s) && s.base.klaff.skraaKant !== 'rett'; }, hint: '100 er så mye som formen tåler.' },
   { gr: 'form', sti: 'base.klaff.symmetrisk', navn: 'Like hjørner på klaffen', type: 'ja', vis: kanAvrundes },
   { gr: 'form', sti: 'base.klaff.radiusV', navn: 'Avrunding', navnTo: 'Avrunding, venstre', type: 'mm', min: 0, maks: 350, dynMaks: function (s) { return maksRadius(s, 'v'); }, vis: kanAvrundes, hint: 'Dra helt til høyre for størst mulig bue. En rett klaff som er lang nok, blir da en halvsirkel. 0 gir skarpe hjørner.' },
@@ -999,7 +1103,7 @@ FELT.push(
   { gr: 'vindulinje', sti: 'ui.linjestyrke', navn: 'Tykkelse på linjene', type: 'valg', valg: { tynn: 'Tynn', vanlig: 'Vanlig', tykk: 'Tykk' }, vis: utTil('skriver'), hint: 'Midten av linjen er alltid det riktige målet.' }
 );
 Object.keys(LINJENAVN).forEach(function (n) { FELT.push({ gr: 'vindustil', sti: 'ui.stil.' + n, navn: LINJENAVN[n], type: 'valg', valg: STREKNAVN, linje: n, vis: function (s) { return n !== 'klipp' || s.ui.utskrift !== 'kutter'; } }); });
-[['soem', 'Sømlinje'], ['hakk', 'Hakk'], ['brett', 'Brettelinjer'], ['dekor', 'Lukking, lommer og dekor'], ['broderi', 'Sashiko, pyntesøm og broderi'], ['tekst', 'Tekst'], ['maal', 'Mål rundt delene'], ['ark', 'Sidedeling']].forEach(function (l) { FELT.push({ gr: 'vindulag', sti: 'ui.vislag.' + l[0], navn: l[1], type: 'ja' }); });
+[['soem', 'Sømlinje'], ['hakk', 'Hakk'], ['brett', 'Brettelinjer'], ['dekor', 'Lukking, lommer og dekor'], ['broderi', 'Sashiko, pyntesøm og broderi'], ['tekst', 'Tekst'], ['maal', 'Mål rundt delene'], ['ark', 'Sidedeling'], ['punkter', 'Punkter å dra i']].forEach(function (l) { FELT.push({ gr: 'vindulag', sti: 'ui.vislag.' + l[0], navn: l[1], type: 'ja' }); });
 function rullTing(s) { return [1, 2, 3, 4, 5, 6].map(function (n) { return Object.assign({ nr: n }, s.base.rull['t' + n]); }).filter(function (x) { return Math.round(x.antall) > 0; }); }
 function trengerErfaren(s) { return (s.base.type === 'glidelaas' && (!laasMidt(s) || s.base.glidelaas.forskyv > 0 || s.base.glidelaas.skraa > 0)) || ERFARENBASER.indexOf(s.base.type) >= 0 || poseDybde(s) || (s.base.type === 'klaff' && s.base.dybde > 0); }
 function hentSti(o, sti) { return sti.split('.').reduce(function (a, k) { return a === undefined || a === null ? undefined : a[k]; }, o); }
@@ -1075,6 +1179,8 @@ function rensState(inn) {
   else { var fra = finnNavnFra(ut, inn.designNavn); ut.egetNavn = !fra; ut.navnFra = fra || 'base'; }
   oppdaterNavn(ut);
   /* før v0.16.2 var kanten over snoren alltid et fast mål */
+  /* design fra før v0.17 hadde lukkingen midt på klaffen */
+  if (typeof hentSti(inn, 'base.klaff.skraaLavest') === 'number' && hentSti(inn, 'base.klaff.skraaLukk') === undefined) ut.base.klaff.skraaLukk = 'midt';
   if (typeof hentSti(inn, 'base.snorepose.topp') === 'number' && hentSti(inn, 'base.snorepose.toppAuto') === undefined && ut.base.snorepose.topp !== 25) ut.base.snorepose.toppAuto = false;
   ut.base.glidelaas.form = glidelaasForm(ut);
   if (glidelaasDybde(ut) && typeof hentSti(inn, 'base.glidelaas.firkant') !== 'number' && ut.base.dybde > 0) ut.base.glidelaas.firkant = Math.max(5, Math.min(100, ut.base.dybde / 2));
@@ -2186,7 +2292,7 @@ function byggKlaff(state) {
   /* Lukkingen: på klaffen, og der klaffen treffer forsiden */
   var luk = Object.assign({}, state.details.lukning, { type: lukketype(state) }), symboler = [], omriss = lagOmriss(hj).pkt, n = lukkeantall(state), d = 15, navn = LUKKENAVN[luk.type], ekstra = lukkedeler(state, m.B), nyLuk = ['ingen', 'trykknapp', 'knapp', 'borrelaas', 'snor'].indexOf(luk.type) < 0;
   /* er klaffen lengst et sted mellom sidene, sitter én lukking der */
-  var lukkX = n === 1 && skraaSpiss(state) ? fx + m.w * (1 - Math.max(0.2, Math.min(0.8, k.skraaLavest / 100))) : m.B / 2;
+  var lukkX = n === 1 && m.K > 0 && erSkraa(state) ? fx + skraaLukkX(state, luk.type === 'borrelaas' ? Math.max(20, m.w * 0.4) : 0) : m.B / 2;
   var toppMidt = 0; /* klaffens kant ved lukkingen */
   while (m.K > 0 && toppMidt < m.K && !innenforPoly(omriss, lukkX, toppMidt + 0.1)) toppMidt += 0.1;
   if (nyLuk && m.K > 0) {
@@ -4578,7 +4684,7 @@ function dreidDel(d) {
   var H = d.b.h;
   function vend(p) { return [H - p[1], p[0]]; }
   function rute(f) { return { x: H - f.y - f.h, y: f.x, w: f.h, h: f.w }; }
-  return { id: d.id, navn: d.navn, klippTekst: d.klippTekst, klippAntall: d.klippAntall, snudd: true, pos: d.pos, maal: d.b,
+  return { id: d.id, navn: d.navn, start: d.start, klippTekst: d.klippTekst, klippAntall: d.klippAntall, snudd: true, pos: d.pos, maal: d.b,
            b: { w: H, h: d.b.w }, soem: rute(d.soem), merkelapper: d.merkelapper.map(rute),
            poly: d.poly.map(vend), soemPoly: d.soemPoly.map(vend) };
 }
@@ -7373,7 +7479,28 @@ ORDLISTER = {
 "Snorepose: løpegangen på # cm er fra": "Snørepose: løbegangen på # cm er fra",
 "At bare ytterstoffet er åpent i sidene, og at løpegangen sys med to sømmer gjennom begge lagene, er fra": "At kun yderstoffet er åbent i siderne, og at løbegangen sys med to sømme gennem begge lag, er fra",
 "In Color Order": "In Color Order",
-"Kanten over snoren er vårt eget forslag.": "Kanten over snoren er vores eget forslag."
+"Kanten over snoren er vårt eget forslag.": "Kanten over snoren er vores eget forslag.",
+"Formen på skråen": "Formen på det skrå",
+"Rett diagonal": "Lige diagonal",
+"Bølge": "Bølge",
+"Skjev spiss": "Skæv spids",
+"Avkuttet hjørne": "Afskåret hjørne",
+"Lukkingen på den skrå klaffen": "Lukningen på den skrå klap",
+"Ute i spissen": "Ude i spidsen",
+"Speilvend klaffen": "Spejlvend klappen",
+"Klaffens lengde på venstre side": "Klappens længde i venstre side",
+"Klaffens lengde på høyre side": "Klappens længde i højre side",
+"Venstre og høyre er på den ferdige lommeboken.": "Venstre og højre er på den færdige pung.",
+"På mønsteret er klaffen speilvendt.": "På mønsteret er klappen spejlvendt.",
+"Fra venstre kant til klaffens lengste punkt": "Fra venstre kant til klappens længste punkt",
+"Punkter å dra i": "Punkter at trække i",
+"Dra for å endre klaffen": "Træk for at ændre klappen",
+"Lengde": "Længde",
+"Venstre": "Venstre",
+"Høyre": "Højre",
+"Topp": "Spids",
+"Bue": "Bue",
+"Midt på": "Midt på"
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -9229,7 +9356,28 @@ ORDLISTER = {
 "Snorepose: løpegangen på # cm er fra": "Snörpåse: löpgången på # cm är från",
 "At bare ytterstoffet er åpent i sidene, og at løpegangen sys med to sømmer gjennom begge lagene, er fra": "Att bara yttertyget är öppet i sidorna, och att löpgången sys med två sömmar genom båda lagren, är från",
 "In Color Order": "In Color Order",
-"Kanten over snoren er vårt eget forslag.": "Kanten ovanför snöret är vårt eget förslag."
+"Kanten over snoren er vårt eget forslag.": "Kanten ovanför snöret är vårt eget förslag.",
+"Formen på skråen": "Form på snedden",
+"Rett diagonal": "Rak diagonal",
+"Bølge": "Våg",
+"Skjev spiss": "Sned spets",
+"Avkuttet hjørne": "Avskuret hörn",
+"Lukkingen på den skrå klaffen": "Stängningen på den sneda klaffen",
+"Ute i spissen": "Ute i spetsen",
+"Speilvend klaffen": "Spegelvänd klaffen",
+"Klaffens lengde på venstre side": "Klaffens längd på vänster sida",
+"Klaffens lengde på høyre side": "Klaffens längd på höger sida",
+"Venstre og høyre er på den ferdige lommeboken.": "Vänster och höger gäller den färdiga plånboken.",
+"På mønsteret er klaffen speilvendt.": "På mönstret är klaffen spegelvänd.",
+"Fra venstre kant til klaffens lengste punkt": "Från vänster kant till klaffens längsta punkt",
+"Punkter å dra i": "Punkter att dra i",
+"Dra for å endre klaffen": "Dra för att ändra klaffen",
+"Lengde": "Längd",
+"Venstre": "Vänster",
+"Høyre": "Höger",
+"Topp": "Spets",
+"Bue": "Båge",
+"Midt på": "Mitt på"
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -11085,7 +11233,28 @@ ORDLISTER = {
 "Snorepose: løpegangen på # cm er fra": "Zugbeutel: Der Tunnelzug von # cm stammt von",
 "At bare ytterstoffet er åpent i sidene, og at løpegangen sys med to sømmer gjennom begge lagene, er fra": "Dass nur der Außenstoff an den Seiten offen ist und der Tunnelzug mit zwei Nähten durch beide Lagen genäht wird, stammt von",
 "In Color Order": "In Color Order",
-"Kanten over snoren er vårt eget forslag.": "Die Kante über der Kordel ist unser eigener Vorschlag."
+"Kanten over snoren er vårt eget forslag.": "Die Kante über der Kordel ist unser eigener Vorschlag.",
+"Formen på skråen": "Form der Schräge",
+"Rett diagonal": "Gerade Diagonale",
+"Bølge": "Welle",
+"Skjev spiss": "Schiefe Spitze",
+"Avkuttet hjørne": "Abgeschnittene Ecke",
+"Lukkingen på den skrå klaffen": "Verschluss an der schrägen Klappe",
+"Ute i spissen": "Außen in der Spitze",
+"Speilvend klaffen": "Klappe spiegeln",
+"Klaffens lengde på venstre side": "Länge der Klappe links",
+"Klaffens lengde på høyre side": "Länge der Klappe rechts",
+"Venstre og høyre er på den ferdige lommeboken.": "Links und rechts gelten für die fertige Tasche.",
+"På mønsteret er klaffen speilvendt.": "Im Schnittmuster ist die Klappe gespiegelt.",
+"Fra venstre kant til klaffens lengste punkt": "Von der linken Kante bis zum längsten Punkt der Klappe",
+"Punkter å dra i": "Punkte zum Ziehen",
+"Dra for å endre klaffen": "Ziehen, um die Klappe zu ändern",
+"Lengde": "Länge",
+"Venstre": "Links",
+"Høyre": "Rechts",
+"Topp": "Spitze",
+"Bue": "Bogen",
+"Midt på": "In der Mitte"
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -12941,7 +13110,28 @@ ORDLISTER = {
 "Snorepose: løpegangen på # cm er fra": "Drawstring pouch: the # cm casing is from",
 "At bare ytterstoffet er åpent i sidene, og at løpegangen sys med to sømmer gjennom begge lagene, er fra": "That only the outer fabric is open at the sides, and that the casing is sewn with two lines through both layers, is from",
 "In Color Order": "In Color Order",
-"Kanten over snoren er vårt eget forslag.": "The edge above the cord is our own suggestion."
+"Kanten over snoren er vårt eget forslag.": "The edge above the cord is our own suggestion.",
+"Formen på skråen": "Shape of the slant",
+"Rett diagonal": "Straight diagonal",
+"Bølge": "Wave",
+"Skjev spiss": "Off-centre point",
+"Avkuttet hjørne": "Cut-off corner",
+"Lukkingen på den skrå klaffen": "Closure on the slanted flap",
+"Ute i spissen": "Out in the tip",
+"Speilvend klaffen": "Mirror the flap",
+"Klaffens lengde på venstre side": "Flap length on the left side",
+"Klaffens lengde på høyre side": "Flap length on the right side",
+"Venstre og høyre er på den ferdige lommeboken.": "Left and right are on the finished pouch.",
+"På mønsteret er klaffen speilvendt.": "On the pattern the flap is mirrored.",
+"Fra venstre kant til klaffens lengste punkt": "From the left edge to the longest point of the flap",
+"Punkter å dra i": "Points to drag",
+"Dra for å endre klaffen": "Drag to change the flap",
+"Lengde": "Length",
+"Venstre": "Left",
+"Høyre": "Right",
+"Topp": "Tip",
+"Bue": "Curve",
+"Midt på": "In the middle"
 }
 };
 /* KJERNE SLUTT */
@@ -12953,7 +13143,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
    Brukerens tekst settes med textContent, aldri som HTML.
    ============================================================ */
 (function () {
-  var LAGER = 'urtica-openpouchdesigner-design', VISES_IKKE = ['designNavn', 'enhet', 'nivaa', 'base.type', 'ui.utskrift', 'versjon.avtrykk', 'versjon.dato'];
+  var LAGER = 'urtica-openpouchdesigner-design', VISES_IKKE = ['designNavn', 'enhet', 'nivaa', 'base.type', 'ui.utskrift', 'versjon.avtrykk', 'versjon.dato', 'base.klaff.skraaV', 'base.klaff.skraaH', 'base.klaff.skraaLavest'];
   var state = standardState(), felter = [], tegning = null, skjult = null, vis = { z: 1, x: 0, y: 0, tilpasset: true }, tidsur = 0;
   function $(id) { return document.getElementById(id); }
   function el(navn, attr, barn) {
@@ -12984,9 +13174,12 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   function maalTxt(liste) { return liste.map(function (v) { return visTall({ type: 'mm' }, v); }).join(' × ') + ' ' + state.enhet; }
 
   /* ---------- Skjemaet ---------- */
+  /* noen felt viser et mål som er regnet ut, og har egne funksjoner for å lese og skrive */
+  function lesFelt(f) { return f.les ? f.les(state) : hentSti(state, f.sti); }
+  function skrivFelt(f, v) { if (f.skriv) f.skriv(state, v); else settSti(state, f.sti, v); }
   function byggFelt(f) {
     var id = 'f-' + f.sti.replace(/\./g, '-'), rot = el('div', { class: 'felt' }), oppdater, label = el('label', { for: id, tekst: t(f.navn) });
-    function endre(v) { settSti(state, f.sti, v); if (f.etter) f.etter(state); tegnAlt(); }
+    function endre(v) { skrivFelt(f, v); if (f.etter) f.etter(state); tegnAlt(); }
     if (f.type === 'mm' || f.type === 'tall') {
       var inn = el('input', { type: 'text', inputmode: 'decimal', id: id, autocomplete: 'off' }), enhet = el('span'), dra = el('input', { type: 'range', 'aria-label': t(f.navn) });
       rot.append(el('div', { class: 'rad' }, [label, el('span', { class: 'maal' }, [inn, enhet])]), dra);
@@ -13000,15 +13193,15 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
         if (isNaN(v)) melding(t('Skriv et tall.'));
         else if (v < f.min - 0.01 || v > maks + 0.01) {
           melding(t(f.navn) + ': ' + t('velg mellom') + ' ' + visTall(f, f.min) + ' ' + t('og') + ' ' + visTall(f, maks) + '.');
-          settSti(state, f.sti, Math.max(f.min, Math.min(maks, v)));
+          skrivFelt(f, Math.max(f.min, Math.min(maks, v)));
         }
         inn.blur(); tegnAlt();
       });
       inn.addEventListener('keydown', function (e) {
         if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
         e.preventDefault();
-        var v = hentSti(state, f.sti) + (e.key === 'ArrowUp' ? 1 : -1) * (f.trinn || 1);
-        endre(Math.max(f.min, Math.min(maksFor(f), v))); inn.value = visTall(f, hentSti(state, f.sti));
+        var v = lesFelt(f) + (e.key === 'ArrowUp' ? 1 : -1) * (f.trinn || 1);
+        endre(Math.max(f.min, Math.min(maksFor(f), v))); inn.value = visTall(f, lesFelt(f));
       });
       dra.addEventListener('input', function () { endre(Number(dra.value)); });
       var hurtig = (f.hurtig || []).map(function (v) {
@@ -13018,7 +13211,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       });
       if (hurtig.length) rot.append(el('div', { class: 'hurtig' }, hurtig.map(function (h) { return h.b; })));
       oppdater = function () {
-        var v = hentSti(state, f.sti), maks = maksFor(f);
+        var v = lesFelt(f), maks = maksFor(f);
         if (document.activeElement !== inn) { inn.value = visTall(f, Math.min(v, maks)); inn.removeAttribute('aria-invalid'); }
         enhet.textContent = f.enhet || (f.type === 'tall' ? '%' : state.enhet);
         dra.min = f.min; dra.max = maks; dra.step = f.trinn || (maks - f.min < 40 ? 0.5 : 1); dra.value = Math.min(v, maks);
@@ -13026,11 +13219,23 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
         hurtig.forEach(function (h) { h.b.textContent = maalTxt([h.v]); });
         if (f.navnTo) label.textContent = t(state.base.klaff.symmetrisk ? f.navn : f.navnTo);
       };
+    } else if (f.type === 'handling') {
+      var gjoer = el('button', { type: 'button', class: 'knapp', id: id, tekst: t(f.navn) });
+      gjoer.addEventListener('click', function () { endre(); });
+      rot.append(gjoer); oppdater = function () {};
+    } else if (f.type === 'figur') {
+      var figurer = Object.keys(f.valg).map(function (n) {
+        var b = el('button', { type: 'button', 'data-form': n }, [figur(f.figur(n), 40), el('span', { tekst: t(f.valg[n]) })]);
+        b.addEventListener('click', function () { endre(n); });
+        return b;
+      });
+      rot.append(el('p', { class: 'ledetekst', tekst: t(f.navn) }), el('div', { class: 'kort former' }, figurer));
+      oppdater = function () { figurer.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.form === lesFelt(f))); }); };
     } else if (f.type === 'ja') {
       var boks = el('input', { type: 'checkbox', id: id });
       rot.append(el('div', { class: 'sjekk' }, [boks, label]));
       boks.addEventListener('change', function () { endre(boks.checked); });
-      oppdater = function () { boks.checked = hentSti(state, f.sti); };
+      oppdater = function () { boks.checked = lesFelt(f); };
     } else {
       var velg = el('select', { id: id }, Object.keys(f.valg).map(function (k) { return el('option', { value: k, tekst: t(f.valg[k]) }); }));
       rot.append(label, velg);
@@ -13041,7 +13246,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
           velg.dataset.skjul = skjul.join();
           velg.replaceChildren.apply(velg, Object.keys(f.valg).filter(function (k) { return skjul.indexOf(k) < 0; }).map(function (k) { return el('option', { value: k, tekst: t(f.valg[k]) }); }));
         }
-        var v = String(hentSti(state, f.sti));
+        var v = String(lesFelt(f));
         velg.value = skjul.indexOf(v) < 0 ? v : Object.keys(f.valg).filter(function (k) { return skjul.indexOf(k) < 0; })[0];
       };
     }
@@ -13242,7 +13447,57 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     var a = $('ark').style;
     a.width = tegning.arkW * vis.z + 'px'; a.height = tegning.arkH * vis.z + 'px';
     a.transform = 'translate(' + vis.x + 'px,' + vis.y + 'px)';
-    tegnRute(); tegnMaaling();
+    tegnRute(); tegnMaaling(); tegnPunkter();
+  }
+  /* ---------- Punkter på klaffen som kan dras ---------- */
+  var drar = null;
+  /* fra et punkt på hoveddelen, målt fra sømlinjen, til skjermen */
+  function paaSkjerm(d, p) {
+    var x = p[0] - d.start[0], y = p[1] - d.start[1], q = d.snudd ? [d.maal.h - y, x] : [x, y];
+    return [vis.x + (d.pos.x + q[0]) * vis.z, vis.y + (d.pos.y + tegning.tittelHoyde + q[1]) * vis.z];
+  }
+  function klaffdel() { return tegning && tegning.deler.filter(function (d) { return d.id === 'hoveddel' && d.start; })[0]; }
+  function klaffbrett(d) { return paaSkjerm(d, [0, klaffMaal(state).K]); }
+  function tegnPunkter() {
+    var d = klaffdel(), l = d && state.ui.vislag.punkter && !maaling.paa ? klaffHaandtak(state) : [], boks = $('punkter');
+    if (boks.dataset.for !== l.map(function (h) { return h.id; }).join() + SPRAAK) {
+      boks.dataset.for = l.map(function (h) { return h.id; }).join() + SPRAAK;
+      boks.replaceChildren.apply(boks, l.map(function (h) {
+        var b = el('button', { type: 'button', 'data-punkt': h.id, 'aria-label': t('Dra for å endre klaffen') + ': ' + t(h.navn) }, [el('i', {}), el('span', { tekst: t(h.navn) })]);
+        kobleP(b, h.id);
+        return b;
+      }));
+    }
+    l.forEach(function (h, i) { var q = paaSkjerm(d, h.p), b = boks.children[i]; b.style.transform = 'translate(' + q[0] + 'px,' + q[1] + 'px)'; b.classList.toggle('drar', !!drar && drar.id === h.id);
+      b.classList.toggle('lav', h.id === 'L' && l.some(function (o) { var r = paaSkjerm(d, o.p); return o !== h && Math.abs(r[0] - q[0]) < 60 && Math.abs(r[1] - q[1]) < 20; })); });
+  }
+  function flyttPunkt(id, foer, opp, hoyre) {
+    /* klaffbretten blir liggende stille, så punktet følger fingeren */
+    var a = klaffbrett(klaffdel()); draKlaff(state, id, foer, opp, hoyre); tegnAlt();
+    var d = klaffdel(), b = d && klaffbrett(d);
+    if (b) { vis.x += a[0] - b[0]; vis.y += a[1] - b[1]; plasser(); }
+  }
+  function kobleP(b, id) {
+    b.addEventListener('pointerdown', function (e) {
+      e.stopPropagation(); e.preventDefault(); b.focus({ preventScroll: true });
+      drar = { id: id, x: e.clientX, y: e.clientY, foer: JSON.parse(JSON.stringify(state.base.klaff)), tilpasset: vis.tilpasset, husket: false };
+      vis.tilpasset = false; b.setPointerCapture(e.pointerId); tegnPunkter();
+    });
+    b.addEventListener('pointermove', function (e) {
+      if (!drar || drar.id !== id) return;
+      var dx = (e.clientX - drar.x) / vis.z, dy = (e.clientY - drar.y) / vis.z, snudd = klaffdel().snudd;
+      flyttPunkt(id, drar.foer, snudd ? dx : -dy, snudd ? -dy : -dx);
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) { b.addEventListener(n, function (e) {
+      if (!drar) return;
+      e.stopPropagation(); vis.tilpasset = drar.tilpasset; drar = null;
+      if (vis.tilpasset) tilpass(); else tegnPunkter();
+    }); });
+    b.addEventListener('keydown', function (e) {
+      var v = { ArrowUp: [1, 0], ArrowDown: [-1, 0], ArrowLeft: [0, 1], ArrowRight: [0, -1] }[e.key];
+      if (!v) return;
+      e.preventDefault(); e.stopPropagation(); draKlaff(state, id, {}, v[0], v[1]); tegnAlt();
+    });
   }
   /* ---------- Verktøyene i mønstervinduet ---------- */
   var VINDULAG = { soem: ['layer-seam', 'layer-casing'], hakk: ['layer-notches'], brett: ['layer-fold', 'layer-valley'], dekor: ['layer-decoration'], broderi: ['layer-sashiko', 'layer-embroidery'], tekst: ['layer-text', 'layer-instructions'], maal: ['layer-dimension'], ark: ['layer-ark'] };
@@ -13296,7 +13551,8 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     var naa = JSON.stringify(state), n = Date.now();
     if (historie.l[historie.nr] !== naa) {
       /* en glider som dras, blir ett trinn */
-      if (n - historie.tid > 700 || historie.nr < 1 || !/^(range|text)$/.test(document.activeElement.type || '')) historie.nr++;
+      if (drar ? !drar.husket : n - historie.tid > 700 || historie.nr < 1 || !/^(range|text)$/.test(document.activeElement.type || '')) historie.nr++;
+      if (drar) drar.husket = true;
       historie.l.length = historie.nr; historie.l.push(naa); historie.tid = n;
       if (historie.l.length > 100) { historie.l.shift(); historie.nr--; }
     }
