@@ -8,6 +8,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Skriv norsk til brukeren. Bruk «lommebok», aldri «pung».
 - All synlig tekst går gjennom `t()` med norsk tekst som nøkkel. Teksten i selve HTML-en og på mønsterarket mangler dette ennå.
 - Mål er alltid mm internt. cm er standard på skjermen, og komma er desimaltegn.
+- Nivået Nybegynner viser bare flate lommebøker uten glidelås (`trengerErfaren`). Dybde og glidelås hører til Erfaren.
 - Kode er GPL-3.0, mønstre er CC0.
 
 ## Oppbygning

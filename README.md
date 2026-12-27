@@ -17,6 +17,8 @@ Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker ut
 - **Lommebok med glidelås:** flat, runde hjørner, innsydde hjørner eller tetraeder. Kan få endestykker.
 - **Brettet kortlommebok:** én til fire kortlommer på hver side, med eller uten seddelrom.
 
+Nivået Nybegynner viser de flate lommebøkene. Dybde og glidelås finner du under Erfaren.
+
 Alle baser får vrengeåpning, hakk på runde kanter, klipping av hjørner og stabilisator. Du kan også legge til lukking, innerlomme, kortlommer, stropp, vattelinjer og et felt til dekor. 3D-visning og flere språk kommer senere, se [planen](docs/plan.md). Faguttrykk på fem språk står i [fagordboken](docs/fagordbok.md).
 
 ## Tester

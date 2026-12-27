@@ -8,6 +8,7 @@
 - Vattelinjer og felt til dekor for hånd, symaskin og broderiramme
 - Fagordbok på fem språk, med søk
 - To nye maler
+- Nybegynner viser bare flate lommebøker. Dybde og glidelås ligger under Erfaren
 
 ## v0.1.0 (2026-12-27), testversjon
 

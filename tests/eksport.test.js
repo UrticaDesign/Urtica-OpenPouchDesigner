@@ -35,7 +35,9 @@ test('kontrollruten er 50 × 50 mm og ligger på et ark som skrives ut', () => {
 });
 test('lagret design gir samme mønster når det åpnes', () => {
   for (const id of Object.keys(k.MALER)) {
-    const s = k.brukMal(k.standardState(), id), igjen = k.lesDesignfil(JSON.stringify(s));
+    const s = k.brukMal(k.standardState(), id);
+    if (k.trengerErfaren(s)) s.nivaa = 'erfaren';
+    const igjen = k.lesDesignfil(JSON.stringify(s));
     assert.equal(JSON.stringify(igjen), JSON.stringify(s));
     assert.equal(JSON.stringify(k.bygg(igjen)), JSON.stringify(k.bygg(s)));
   }
@@ -47,4 +49,11 @@ test('designfiler kontrolleres før de brukes', () => {
   s.base.bredde = 1e9; s.base.soemrom = 'x'; s.base.type = 'constructor'; s.ukjent = 1; s.details = null;
   const r = k.lesDesignfil(JSON.stringify(s));
   assert.equal(r.base.bredde, 400); assert.equal(r.base.soemrom, 10); assert.equal(r.base.type, 'klaff'); assert.ok(!('ukjent' in r));
+});
+test('design med dybde eller glidelås åpnes på nivået Erfaren', () => {
+  const nivaa = (...e) => k.lesDesignfil(JSON.stringify(k.lag(...e))).nivaa;
+  assert.equal(nivaa(['base.type', 'glidelaas']), 'erfaren');
+  assert.equal(nivaa(['base.dybde', 30]), 'erfaren');
+  assert.equal(nivaa(['base.type', 'konvolutt']), 'nybegynner');
+  assert.equal(k.FELT.find((f) => f.sti === 'base.dybde').avansert, true);
 });
