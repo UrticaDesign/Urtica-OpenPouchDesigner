@@ -140,6 +140,6 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Pose av ett kryss (42 × 42 cm med armer på 14 cm er kontrollmålet) og snorepose med buet sidestykke. Løpegangen på 15 mm og sidestykket på 6 cm er egne forslag
 - [x] Pose med kiler (rette sider og en halvkule nederst) og pose av en rynket sirkel (diameteren er bredden pluss to ganger høyden). Formlene er egne
 - [x] Pose av en brettet firkant, blader og ører i overkanten, og figurposer: kanin, katt, bjørn, jordbær, gulrot, kakifrukt og blomst. Former, mål og ansikter er egne
-- [ ] Figurposer med eget omriss: hval, fisk, fugl, kylling, sitron, appelsin og onigiri. Kurv med pose inni
+- [x] Figurposer med eget omriss: hval, fisk, fugl, kylling, sitron, appelsin og onigiri. Kurv med pose inni. Former og mål er egne
 - [x] Ny base: brettet kortlommebok
 - [x] Flere baser: snorepose og bøylelommebok (bøylen i Erfaren)

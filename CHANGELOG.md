@@ -1,5 +1,13 @@
 # Endringer
 
+## v0.42.0 (2026-12-27)
+
+- Nye figurposer (Erfaren): hval, fisk, fugl, kylling, sitron, appelsin og onigiri.
+- Snorepose: tre nye former nederst (fiskehale, tupp som på en sitron, bredest nederst) og pynt i sidene (vinger, finner, nebb og stjert, hvalhale).
+- Kurv av stoff utenpå snoreposen, med to hanker.
+- Tre nye ansikter som broderimotiv.
+- Wikien ligger i `wiki/` og kopieres til GitHub når den endres på main.
+
 ## v0.41.0 (2026-12-27)
 
 - Snorepose: pynt i overkanten i Erfaren. Blader som står opp eller henger ned, og ører til kanin, katt og bjørn.

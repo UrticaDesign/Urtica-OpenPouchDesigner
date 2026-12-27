@@ -587,7 +587,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.41.0';
+var UOPD_VERSJON = 'v0.42.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -669,7 +669,7 @@ function standardState() {
       konvolutt: { overlapp: 10, forlengelse: 25, toppform: 'spiss', toppRadius: 10, sideAvkort: 0 },
       glidelaas: { plass: 'midt', forskyv: 0, skraa: 0, skraaVei: 'hoyre', ettStykke: true, synligBredde: 10, form: 'flat', radius: 30, radiusTopp: 30, radiusRundt: 25, sider: 'rett', sideMaal: 15, bunn: 'rett', bunnMaal: 20, firkant: 30, hjorner: 'klipp', brettIBunn: false, dekkbredde: 0, endestykker: false },
       kort: { spor: 3, seddelrom: true },
-      snorepose: { loep: 'under', toppAuto: true, topp: 25, kanal: 20, kanalAntall: 1, kanalAuto: true, kanalBredde: 130, hullAvstand: 30, bue: 20, fjaer: 12, snorer: 2, ut: 'side', ende: 'knute', runding: 40, spiss: 50, stykke: 60, pynt: 'ingen', blader: 3, bladform: 'rund', pynthoyde: 45, bunn: 'flat', firkant: 25, fold: 60, lommer: 0, lommehoyde: 70 },
+      snorepose: { loep: 'under', toppAuto: true, topp: 25, kanal: 20, kanalAntall: 1, kanalAuto: true, kanalBredde: 130, hullAvstand: 30, bue: 20, fjaer: 12, snorer: 2, ut: 'side', ende: 'knute', runding: 40, spiss: 50, stykke: 60, pynt: 'ingen', blader: 3, bladform: 'rund', pynthoyde: 45, sidepynt: 'ingen', sidelengde: 45, figurhoyde: 90, utover: 30, kurv: false, kurvhoyde: 90, bunn: 'flat', firkant: 25, fold: 60, lommer: 0, lommehoyde: 70 },
       boks: { dybde: 60, hempe: true },
       kome: { bunn: 'firkant', topp: 'hemper', kanal: 15, kiler: 6, hemper: 4, snorer: 1 },
       hakoseko: { bredde: 120, hoyde: 70, tykk: 20, baand: 30, papp: 1.5 },
@@ -1355,9 +1355,9 @@ var MOTIVBIBLIOTEK = {
 };
 
 /* De fem første motivene er tegnet med formler i MOTIV, og resten ligger i biblioteket */
-var MOTIVNAVN = { ansiktkanin: 'Ansikt til kanin', ansiktkatt: 'Ansikt til katt', ansiktbjoern: 'Ansikt til bjørn', nesle: 'Nesleblad', blomst: 'Blomst', hjerte: 'Hjerte', rose: 'Åttebladrose', kvist: 'Kvist' };
+var MOTIVNAVN = { ansiktkanin: 'Ansikt til kanin', ansiktkatt: 'Ansikt til katt', ansiktbjoern: 'Ansikt til bjørn', ansiktglad: 'Blidt ansikt', ansiktprofil: 'Øye og munn fra siden', ansiktkylling: 'Ansikt til kylling', nesle: 'Nesleblad', blomst: 'Blomst', hjerte: 'Hjerte', rose: 'Åttebladrose', kvist: 'Kvist' };
 Object.keys(MOTIVBIBLIOTEK).forEach(function (n) { MOTIVNAVN[n] = MOTIVBIBLIOTEK[n].navn; });
-function motivErfaren() { return Object.keys(MOTIVBIBLIOTEK).filter(function (n) { return !MOTIVBIBLIOTEK[n].nybegynner; }).concat(['ansiktkanin', 'ansiktkatt', 'ansiktbjoern']); }
+function motivErfaren() { return Object.keys(MOTIVBIBLIOTEK).filter(function (n) { return !MOTIVBIBLIOTEK[n].nybegynner; }).concat(['ansiktkanin', 'ansiktkatt', 'ansiktbjoern', 'ansiktglad', 'ansiktprofil', 'ansiktkylling']); }
 function motivGruppe(n) { return n === 'ingen' || n === 'tegning' ? '' : MOTIVBIBLIOTEK[n] ? MOTIVGRUPPER[MOTIVBIBLIOTEK[n].gruppe] : 'Enkle motiver'; }
 function motivMinst(n) { return MOTIVBIBLIOTEK[n] ? MOTIVBIBLIOTEK[n].minst : 0; }
 /* minst er høyden på en vanlig bokstav, så ringen og tødlene kommer i tillegg */
@@ -1444,6 +1444,7 @@ function pyntIkon(n) {
 }
 var SASHIKOVALG = { ingen: 'Ingen', linjer: 'Linjer', hitomezashi: 'Hitomezashi', asanoha: 'Asanoha, hampblad', seigaiha: 'Seigaiha, bølger', shippo: 'Shippo, syv skatter', kikko: 'Kikko, skilpaddeskall', fundo: 'Fundo, lodd', tatewaku: 'Tatewaku, damp', amime: 'Amime, fiskegarn', uroko: 'Uroko, skjell', yamagata: 'Yamagata, fjell', hishi: 'Hishi, ruter', masu: 'Masu, målebeger', kagome: 'Kagome, flettverk', yabane: 'Yabane, pilfjær' };
 var LOMMESASHIKO = Object.assign({ ingen: 'Ingen', samme: 'Samme som ellers' }, Object.keys(SASHIKOVALG).reduce(function (o, k) { if (k !== 'ingen') o[k] = SASHIKOVALG[k]; return o; }, {}));
+var SIDEPYNTVALG = { ingen: 'Ingen', vinger: 'Vinger', finner: 'Finner', fugl: 'Nebb og stjert', hval: 'Hvalhale' };
 var FELT = [
   { gr: 'maal', sti: 'base.bredde', navn: 'Bredde', type: 'mm', min: 40, maks: 400, vis: ikkeRull, hint: 'Bredden når alt er sydd.' },
   { gr: 'maal', sti: 'base.hoyde', navn: 'Høyde, lukket', type: 'mm', min: 40, maks: 350, vis: ikkeRull, hint: 'Høyden når den er lukket.' },
@@ -1518,9 +1519,11 @@ var FELT = [
   { gr: 'form', sti: 'base.snorepose.kanal', navn: 'Høyde på løpegangen', type: 'mm', min: 10, maks: 40, vis: function (s) { return s.base.type === 'snorepose' && ['hull', 'traad', 'fjaer'].indexOf(s.base.snorepose.loep) < 0; }, hint: 'Gangen snoren går i. Den bør være minst dobbelt så høy som snoren er tykk.' },
   { gr: 'form', sti: 'base.snorepose.fjaer', navn: 'Høyde på fjærbøylen', type: 'mm', min: 6, maks: 30, vis: harFjaer, varsel: function (s) { return harFjaer(s) ? 'Mål høyden på metallet i den ene halvdelen. Bredden på posen skal være like stor som lengden på bøylen, så velg bøylen først.' : ''; } },
   { gr: 'form', sti: 'base.snorepose.snorer', navn: 'Antall snorer', type: 'valg', tall: true, valg: { 1: 'Én, dras fra den ene siden', 2: 'To, dras fra hver sin side' }, vis: function (s) { return s.base.type === 'snorepose' && !harFjaer(s); } },
-  { gr: 'form', sti: 'base.snorepose.bunn', navn: 'Bunnen på posen', type: 'valg', etter: function (s) { if (s.base.snorepose.bunn === 'stykke' && !kanSnorForan(s)) s.base.snorepose.loep = 'under'; }, valg: { firkant: 'Firkanter i hjørnene (gir bunn)', fold: 'Skjult fold (gir bunn når posen fylles)', sirkel: 'Rund bunnplate (gir bunn)', stykke: 'Buet sidestykke hele veien rundt (gir bunn)', flat: 'Flat', rund: 'Flat, med runde hjørner', spiss: 'Flat, med spiss' }, vis: erBase('snorepose') },
-  { gr: 'form', sti: 'base.snorepose.runding', navn: 'Avrunding nede på posen', type: 'mm', min: 10, maks: 200, dynMaks: function (s) { return Math.max(10, Math.floor(poseMaksNede(s))); }, vis: harRunding, hint: 'Halve bredden gir en halvsirkel.' },
+  { gr: 'form', sti: 'base.snorepose.bunn', navn: 'Bunnen på posen', type: 'valg', etter: function (s) { if (s.base.snorepose.bunn === 'stykke' && !kanSnorForan(s)) s.base.snorepose.loep = 'under'; }, valg: { firkant: 'Firkanter i hjørnene (gir bunn)', fold: 'Skjult fold (gir bunn når posen fylles)', sirkel: 'Rund bunnplate (gir bunn)', stykke: 'Buet sidestykke hele veien rundt (gir bunn)', flat: 'Flat', rund: 'Flat, med runde hjørner', spiss: 'Flat, med spiss', fisk: 'Flat, med fiskehale', sitron: 'Flat, med tupp som på en sitron', skraa: 'Flat, bredest nederst' }, vis: erBase('snorepose') },
+  { gr: 'form', sti: 'base.snorepose.runding', navn: 'Avrunding nede på posen', type: 'mm', min: 10, maks: 200, dynMaks: function (s) { return Math.max(10, Math.floor(poseMaksNede(s))); }, vis: function (s) { return harRunding(s) || poseForm(s) === 'skraa'; }, hint: 'Halve bredden gir en halvsirkel.' },
   { gr: 'form', sti: 'base.snorepose.spiss', navn: 'Høyde på spissen', type: 'mm', min: 10, maks: 200, dynMaks: function (s) { return Math.max(10, Math.floor(poseMaksNede(s))); }, vis: function (s) { return poseForm(s) === 'spiss'; } },
+  { gr: 'form', sti: 'base.snorepose.figurhoyde', navn: 'Høyde på den smale delen og halen', type: 'mm', min: 50, maks: 200, dynMaks: function (s) { return Math.max(50, Math.floor(poseMaksNede(s))); }, vis: function (s) { return poseForm(s) === 'fisk'; } },
+  { gr: 'form', sti: 'base.snorepose.utover', navn: 'Hvor mye bredere nederst på hver side', type: 'mm', min: 5, maks: 60, vis: function (s) { return poseForm(s) === 'skraa'; } },
   { gr: 'form', sti: 'base.snorepose.stykke', navn: 'Bredde på sidestykket', type: 'mm', min: 20, maks: 200, vis: function (s) { return poseForm(s) === 'stykke'; }, hint: 'Så dyp blir posen.' },
   { gr: 'form', sti: 'base.snorepose.ut', navn: 'Snoren kommer ut', type: 'valg', valg: { side: 'I sidene', foran: 'Gjennom hull midt på' }, vis: function (s) { return kanSnorForan(s) && s.nivaa === 'erfaren'; }, hint: 'Med to snorer er det hull både foran og bak.' },
   { gr: 'form', sti: 'base.snorepose.ende', navn: 'Endene på snoren', type: 'valg', valg: { knute: 'Knute', perle: 'Perle', dusk: 'Dusk', kule: 'Kule av stoff' }, vis: function (s) { return s.base.type === 'snorepose' && !harFjaer(s); } },
@@ -1528,6 +1531,10 @@ var FELT = [
   { gr: 'form', sti: 'base.snorepose.blader', navn: 'Blader på hver side', type: 'valg', tall: true, valg: { 2: '2', 3: '3', 4: '4', 5: '5' }, vis: harBlader },
   { gr: 'form', sti: 'base.snorepose.bladform', navn: 'Formen på bladene', type: 'valg', valg: { rund: 'Runde', spiss: 'Spisse', trekant: 'Trekanter' }, vis: harBlader },
   { gr: 'form', sti: 'base.snorepose.pynthoyde', navn: 'Høyde på bladene eller ørene', type: 'mm', min: 20, maks: 200, vis: function (s) { return !!posepynt(s); } },
+  { gr: 'form', sti: 'base.snorepose.sidepynt', navn: 'Pynt i sidene', type: 'valg', valg: SIDEPYNTVALG, vis: function (s) { return s.nivaa === 'erfaren' && kanSidepynt(s); }, hint: 'Delene sys inn i sidesømmene.' },
+  { gr: 'form', sti: 'base.snorepose.sidelengde', navn: 'Hvor langt pynten stikker ut', type: 'mm', min: 20, maks: 120, vis: function (s) { return !!sidepynt(s); } },
+  { gr: 'form', sti: 'base.snorepose.kurv', navn: 'Kurv av stoff utenpå', type: 'ja', vis: function (s) { return s.nivaa === 'erfaren' && kanKurv(s); }, hint: 'Posen står nedi en stiv kurv med to hanker.' },
+  { gr: 'form', sti: 'base.snorepose.kurvhoyde', navn: 'Høyde på kurven', type: 'mm', min: 50, maks: 300, dynMaks: function (s) { return Math.max(50, Math.floor(s.base.hoyde - poseLoep(s).y2 - 10)); }, vis: harKurv },
   { gr: 'form', sti: 'base.snorepose.fold', navn: 'Fold i bunnen, brettet ut', type: 'mm', min: 20, maks: 160, dynMaks: function (s) { return Math.max(20, Math.floor(s.base.hoyde * 0.7)); }, vis: function (s) { return poseFold(s) > 0; }, hint: 'Så bred blir bunnen når posen er full. Halvparten går opp mellom forsiden og baksiden.' },
   { gr: 'form', sti: 'base.snorepose.lommer', navn: 'Lommer rundt innsiden', type: 'valg', tall: true, valg: { 0: 'Ingen', 2: '2 på hver side', 3: '3 på hver side', 4: '4 på hver side', 5: '5 på hver side', 6: '6 på hver side' }, avansert: true, skjulValg: function (s) { return ['2', '3', '4', '5', '6'].filter(function (n) { return s.base.bredde / n < 25 || maksPoselomme(s) < 30; }); }, vis: function (s) { return s.base.type === 'snorepose' && s.nivaa === 'erfaren'; }, hint: 'En stripe hele veien rundt fôret, delt med sømmer.' },
   { gr: 'form', sti: 'base.snorepose.lommehoyde', navn: 'Høyde på lommene på innsiden', type: 'mm', min: 30, maks: 250, dynMaks: function (s) { return Math.max(30, Math.floor(maksPoselomme(s))); }, avansert: true, vis: function (s) { return poseLommer(s).n > 0; } },
@@ -1852,7 +1859,7 @@ Object.keys(LINJENAVN).forEach(function (n) { FELT.push({ gr: 'vindustil', sti: 
 [['soem', 'Sømlinje'], ['hakk', 'Hakk'], ['brett', 'Brettelinjer'], ['dekor', 'Lukking, lommer og dekor'], ['broderi', 'Sashiko, pyntesøm og broderi'], ['tekst', 'Tekst'], ['maal', 'Mål rundt delene'], ['ark', 'Sidedeling'], ['punkter', 'Punkter å dra i']].forEach(function (l) { FELT.push({ gr: 'vindulag', sti: 'ui.vislag.' + l[0], navn: l[1], type: 'ja' }); });
 function rullTing(s) { return [1, 2, 3, 4, 5, 6].map(function (n) { return Object.assign({ nr: n }, s.base.rull['t' + n]); }).filter(function (x) { return Math.round(x.antall) > 0; }); }
 /* Det som ikke vises i Nybegynner. Verdien som alt er valgt, vises likevel, så den ikke forsvinner stille. */
-var ERFARENVALG = { 'base.kant.type': ['baand'], 'details.motiv.type': motivErfaren(), 'details.pynt.motiv': motivErfaren(), 'details.pynt.type': Object.keys(PYNT).filter(function (n) { return ['rett', 'dobbel', 'sikksakk', 'boelge', 'kors', 'tunger', 'motiv'].indexOf(n) < 0; }), 'details.sashiko.motiv': ['hitomezashi', 'fundo', 'tatewaku', 'amime', 'uroko', 'yamagata', 'hishi', 'masu', 'kagome', 'yabane'], 'base.klaff.form': ['skraa'], 'base.rull.slag': ['hussif'], 'base.rull.hold': ['baand', 'begge'], 'base.omslag.slag': ['bok'], 'base.snorepose.bunn': ['firkant', 'sirkel', 'rund', 'spiss', 'stykke'], 'base.snorepose.ende': ['kule'], 'base.snorepose.loep': ['topp', 'kanal', 'hemper', 'hull', 'bue', 'inni', 'hullbaand', 'traad', 'fjaer'],
+var ERFARENVALG = { 'base.kant.type': ['baand'], 'details.motiv.type': motivErfaren(), 'details.pynt.motiv': motivErfaren(), 'details.pynt.type': Object.keys(PYNT).filter(function (n) { return ['rett', 'dobbel', 'sikksakk', 'boelge', 'kors', 'tunger', 'motiv'].indexOf(n) < 0; }), 'details.sashiko.motiv': ['hitomezashi', 'fundo', 'tatewaku', 'amime', 'uroko', 'yamagata', 'hishi', 'masu', 'kagome', 'yabane'], 'base.klaff.form': ['skraa'], 'base.rull.slag': ['hussif'], 'base.rull.hold': ['baand', 'begge'], 'base.omslag.slag': ['bok'], 'base.snorepose.bunn': ['firkant', 'sirkel', 'rund', 'spiss', 'stykke', 'fisk', 'sitron', 'skraa'], 'base.snorepose.ende': ['kule'], 'base.snorepose.loep': ['topp', 'kanal', 'hemper', 'hull', 'bue', 'inni', 'hullbaand', 'traad', 'fjaer'],
   'details.hemmelig.type': ['soem', 'klaff', 'klaffinn', 'bunn', 'glidelaas'], 'details.lomme.type': ['kortlommer', 'passpolert'], 'details.utelomme.type': ['kortlommer', 'passpolert'], 'details.lomme.antall': ['2', '3'], 'details.utelomme.antall': ['2', '3'], 'details.lomme.lukking': ['glidelaas'], 'details.utelomme.lukking': ['glidelaas'] };
 FELT.forEach(function (f) {
   if (!eier(ERFARENVALG, f.sti)) return;
@@ -1876,6 +1883,8 @@ function forNybegynner(s) {
   if (b.type === 'snorepose' && ERFARENVALG['base.snorepose.bunn'].indexOf(b.snorepose.bunn) >= 0) ut.push(['base.snorepose.bunn', 'flat']);
   if (snorForan(s)) ut.push(['base.snorepose.ut', 'side']);
   if (posepynt(s)) ut.push(['base.snorepose.pynt', 'ingen']);
+  if (sidepynt(s)) ut.push(['base.snorepose.sidepynt', 'ingen']);
+  if (harKurv(s)) ut.push(['base.snorepose.kurv', false]);
   if (b.type === 'snorepose' && b.snorepose.ende === 'kule') ut.push(['base.snorepose.ende', 'knute']);
   if (b.type === 'snorepose' && ERFARENVALG['base.snorepose.loep'].indexOf(b.snorepose.loep) >= 0) ut.push(['base.snorepose.loep', 'under']);
   if (b.type === 'rull') { if (b.rull.hold !== 'lommer') ut.push(['base.rull.hold', 'lommer']); if (b.rull.skraa) ut.push(['base.rull.skraa', false]); }
@@ -2075,6 +2084,14 @@ var MALER = {
   bjoernepose: { navn: 'Bjørnepose', base: { type: 'snorepose', bredde: 150, hoyde: 160, snorepose: { bunn: 'rund', runding: 60, pynt: 'bjoern', pynthoyde: 40 } }, details: { motiv: { type: 'ansiktbjoern', stoerrelse: 45 } } },
   jordbaerpose: { navn: 'Jordbærpose', base: { type: 'snorepose', bredde: 140, hoyde: 170, snorepose: { bunn: 'spiss', spiss: 90, pynt: 'ned', blader: 4, bladform: 'trekant', pynthoyde: 40 } } },
   gulrotpose: { navn: 'Gulrotpose', base: { type: 'snorepose', bredde: 110, hoyde: 220, snorepose: { bunn: 'spiss', spiss: 120, pynt: 'opp', blader: 3, bladform: 'spiss', pynthoyde: 60 } } },
+  hvalpose: { navn: 'Hvalpose', base: { type: 'snorepose', bredde: 200, hoyde: 170, vrengeaapning: 40, snorepose: { bunn: 'rund', runding: 55, sidepynt: 'hval', sidelengde: 70 } }, details: { motiv: { type: 'ansiktprofil', stoerrelse: 35 } } },
+  fiskepose: { navn: 'Fiskepose', base: { type: 'snorepose', bredde: 130, hoyde: 210, vrengeaapning: 40, snorepose: { bunn: 'fisk', figurhoyde: 95, sidepynt: 'finner', sidelengde: 40 } }, details: { sashiko: { motiv: 'seigaiha' } } },
+  fuglepose: { navn: 'Fuglepose', base: { type: 'snorepose', bredde: 150, hoyde: 175, vrengeaapning: 40, snorepose: { bunn: 'rund', runding: 60, sidepynt: 'fugl', sidelengde: 50 } }, details: { motiv: { type: 'ansiktprofil', stoerrelse: 30 } } },
+  kyllingpose: { navn: 'Kyllingpose', base: { type: 'snorepose', bredde: 150, hoyde: 175, vrengeaapning: 40, snorepose: { bunn: 'rund', runding: 60, sidepynt: 'vinger', sidelengde: 45, pynt: 'opp', blader: 3, bladform: 'rund', pynthoyde: 35 } }, details: { motiv: { type: 'ansiktkylling', stoerrelse: 35 } } },
+  sitronpose: { navn: 'Sitronpose', base: { type: 'snorepose', bredde: 130, hoyde: 195, vrengeaapning: 40, snorepose: { bunn: 'sitron', pynt: 'opp', blader: 2, bladform: 'spiss', pynthoyde: 45 } } },
+  appelsinpose: { navn: 'Appelsinpose', base: { type: 'snorepose', bredde: 160, hoyde: 175, vrengeaapning: 40, snorepose: { bunn: 'rund', runding: 60, pynt: 'opp', blader: 2, bladform: 'spiss', pynthoyde: 45 } }, details: { motiv: { type: 'ansiktglad', stoerrelse: 30 } } },
+  onigiripose: { navn: 'Onigiripose', base: { type: 'snorepose', bredde: 130, hoyde: 160, vrengeaapning: 40, snorepose: { bunn: 'skraa', runding: 30, utover: 30 } }, details: { motiv: { type: 'ansiktglad', stoerrelse: 25 } } },
+  kurvpose: { navn: 'Kurv med pose inni', base: { type: 'snorepose', bredde: 180, hoyde: 220, vrengeaapning: 40, snorepose: { bunn: 'firkant', firkant: 40, kurv: true, kurvhoyde: 120 } }, details: { stivhet: { type: 'vattering' } } },
   kakipose: { navn: 'Kakifruktpose', base: { type: 'snorepose', bredde: 160, hoyde: 150, snorepose: { bunn: 'rund', runding: 60, pynt: 'ned', blader: 2, bladform: 'spiss', pynthoyde: 45 } } },
   blomsterpose: { navn: 'Blomsterpose', base: { type: 'snorepose', bredde: 150, hoyde: 150, snorepose: { bunn: 'sirkel', pynt: 'opp', blader: 4, bladform: 'rund', pynthoyde: 45 } } },
   brettetpose: { navn: 'Pose av en brettet firkant', base: { type: 'kome', bredde: 90, hoyde: 90, kome: { bunn: 'brettet', kanal: 12, snorer: 2 } } },
@@ -2116,7 +2133,7 @@ function flett(maal, kilde) {
    En modell kan stå i flere avdelinger. */
 var AVDELINGER = [
   { navn: 'Lommebøker', l: [{ type: 'klaff' }, { type: 'konvolutt' }, { type: 'glidelaas' }, { type: 'kort' }, { type: 'kryss' }, { type: 'rund' }, { mal: 'miniboks' }, { mal: 'trekkspill' }, { type: 'boeyle' }] },
-  { navn: 'Poser', l: [{ type: 'snorepose' }, { mal: 'krysspose' }, { mal: 'kilepose' }, { mal: 'sirkelpose' }, { mal: 'brettetpose' }, { mal: 'blomsterpose' }, { mal: 'kaninpose' }, { mal: 'kattepose' }, { mal: 'bjoernepose' }, { mal: 'jordbaerpose' }, { mal: 'gulrotpose' }, { mal: 'kakipose' }, { mal: 'fjaerpose' }, { mal: 'trekantpose' }] },
+  { navn: 'Poser', l: [{ type: 'snorepose' }, { mal: 'krysspose' }, { mal: 'kilepose' }, { mal: 'sirkelpose' }, { mal: 'brettetpose' }, { mal: 'blomsterpose' }, { mal: 'kaninpose' }, { mal: 'kattepose' }, { mal: 'bjoernepose' }, { mal: 'jordbaerpose' }, { mal: 'gulrotpose' }, { mal: 'kakipose' }, { mal: 'sitronpose' }, { mal: 'appelsinpose' }, { mal: 'onigiripose' }, { mal: 'hvalpose' }, { mal: 'fiskepose' }, { mal: 'fuglepose' }, { mal: 'kyllingpose' }, { mal: 'kurvpose' }, { mal: 'fjaerpose' }, { mal: 'trekantpose' }] },
   { navn: 'Etuier og bokser', l: [{ mal: 'lommetoerkle' }, { type: 'rull' }, { type: 'omslag' }, { type: 'boks' }, { mal: 'verktoyrull' }] },
   { navn: 'Sy og reparere', l: [{ mal: 'naalebok' }, { mal: 'heklerull' }, { mal: 'pinnerull' }, { mal: 'hussif' }, { type: 'skrin' }] },
   { navn: 'Japanske modeller', erfaren: true, tekst: 'Azuma-bukuro er ett langt stykke som brettes og sys til en pose. Kinchaku er en snorepose som ble båret i beltet i Edo-tiden. Gamaguchi er en bøylelommebok, og hører til tiden fra Meiji. Shingen-bukuro er en rund snorepose til yukata. Sukiyabukuro holder det du trenger til teseremonien. Tabako-ire ble båret i beltet med tobakk i. Hakoseko var en papirlommebok, brukt av kvinner ved hoffet og i samuraifamilier.', l: [{ type: 'azuma' }, { type: 'kome' }, { mal: 'shingen' }, { mal: 'kinchaku' }, { mal: 'sukiyabukuro' }, { mal: 'tabakoire' }, { type: 'hakoseko' }, { mal: 'gamaguchi' }] }
@@ -2152,7 +2169,7 @@ function brukMal(state, id) {
 /* Det samme designet i flere størrelser. Bare mål som hører til størrelsen skaleres: sømrom, lukking, løpegang, remser og mønstre er like. */
 var SETTBASER = ['klaff', 'konvolutt', 'glidelaas', 'snorepose', 'boks', 'kome', 'azuma', 'rund'], SETTNAVN = { '-2': 'Minst', '-1': 'Liten', 0: 'Vanlig', 1: 'Stor', 2: 'Størst' };
 var SETTMAAL = ['base.bredde', 'base.hoyde', 'base.dybde', 'base.klaff.hoyde', 'base.klaff.bredde', 'base.klaff.dybde2', 'base.klaff.radiusV', 'base.klaff.radiusH', 'base.klaff.radiusL', 'base.klaff.spissRadius', 'base.klaff.skraaBue', 'base.klaff.vifte', 'base.konvolutt.toppRadius', 'base.glidelaas.skraa', 'base.glidelaas.radius', 'base.glidelaas.radiusRundt', 'base.glidelaas.radiusTopp', 'base.glidelaas.firkant', 'base.glidelaas.sideMaal', 'base.glidelaas.bunnMaal',
-  'base.snorepose.kanalBredde', 'base.snorepose.bue', 'base.snorepose.topp', 'base.snorepose.fold', 'base.snorepose.lommehoyde', 'base.snorepose.firkant', 'base.snorepose.runding', 'base.snorepose.spiss', 'base.snorepose.stykke', 'base.snorepose.pynthoyde', 'base.boks.dybde', 'base.rund.diameter', 'base.rund.utsnitt', 'base.rund.bredde', 'base.rund.lengde', 'base.rund.radius', 'base.azuma.side', 'details.hemmelig.aapning', 'details.hemmelig.dybde', 'details.motiv.stoerrelse', 'details.sidelomme.hoyde']
+  'base.snorepose.kanalBredde', 'base.snorepose.bue', 'base.snorepose.topp', 'base.snorepose.fold', 'base.snorepose.lommehoyde', 'base.snorepose.firkant', 'base.snorepose.runding', 'base.snorepose.spiss', 'base.snorepose.stykke', 'base.snorepose.pynthoyde', 'base.snorepose.sidelengde', 'base.snorepose.figurhoyde', 'base.snorepose.utover', 'base.snorepose.kurvhoyde', 'base.boks.dybde', 'base.rund.diameter', 'base.rund.utsnitt', 'base.rund.bredde', 'base.rund.lengde', 'base.rund.radius', 'base.azuma.side', 'details.hemmelig.aapning', 'details.hemmelig.dybde', 'details.motiv.stoerrelse', 'details.sidelomme.hoyde']
   .concat(FLATELOMMER.concat('vegglomme').flatMap(function (k) { return ['bredde', 'hoyde', 'hjoerne', 'side', 'opp'].map(function (n) { return 'details.' + k + '.' + n; }); }));
 function kanSett(s) { return SETTBASER.indexOf(s.base.type) >= 0; }
 function settStoerrelse(state, nr) {
@@ -2223,18 +2240,18 @@ function tilfeldigDesign(state, tall) {
 /* Bladene eller ørene på figuren av den snurpede posen: halsen er 0,6 ganger så bred som posen */
 function posepyntFigur(state, f, B, my) {
   var m = posepynt(state); if (!m) return f;
-  var form = lagOmriss(posepyntForm(state, m)).pkt, n = m.x.length, bred = m.oere ? 0.3 * B : 0.6 * B / n, sk = bred / m.b, hy = m.oere ? m.h * 0.85 : m.h * (m.ned ? 0.9 : 0.8), opp = m.ned ? 0 : hy - 4, deler = [];
+  var form = lagOmriss(posepyntForm(state, m)).pkt, n = m.x.length, bred = m.oere ? 0.3 * B : 0.6 * B / n, sk = bred / m.b, hy = m.oere ? m.h * 0.85 : m.h * (m.ned ? 0.9 : 0.8), opp = m.ned ? 0 : hy - 4, deler = [], vx = f.venstre || 0;
   for (var i = 0; i < n; i++) {
-    var x0 = m.oere ? B * (i ? 0.7 : 0.3) : 0.2 * B + bred * (i + 0.5), v = (m.oere ? 0.18 : 0.3) * (n > 1 ? 2 * i / (n - 1) - 1 : 0), w = m.oere ? Math.min(m.b * 0.85, 0.34 * B) / m.b : sk;
+    var x0 = vx + (m.oere ? B * (i ? 0.7 : 0.3) : 0.2 * B + bred * (i + 0.5)), v = (m.oere ? 0.18 : 0.3) * (n > 1 ? 2 * i / (n - 1) - 1 : 0), w = m.oere ? Math.min(m.b * 0.85, 0.34 * B) / m.b : sk;
     deler.push(form.map(function (p) { var x = (p[0] - m.b / 2) * w, y = (m.h - p[1]) / m.h * hy; return m.ned ? [x0 + x * Math.cos(v) + y * Math.sin(v), my * 0.5 + y * Math.cos(v) - x * Math.sin(v)] : [x0 + x * Math.cos(v) + y * Math.sin(v), 5 - y * Math.cos(v) + x * Math.sin(v)]; }));
   }
   var fl = function (l) { return l.map(function (p) { return [p[0], p[1] + opp]; }); };
   return { b: f.b, h: f.h + opp, flater: m.ned ? f.flater.concat(deler) : deler.concat(f.flater).map(fl), hel: f.hel.map(fl), stiplet: (f.stiplet || []).map(fl) };
 }
 function poseFigur(B, h, l, c) {
-  var o = l.over + (l.bue ? l.bue.h : 0), my = l.snor + o, H = h + o, m = B / 2, hals = 0.2 * B, bunn = m - (c ? Math.min(c, 0.2 * B) : 0), magen = my + 0.45 * (H - my), r = c ? 0 : l.runding ? Math.min(0.48 * B, l.runding, H - magen) : 0.12 * B, topp = [], n = 6;
+  var o = l.over + (l.bue ? l.bue.h : 0), my = l.snor + o, H = h + o, m = B / 2, bf = l.bunnform, hals = 0.2 * B, bunn = m - (c ? Math.min(c, 0.2 * B) : 0), magen = my + 0.45 * (H - my), r = c ? 0 : l.runding ? Math.min(0.48 * B, l.runding, H - magen) : 0.12 * B, topp = [], n = 6;
   function v(x, y) { return [x, y]; }
-  var side = kurve(function (t) { return v(hals + (m - hals) * Math.sin(Math.PI / 2 * t), my + (magen - my) * t); }, 12).concat(l.spiss ? [v(m, Math.max(magen, H - l.spiss)), v(0.01, H)] : c ? [v(m, H - 1.2 * c), v(bunn, H)] : [v(m, H - r)].concat(kurve(function (t) { return v(m - r + r * Math.cos(Math.PI / 2 * t), H - r + r * Math.sin(Math.PI / 2 * t)); }, 8)));
+  var side = kurve(function (t) { return v(hals + (m - hals) * Math.sin(Math.PI / 2 * t), my + (magen - my) * t); }, 12).concat(bf ? bf.filter(function (p) { return p[1] + o > magen; }).map(function (p) { return v(p[0] - m, p[1] + o); }) : l.spiss ? [v(m, Math.max(magen, H - l.spiss)), v(0.01, H)] : c ? [v(m, H - 1.2 * c), v(bunn, H)] : [v(m, H - r)].concat(kurve(function (t) { return v(m - r + r * Math.cos(Math.PI / 2 * t), H - r + r * Math.sin(Math.PI / 2 * t)); }, 8)));
   for (var i = 0; i <= n; i++) topp.push(v((hals + 0.1 * B) * (2 * i / n - 1), i % 2 ? Math.min(my * 0.35, 6) : 0));
   function flytt(p) { return [m + p[0], p[1]]; }
   var omriss = topp.concat(side, side.slice().reverse().map(function (p) { return [-p[0], p[1]]; })).map(flytt);
@@ -2243,7 +2260,7 @@ function poseFigur(B, h, l, c) {
   /* kanalene er like brede i forhold til hverandre når posen er snurpet sammen */
   var kh = Math.max(4, 0.045 * H), kanaler = (l.kanaler || []).map(function (x) { var a = m - hals + 2 * hals * x[0], c2 = m - hals + 2 * hals * x[1]; return [[a, my - kh], [c2, my - kh], [c2, my + kh], [a, my + kh]]; });
     (l.punkter || []).forEach(function (x) { snor.push(sirkelPunkter(m - hals + 2 * hals * x, my, Math.max(1.6, 0.012 * H), 10)); });
-  return { b: B, h: H, flater: [omriss].concat(kanaler), hel: (kanaler.length ? [[0, l.kanaler[0][0]]].concat(l.kanaler.map(function (x, i) { return [x[1], i + 1 < l.kanaler.length ? l.kanaler[i + 1][0] : 1]; })).map(function (x) { return [[m - hals + 2 * hals * x[0], my], [m - hals + 2 * hals * x[1], my]]; }) : [[[m - hals, my], [m + hals, my]]]).concat(kanaler.length ? folder.map(function (f) { return f.map(function (p) { return [p[0], p[1] + kh]; }); }) : folder, snor), stiplet: [] };
+  return { b: B, h: H, kropp: omriss, flater: [omriss].concat(kanaler), hel: (kanaler.length ? [[0, l.kanaler[0][0]]].concat(l.kanaler.map(function (x, i) { return [x[1], i + 1 < l.kanaler.length ? l.kanaler[i + 1][0] : 1]; })).map(function (x) { return [[m - hals + 2 * hals * x[0], my], [m - hals + 2 * hals * x[1], my]]; }) : [[[m - hals, my], [m + hals, my]]]).concat(kanaler.length ? folder.map(function (f) { return f.map(function (p) { return [p[0], p[1] + kh]; }); }) : folder, snor), stiplet: [] };
 }
 
 /* ---------- Omriss ---------- */
@@ -3091,6 +3108,9 @@ function blad(a, b, bukt, tenner) {
 function ansikt(slag) {
   function ring(x, y, rx, ry) { return kurve(function (t) { return [x + rx * Math.cos(2 * Math.PI * t), y + ry * Math.sin(2 * Math.PI * t)]; }, 24); }
   function bue(x, y, r, t) { return kurve(function (q) { return [x + t * r * (1 - Math.cos(Math.PI * q)), y + r * Math.sin(Math.PI * q)]; }, 14); }
+  if (slag === 'glad') return [ring(-0.45, 0, 0.07, 0.09), ring(0.45, 0, 0.07, 0.09), kurve(function (q) { return [0.2 * (2 * q - 1), 0.17 + 0.14 * Math.sin(Math.PI * q)]; }, 16), ring(-0.62, 0.24, 0.13, 0.07), ring(0.62, 0.24, 0.13, 0.07)];
+  if (slag === 'kylling') return [ring(-0.4, 0, 0.07, 0.09), ring(0.4, 0, 0.07, 0.09), [[-0.16, 0.2], [0, 0.1], [0.16, 0.2], [0, 0.34], [-0.16, 0.2], [0.16, 0.2]], ring(-0.58, 0.24, 0.12, 0.07), ring(0.58, 0.24, 0.12, 0.07)];
+  if (slag === 'profil') return [ring(0, 0, 0.1, 0.13), ring(-0.02, -0.03, 0.03, 0.04), kurve(function (q) { return [-0.45 + 0.6 * q, 0.42 + 0.16 * Math.sin(Math.PI * q)]; }, 18)];
   var b = slag === 'bjoern', ut = [ring(-0.5, 0, 0.08, 0.1), ring(0.5, 0, 0.08, 0.1)];
   ut.push(b ? ring(0, 0.28, 0.15, 0.1) : [[-0.1, 0.22], [0.1, 0.22], [0, 0.34], [-0.1, 0.22]], [[0, b ? 0.38 : 0.34], [0, 0.48]], bue(0, 0.48, 0.09, -1), bue(0, 0.48, 0.09, 1));
   if (b) ut.push(ring(0, 0.38, 0.36, 0.3));
@@ -3102,6 +3122,9 @@ var MOTIV = {
   ansiktkanin: function () { return ansikt('kanin'); },
   ansiktkatt: function () { return ansikt('katt'); },
   ansiktbjoern: function () { return ansikt('bjoern'); },
+  ansiktglad: function () { return ansikt('glad'); },
+  ansiktprofil: function () { return ansikt('profil'); },
+  ansiktkylling: function () { return ansikt('kylling'); },
   nesle: function () {
     var ut = [blad([0, 0.75], [0, 0], 0.42, 7), [[0, 1], [0, 0.12]]];
     [0.62, 0.47, 0.32].forEach(function (y, i) { [-1, 1].forEach(function (f) { ut.push([[0, y], [f * [0.2, 0.19, 0.12][i], y - 0.13]]); }); });
@@ -4556,7 +4579,7 @@ function posepyntForm(s, m) {
 function poseForm(s) {
   var f = s.base.type === 'snorepose' ? s.base.snorepose.bunn : '';
   if (f === 'stykke' && !kanSnorForan(s)) return 'rund'; /* bånd, hemper og kanaler er bare tegnet på forsiden og baksiden */
-  return ['rund', 'spiss', 'sirkel', 'stykke'].indexOf(f) >= 0 ? f : '';
+  return ['rund', 'spiss', 'sirkel', 'stykke', 'fisk', 'sitron', 'skraa'].indexOf(f) >= 0 ? f : '';
 }
 function harRunding(s) { var f = poseForm(s); return f === 'rund' || f === 'stykke'; }
 /* Sidestykket går fra overkant til overkant, ned langs den ene siden, rundt bunnen og opp langs den andre */
@@ -4565,14 +4588,92 @@ function stykkeMaal(s) {
   pkt.forEach(function (p, i) { rundt += lengde(p, pkt[(i + 1) % pkt.length]); });
   return { D: s.base.snorepose.stykke, L: 2 * (h - q) + W - 2 * q + Math.PI * q, kant: rundt - W, q: q };
 }
-function poseMaksNede(s) { return Math.min(poseForm(s) === 'spiss' ? 200 : s.base.bredde / 2 - 0.5, s.base.hoyde - poseLoep(s).y2 - s.base.vrengeaapning - 30); }
+function poseMaksNede(s) { return Math.min(['spiss', 'fisk', 'sitron'].indexOf(poseForm(s)) >= 0 ? 200 : s.base.bredde / 2 - 0.5, s.base.hoyde - poseLoep(s).y2 - s.base.vrengeaapning - 30); }
 /* Hvor langt opp fra bunnen sidene slutter å være rette */
 function poseNede(s) {
   var p = s.base.snorepose, f = poseForm(s);
+  if (f === 'fisk' || f === 'sitron') return Math.max(20, Math.min(f === 'fisk' ? p.figurhoyde : 0.6 * s.base.bredde, poseMaksNede(s)));
+  if (f === 'skraa') return Math.max(10, Math.min(p.runding, 60, poseMaksNede(s)));
   return poseDybde(s) ? p.firkant : harRunding(s) || f === 'spiss' ? Math.max(5, Math.min(f === 'spiss' ? p.spiss : p.runding, poseMaksNede(s))) : 0;
+}
+/* Høyre side av de formene som er egne figurer, nedenfra løpegangen til midten. Forholdene er egne forslag. */
+function poseSide(s, W, h, q, f) {
+  var y = poseLoep(s).y2;
+  if (f === 'skraa') return [[W, y + 10, 20, true], [W + s.base.snorepose.utover, h, q]];
+  /* den store buen begynner der siden slutter å være rett, q over bunnen */
+  var fisk = f === 'fisk', w = fisk ? Math.max(16, 0.14 * W) : 0.13 * W, n = (fisk ? 0.36 : 0.16) * q, d = (fisk ? 0.2 : 0.45) * q, dy = q - d - n, dx = W / 2 - w, v = Math.atan2(dx, dy);
+  var stor = [W, h - q + d, Math.min(d / Math.tan(v / 2), 0.8 * Math.hypot(dx, dy) / Math.tan(v / 2))];
+  /* de runde tuppene på halen skal nå helt ned til høyden brukeren har valgt */
+  var tupp = [W / 2 + 0.42 * W, h, 5], ned = [W / 2 + w, h - n, 12, true], midt = [W / 2, h - 0.4 * n];
+  if (fisk) for (var i = 0; i < 6; i++) tupp[1] += h - storstAv(lagOmriss([ned, tupp, midt]).pkt.map(function (p) { return p[1]; }));
+  return fisk ? [stor, ned, tupp, midt] : [stor, [W / 2 + w, h - n, 6, true], [W / 2 + 0.7 * w, h, 4]];
+}
+/* Stripen av tang på onigiriposen, foran og bak, sydd inn i bunnsømmen */
+function noriMaal(s) { return poseForm(s) === 'skraa' ? { w: 0.4 * s.base.bredde, h: 0.32 * s.base.hoyde } : null; }
+/* Vinger, finner, nebb og haler i sidesømmene. b er bredden langs sømmen i forhold til lengden l stikker ut, sider er 1 for høyre og -1 for venstre.
+   Alle er like på begge sider av midten, så de samme delene passer på begge sidene av posen. Formene er egne. */
+var SIDEPYNT = {
+  vinger: [{ navn: 'Vinge', sider: [1, -1], b: 1.2, l: 1 }], finner: [{ navn: 'Finne', sider: [1, -1], b: 1.3, l: 1 }],
+  fugl: [{ navn: 'Nebb', sider: [-1], b: 1.1, l: 0.6 }, { navn: 'Stjert', sider: [1], b: 0.7, l: 1 }], hval: [{ navn: 'Hale', sider: [1], b: 0.5, l: 1 }]
+};
+function kanSidepynt(s) { return s.base.type === 'snorepose' && ['stykke', 'skraa'].indexOf(poseForm(s)) < 0 && !harKurv(s); }
+function sidepynt(s) {
+  var p = s.base.snorepose; if (!kanSidepynt(s) || p.sidepynt === 'ingen') return null;
+  var fe = s.details.fester, rem = s.details.stropp.type === 'haandsoem', fra = poseLoep(s).y2 + 8 + (festeSider(s).length ? fe.fra + fe.bredde : 0) + (rem ? s.details.stropp.bredde + 10 : 0), til = s.base.hoyde - Math.max(poseNede(s), 10);
+  return SIDEPYNT[p.sidepynt].map(function (d, i) {
+    var l = d.l * p.sidelengde, b = Math.min(d.b * l, til - fra), y = Math.max(fra, (fra + til - b) / 2 - 0.15 * (til - fra - b));
+    return { id: 'sidepynt' + (i || ''), slag: d.navn, navn: d.navn, sider: d.sider, b: b, l: l, y: y };
+  });
+}
+/* Omrisset med foten på y = l */
+function sidepyntForm(d) {
+  var b = d.b, l = d.l;
+  if (d.slag === 'Vinge') return [[b * 0.1, 0, Math.min(0.38 * b, 0.8 * l)], [b * 0.9, 0, Math.min(0.38 * b, 0.8 * l)], [b, l], [0, l]];
+  if (d.slag === 'Finne' || d.slag === 'Nebb') return [[b / 2, 0, d.slag === 'Finne' ? 8 : 2], [b, l], [0, l]];
+  if (d.slag === 'Stjert') return [[-0.2 * b, 0, 3], [b / 2, 0.18 * l], [1.2 * b, 0, 3], [b, l], [0, l]];
+  return [[-0.7 * b, 0.02 * l, 4], [b / 2, 0.24 * l], [1.7 * b, 0.02 * l, 4], [0.85 * b, 0.6 * l, 6, true], [b, l], [0, l], [0.15 * b, 0.6 * l, 6, true]];
+}
+/* Kurven utenpå posen er 4 mm bredere, så posen får plass. Målet er et eget forslag. */
+var KURVLUFT = 4, KURVHANK = 20;
+function kanKurv(s) { return s.base.type === 'snorepose' && !poseForm(s) && !poseFold(s); }
+function harKurv(s) { return kanKurv(s) && s.base.snorepose.kurv; }
+function kurvMaal(s) {
+  var c = poseDybde(s) ? Math.min(s.base.snorepose.firkant, 0.4 * Math.min(s.base.bredde, s.base.hoyde)) : 0;
+  return { w: s.base.bredde + KURVLUFT, h: Math.min(s.base.snorepose.kurvhoyde, s.base.hoyde - poseLoep(s).y2 - 10), c: c ? c + KURVLUFT / 2 : 0, hank: Math.max(120, s.base.bredde) };
+}
+function kurvDeler(s, varsler) {
+  var m = kurvMaal(s), h = m.h, w = m.w, c = m.c, r = s.base.soemrom, vr = vrengeMerke([w, 5], [w, h - c], s.base.vrengeaapning, r), klipp = 2 * c >= 2 * r + 4;
+  if (vr.l < 30) varsler.push('Kurven er for lav til vrengeåpningen. Gjør den høyere.');
+  var hj = klipp ? [[0, 0], [w, 0], [w, h - c], [w - c, h - c], [w - c, h + c], [w, h + c], [w, 2 * h], [0, 2 * h], [0, h + c], [c, h + c], [c, h - c], [0, h - c]] : [[0, 0], [w, 0], [w, 2 * h], [0, 2 * h]], hs = [];
+  [0.25, 0.75].forEach(function (x) { [[-r, 0], [2 * h, 2 * h + r]].forEach(function (y) { hs.push([[w * x, y[0]], [w * x, y[1]]]); }); });
+  return [lagDel(s, { id: 'kurv', navn: 'Kurv', ytter: 1, forAnt: 1, hjorner: hj, loepStreker: hs, vreng: vr, vrengTekst: 'I fôret:', hakkBredde: w, brett: [[[0, h], [w, h]]], soemStreker: c && !klipp ? [[[w + r, h - c], [w - c, h - c], [w - c, h + c], [w + r, h + c]], [[-r, h - c], [c, h - c], [c, h + c], [-r, h + c]]] : [],
+    tekst: { x: 4, y: 8, w: w - 8, h: Math.max(20, h - c - 14) } }), remse(s, 'kurvhank', 'Hank til kurven', 2, KURVHANK, m.hank)];
+}
+/* Gir figuren en ramme rundt alt som er lagt til, så venstre kant er 0 */
+function rammeInn(f) {
+  var x = f.flater.concat(f.hel).flat().map(function (p) { return p[0]; }), a = minstAv(x), fl = function (l) { return l.map(function (p) { return [p[0] - a, p[1]]; }); };
+  return { b: storstAv(x) - a, h: f.h, venstre: -a, flater: f.flater.map(fl), hel: f.hel.map(fl), stiplet: (f.stiplet || []).map(fl) };
+}
+/* Pynten i sidene, tangen og kurven på figuren av den snurpede posen */
+function poseTillegg(state, f, B) {
+  var sp = sidepynt(state), no = noriMaal(state), h = state.base.hoyde, o = f.h - h, kropp = f.kropp, bak = [], foran = [];
+  if (sp) sp.forEach(function (d) {
+    var y0 = o + d.y + d.b / 2, xs = [];
+    kropp.forEach(function (p, i) { var q = kropp[(i + 1) % kropp.length]; if ((p[1] <= y0) !== (q[1] <= y0)) xs.push(p[0] + (q[0] - p[0]) * (y0 - p[1]) / (q[1] - p[1])); });
+    var form = lagOmriss(sidepyntForm(d)).pkt;
+    d.sider.forEach(function (u) { var x = (u > 0 ? storstAv(xs) : minstAv(xs)) - u * 6; bak.push(form.map(function (p) { return [x + u * (d.l - p[1]), y0 - d.b / 2 + p[0]]; })); });
+  });
+  if (no) foran.push([[B / 2 - no.w / 2, f.h - no.h], [B / 2 + no.w / 2, f.h - no.h], [B / 2 + no.w / 2, f.h], [B / 2 - no.w / 2, f.h]]);
+  if (harKurv(state)) {
+    var k = kurvMaal(state), w = k.w / 2, m = B / 2, y = f.h - k.h + k.c, hb = 0.25 * k.w, lh = 0.35 * k.hank;
+    foran.push([[m - w, y], [m + w, y], [m + w - k.c * 0.4, f.h], [m - w + k.c * 0.4, f.h]]);
+    f.hel = f.hel.concat([0, KURVHANK * 0.5].map(function (d) { return kurve(function (t) { return [m - (hb - d) * Math.cos(Math.PI * t), y + (lh - d) * Math.sin(Math.PI * t)]; }, 24); }));
+  }
+  return bak.length || foran.length || poseForm(state) === 'skraa' ? rammeInn({ h: f.h, flater: bak.concat(f.flater, foran), hel: f.hel, stiplet: f.stiplet }) : f;
 }
 function poseHjorner(s) {
   var W = s.base.bredde, h = s.base.hoyde, q = poseNede(s), f = poseForm(s);
+  if (f === 'fisk' || f === 'sitron' || f === 'skraa') { var hoyre = poseSide(s, W, h, q, f); return [[0, 0], [W, 0]].concat(hoyre, hoyre.slice().reverse().filter(function (p) { return Math.abs(p[0] - W / 2) > 0.01; }).map(function (p) { return [W - p[0]].concat(p.slice(1)); })); }
   return [[0, 0], [W, 0]].concat(harRunding(s) ? [[W, h, q], [0, h, q]] : f === 'spiss' ? [[W, h - q], [W / 2, h, 6], [0, h - q]] : [[W, h], [0, h]]);
 }
 /* Snoren kan komme ut gjennom to hull midt på ytterstoffet når den går mellom ytterstoffet og fôret */
@@ -4583,7 +4684,7 @@ function poseFold(s) { return s.base.type === 'snorepose' && s.base.snorepose.bu
 /* Lommer rundt hele innsiden: n på hver side, h høye. Over dem må det være plass til vrengeåpningen. */
 function maksPoselomme(s) { return s.base.hoyde - poseLoep(s).y2 - poseNede(s) - s.base.vrengeaapning - 30; }
 function poseLommer(s) {
-  var p = s.base.snorepose, n = s.base.type === 'snorepose' && s.nivaa === 'erfaren' && s.details.for.paa !== false && ['rund', 'spiss', 'stykke'].indexOf(poseForm(s)) < 0 ? p.lommer : 0, h = Math.min(p.lommehoyde, maksPoselomme(s));
+  var p = s.base.snorepose, n = s.base.type === 'snorepose' && s.nivaa === 'erfaren' && s.details.for.paa !== false && ['', 'sirkel'].indexOf(poseForm(s)) >= 0 ? p.lommer : 0, h = Math.min(p.lommehoyde, maksPoselomme(s));
   while (n > 1 && s.base.bredde / n < 25) n--;
   return n && h >= 30 ? { n: n, h: h } : { n: 0, h: 0 };
 }
@@ -4594,7 +4695,7 @@ function poseToDeler(state, o, hj, bue, y2) {
   return ['forside', 'bakside'].map(function (n, i) {
     function flytt(p) { return i ? [W - p[0], 2 * h - p[1]].concat(p.slice(2)) : p; }
     function her(p) { return (p[1] < h) === !i; }
-    return lagDel(state, { id: 'pose-' + n, navn: i ? 'Bakside' : 'Forside', ytter: 1, forAnt: 1, hjorner: hj, vreng: i ? o.vreng : null, vrengTekst: o.vrengTekst, hakkBredde: W, flater: [{ n: n, r: [0, 0, W, h - nede * 0.6] }],
+    return lagDel(state, { id: 'pose-' + n, navn: i ? 'Bakside' : 'Forside', ytter: 1, forAnt: 1, hjorner: hj, vreng: i ? o.vreng : null, vrengTekst: o.vrengTekst, hakkBredde: W, flater: [{ n: n, r: [0, 0, W, h - nede * (poseForm(state) === 'fisk' ? 0.05 : 0.6)] }],
       loepStreker: o.loepStreker.filter(function (l) { return her(l[0]); }).map(function (l) { return l.map(flytt); }).concat(poseForm(state) === 'stykke' ? [[[W + s, h - nede], [W, h - nede]], [[-s, h - nede], [0, h - nede]], [[W / 2, h], [W / 2, h + s]]] : []),
       symboler: o.symboler.filter(function (m) { return her(m.p); }).map(function (m) { return Object.assign({}, m, { p: m.type === 'tekst' && i ? [m.p[0], 2 * h - m.p[1] + 3] : flytt(m.p) }, m.linjer ? { linjer: m.linjer.map(function (l) { return l.map(flytt); }) } : {}); }),
       tekst: { x: 4, y: y2 + 8, w: W - 8, h: h - y2 - nede - 12 } });
@@ -4621,8 +4722,10 @@ function byggSnorepose(state) {
   }
   var py = posepynt(state);
   if (py) py.x.forEach(function (x) { x.forEach(function (v) { if (!py.bak) loep.push([[v, -s], [v, 0]]); loep.push([[W - v, L], [W - v, L + s]]); }); });
+  var si = sidepynt(state), no = noriMaal(state);
+  if (si) si.forEach(function (d) { d.sider.forEach(function (u) { var x = u > 0 ? W : 0; [d.y, d.y + d.b, L - d.y, L - d.y - d.b].forEach(function (y) { loep.push([[x, y], [x + u * s, y]]); }); }); if (d.b < 15) varsler.push('Det er ikke plass til pynten i sidene. Gjør posen høyere, eller pynten mindre.'); });
   if (c && !klipp) streker.push([[W + s, h - c], [W - c, h - c], [W - c, h + c], [W + s, h + c]], [[-s, h - c], [c, h - c], [c, h + c], [-s, h + c]]);
-  var rl = poseLommer(state), vr = vrengeMerke([W, y2 + 5], [W, h - nede - rl.h], b.vrengeaapning, s), rom = h - y2 - nede;
+  var rl = poseLommer(state), vr = form === 'skraa' ? vrengeMerke(pluss([W, y2 + 10], [p.utover, h - y2 - 10], 0.1), pluss([W, y2 + 10], [p.utover, h - y2 - 10], 1 - nede * 1.2 / (h - y2 - 10)), b.vrengeaapning, s) : vrengeMerke([W, y2 + 5], [W, h - nede - rl.h], b.vrengeaapning, s), rom = h - y2 - nede;
   if (rom < 40) varsler.push('Det er lite plass under snoren. Gjør posen høyere, eller flytt snoren opp.');
   if (vr.l < 30) varsler.push('Det er ikke plass til vrengeåpningen. Gjør posen høyere.');
   else if (vr.l < b.vrengeaapning - 0.01) varsler.push('Vrengeåpningen er kortet ned til ' + Math.round(vr.l) + ' mm, så den holder seg unna hjørnene.');
@@ -4636,7 +4739,7 @@ function byggSnorepose(state) {
       .concat(detaljmerker(state, { x: 0, y: h + F + c, w: W, h: rom }, [{ p: [W, L - y2 - Math.min(festeY(state), rom - 10)], inn: [-1, 0] }, { p: [0, L - y2 - Math.min(festeY(state), rom - 10)], inn: [1, 0] }], { x: 12, y: y2 + 6, w: W - 24, h: rom - 18 })).concat(rl.n ? [h - c - rl.h / 2, h + F + c + rl.h / 2].map(function (y, i) { /* lommene på fôret, med en søm mellom hver */
       var topp = y - rl.h / 2, bunn = y + rl.h / 2, linjer = []; for (var q = 1; q < rl.n; q++) linjer.push([[W * q / rl.n, topp], [W * q / rl.n, bunn]]);
       return { type: 'omriss', paaFor: true, p: [W / 2, y], w: W, h: rl.h, linjer: linjer, tekst: 'Lommer, på fôret' };
-    }) : []), tekst: { x: 4, y: h + F + c + 4, w: W - 8, h: rom - 8 } };
+    }) : []).concat(no ? [h - no.h / 2, L - h + no.h / 2].map(function (y) { return { type: 'omriss', p: [W / 2, y], w: no.w, h: no.h, tekst: 'Stripe sys på her' }; }) : []), tekst: { x: 4, y: h + F + c + 4, w: W - 8, h: rom - 8 } };
   var deler = form ? poseToDeler(state, hoved, poseHjorner(state), bue, y2) : [lagDel(state, hoved)], del = deler[0];
   if (D) deler.push(lagDel(state, { id: 'bunn', navn: 'Rund bunn', ytter: 1, forAnt: 1, hjorner: [[0, 0, D / 2], [D, 0, D / 2], [D, D, D / 2], [0, D, D / 2]], hakkBredde: D, tekst: { x: D * 0.15, y: D * 0.3, w: D * 0.7, h: D * 0.4 } }));
   if (st) deler.push(lagDel(state, { id: 'sidestykke', navn: 'Sidestykke', ytter: 1, forAnt: 1, hjorner: [[0, 0], [st.D, 0], [st.D, st.L], [0, st.L]], hakkBredde: st.D,
@@ -4647,6 +4750,9 @@ function byggSnorepose(state) {
     if (py.b < 24) varsler.push('Delene i overkanten er smale og vanskelige å vende. Velg færre blader, eller gjør dem høyere.');
     deler.push(lagDel(state, { id: 'pynt', navn: py.oere ? 'Øre' : 'Blad', ytter: py.antall, forAnt: py.antall, enkel: true, hjorner: posepyntForm(state, py), hakkBredde: py.b, tekst: { x: py.b * 0.2, y: py.h * 0.5, w: py.b * 0.6, h: py.h * 0.4 } }));
   }
+  if (si) si.forEach(function (d) { if (d.b >= 15) deler.push(lagDel(state, { id: d.id, navn: d.navn, ytter: d.sider.length, forAnt: d.sider.length, enkel: true, hjorner: sidepyntForm(d), hakkBredde: d.b, tekst: { x: d.b * 0.2, y: d.l * 0.5, w: d.b * 0.6, h: d.l * 0.4 } })); });
+  if (no) deler.push(lagDel(state, { id: 'stripe', navn: 'Stripe', ytter: 2, forAnt: 0, enkel: true, hjorner: [[0, 0], [no.w, 0], [no.w, no.h], [0, no.h]], hakkBredde: no.w, tekst: { x: 4, y: 4, w: no.w - 8, h: no.h - 8 } }));
+  if (harKurv(state)) deler = deler.concat(kurvDeler(state, varsler));
   /* navnet på delen skal ikke dekke båndene */
   if (km && !egen) km.x.forEach(function (x) { (form ? [y1] : [y1, L - y2]).forEach(function (y) { (form ? deler.slice(0, 2) : [del]).forEach(function (del) { del.merkelapper.push({ x: x[0] - del.start[0], y: y - del.start[1], w: x[1] - x[0], h: y2 - y1 }); }); }); });
   /* kanalen er dobbel og sys inn i overkanten, ett stykke foran og ett bak */
@@ -4656,7 +4762,7 @@ function byggSnorepose(state) {
   if (rl.n) deler.push(lagDel(state, { id: 'innelommer', navn: 'Lommer på innsiden', ytter: 0, forAnt: 2, enkel: true, hjorner: [[0, 0], [W, 0], [W, 2 * rl.h], [0, 2 * rl.h]], brett: [[[0, rl.h], [W, rl.h]]], hakkBredde: W, tekst: { x: 4, y: rl.h + 2, w: W - 8, h: rl.h - 4 } }));
   if (F && F / 2 > rom - 10) varsler.push('Folden i bunnen er for dyp til høyden. Gjør den mindre, eller posen høyere.');
   return { deler: deler, par: D ? [{ navn: 'Siden mot bunnen', a: 2 * W, b: Math.PI * D }] : st ? [{ navn: 'Sidestykket mot forsiden', a: st.L, b: st.kant }] : [], varsler: varsler, dybde: c || F / 4 || D * 0.35, /* folden vises halvt åpen i 3D */
-    info: [['Ferdig mål', D ? [D, D, h + (bue ? bue.h : 0)] : st ? [W, st.D, h + (bue ? bue.h : 0)] : c ? [W, b.hoyde - c + (bue ? bue.h : 0), 2 * c] : [W, b.hoyde + (bue ? bue.h : 0)]]].concat(c ? [['Bunnen', [W - 2 * c, 2 * c]]] : F ? [['Fold i bunnen, brettet ut', [F]]] : [], rl.n ? [['Bredde på hver lomme på innsiden', [W / rl.n]]] : []).concat(p.loep === 'baand' ? [['Bånd til løpegangen, ' + 2 * km.n + ' stk', [km.b + 20, p.kanal + 4]]] : p.loep === 'hullbaand' ? [['Hullbånd til løpegangen, ' + 2 * km.n + ' stk', [km.b + 20, p.kanal]]] : harPunkter(state) ? [[{ hemper: 'Avstand mellom hempene', hull: 'Avstand mellom hullene', traad: 'Avstand mellom trådhempene' }[p.loep], [W / snorpunkter(state).length]]] : [], km && km.n > 1 ? [['Avstand mellom kanalene', [km.luft]]] : [], [harFjaer(state) ? ['Fjærbøyle, lengde og høyde', [W, p.fjaer]] : [p.snorer === 2 ? 'Snor, to stykker på' : 'Snor, ett stykke på', [2 * W + (st ? 2 * st.D : 0) + 300]]], p.ende === 'perle' && !harFjaer(state) ? [['Perler til snoren, ' + p.snorer + ' stk, bredde', [15]]] : p.ende === 'dusk' && !harFjaer(state) ? [['Dusker til snoren, ' + p.snorer + ' stk, lengde', [50]]] : []) };
+    info: [['Ferdig mål', D ? [D, D, h + (bue ? bue.h : 0)] : st ? [W, st.D, h + (bue ? bue.h : 0)] : c ? [W, b.hoyde - c + (bue ? bue.h : 0), 2 * c] : [form === 'skraa' ? deler[0].soem.w : W, b.hoyde + (bue ? bue.h : 0)]]].concat(harKurv(state) ? [['Kurven, bredde og høyde', [kurvMaal(state).w, kurvMaal(state).h - kurvMaal(state).c]]] : [], c ? [['Bunnen', [W - 2 * c, 2 * c]]] : F ? [['Fold i bunnen, brettet ut', [F]]] : [], rl.n ? [['Bredde på hver lomme på innsiden', [W / rl.n]]] : []).concat(p.loep === 'baand' ? [['Bånd til løpegangen, ' + 2 * km.n + ' stk', [km.b + 20, p.kanal + 4]]] : p.loep === 'hullbaand' ? [['Hullbånd til løpegangen, ' + 2 * km.n + ' stk', [km.b + 20, p.kanal]]] : harPunkter(state) ? [[{ hemper: 'Avstand mellom hempene', hull: 'Avstand mellom hullene', traad: 'Avstand mellom trådhempene' }[p.loep], [W / snorpunkter(state).length]]] : [], km && km.n > 1 ? [['Avstand mellom kanalene', [km.luft]]] : [], [harFjaer(state) ? ['Fjærbøyle, lengde og høyde', [W, p.fjaer]] : [p.snorer === 2 ? 'Snor, to stykker på' : 'Snor, ett stykke på', [2 * W + (st ? 2 * st.D : 0) + 300]]], p.ende === 'perle' && !harFjaer(state) ? [['Perler til snoren, ' + p.snorer + ' stk, bredde', [15]]] : p.ende === 'dusk' && !harFjaer(state) ? [['Dusker til snoren, ' + p.snorer + ' stk, lengde', [50]]] : []) };
 }
 
 /* ---------- Lukkinger på klaffen ---------- */
@@ -5491,9 +5597,12 @@ function hovedsteg(state) {
     if (pf === 'stykke' && !foran) ut.push('Sy et lite knapphull i ytterstoffet ved hvert merke på sidestykket, eller sett inn en liten malje. Der kommer snoren ut.');
     if (foran) ut.push('Sy to små knapphull i ytterstoffet ved merkene i løpegangen, eller sett inn små maljer. Der kommer snoren ut.');
     if (pf === 'stykke') ut.push('Fest sidestykket rundt forsiden i ytterstoff, rett mot rett og merke mot merke, fra overkant til overkant. Klipp små hakk i sømrommet på sidestykket der det svinger. Sy rundt.', 'Fest baksiden til den andre langsiden på sidestykket på samme måte.', 'Sy fôret på samme måte, men la vrengeåpningen i den ene siden stå.');
-    else ut.push((pf === 'sirkel' ? 'Legg forsiden og baksiden i ytterstoff rett mot rett. ' : pf ? 'Legg forsiden og baksiden i ytterstoff rett mot rett. Sy bunnen fra side til side. ' : poseFold(state) ? 'Brett ytterstoffet rett mot rett. Skyv bunnen opp mellom lagene langs den midterste linjen, så de to andre linjene ligger kant i kant nederst. Sy gjennom alle lagene der. ' : 'Brett ytterstoffet rett mot rett langs brettelinjen. ') + (uten ? 'Sy sidene.' : 'Sy sidene, men la det være åpent ved merkene for løpegangen på hver side. Der skal snoren inn.'), uten ? 'Sy fôret på samme måte, men la vrengeåpningen i siden stå.' : 'Sy fôret på samme måte, uten åpninger til snoren, men la vrengeåpningen i siden stå.');
+    var si = sidepynt(state), noS = noriMaal(state);
+    if (si) ut.push('Pynten i sidene: legg ytterstoff og fôr rett mot rett. Sy rundt, og la den rette kanten der delen festes, være åpen. Klipp hakk i buene, vend og press.', 'Legg pynten på retten av forsiden i ytterstoff, mellom merkene i sidekanten, med den åpne kanten mot sidekanten og resten inn mot midten. Tråkle den fast.');
+    if (noS) ut.push('Stripene: brett sømrommet øverst og på sidene mot vrangen, og press. Legg én stripe på forsiden og én på baksiden ved merket, med den nederste kanten langs bunnen. Stikk langs de tre brettede kantene.');
+    if (pf !== 'stykke') ut.push((pf === 'sirkel' ? 'Legg forsiden og baksiden i ytterstoff rett mot rett. ' : pf ? 'Legg forsiden og baksiden i ytterstoff rett mot rett. Sy bunnen fra side til side. ' : poseFold(state) ? 'Brett ytterstoffet rett mot rett. Skyv bunnen opp mellom lagene langs den midterste linjen, så de to andre linjene ligger kant i kant nederst. Sy gjennom alle lagene der. ' : 'Brett ytterstoffet rett mot rett langs brettelinjen. ') + (uten ? 'Sy sidene.' : 'Sy sidene, men la det være åpent ved merkene for løpegangen på hver side. Der skal snoren inn.'), uten ? 'Sy fôret på samme måte, men la vrengeåpningen i siden stå.' : 'Sy fôret på samme måte, uten åpninger til snoren, men la vrengeåpningen i siden stå.');
     if (pf === 'sirkel') ut.push('Klipp små hakk i sømrommet nederst på sidene. Fest den runde bunnen rett mot rett, med sidesømmene midt imot hverandre, og sy rundt. Gjør det samme med fôret.');
-    else if (pf && pf !== 'stykke') ut.push(pf === 'spiss' ? 'Klipp av sømrommet i spissen, så den blir skarp når du vender.' : 'Klipp hakk i sømrommet i de runde hjørnene.');
+    else if (pf && pf !== 'stykke') ut.push(pf === 'spiss' ? 'Klipp av sømrommet i spissen, så den blir skarp når du vender.' : pf === 'fisk' || pf === 'sitron' ? 'Klipp hakk i sømrommet i buene. Klipp helt inn til 1 mm fra sømmen der formen går innover, ellers strammer det når du vender.' : 'Klipp hakk i sømrommet i de runde hjørnene.');
     if (po.bunn === 'firkant') ut.push('Brett hvert hjørne i bunnen så sidesømmen ligger midt på bunnen. Sy tvers over, både i ytterstoffet og i fôret.');
     if (egen) ut.push('Brett de korte endene på hvert kanalstykke inn langs sømlinjen, og sy dem. Brett stykket dobbelt langs brettelinjen, med vrangen inn, og press.', 'Legg ' + (kn > 1 ? kn + ' kanalstykker' : 'ett kanalstykke') + ' på forsiden og ' + (kn > 1 ? kn : 'ett') + ' på baksiden av ytterposen, på retten ved merkene, med de åpne kantene langs overkanten. Tråkle dem fast.');
     if (po.loep === 'hemper') ut.push('Sy hempene sammen, og brett dem dobbelt.', 'Legg hempene på retten av ytterposen ved merkene, med endene mot overkanten og løkken ned. Det er ' + pu + ' foran og ' + pu + ' bak. Tråkle dem fast.');
@@ -5518,6 +5627,7 @@ function hovedsteg(state) {
     if (po.loep !== 'fjaer' && po.ende === 'perle') ut.push('Tre endene av snoren gjennom en perle før du knyter dem, så perlen sitter over knuten.');
     if (po.loep !== 'fjaer' && po.ende === 'dusk') ut.push('Fest en dusk under knuten på snoren.');
     if (po.loep !== 'fjaer' && po.ende === 'kule') ut.push('Kulen: sy forsting rundt sirkelen på sømlinjen. Legg knuten på snoren midt på vrangen med litt vatt rundt, og stram tråden. Sy noen sting gjennom snoren, og fest tråden.');
+    if (harKurv(state)) ut.push('Kurven: sy hankene sammen. Fest endene på retten av ytterstoffet ved merkene i overkanten, én hank foran og én bak, med løkken ned.', (state.details.stivhet.type === 'ingen' ? 'Stryk gjerne en stiv stabilisator på ytterstoffet. ' : '') + 'Sy sidene' + (kurvMaal(state).c ? ' og hjørnene i bunnen' : '') + ' på kurven som på posen, både i ytterstoffet og i fôret. La vrengeåpningen i fôret stå.', 'Legg kurvens ytterstoff og fôr i hverandre, rett mot rett. Sy rundt overkanten, vend, og sy igjen åpningen. Stikk rundt overkanten.', 'Sett posen ned i kurven. La den være løs, eller fest den med noen sting i sidesømmene.');
   } else if (b.type === 'boeyle') {
     ut.push('Legg de to ytterstoffene rett mot rett. Sy fra hengselet på den ene siden, ned og rundt bunnen, til hengselet på den andre. Sy fôret på samme måte.', 'Klipp hakk i buene. Vend ytterstoffet, og legg det ned i fôret, rett mot rett.', 'Sy overkantene sammen fra hengsel til hengsel, først på den ene siden og så på den andre. La vrengeåpningen øverst på den ene siden stå.',
       'Vend gjennom åpningen, og press. Sy igjen åpningen tett ved kanten.', 'Prøv bøylen uten lim først. Merk midten på bøylen og på stoffet.', 'Ha tekstillim i sporet på bøylen. Skyv stoffet inn fra midten og ut mot hengslene, og la det tørke. Har bøylen hull, syr du den fast for hånd i stedet.');
@@ -6506,7 +6616,7 @@ function ferdigFigur(state, apen) {
     if (sp.loep === 'hemper') pl.kanaler = snorpunkter(state).map(function (x) { return [(x - HEMPEBREDDE / 2) / B, (x + HEMPEBREDDE / 2) / B]; });
     else if (harPunkter(state)) pl.punkter = snorpunkter(state).map(function (x) { return x / B; });
     else if (harKanaler(state) && sp.loep !== 'inni') pl.kanaler = kanalMaal(state).x.map(function (x) { return [x[0] / B, x[1] / B]; });
-    if (!apen) { pl.spiss = pf0 === 'spiss' ? poseNede(state) : 0; pl.runding = harRunding(state) ? poseNede(state) : 0; var pf = poseFigur(B, hs, pl, dy); if (fo) { var fy = pf.h - fo / 2; pf.stiplet = (pf.stiplet || []).concat([[[0.06 * B, fy], [0.94 * B, fy]]]); } return posepyntFigur(state, pf, B, my); }
+    if (!apen) { pl.spiss = pf0 === 'spiss' ? poseNede(state) : 0; pl.runding = harRunding(state) ? poseNede(state) : 0; if (['fisk', 'sitron', 'skraa'].indexOf(pf0) >= 0) pl.bunnform = lagOmriss(poseHjorner(state)).pkt.filter(function (p) { return p[0] >= B / 2 - 0.01 && p[1] > pl.y2; }); var pf = poseFigur(B, hs, pl, dy); if (fo) { var fy = pf.h - fo / 2; pf.stiplet = (pf.stiplet || []).concat([[[0.06 * B, fy], [0.94 * B, fy]]]); } return posepyntFigur(state, poseTillegg(state, pf, B), B, my); }
     var toppen = function (y) { return pl.bue ? kurve(function (t) { return [B * t, y + pl.bue.y(B * t)]; }, 24) : [[0, y], [B, y]]; };
     return { b: B, h: hs, flater: [toppen(0).concat(pf0 && !dy ? lagOmriss(poseHjorner(state)).pkt.filter(function (p) { return p[1] > 0.01; }) : [[B - dy, hs], [dy, hs]])], hel: pl.punkter ? pl.punkter.map(function (x) { return sirkelPunkter(x * B, my, 2.5, 12); }) : sp.loep === 'hemper' ? [] : sp.loep === 'baand' || sp.loep === 'hullbaand' ? kanalMaal(state).x.map(function (x) { return [[x[0], pl.y1], [x[1], pl.y1], [x[1], pl.y2], [x[0], pl.y2], [x[0], pl.y1]]; }) : [pl.y1, pl.y2].filter(function (y, i) { return i || y; }).map(toppen), stiplet: [toppen(my)] };
   } else if (b.type === 'boeyle') {
@@ -6853,6 +6963,18 @@ function figur3D(state, aapen) {
           var n3 = normal(R3), R4 = { O: sum3(R3.O, n3, m3.ned ? 1.5 : 0), U: R3.U, V: R3.V }, f3 = lagOmriss(posepyntForm(state, m3)).pkt;
           m3.x.forEach(function (x) { legg(R4, f3.map(function (p) { return [(R3 === bakre ? -W : 0) + x[0] + p[0], m3.ned ? m3.h - p[1] : p[1] - m3.h]; }), 'lomme'); });
         });
+        (sidepynt(state) || []).forEach(function (d3) { d3.sider.forEach(function (u) { legg({ O: [u > 0 ? W : 0, d3.y, 0], U: [0, 1, 0], V: [u, 0, 0] }, lagOmriss(sidepyntForm(d3)).pkt.map(function (p) { return [p[0], d3.l - p[1]]; }), 'lomme'); }); });
+        var n5 = noriMaal(state), k5 = harKurv(state) ? kurvMaal(state) : null;
+        [foran, bakre].forEach(function (R3) {
+          var v3 = R3 === bakre ? -W : 0, ut3 = function (d) { return { O: sum3(R3.O, normal(R3), d), U: R3.U, V: R3.V }; };
+          if (n5) legg(ut3(1), [[v3 + W / 2 - n5.w / 2, L - n5.h], [v3 + W / 2 + n5.w / 2, L - n5.h], [v3 + W / 2 + n5.w / 2, L], [v3 + W / 2 - n5.w / 2, L]], 'lomme');
+          if (k5) {
+            var ky = L - (k5.h - k5.c); legg(ut3(2), [[v3 - 2, ky], [v3 + W + 2, ky], [v3 + W + 2, L], [v3 - 2, L]], 'lomme');
+            [0, 8].forEach(function (d) { linjer.push({ p: kurve(function (t) { return iRom(ut3(4), [v3 + W / 2 - (W / 4 - d) * Math.cos(Math.PI * t), ky + (0.35 * k5.hank - d) * Math.sin(Math.PI * t)]); }, 24), n: normal(R3), farge: 'laas' }); });
+          }
+        });
+        if (k5 && dybde) legg({ O: [-2, hd + 1, -dybde - 2], U: [0, 0, 1], V: [1, 0, 0] }, [[0, 0], [2 * dybde + 4, 0], [2 * dybde + 4, W + 4], [0, W + 4]], 'lomme');
+        if (k5 && dybde) [0, W].forEach(function (x) { var u = x ? 1 : -1, t = (L - k5.h + k5.c) / L; legg({ O: [x + 2 * u, 0, 0], U: [0, 0, -u], V: [0, 1, 0] }, [[-dybde * t - 2, hd * t], [dybde * t + 2, hd * t], [dybde + 2, hd], [-dybde - 2, hd]], 'lomme'); });
         if (ov) (b.snorepose.loep === 'hemper' ? snorpunkter(state).map(function (x) { return [x - HEMPEBREDDE / 2, x + HEMPEBREDDE / 2]; }) : kanalMaal(state).x).forEach(function (x) { [1, -1].forEach(function (t) { var p = [[x[0], -ov, t], [x[1], -ov, t], [x[1], 0, t], [x[0], 0, t]]; flater.push({ p: p, n: [0, 0, t], farge: 'ytter' }); linjer.push({ p: p.concat([p[0]]), farge: 'kant' }); }); });
         if (snorForan(state)) [1, -1].slice(0, b.snorepose.snorer).forEach(function (t) { var hb = b.snorepose.loep === 'bue' ? posebue(state).h : 0; [-1, 1].forEach(function (u) { linjer.push({ p: kurve(function (q) { return [W / 2 + u * (SNORHULL / 2 + 6 * Math.sin(Math.PI * q)), ys - hb + 45 * q, t * (z + 2 + 3 * Math.sin(Math.PI * q)) + t * dybde * (ys - hb + 45 * q) / hd]; }, 12), farge: 'laas' }); }); });
         else if (!harFjaer(state)) [0, W].slice(2 - b.snorepose.snorer).forEach(function (x) { var t = x ? 1 : -1; linjer.push({ p: kurve(function (q) { return [x + t * 22 * Math.sin(Math.PI * q), ys + 12 * Math.sin(Math.PI * q) + 10 * Math.sin(2 * Math.PI * q), 3 * Math.cos(Math.PI * q)]; }, 20), farge: 'laas' }); });
@@ -11448,7 +11570,65 @@ ORDLISTER = {
 "Sy hvert hjørne fast # mm fra bretten, gjennom alle lagene.": "Sy hvert hjørne fast # mm fra folden, gennem alle lag.",
 "Snoren går mellom bretten og sømmen, så endene skal være åpne.": "Snoren går mellem folden og sømmen, så enderne skal være åbne.",
 "Tre den ene snoren gjennom alle fire brettene fra det ene hjørnet, og den andre fra hjørnet rett overfor.": "Træk den ene snor gennem alle fire folder fra det ene hjørne, og den anden fra hjørnet lige overfor.",
-"Tre snoren gjennom alle fire brettene, og knyt endene sammen.": "Træk snoren gennem alle fire folder, og bind enderne sammen."
+"Tre snoren gjennom alle fire brettene, og knyt endene sammen.": "Træk snoren gennem alle fire folder, og bind enderne sammen.",
+"Blidt ansikt": "Blidt ansigt",
+"Øye og munn fra siden": "Øje og mund fra siden",
+"Ansikt til kylling": "Ansigt til kylling",
+"Flat, med fiskehale": "Flad, med fiskehale",
+"Flat, med tupp som på en sitron": "Flad, med spids som på en citron",
+"Flat, bredest nederst": "Flad, bredest forneden",
+"Høyde på den smale delen og halen": "Højde på den smalle del og halen",
+"Hvor mye bredere nederst på hver side": "Hvor meget bredere forneden på hver side",
+"Pynt i sidene": "Pynt i siderne",
+"Vinger": "Vinger",
+"Finner": "Finner",
+"Nebb og stjert": "Næb og hale",
+"Hvalhale": "Hvalhale",
+"Vinge": "Vinge",
+"Finne": "Finne",
+"Nebb": "Næb",
+"Stjert": "Fuglehale",
+"Hale": "Hale",
+"Stripe": "Strimmel",
+"Delene sys inn i sidesømmene.": "Delene sys ind i sidesømmene.",
+"Hvor langt pynten stikker ut": "Hvor langt pynten stikker ud",
+"Kurv av stoff utenpå": "Kurv af stof udenpå",
+"Posen står nedi en stiv kurv med to hanker.": "Posen står nede i en stiv kurv med to hanke.",
+"Høyde på kurven": "Højde på kurven",
+"Kurven, bredde og høyde": "Kurven, bredde og højde",
+"Kurv": "Kurv",
+"Hank til kurven": "Hank til kurven",
+"Kurven er for lav til vrengeåpningen.": "Kurven er for lav til vendeåbningen.",
+"Gjør den høyere.": "Gør den højere.",
+"Det er ikke plass til pynten i sidene.": "Der er ikke plads til pynten i siderne.",
+"Gjør posen høyere, eller pynten mindre.": "Gør posen højere, eller pynten mindre.",
+"Stripe sys på her": "Strimlen sys på her",
+"Hvalpose": "Hvalpose",
+"Fiskepose": "Fiskepose",
+"Fuglepose": "Fuglepose",
+"Kyllingpose": "Kyllingepose",
+"Sitronpose": "Citronpose",
+"Appelsinpose": "Appelsinpose",
+"Onigiripose": "Onigiripose",
+"Kurv med pose inni": "Kurv med pose indeni",
+"Pynten i sidene: legg ytterstoff og fôr rett mot rett.": "Pynten i siderne: Læg yderstof og for ret mod ret.",
+"Sy rundt, og la den rette kanten der delen festes, være åpen.": "Sy rundt, og lad den lige kant, hvor delen fæstes, være åben.",
+"Legg pynten på retten av forsiden i ytterstoff, mellom merkene i sidekanten, med den åpne kanten mot sidekanten og resten inn mot midten.": "Læg pynten på retsiden af forsiden i yderstof, mellem mærkerne i sidekanten, med den åbne kant mod sidekanten og resten ind mod midten.",
+"Stripene: brett sømrommet øverst og på sidene mot vrangen, og press.": "Strimlerne: Fold sømrummet øverst og på siderne mod vrangen, og pres.",
+"Legg én stripe på forsiden og én på baksiden ved merket, med den nederste kanten langs bunnen.": "Læg én strimmel på forsiden og én på bagsiden ved mærket, med den nederste kant langs bunden.",
+"Stikk langs de tre brettede kantene.": "Stik langs de tre foldede kanter.",
+"Klipp hakk i sømrommet i buene.": "Klip hak i sømrummet i buerne.",
+"Klipp helt inn til # mm fra sømmen der formen går innover, ellers strammer det når du vender.": "Klip helt ind til # mm fra sømmen, hvor formen går indad, ellers strammer det, når du vender.",
+"Kurven: sy hankene sammen.": "Kurven: Sy hankene sammen.",
+"Fest endene på retten av ytterstoffet ved merkene i overkanten, én hank foran og én bak, med løkken ned.": "Fæst enderne på retsiden af yderstoffet ved mærkerne i overkanten, én hank foran og én bag, med løkken nedad.",
+"Stryk gjerne en stiv stabilisator på ytterstoffet.": "Stryg gerne en stiv stabilisator på yderstoffet.",
+"Sy sidene på kurven som på posen, både i ytterstoffet og i fôret.": "Sy siderne på kurven som på posen, både i yderstoffet og i foret.",
+"Sy sidene og hjørnene i bunnen på kurven som på posen, både i ytterstoffet og i fôret.": "Sy siderne og hjørnerne i bunden på kurven som på posen, både i yderstoffet og i foret.",
+"Legg kurvens ytterstoff og fôr i hverandre, rett mot rett.": "Læg kurvens yderstof og for i hinanden, ret mod ret.",
+"Sy rundt overkanten, vend, og sy igjen åpningen.": "Sy rundt om overkanten, vend, og sy åbningen til.",
+"Stikk rundt overkanten.": "Stik rundt om overkanten.",
+"Sett posen ned i kurven.": "Sæt posen ned i kurven.",
+"La den være løs, eller fest den med noen sting i sidesømmene.": "Lad den være løs, eller fæst den med nogle sting i sidesømmene."
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -14602,7 +14782,65 @@ ORDLISTER = {
 "Sy hvert hjørne fast # mm fra bretten, gjennom alle lagene.": "Sy fast varje hörn # mm från vikningen, genom alla lager.",
 "Snoren går mellom bretten og sømmen, så endene skal være åpne.": "Snöret går mellan vikningen och sömmen, så ändarna ska vara öppna.",
 "Tre den ene snoren gjennom alle fire brettene fra det ene hjørnet, og den andre fra hjørnet rett overfor.": "Trä det ena snöret genom alla fyra vikningarna från det ena hörnet, och det andra från hörnet mitt emot.",
-"Tre snoren gjennom alle fire brettene, og knyt endene sammen.": "Trä snöret genom alla fyra vikningarna, och knyt ihop ändarna."
+"Tre snoren gjennom alle fire brettene, og knyt endene sammen.": "Trä snöret genom alla fyra vikningarna, och knyt ihop ändarna.",
+"Blidt ansikt": "Glatt ansikte",
+"Øye og munn fra siden": "Öga och mun från sidan",
+"Ansikt til kylling": "Ansikte till kyckling",
+"Flat, med fiskehale": "Platt, med fiskstjärt",
+"Flat, med tupp som på en sitron": "Platt, med spets som på en citron",
+"Flat, bredest nederst": "Platt, bredast nertill",
+"Høyde på den smale delen og halen": "Höjd på den smala delen och stjärten",
+"Hvor mye bredere nederst på hver side": "Hur mycket bredare nertill på varje sida",
+"Pynt i sidene": "Dekor i sidorna",
+"Vinger": "Vingar",
+"Finner": "Fenor",
+"Nebb og stjert": "Näbb och stjärt",
+"Hvalhale": "Valstjärt",
+"Vinge": "Vinge",
+"Finne": "Fena",
+"Nebb": "Näbb",
+"Stjert": "Stjärt",
+"Hale": "Stjärt",
+"Stripe": "Remsa",
+"Delene sys inn i sidesømmene.": "Delarna sys in i sidsömmarna.",
+"Hvor langt pynten stikker ut": "Hur långt dekoren sticker ut",
+"Kurv av stoff utenpå": "Korg av tyg utanpå",
+"Posen står nedi en stiv kurv med to hanker.": "Påsen står i en styv korg med två handtag.",
+"Høyde på kurven": "Höjd på korgen",
+"Kurven, bredde og høyde": "Korgen, bredd och höjd",
+"Kurv": "Korg",
+"Hank til kurven": "Handtag till korgen",
+"Kurven er for lav til vrengeåpningen.": "Korgen är för låg för vändöppningen.",
+"Gjør den høyere.": "Gör den högre.",
+"Det er ikke plass til pynten i sidene.": "Det finns inte plats för dekoren i sidorna.",
+"Gjør posen høyere, eller pynten mindre.": "Gör påsen högre, eller dekoren mindre.",
+"Stripe sys på her": "Remsan sys fast här",
+"Hvalpose": "Valpåse",
+"Fiskepose": "Fiskpåse",
+"Fuglepose": "Fågelpåse",
+"Kyllingpose": "Kycklingpåse",
+"Sitronpose": "Citronpåse",
+"Appelsinpose": "Apelsinpåse",
+"Onigiripose": "Onigiripåse",
+"Kurv med pose inni": "Korg med påse inuti",
+"Pynten i sidene: legg ytterstoff og fôr rett mot rett.": "Dekoren i sidorna: lägg yttertyg och foder räta mot räta.",
+"Sy rundt, og la den rette kanten der delen festes, være åpen.": "Sy runt, och lämna den raka kanten där delen fästs öppen.",
+"Legg pynten på retten av forsiden i ytterstoff, mellom merkene i sidekanten, med den åpne kanten mot sidekanten og resten inn mot midten.": "Lägg dekoren på framsidans räta i yttertyg, mellan märkena i sidkanten, med den öppna kanten mot sidkanten och resten in mot mitten.",
+"Stripene: brett sømrommet øverst og på sidene mot vrangen, og press.": "Remsorna: vik sömsmånen upptill och på sidorna mot avigan, och pressa.",
+"Legg én stripe på forsiden og én på baksiden ved merket, med den nederste kanten langs bunnen.": "Lägg en remsa på framsidan och en på baksidan vid märket, med den nedersta kanten längs botten.",
+"Stikk langs de tre brettede kantene.": "Sticka längs de tre vikta kanterna.",
+"Klipp hakk i sømrommet i buene.": "Klipp jack i sömsmånen i bågarna.",
+"Klipp helt inn til # mm fra sømmen der formen går innover, ellers strammer det når du vender.": "Klipp ända in till # mm från sömmen där formen går inåt, annars stramar det när du vänder.",
+"Kurven: sy hankene sammen.": "Korgen: sy ihop handtagen.",
+"Fest endene på retten av ytterstoffet ved merkene i overkanten, én hank foran og én bak, med løkken ned.": "Fäst ändarna på yttertygets räta vid märkena i överkanten, ett handtag fram och ett bak, med öglan nedåt.",
+"Stryk gjerne en stiv stabilisator på ytterstoffet.": "Stryk gärna en styv stabilisering på yttertyget.",
+"Sy sidene på kurven som på posen, både i ytterstoffet og i fôret.": "Sy sidorna på korgen som på påsen, både i yttertyget och i fodret.",
+"Sy sidene og hjørnene i bunnen på kurven som på posen, både i ytterstoffet og i fôret.": "Sy sidorna och hörnen i botten på korgen som på påsen, både i yttertyget och i fodret.",
+"Legg kurvens ytterstoff og fôr i hverandre, rett mot rett.": "Lägg korgens yttertyg och foder i varandra, räta mot räta.",
+"Sy rundt overkanten, vend, og sy igjen åpningen.": "Sy runt överkanten, vänd, och sy igen öppningen.",
+"Stikk rundt overkanten.": "Sticka runt överkanten.",
+"Sett posen ned i kurven.": "Sätt ner påsen i korgen.",
+"La den være løs, eller fest den med noen sting i sidesømmene.": "Låt den vara lös, eller fäst den med några stygn i sidsömmarna."
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -17756,7 +17994,65 @@ ORDLISTER = {
 "Sy hvert hjørne fast # mm fra bretten, gjennom alle lagene.": "Nähen Sie jede Ecke # mm von der Faltkante durch alle Lagen fest.",
 "Snoren går mellom bretten og sømmen, så endene skal være åpne.": "Die Kordel läuft zwischen Faltkante und Naht, deshalb bleiben die Enden offen.",
 "Tre den ene snoren gjennom alle fire brettene fra det ene hjørnet, og den andre fra hjørnet rett overfor.": "Führen Sie die eine Kordel von einer Ecke aus durch alle vier Umschläge, und die andere von der gegenüberliegenden Ecke aus.",
-"Tre snoren gjennom alle fire brettene, og knyt endene sammen.": "Führen Sie die Kordel durch alle vier Umschläge, und verknoten Sie die Enden."
+"Tre snoren gjennom alle fire brettene, og knyt endene sammen.": "Führen Sie die Kordel durch alle vier Umschläge, und verknoten Sie die Enden.",
+"Blidt ansikt": "Fröhliches Gesicht",
+"Øye og munn fra siden": "Auge und Mund von der Seite",
+"Ansikt til kylling": "Gesicht für Küken",
+"Flat, med fiskehale": "Flach, mit Fischschwanz",
+"Flat, med tupp som på en sitron": "Flach, mit Spitze wie bei einer Zitrone",
+"Flat, bredest nederst": "Flach, unten am breitesten",
+"Høyde på den smale delen og halen": "Höhe von schmalem Teil und Schwanz",
+"Hvor mye bredere nederst på hver side": "Wie viel breiter unten auf jeder Seite",
+"Pynt i sidene": "Verzierung an den Seiten",
+"Vinger": "Flügel",
+"Finner": "Flossen",
+"Nebb og stjert": "Schnabel und Schwanz",
+"Hvalhale": "Walflosse",
+"Vinge": "Flügel",
+"Finne": "Flosse",
+"Nebb": "Schnabel",
+"Stjert": "Vogelschwanz",
+"Hale": "Schwanz",
+"Stripe": "Streifen",
+"Delene sys inn i sidesømmene.": "Die Teile werden in die Seitennähte eingenäht.",
+"Hvor langt pynten stikker ut": "Wie weit die Verzierung heraussteht",
+"Kurv av stoff utenpå": "Stoffkorb außen",
+"Posen står nedi en stiv kurv med to hanker.": "Der Beutel steht in einem festen Korb mit zwei Henkeln.",
+"Høyde på kurven": "Höhe des Korbs",
+"Kurven, bredde og høyde": "Der Korb, Breite und Höhe",
+"Kurv": "Korb",
+"Hank til kurven": "Henkel für den Korb",
+"Kurven er for lav til vrengeåpningen.": "Der Korb ist zu niedrig für die Wendeöffnung.",
+"Gjør den høyere.": "Mach ihn höher.",
+"Det er ikke plass til pynten i sidene.": "Für die Verzierung an den Seiten ist kein Platz.",
+"Gjør posen høyere, eller pynten mindre.": "Mach den Beutel höher oder die Verzierung kleiner.",
+"Stripe sys på her": "Streifen hier aufnähen",
+"Hvalpose": "Walbeutel",
+"Fiskepose": "Fischbeutel",
+"Fuglepose": "Vogelbeutel",
+"Kyllingpose": "Kükenbeutel",
+"Sitronpose": "Zitronenbeutel",
+"Appelsinpose": "Orangenbeutel",
+"Onigiripose": "Onigiri-Beutel",
+"Kurv med pose inni": "Korb mit Beutel innen",
+"Pynten i sidene: legg ytterstoff og fôr rett mot rett.": "Verzierung an den Seiten: Außenstoff und Futter rechts auf rechts legen.",
+"Sy rundt, og la den rette kanten der delen festes, være åpen.": "Rundherum nähen und die gerade Kante, an der das Teil befestigt wird, offen lassen.",
+"Legg pynten på retten av forsiden i ytterstoff, mellom merkene i sidekanten, med den åpne kanten mot sidekanten og resten inn mot midten.": "Die Verzierung auf die rechte Seite der Vorderseite aus Außenstoff legen, zwischen die Markierungen an der Seitenkante, mit der offenen Kante zur Seitenkante und dem Rest zur Mitte.",
+"Stripene: brett sømrommet øverst og på sidene mot vrangen, og press.": "Die Streifen: Nahtzugabe oben und an den Seiten zur linken Seite falten und bügeln.",
+"Legg én stripe på forsiden og én på baksiden ved merket, med den nederste kanten langs bunnen.": "Je einen Streifen vorne und hinten an die Markierung legen, mit der unteren Kante entlang des Bodens.",
+"Stikk langs de tre brettede kantene.": "Entlang der drei gefalteten Kanten absteppen.",
+"Klipp hakk i sømrommet i buene.": "Nahtzugabe in den Rundungen einschneiden.",
+"Klipp helt inn til # mm fra sømmen der formen går innover, ellers strammer det når du vender.": "Wo die Form nach innen geht, bis # mm vor die Naht einschneiden, sonst spannt es nach dem Wenden.",
+"Kurven: sy hankene sammen.": "Der Korb: Henkel zusammennähen.",
+"Fest endene på retten av ytterstoffet ved merkene i overkanten, én hank foran og én bak, med løkken ned.": "Die Enden auf der rechten Seite des Außenstoffs an den Markierungen der Oberkante befestigen, ein Henkel vorne und einer hinten, mit der Schlaufe nach unten.",
+"Stryk gjerne en stiv stabilisator på ytterstoffet.": "Am besten eine feste Einlage auf den Außenstoff bügeln.",
+"Sy sidene på kurven som på posen, både i ytterstoffet og i fôret.": "Die Seiten des Korbs wie beim Beutel nähen, im Außenstoff und im Futter.",
+"Sy sidene og hjørnene i bunnen på kurven som på posen, både i ytterstoffet og i fôret.": "Die Seiten und die Bodenecken des Korbs wie beim Beutel nähen, im Außenstoff und im Futter.",
+"Legg kurvens ytterstoff og fôr i hverandre, rett mot rett.": "Außenstoff und Futter des Korbs rechts auf rechts ineinanderstecken.",
+"Sy rundt overkanten, vend, og sy igjen åpningen.": "Um die Oberkante nähen, wenden und die Öffnung schließen.",
+"Stikk rundt overkanten.": "Die Oberkante absteppen.",
+"Sett posen ned i kurven.": "Den Beutel in den Korb setzen.",
+"La den være løs, eller fest den med noen sting i sidesømmene.": "Lose lassen oder mit einigen Stichen an den Seitennähten befestigen."
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -20910,7 +21206,65 @@ ORDLISTER = {
 "Sy hvert hjørne fast # mm fra bretten, gjennom alle lagene.": "Sew each corner down # mm from the fold, through all layers.",
 "Snoren går mellom bretten og sømmen, så endene skal være åpne.": "The cord runs between the fold and the seam, so leave the ends open.",
 "Tre den ene snoren gjennom alle fire brettene fra det ene hjørnet, og den andre fra hjørnet rett overfor.": "Thread one cord through all four folds from one corner, and the other from the corner directly opposite.",
-"Tre snoren gjennom alle fire brettene, og knyt endene sammen.": "Thread the cord through all four folds, and tie the ends together."
+"Tre snoren gjennom alle fire brettene, og knyt endene sammen.": "Thread the cord through all four folds, and tie the ends together.",
+"Blidt ansikt": "Happy face",
+"Øye og munn fra siden": "Eye and mouth from the side",
+"Ansikt til kylling": "Chick face",
+"Flat, med fiskehale": "Flat, with a fish tail",
+"Flat, med tupp som på en sitron": "Flat, with a tip like a lemon",
+"Flat, bredest nederst": "Flat, widest at the bottom",
+"Høyde på den smale delen og halen": "Height of the narrow part and tail",
+"Hvor mye bredere nederst på hver side": "How much wider at the bottom on each side",
+"Pynt i sidene": "Side trim",
+"Vinger": "Wings",
+"Finner": "Fins",
+"Nebb og stjert": "Beak and tail",
+"Hvalhale": "Whale tail",
+"Vinge": "Wing",
+"Finne": "Fin",
+"Nebb": "Beak",
+"Stjert": "Bird tail",
+"Hale": "Tail",
+"Stripe": "Strip",
+"Delene sys inn i sidesømmene.": "The pieces are sewn into the side seams.",
+"Hvor langt pynten stikker ut": "How far the trim sticks out",
+"Kurv av stoff utenpå": "Fabric basket on the outside",
+"Posen står nedi en stiv kurv med to hanker.": "The pouch sits inside a stiff basket with two handles.",
+"Høyde på kurven": "Basket height",
+"Kurven, bredde og høyde": "Basket, width and height",
+"Kurv": "Basket",
+"Hank til kurven": "Basket handle",
+"Kurven er for lav til vrengeåpningen.": "The basket is too low for the turning gap.",
+"Gjør den høyere.": "Make it taller.",
+"Det er ikke plass til pynten i sidene.": "There is no room for the side trim.",
+"Gjør posen høyere, eller pynten mindre.": "Make the pouch taller, or the trim smaller.",
+"Stripe sys på her": "Sew the strip on here",
+"Hvalpose": "Whale pouch",
+"Fiskepose": "Fish pouch",
+"Fuglepose": "Bird pouch",
+"Kyllingpose": "Chick pouch",
+"Sitronpose": "Lemon pouch",
+"Appelsinpose": "Orange pouch",
+"Onigiripose": "Onigiri pouch",
+"Kurv med pose inni": "Basket with a pouch inside",
+"Pynten i sidene: legg ytterstoff og fôr rett mot rett.": "Side trim: place the outer fabric and lining right sides together.",
+"Sy rundt, og la den rette kanten der delen festes, være åpen.": "Sew around, leaving the straight edge where the piece is attached open.",
+"Legg pynten på retten av forsiden i ytterstoff, mellom merkene i sidekanten, med den åpne kanten mot sidekanten og resten inn mot midten.": "Place the trim on the right side of the outer front, between the marks on the side edge, with the open edge towards the side edge and the rest towards the middle.",
+"Stripene: brett sømrommet øverst og på sidene mot vrangen, og press.": "The strips: fold the seam allowance at the top and sides to the wrong side, and press.",
+"Legg én stripe på forsiden og én på baksiden ved merket, med den nederste kanten langs bunnen.": "Place one strip on the front and one on the back at the mark, with the lower edge along the bottom.",
+"Stikk langs de tre brettede kantene.": "Topstitch along the three folded edges.",
+"Klipp hakk i sømrommet i buene.": "Clip the seam allowance on the curves.",
+"Klipp helt inn til # mm fra sømmen der formen går innover, ellers strammer det når du vender.": "Where the shape curves inwards, clip to # mm from the seam, or it will pull when you turn it.",
+"Kurven: sy hankene sammen.": "The basket: sew the handles.",
+"Fest endene på retten av ytterstoffet ved merkene i overkanten, én hank foran og én bak, med løkken ned.": "Attach the ends to the right side of the outer fabric at the marks on the top edge, one handle in front and one at the back, with the loop pointing down.",
+"Stryk gjerne en stiv stabilisator på ytterstoffet.": "It helps to iron a stiff stabiliser onto the outer fabric.",
+"Sy sidene på kurven som på posen, både i ytterstoffet og i fôret.": "Sew the sides of the basket as for the pouch, in both the outer fabric and the lining.",
+"Sy sidene og hjørnene i bunnen på kurven som på posen, både i ytterstoffet og i fôret.": "Sew the sides and bottom corners of the basket as for the pouch, in both the outer fabric and the lining.",
+"Legg kurvens ytterstoff og fôr i hverandre, rett mot rett.": "Place the basket's outer fabric and lining inside each other, right sides together.",
+"Sy rundt overkanten, vend, og sy igjen åpningen.": "Sew around the top edge, turn, and close the gap.",
+"Stikk rundt overkanten.": "Topstitch around the top edge.",
+"Sett posen ned i kurven.": "Set the pouch inside the basket.",
+"La den være løs, eller fest den med noen sting i sidesømmene.": "Leave it loose, or secure it with a few stitches at the side seams."
 }
 };
 /* KJERNE SLUTT */

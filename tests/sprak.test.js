@@ -27,7 +27,7 @@ test('språk: ingen norsk tekst står igjen i skjema, syveiledning, mønster og 
       k.settSti(s, 'details.sashiko.motiv', Object.keys(k.SASHIKO)[i % Object.keys(k.SASHIKO).length]); k.settSti(s, 'details.metode.dekor', ['haand', 'maskin', 'broderi'][(i >> 2) % 3]);
       k.settSti(s, 'base.kome.bunn', ['firkant', 'kryss', 'rund', 'kiler', 'sirkel', 'brettet'][i % 6]); k.settSti(s, 'base.kome.topp', i % 4 < 2 ? 'loep' : 'hemper');
       k.settSti(s, 'base.snorepose.pynt', ['ingen', 'opp', 'ned', 'kanin', 'katt', 'bjoern'][(i >> 1) % 6]);
-      k.settSti(s, 'base.snorepose.bunn', ['rund', 'spiss', 'sirkel', 'fold', 'stykke'][(i >> 3) % 5]); k.settSti(s, 'base.snorepose.ut', i % 3 ? 'foran' : 'side'); k.settSti(s, 'base.snorepose.snorer', 1 + i % 2); k.settSti(s, 'base.snorepose.ende', ['knute', 'perle', 'dusk', 'kule'][(i >> 2) % 4]);
+      k.settSti(s, 'base.snorepose.bunn', ['rund', 'spiss', 'sirkel', 'fold', 'stykke', 'fisk', 'skraa', 'firkant'][(i >> 2) % 8]); k.settSti(s, 'base.snorepose.sidepynt', ['ingen', 'fugl', 'vinger', 'hval', 'finner'][i % 5]); k.settSti(s, 'base.snorepose.kurv', i % 5 === 0); k.settSti(s, 'base.snorepose.ut', i % 3 ? 'foran' : 'side'); k.settSti(s, 'base.snorepose.snorer', 1 + i % 2); k.settSti(s, 'base.snorepose.ende', ['knute', 'perle', 'dusk', 'kule'][(i >> 2) % 4]);
       k.settSti(s, 'details.hemmelig.type', ['ingen', 'bak', 'soem', 'klaff', 'klaffinn', 'bunn', 'glidelaas'][i % 7]); k.settSti(s, 'details.hemmelig.lukking', ['ingen', 'trykknapp', 'borrelaas'][i % 3]); k.t(k.hemRaad(s));
       s = k.rensState(s); s.designNavn = 'X';
       const m = k.bygg(s), g = k.byggTegning(s, m.deler, { papir: { w: 190, h: 277 }, kontrollrute: true });

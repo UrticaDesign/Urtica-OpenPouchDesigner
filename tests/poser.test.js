@@ -78,3 +78,25 @@ test('blader og ører: like brede som plassen, merkene er med på riktig side, o
 test('figurposene har ansikt på forsiden og starter uten varsler', () => {
   for (const id of ['kaninpose', 'kattepose', 'bjoernepose', 'jordbaerpose', 'gulrotpose', 'kakipose', 'blomsterpose']) { const s = k.brukMal(k.lag(['nivaa', 'erfaren']), id), m = k.bygg(s); assert.equal(m.varsler.length, 0, id + m.varsler); if (/kanin|katte|bjoern/.test(id)) assert.ok(m.deler[0].motiv.length > 5, id); }
 });
+test('figurer med eget omriss: de når ned til den valgte høyden, er like på begge sider og starter uten varsler', () => {
+  for (const id of ['sitronpose', 'appelsinpose', 'onigiripose', 'hvalpose', 'fiskepose', 'fuglepose', 'kyllingpose', 'kurvpose']) {
+    const s = k.brukMal(k.lag(['nivaa', 'erfaren']), id), m = k.bygg(s), d = m.deler[0]; assert.equal(m.varsler.length, 0, id + m.varsler);
+    if (id !== 'kurvpose') { assert.ok(Math.abs(d.soem.h - s.base.hoyde) < 0.5, id + d.soem.h); const xs = d.soemPoly.map((p) => p[0]); naer((Math.min(...xs) + Math.max(...xs)) / 2, d.soem.x + d.soem.w / 2); }
+    if (s.details.motiv.type !== 'ingen') assert.ok(m.deler[0].motiv.length > 2, id);
+    for (const l of k.figur3D(s, 0).flater.concat(k.figur3D(s, 0).linjer)) for (const p of l.p) for (const v of p) assert.ok(Number.isFinite(v), id);
+  }
+});
+test('pynt i sidene: foten er like bred som avstanden mellom merkene, og ligger på den rette delen under stroppen', () => {
+  for (const slag of ['vinger', 'finner', 'fugl', 'hval']) for (const bunn of ['flat', 'firkant', 'rund', 'spiss', 'fisk', 'sitron']) for (const plass of ['ingen', 'begge']) {
+    const s = pose(['base.hoyde', 260], ['base.snorepose.bunn', bunn], ['base.snorepose.sidepynt', slag], ['details.fester.plass', plass]), sp = k.sidepynt(s), m = k.bygg(s), navn = [slag, bunn, plass].join(' ');
+    assert.equal(m.varsler.length, 0, navn + m.varsler); assert.equal(sp.reduce((a, d) => a + d.sider.length, 0), m.deler.filter((d) => /^sidepynt/.test(d.id)).reduce((a, d) => a + d.antall.ytter, 0), navn);
+    for (const d of sp) { assert.ok(d.y > k.poseLoep(s).y2 && d.y + d.b <= 260 - k.poseNede(s) + 0.1, navn); if (plass === 'begge') assert.ok(d.y > k.poseLoep(s).y2 + s.details.fester.fra + s.details.fester.bredde, navn); }
+    assert.match(k.syrekkefolge(s).join(' '), /Pynten i sidene/); for (const x of k.forNybegynner(s)) k.settSti(s, x[0], x[1]); assert.equal(k.sidepynt(s), null, navn);
+  }
+  for (const bunn of ['stykke', 'skraa']) assert.equal(k.sidepynt(pose(['base.snorepose.bunn', bunn], ['base.snorepose.sidepynt', 'vinger'])), null);
+});
+test('kurv med pose inni: kurven er 4 mm bredere enn posen, og bunnen følger etter', () => {
+  const s = k.brukMal(k.lag(['nivaa', 'erfaren']), 'kurvpose'), m = k.bygg(s), d = m.deler.find((x) => x.id === 'kurv'), M = k.kurvMaal(s);
+  naer(d.soem.w, 184); naer(d.soem.h, 240); naer(M.c, 42); naer(M.w - 2 * M.c, 100); assert.ok(m.deler.some((x) => x.id === 'kurvhank')); assert.match(k.syrekkefolge(s).join(' '), /Sett posen ned i kurven/);
+  for (const bunn of ['fold', 'rund', 'sirkel', 'skraa']) { s.base.snorepose.bunn = bunn; assert.equal(k.harKurv(s), false, bunn); }
+});
