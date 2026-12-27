@@ -1,5 +1,11 @@
 # Endringer
 
+## v0.22.0 (2026-12-27)
+
+- Simuler broderiet: se det bli sydd sting for sting i samme rekkefølge som i DST- og JEF-filen. Spill av, pause, fart, ett sting om gangen, og hopp til neste stopp.
+- Simuleringen viser hopp, trådklipp og tetthet, og stopper med beskjed ved fargebytte, passmerker og stegene i ITH.
+- Dra for å flytte, og knip eller bruk pluss og minus for å zoome.
+
 ## v0.21.0 (2026-12-27)
 
 - Snorepose, kanal i eget stoff: velg antall kanaler (1 til 4 på hver side) og bredden på dem. Mellomrommet blir likt hele veien rundt, og standard er 2 cm smalere enn posen. Antall i «Klipp», stofflisten, figuren, 3D og syveiledningen følger med.

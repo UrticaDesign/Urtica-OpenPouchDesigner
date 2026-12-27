@@ -38,6 +38,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - `stoffliste` gir minste stoffstykke per del. Skjermen og syveiledningen bruker samme liste.
 - `delIBiter` kjøres sist i `bygg` og deler ytterstoffet i et rutenett (`klippPoly` tåler innbuktede former). Hele delen blir stående til fôr og tilklipping, med `delt`, `biter` og `skjoeter`. Egne mønstre til bitene har `bit: true`.
 - Broderi: `broderes` sier hva som sys i broderimaskin, `broderiPlan` fordeler det på plasseringer av rammen (`rammer` på mønsteret og på delene), `broderiLoep` lager forsting, beanstitch eller redwork (`redworkGraf`) etter `details.brosting`, `broderiOrdre` legger på hopp og festesting, og `lagDST` og `lagJEF` skriver filene. Midten av rammen er alltid midten av det som sys.
+- Simulering: `broderiSteg` gjør `broderiOrdre` om til steg og stopp i mm. Appen tegner dem på lerret (`sim`), og klassen `simulerer` gir dem plassen.
 - Tetthet: `broderiTetthet` teller stikk innen 0,5 mm, `broderiVurdering` gir grad og grunner, og `broderiForslag` prøver endringer uten å røre målene på lommeboken. Rammene står i `RAMMELISTE`.
 - ITH: `ithLag` gir sømmene i rekkefølge med `beskjed` og `stopp`, `sluttsoem` er sømlinjen uten vrengeåpningen, og `ithSteg` er teksten brukeren følger. Alt må få plass i én ramme (`ithRamme`), ellers settes `ithFeil`.
 - Lukkinger: `lukketype` gir lukkingen som brukes (basen kan avvise valget), `LUKKE` sier hva som passer hvor, `lukkemerker` setter merkene på klaffen og forsiden, `lukkedeler` strimler og beslag, `lukkeSteg` teksten.

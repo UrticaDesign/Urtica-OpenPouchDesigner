@@ -158,3 +158,20 @@ test('forslag: blir bedre, holder grensen og rører aldri målene på lommeboken
     assert.equal(json(k.bygg(f.state).deler.map((d) => d.klipp)), json(k.bygg(s).deler.map((d) => d.klipp)));
   }
 });
+
+test('Simuleringen viser nøyaktig stingene og stoppene i DST-filen', () => {
+  const ith = k.lag(['details.ith.paa', true], ['details.sashiko.motiv', 'asanoha'], ['details.metode.dekor', 'broderi']);
+  const farger = bro(['details.bro.farger', true]);
+  for (const s of [bro(), farger, ith]) {
+    const plan = k.bygg(s).rammer;
+    assert.ok(plan.length > 0);
+    for (const r of plan) {
+      const d = k.broderiSteg(s, r), fil = lesDST(k.lagDST(k.broderiOrdre(s, r), 'test'));
+      const sting = d.steg.filter((q) => q.hva === 'sting').map((q) => [Math.round(q.x * 10), Math.round(q.y * 10)]);
+      assert.deepEqual([...sting].map((p) => [p[0] + 0, p[1] + 0]), fil.ut.map((p) => [p[0] + 0, p[1] + 0]));
+      assert.equal(d.sting, sting.length);
+      assert.equal(d.stopp.filter((q) => q.i > 0).length, fil.farger);
+      d.stopp.forEach((q) => assert.ok(q.tekst.length > 3));
+    }
+  }
+});

@@ -146,6 +146,20 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
 .alltid{font-size:.78rem;color:var(--myk);margin:4px 0 0}
 #stoffboks:not(.skraa) :is(td,th):nth-child(5),#stoffboks:not(.skraa) .skraatekst{display:none}
 #treboks{flex:1;min-height:220px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--linje);border-radius:8px;overflow:hidden}
+#simboks{flex:1;min-height:300px;display:flex;flex-direction:column;background:#fff;border:1px solid var(--linje);border-radius:8px;overflow:hidden}
+#simtegning{flex:1;min-height:150px;width:100%;touch-action:none;cursor:grab}
+#simfiler{justify-content:center;padding:6px 10px 0;font-size:.85rem}
+#simfiler .knapp{width:auto;padding:4px 14px}
+#simboks .knapp:disabled{opacity:.35;cursor:default}
+#simbeskjed{margin:0;padding:8px 14px;background:#fff6dc;border-top:1px solid #e9d79c;font-size:.88rem}
+.simfot{padding:8px 14px 10px;border-top:1px solid var(--linje)}
+.simfot .rad{justify-content:center;gap:6px 14px;font-size:.85rem;flex-wrap:wrap}
+.simfot .rad .knapp,.simfot .rad .last{width:auto;margin:0;min-width:44px;min-height:40px;padding:4px 12px}
+.simfot #simspill{min-width:130px}
+.simfot select{width:auto}
+.simfot #simplass{width:100%;margin:8px 0 2px}
+#simtekst{margin:0 0 6px;text-align:center;font-size:.85rem;font-variant-numeric:tabular-nums}
+#simknapp[aria-pressed=true]{background:var(--blaa);color:#fff}
 #tretegning{flex:1;min-height:0;width:100%;touch-action:none;cursor:grab}
 .trefot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:6px 14px 10px;font-size:.85rem}
 .trefot input{flex:1;min-width:140px;margin:0}
@@ -207,6 +221,15 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
   .kort button{padding:6px 2px;gap:3px;font-size:.74rem}
   .kort svg{height:32px;width:48px}
   #utskrift{grid-template-columns:repeat(4,1fr)}
+}
+.simulerer #fakta{display:none}
+@media (max-width:760px){
+  .simulerer #brostatus{display:none}
+  #simboks{flex:none;margin:8px 12px}
+  #simtegning{flex:none;height:38vh}
+  .simfot .rad:first-child{gap:6px;flex-wrap:nowrap}
+  .simfot .rad:first-child .knapp{padding:4px 6px}
+  .simfot #simspill{min-width:110px;flex:1}
 }
 @media (max-width:760px) and (pointer:coarse){input[type=text],select{font-size:16px}}
 #versjonsmerke{color:var(--myk);font-size:.8rem;white-space:nowrap}
@@ -302,6 +325,7 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
           <button type="button" class="knapp" id="foreslaa">Foreslå forbedringer</button>
           <div id="forslag" hidden><div class="foretter"><figure><div id="foerbilde"></div><figcaption id="foertekst"></figcaption></figure><figure><div id="etterbilde"></div><figcaption id="ettertekst"></figcaption></figure></div><ul id="endringer"></ul><div class="rad"><button type="button" class="last" id="brukforslag">Bruk forslaget</button><button type="button" class="knapp" id="avvis">Nei takk</button></div></div>
           <button type="button" class="knapp" id="angre" hidden>Angre forslaget</button></div><div id="gr-brosting"></div>
+        <button type="button" class="knapp" id="simapne" hidden>Simuler broderiet sting for sting</button>
         <div id="broforhand"><div class="rad"><button type="button" class="knapp" id="broforrige" aria-label="Forrige broderifil">‹</button><span id="brofil"></span><button type="button" class="knapp" id="broneste" aria-label="Neste broderifil">›</button></div>
           <div id="brobilde" role="img" aria-label="Stingene i broderifilen"></div><p class="alltid"><b id="brotall"></b> Prikkene er nålestikk, og stiplet linje er hopp. Gult er tett, og rødt er for tett.</p></div>
         <div id="ithboks" hidden><h3>Slik gjør du i rammen</h3><p class="alltid">Maskinen stopper som ved trådbytte. Behold den samme tråden, og trykk start igjen.</p><ol id="ithsteg"></ol></div>
@@ -331,6 +355,7 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
       <span id="arkvalg" role="group" aria-label="Vis utskriften på"><button type="button" class="knapp" id="visa4" aria-pressed="false">A4</button><button type="button" class="knapp" id="visa3" aria-pressed="false">A3</button></span>
       <button type="button" class="knapp" id="maaleknapp" aria-pressed="false">Målebånd</button>
       <button type="button" class="knapp" id="tre" aria-pressed="false">Vis i 3D</button>
+      <button type="button" class="knapp" id="simknapp" aria-pressed="false" hidden>Simuler broderiet</button>
       <span id="arkinfo"></span>
     </div>
     <div id="visvalg" hidden>
@@ -342,6 +367,19 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
     <div id="varsler" role="status"></div>
     <button type="button" id="brostatus" hidden></button>
     <div id="lerret" tabindex="0" role="img" aria-label="Mønsterarket. Zoom med pluss og minus."><div id="rute"></div><div id="ark"></div><div id="over"></div><div id="punkter"></div><p id="maaletekst" hidden></p></div>
+    <div id="simboks" hidden>
+      <div class="rad" id="simfiler"><button type="button" class="knapp" id="simforrige" aria-label="Forrige broderifil">‹</button><span id="simfil"></span><button type="button" class="knapp" id="simneste" aria-label="Neste broderifil">›</button></div>
+      <canvas id="simtegning" tabindex="0" role="img" aria-label="Broderiet sting for sting. Mellomrom spiller av, og piltastene går ett sting frem eller tilbake."></canvas>
+      <p id="simbeskjed" role="status" hidden></p>
+      <div class="simfot">
+        <div class="rad"><button type="button" class="knapp" id="simstart" aria-label="Til forrige stopp">⏮</button><button type="button" class="knapp" id="simbak" aria-label="Ett sting tilbake">‹</button><button type="button" class="last" id="simspill">Spill av</button><button type="button" class="knapp" id="simfrem" aria-label="Ett sting frem">›</button><button type="button" class="knapp" id="simslutt" aria-label="Til neste stopp">⏭</button></div>
+        <input type="range" id="simplass" min="0" max="1" value="0" step="1" aria-label="Hvor langt broderiet har kommet">
+        <p id="simtekst"></p>
+        <div class="rad"><label>Fart <select id="simfart"><option value="15">Sakte</option><option value="80" selected>Vanlig</option><option value="400">Fort</option><option value="2000">Svært fort</option></select></label>
+          <label><input type="checkbox" id="simhopp" checked> Vis hopp og trådklipp</label><label><input type="checkbox" id="simtett" checked> Vis tetthet</label></div>
+        <p class="alltid">Stingene er de samme som i broderifilene. Stiplet linje er hopp, kryss er trådklipp, gult er tett, og rødt er for tett.</p>
+      </div>
+    </div>
     <div id="treboks" hidden>
       <canvas id="tretegning" tabindex="0" role="img" aria-label="Modellen i 3D. Snu den med piltastene."></canvas>
       <div class="trefot"><label for="aapning" id="aapningTekst">Åpne</label><input type="range" id="aapning" min="0" max="100" value="0"><span class="alltid">Dra i figuren for å snu den.</span></div>
@@ -413,7 +451,7 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.21.0';
+var UOPD_VERSJON = 'v0.22.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -4124,6 +4162,25 @@ function broderiBilde(state, ramme) {
   function mm(i) { return [tett.p[i][0] / 10, tett.p[i][1] / 10]; }
   return { rod: tett.rod.map(mm), gul: tett.gul.map(mm), lag: lag, hopp: hopp, sting: sting, klipp: klipp, farger: fargetyper(state, ramme.lag).length };
 }
+/* Det simuleringen trenger: hvert steg maskinen tar, i samme rekkefølge som i DST og JEF, og hvor den stopper.
+   Et steg er { x, y, hva, lag, tett }, med mm fra midten av rammen, og tett er 1 for gult og 2 for rødt */
+function broderiSteg(state, ramme) {
+  var skifter = [], stopp = [], x = 0, y = 0, nr = 0, nal = 0, ith = ramme.gruppe === 'ith', farge = 1,
+    ordre = broderiOrdre(state, ramme, function (n, plass) { skifter[n] = plass; }), tett = broderiTetthet(state, ordre), grad = {};
+  tett.gul.forEach(function (i) { grad[i] = 1; });
+  tett.rod.forEach(function (i) { grad[i] = 2; });
+  if (ith) stopp.push({ i: 0, tekst: ramme.lag[0].beskjed.join(' ') });
+  var steg = ordre.map(function (o, i) {
+    x += o[1]; y += o[2];
+    while (nr + 1 < skifter.length && i >= skifter[nr + 1]) nr++;
+    if (o[0] === 'farge') {
+      var l = ramme.lag[nr];
+      stopp.push({ i: i + 1, tekst: ith && l.beskjed.length ? l.beskjed.join(' ') : ramme.lag[nr - 1].type === 'pass' && !state.details.bro.farger ? 'Maskinen stopper etter passmerkene. Sjekk at stoffet ligger riktig.' : 'Bytt til trådfarge ' + (++farge) + '.' });
+    }
+    return { x: x / 10, y: y / 10, hva: o[0], lag: nr, tett: o[0] === 'sting' ? grad[nal++] || 0 : 0 };
+  });
+  return { steg: steg, stopp: stopp, sting: nal, klipp: ordre.filter(function (o) { return o[0] === 'klipp'; }).length };
+}
 function ordreGrenser(ordre) {
   var x = 0, y = 0, b = [Infinity, Infinity, -Infinity, -Infinity];
   ordre.forEach(function (o) { x += o[1]; y += o[2]; if (o[0] === 'sting') b = [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)]; });
@@ -5437,7 +5494,7 @@ function byggTegning(state, deler, opts) {
       return !dekker;
     });
     /* på skjermen kan navnet vises større enn på papiret */
-    navn.forEach(function (q) { if (q.size >= 5 && !q.rot) q.stor = Math.min(1.5, 0.85 * d.b.w / tekstBredde(q.str, q.size, true)); });
+    navn.forEach(function (q) { var f15 = Math.min(1.5, 0.85 * d.b.w / tekstBredde(q.str, q.size, true)); if (q.size >= 5 && !q.rot && ledig([Object.assign({}, q, { size: q.size * f15 })])) q.stor = f15; });
     tekster = tekster.concat(navn);
     if (state.ui.linjemaal) linjemaal(d).forEach(function (m) {
       var str = maalTekst(state, [m.l]), w = tekstBredde(str, S.merker) + 1, staa = Math.abs(m.e[1]) > 0.9, hb = staa ? 2 : w / 2, hh = staa ? w / 2 : 2, paa = tekster.slice(teksterFor).map(tekstRute);
@@ -8109,7 +8166,36 @@ ORDLISTER = {
 "La endene være åpne.": "Lad enderne være åbne.",
 "Legg ett kanalstykke på forsiden og ett på baksiden av ytterposen, på retten ved merkene, med de åpne kantene langs overkanten.": "Læg ét kanalstykke på forsiden og ét på bagsiden af yderposen, på retsiden ved mærkerne, med de åbne kanter langs overkanten.",
 "Legg # kanalstykker på forsiden og # på baksiden av ytterposen, på retten ved merkene, med de åpne kantene langs overkanten.": "Læg # kanalstykker på forsiden og # på bagsiden af yderposen, på retsiden ved mærkerne, med de åbne kanter langs overkanten.",
-"Stikk rundt overkanten, # mm fra kanten.": "Stik rundt langs overkanten, # mm fra kanten."
+"Stikk rundt overkanten, # mm fra kanten.": "Stik rundt langs overkanten, # mm fra kanten.",
+"Simuler broderiet": "Simuler broderiet",
+"Simuler broderiet sting for sting": "Simuler broderiet sting for sting",
+"Broderiet sting for sting.": "Broderiet sting for sting.",
+"Mellomrom spiller av, og piltastene går ett sting frem eller tilbake.": "Mellemrum afspiller, og piletasterne går ét sting frem eller tilbage.",
+"Til forrige stopp": "Til forrige stop",
+"Til neste stopp": "Til næste stop",
+"Ett sting tilbake": "Ét sting tilbage",
+"Ett sting frem": "Ét sting frem",
+"Spill av": "Afspil",
+"Spill av på nytt": "Afspil igen",
+"Pause": "Pause",
+"Start maskinen": "Start maskinen",
+"Hvor langt broderiet har kommet": "Hvor langt broderiet er kommet",
+"Fart": "Hastighed",
+"Sakte": "Langsom",
+"Fort": "Hurtig",
+"Svært fort": "Meget hurtig",
+"Vis hopp og trådklipp": "Vis hop og trådklip",
+"Vis tetthet": "Vis tæthed",
+"Stingene er de samme som i broderifilene.": "Stingene er de samme som i broderifilerne.",
+"Stiplet linje er hopp, kryss er trådklipp, gult er tett, og rødt er for tett.": "Stiplet linje er hop, kryds er trådklip, gult er tæt, og rødt er for tæt.",
+"Sting": "Sting",
+"av": "af",
+"Nå:": "Nu:",
+"ferdig": "færdig",
+"Stopp": "Stop",
+"Maskinen stopper etter passmerkene.": "Maskinen stopper efter pasmærkerne.",
+"Sjekk at stoffet ligger riktig.": "Tjek, at stoffet ligger rigtigt.",
+"Bytt til trådfarge #.": "Skift til trådfarve #."
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -10166,7 +10252,36 @@ ORDLISTER = {
 "La endene være åpne.": "Lämna ändarna öppna.",
 "Legg ett kanalstykke på forsiden og ett på baksiden av ytterposen, på retten ved merkene, med de åpne kantene langs overkanten.": "Lägg ett kanalstycke på framsidan och ett på baksidan av ytterpåsen, på rätsidan vid märkena, med de öppna kanterna längs överkanten.",
 "Legg # kanalstykker på forsiden og # på baksiden av ytterposen, på retten ved merkene, med de åpne kantene langs overkanten.": "Lägg # kanalstycken på framsidan och # på baksidan av ytterpåsen, på rätsidan vid märkena, med de öppna kanterna längs överkanten.",
-"Stikk rundt overkanten, # mm fra kanten.": "Sticka runt överkanten, # mm från kanten."
+"Stikk rundt overkanten, # mm fra kanten.": "Sticka runt överkanten, # mm från kanten.",
+"Simuler broderiet": "Simulera broderiet",
+"Simuler broderiet sting for sting": "Simulera broderiet stygn för stygn",
+"Broderiet sting for sting.": "Broderiet stygn för stygn.",
+"Mellomrom spiller av, og piltastene går ett sting frem eller tilbake.": "Mellanslag spelar upp, och piltangenterna går ett stygn framåt eller bakåt.",
+"Til forrige stopp": "Till föregående stopp",
+"Til neste stopp": "Till nästa stopp",
+"Ett sting tilbake": "Ett stygn bakåt",
+"Ett sting frem": "Ett stygn framåt",
+"Spill av": "Spela upp",
+"Spill av på nytt": "Spela upp igen",
+"Pause": "Paus",
+"Start maskinen": "Starta maskinen",
+"Hvor langt broderiet har kommet": "Hur långt broderiet har kommit",
+"Fart": "Fart",
+"Sakte": "Långsamt",
+"Fort": "Snabbt",
+"Svært fort": "Mycket snabbt",
+"Vis hopp og trådklipp": "Visa hopp och trådklipp",
+"Vis tetthet": "Visa täthet",
+"Stingene er de samme som i broderifilene.": "Stygnen är desamma som i broderifilerna.",
+"Stiplet linje er hopp, kryss er trådklipp, gult er tett, og rødt er for tett.": "Streckad linje är hopp, kryss är trådklipp, gult är tätt och rött är för tätt.",
+"Sting": "Stygn",
+"av": "av",
+"Nå:": "Nu:",
+"ferdig": "färdig",
+"Stopp": "Stopp",
+"Maskinen stopper etter passmerkene.": "Maskinen stannar efter passmärkena.",
+"Sjekk at stoffet ligger riktig.": "Kontrollera att tyget ligger rätt.",
+"Bytt til trådfarge #.": "Byt till trådfärg #."
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -12223,7 +12338,36 @@ ORDLISTER = {
 "La endene være åpne.": "Lass die Enden offen.",
 "Legg ett kanalstykke på forsiden og ett på baksiden av ytterposen, på retten ved merkene, med de åpne kantene langs overkanten.": "Lege ein Tunnelstück auf die Vorderseite und eins auf die Rückseite des Außenbeutels, auf die rechte Seite an den Markierungen, die offenen Kanten an der Oberkante.",
 "Legg # kanalstykker på forsiden og # på baksiden av ytterposen, på retten ved merkene, med de åpne kantene langs overkanten.": "Lege # Tunnelstücke auf die Vorderseite und # auf die Rückseite des Außenbeutels, auf die rechte Seite an den Markierungen, die offenen Kanten an der Oberkante.",
-"Stikk rundt overkanten, # mm fra kanten.": "Steppe die Oberkante rundherum ab, # mm vom Rand."
+"Stikk rundt overkanten, # mm fra kanten.": "Steppe die Oberkante rundherum ab, # mm vom Rand.",
+"Simuler broderiet": "Stickerei simulieren",
+"Simuler broderiet sting for sting": "Stickerei Stich für Stich simulieren",
+"Broderiet sting for sting.": "Die Stickerei Stich für Stich.",
+"Mellomrom spiller av, og piltastene går ett sting frem eller tilbake.": "Die Leertaste spielt ab, und die Pfeiltasten gehen einen Stich vor oder zurück.",
+"Til forrige stopp": "Zum vorigen Stopp",
+"Til neste stopp": "Zum nächsten Stopp",
+"Ett sting tilbake": "Einen Stich zurück",
+"Ett sting frem": "Einen Stich vor",
+"Spill av": "Abspielen",
+"Spill av på nytt": "Erneut abspielen",
+"Pause": "Pause",
+"Start maskinen": "Maschine starten",
+"Hvor langt broderiet har kommet": "Wie weit die Stickerei ist",
+"Fart": "Tempo",
+"Sakte": "Langsam",
+"Fort": "Schnell",
+"Svært fort": "Sehr schnell",
+"Vis hopp og trådklipp": "Sprünge und Fadenschnitte zeigen",
+"Vis tetthet": "Dichte zeigen",
+"Stingene er de samme som i broderifilene.": "Die Stiche sind dieselben wie in den Stickdateien.",
+"Stiplet linje er hopp, kryss er trådklipp, gult er tett, og rødt er for tett.": "Gestrichelte Linie ist Sprung, Kreuz ist Fadenschnitt, Gelb ist dicht, und Rot ist zu dicht.",
+"Sting": "Stich",
+"av": "von",
+"Nå:": "Jetzt:",
+"ferdig": "fertig",
+"Stopp": "Stopp",
+"Maskinen stopper etter passmerkene.": "Die Maschine stoppt nach den Passmarken.",
+"Sjekk at stoffet ligger riktig.": "Prüfe, ob der Stoff richtig liegt.",
+"Bytt til trådfarge #.": "Wechsle zu Garnfarbe #."
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -14280,7 +14424,36 @@ ORDLISTER = {
 "La endene være åpne.": "Leave the ends open.",
 "Legg ett kanalstykke på forsiden og ett på baksiden av ytterposen, på retten ved merkene, med de åpne kantene langs overkanten.": "Place one casing piece on the front and one on the back of the outer pouch, on the right side at the marks, with the open edges along the top edge.",
 "Legg # kanalstykker på forsiden og # på baksiden av ytterposen, på retten ved merkene, med de åpne kantene langs overkanten.": "Place # casing pieces on the front and # on the back of the outer pouch, on the right side at the marks, with the open edges along the top edge.",
-"Stikk rundt overkanten, # mm fra kanten.": "Topstitch around the top edge, # mm from the edge."
+"Stikk rundt overkanten, # mm fra kanten.": "Topstitch around the top edge, # mm from the edge.",
+"Simuler broderiet": "Simulate embroidery",
+"Simuler broderiet sting for sting": "Simulate the embroidery stitch by stitch",
+"Broderiet sting for sting.": "The embroidery stitch by stitch.",
+"Mellomrom spiller av, og piltastene går ett sting frem eller tilbake.": "Space plays, and the arrow keys go one stitch forward or back.",
+"Til forrige stopp": "To the previous stop",
+"Til neste stopp": "To the next stop",
+"Ett sting tilbake": "One stitch back",
+"Ett sting frem": "One stitch forward",
+"Spill av": "Play",
+"Spill av på nytt": "Play again",
+"Pause": "Pause",
+"Start maskinen": "Start the machine",
+"Hvor langt broderiet har kommet": "How far the embroidery has come",
+"Fart": "Speed",
+"Sakte": "Slow",
+"Fort": "Fast",
+"Svært fort": "Very fast",
+"Vis hopp og trådklipp": "Show jumps and thread trims",
+"Vis tetthet": "Show density",
+"Stingene er de samme som i broderifilene.": "The stitches are the same as in the embroidery files.",
+"Stiplet linje er hopp, kryss er trådklipp, gult er tett, og rødt er for tett.": "A dashed line is a jump, a cross is a trim, yellow is dense, and red is too dense.",
+"Sting": "Stitch",
+"av": "of",
+"Nå:": "Now:",
+"ferdig": "finished",
+"Stopp": "Stop",
+"Maskinen stopper etter passmerkene.": "The machine stops after the registration marks.",
+"Sjekk at stoffet ligger riktig.": "Check that the fabric is lying correctly.",
+"Bytt til trådfarge #.": "Change to thread colour #."
 }
 };
 /* KJERNE SLUTT */
@@ -14549,7 +14722,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   function visVurdering(m) {
     var bro = (m.rammer || []).length > 0;
     clearTimeout(vurderKlokke);
-    $('vurder').hidden = !bro; $('brostatus').hidden = !bro || tre.paa;
+    $('vurder').hidden = !bro; $('brostatus').hidden = !bro || tre.paa || sim.paa;
     $('forslag').hidden = true; forslag = null;
     $('angre').hidden = !foerForslag;
     if (!bro) return;
@@ -14619,7 +14792,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     $('sy').replaceChildren.apply($('sy'), syrekkefolge(state).map(function (s) { return el('li', { tekst: t(s) }); }));
     $('brettord').hidden = !m.deler.some(function (d) { return d.brettStreker.length || d.dalStreker.length; });
     $('arkinfo').textContent = tegning.format ? tegning.fliser.length + ' ' + t('ark med mønster på') + ' ' + tegning.format + (tegning.kontrollrute && !tegning.kontroll ? ', ' + t('og ett ark med kontrollrute') : '') : t('Én side') + ', ' + maalTxt([tegning.arkW, tegning.arkH]);
-    visUtskrift(m); vis3D(); visVurdering(m);
+    visUtskrift(m); sim.plan = m.rammer || []; vis3D(); visVurdering(m);
     if (vis.tilpasset) tilpass(); else plasser();
     lagreLokalt();
     $('versjonsmerke').textContent = versjonTekst(state); $('filvis').textContent = t('Filene heter:') + ' ' + filstamme(state, 32) + '….pdf';
@@ -14779,12 +14952,147 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   /* 3D hører til Erfaren */
   function vis3D() {
     $('tre').hidden = state.nivaa !== 'erfaren';
-    var paa = tre.paa && state.nivaa === 'erfaren';
-    $('treboks').hidden = !paa; $('lerret').hidden = paa;
-    if (paa) visPanel(false);
-    ['inn', 'ut', 'tildel', 'arkvalg', 'visknapp', 'maaleknapp', 'arkinfo'].forEach(function (i) { $(i).hidden = paa; });
+    if (sim.paa && !sim.plan.length) sim.paa = false;
+    var paa = tre.paa && state.nivaa === 'erfaren', bort = paa || sim.paa;
+    $('treboks').hidden = !paa; $('simboks').hidden = !sim.paa; $('lerret').hidden = bort;
+    if (bort) visPanel(false);
+    ['tildel', 'arkvalg', 'visknapp', 'maaleknapp', 'arkinfo'].forEach(function (i) { $(i).hidden = bort; });
+    $('inn').hidden = $('ut').hidden = paa;
+    $('simknapp').hidden = $('simapne').hidden = !sim.plan.length;
+    document.documentElement.classList.toggle('simulerer', !$('simboks').hidden);
+    $('simknapp').setAttribute('aria-pressed', String(sim.paa)); $('simknapp').textContent = t(sim.paa ? 'Vis mønsteret' : 'Simuler broderiet');
+    if (sim.paa) lastSim(); else stoppSim();
     $('tre').setAttribute('aria-pressed', String(paa)); $('tre').textContent = t(paa ? 'Vis mønsteret' : 'Vis i 3D');
     if (paa) be3D(true);
+  }
+  /* ---------- Simulering av broderiet ---------- */
+  var sim = { paa: false, plan: [], data: null, i: 0, spiller: 0, rest: 0, z: 1, x: 0, y: 0, tegnet: -1, flate: null, bilde: 0, nokkel: '' };
+  function velgSim(paa) {
+    sim.paa = paa; if (paa) tre.paa = false;
+    /* simuleringen trenger plassen, så på mobil lukkes den åpne bolken */
+    var aapen = document.querySelector('.bolk[aria-expanded=true]');
+    if (paa && mobil.matches && aapen) aapen.click();
+    vis3D();
+    if (!sim.paa && vis.tilpasset) tilpass();
+  }
+  /* Samme broderi beholder plassen. Er stingene endret, starter det på nytt. */
+  function lastSim() {
+    broNr = Math.max(0, Math.min(broNr, sim.plan.length - 1));
+    var r = sim.plan[broNr], d = broderiSteg(state, r), n = JSON.stringify([broNr, r.ramme, d.steg.map(function (s) { return [s.x, s.y, s.lag]; })]);
+    $('simfil').textContent = $('simfil').title = t('Fil ' + (broNr + 1) + ' av ' + sim.plan.length) + ': ' + t(r.del.navn);
+    $('simforrige').disabled = broNr === 0; $('simneste').disabled = broNr === sim.plan.length - 1;
+    sim.data = d; sim.ramme = r; $('simplass').max = d.steg.length;
+    if (n !== sim.nokkel) { stoppSim(); sim.nokkel = n; sim.i = 0; sim.z = 1; sim.x = sim.y = 0; }
+    sim.tegnet = -1; visSim();
+  }
+  function stoppSim() { if (sim.spiller) cancelAnimationFrame(sim.spiller); sim.spiller = 0; $('simspill').textContent = t('Spill av'); }
+  function stoppVed(i) { return sim.data.stopp.filter(function (s) { return s.i === i; })[0]; }
+  function spillSim() {
+    if (sim.spiller) { stoppSim(); visSim(); return; }
+    if (sim.i >= sim.data.steg.length) sim.i = 0;
+    var foer = 0; sim.rest = 0;
+    function neste(naa) {
+      sim.spiller = requestAnimationFrame(neste);
+      if (foer) sim.rest += Math.min(100, naa - foer) / 1000 * Number($('simfart').value);
+      foer = naa;
+      var n = Math.floor(sim.rest); if (!n) return;
+      sim.rest -= n;
+      var til = Math.min(sim.data.steg.length, sim.i + n), st = sim.data.stopp.filter(function (s) { return s.i > sim.i && s.i <= til; })[0];
+      sim.i = st ? st.i : til;
+      if (st || til === sim.data.steg.length) stoppSim();
+      visSim();
+    }
+    sim.spiller = requestAnimationFrame(neste);
+    $('simspill').textContent = t('Pause'); $('simbeskjed').hidden = true;
+  }
+  function gaaSim(i) { stoppSim(); sim.i = Math.max(0, Math.min(sim.data.steg.length, i)); visSim(); }
+  function visSim() {
+    var d = sim.data, n = d.steg.length, naa = d.steg[Math.max(0, sim.i - 1)], sting = 0, klipp = 0, st = stoppVed(sim.i);
+    for (var i = 0; i < sim.i; i++) { if (d.steg[i].hva === 'sting') sting++; if (d.steg[i].hva === 'klipp') klipp++; }
+    $('simplass').value = sim.i;
+    $('simtekst').textContent = t('Sting') + ' ' + sting.toLocaleString(SPRAAK) + ' ' + t('av') + ' ' + d.sting.toLocaleString(SPRAAK) + ', ' + klipp + ' ' + t('av') + ' ' + d.klipp + ' ' + t('trådklipp') + '. ' + t('Nå:') + ' ' + t(sim.i >= n ? 'ferdig' : BRODERINAVN[sim.ramme.lag[(st && d.steg[sim.i] || naa).lag].type]) + '.';
+    $('simplass').setAttribute('aria-valuetext', $('simtekst').textContent);
+    if (!sim.spiller) {
+      $('simbeskjed').hidden = !st; $('simbeskjed').textContent = st ? t('Stopp') + ' ' + (d.stopp.indexOf(st) + 1) + ' ' + t('av') + ' ' + d.stopp.length + '. ' + t(st.tekst) : '';
+      $('simspill').textContent = t(st ? 'Start maskinen' : sim.i >= n ? 'Spill av på nytt' : 'Spill av');
+    }
+    $('simbak').disabled = $('simstart').disabled = sim.i === 0; $('simfrem').disabled = $('simslutt').disabled = sim.i >= n;
+    beSim();
+  }
+  function beSim(ny) { if (ny) sim.tegnet = -1; if (!sim.bilde) sim.bilde = requestAnimationFrame(function () { sim.bilde = 0; tegnSim(); }); }
+  /* Det som er sydd, ligger ferdig tegnet på en egen flate, så bare de nye stingene tegnes mens det spilles */
+  function tegnSim() {
+    var c = $('simtegning'), dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr), d = sim.data, r = sim.ramme;
+    if (!sim.paa || !d || !w || !h) return;
+    if (!sim.flate) sim.flate = document.createElement('canvas');
+    if (sim.flate.width !== w || sim.flate.height !== h) { sim.flate.width = c.width = w; sim.flate.height = c.height = h; sim.tegnet = -1; }
+    var stort = Math.max(r.w, r.h) / Math.max(r.ramme[0], r.ramme[1]) > 0.35, bw = stort ? r.ramme[0] + 6 : r.w * 1.25 + 4, bh = stort ? r.ramme[1] + 6 : r.h * 1.25 + 4,
+      z = Math.min(w / bw, h / bh) * sim.z, mx = w / 2 + sim.x * dpr, my = h / 2 + sim.y * dpr, g = sim.flate.getContext('2d'), hopp = $('simhopp').checked, tett = $('simtett').checked;
+    function X(s) { return mx + s.x * z; }
+    function Y(s) { return my + s.y * z; }
+    function strek(fra, til, farge, tykk, bare) {
+      g.strokeStyle = farge || '#000'; g.lineWidth = tykk;
+      for (var i = fra; i < til; ) {
+        var lag = d.steg[i].lag;
+        if (farge === null) g.strokeStyle = FARGE[r.lag[lag].type];
+        g.beginPath();
+        for (; i < til && d.steg[i].lag === lag; i++) if (d.steg[i].hva === bare) { var a = i ? d.steg[i - 1] : { x: 0, y: 0 }; g.moveTo(X(a), Y(a)); g.lineTo(X(d.steg[i]), Y(d.steg[i])); }
+        g.stroke();
+      }
+    }
+    g.lineCap = g.lineJoin = 'round';
+    if (sim.tegnet < 0 || sim.tegnet > sim.i) {
+      g.setLineDash([]); g.clearRect(0, 0, w, h);
+      g.strokeStyle = '#a9b7c6'; g.lineWidth = 1.5 * dpr; g.strokeRect(mx - r.ramme[0] / 2 * z, my - r.ramme[1] / 2 * z, r.ramme[0] * z, r.ramme[1] * z);
+      strek(0, d.steg.length, '#dfe5eb', Math.max(dpr * 0.8, 0.25 * z), 'sting');
+      sim.tegnet = 0;
+    }
+    if (hopp) { g.setLineDash([3 * dpr, 3 * dpr]); strek(sim.tegnet, sim.i, '#8a97a5', dpr, 'hopp'); g.setLineDash([]); }
+    strek(sim.tegnet, sim.i, null, Math.max(dpr * 1.2, 0.35 * z), 'sting');
+    for (var i = sim.tegnet; i < sim.i; i++) {
+      var s = d.steg[i];
+      if (tett && s.tett) { g.fillStyle = s.tett === 2 ? '#d3221c' : '#e0a800'; g.beginPath(); g.arc(X(s), Y(s), Math.max(1.6 * dpr, 0.35 * z), 0, 7); g.fill(); }
+      if (hopp && s.hva === 'klipp') { var k = 3 * dpr; g.strokeStyle = '#5b6673'; g.lineWidth = dpr; g.beginPath(); g.moveTo(X(s) - k, Y(s) - k); g.lineTo(X(s) + k, Y(s) + k); g.moveTo(X(s) + k, Y(s) - k); g.lineTo(X(s) - k, Y(s) + k); g.stroke(); }
+    }
+    sim.tegnet = sim.i;
+    var u = c.getContext('2d'), n = sim.i ? d.steg[sim.i - 1] : { x: 0, y: 0 };
+    u.clearRect(0, 0, w, h); u.drawImage(sim.flate, 0, 0);
+    if (sim.i < d.steg.length) { u.strokeStyle = '#c2410c'; u.lineWidth = 2 * dpr; u.beginPath(); u.arc(X(n), Y(n), 6 * dpr, 0, 7); u.stroke(); }
+  }
+  function zoomSim(f, px, py) {
+    var c = $('simtegning'), ny = Math.max(0.5, Math.min(30, sim.z * f)), k = ny / sim.z;
+    px = px === undefined ? 0 : px - c.clientWidth / 2; py = py === undefined ? 0 : py - c.clientHeight / 2;
+    sim.x = px - (px - sim.x) * k; sim.y = py - (py - sim.y) * k; sim.z = ny; beSim(true);
+  }
+  function kobleSim() {
+    var c = $('simtegning'), fingre = {};
+    function par() { var p = Object.values(fingre); return p.length < 2 ? null : [Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]), (p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2]; }
+    c.addEventListener('pointerdown', function (e) { fingre[e.pointerId] = [e.offsetX, e.offsetY]; c.setPointerCapture(e.pointerId); });
+    c.addEventListener('pointermove', function (e) {
+      var f = fingre[e.pointerId]; if (!f) return;
+      var a = par(), n = Object.keys(fingre).length; fingre[e.pointerId] = [e.offsetX, e.offsetY];
+      var b = par(); sim.x += (e.offsetX - f[0]) / n; sim.y += (e.offsetY - f[1]) / n;
+      if (a && a[0] > 0) zoomSim(b[0] / a[0], b[1], b[2]); else beSim(true);
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) { c.addEventListener(n, function (e) { delete fingre[e.pointerId]; }); });
+    c.addEventListener('wheel', function (e) { e.preventDefault(); zoomSim(Math.exp(-e.deltaY * 0.0015), e.offsetX, e.offsetY); }, { passive: false });
+    c.addEventListener('keydown', function (e) {
+      if (e.key === ' ') { e.preventDefault(); spillSim(); }
+      else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); gaaSim(sim.i + (e.key === 'ArrowRight' ? 1 : -1)); }
+      else if (e.key === '+' || e.key === '-') zoomSim(e.key === '+' ? 1.25 : 0.8);
+    });
+    $('simknapp').addEventListener('click', function () { velgSim(!sim.paa); });
+    $('simapne').addEventListener('click', function () { velgSim(true); $('simboks').scrollIntoView({ block: 'nearest' }); });
+    $('simspill').addEventListener('click', spillSim);
+    $('simbak').addEventListener('click', function () { gaaSim(sim.i - 1); });
+    $('simfrem').addEventListener('click', function () { gaaSim(sim.i + 1); });
+    $('simstart').addEventListener('click', function () { gaaSim(Math.max.apply(null, [0].concat(sim.data.stopp.map(function (s) { return s.i; }).filter(function (i) { return i < sim.i; })))); });
+    $('simslutt').addEventListener('click', function () { gaaSim(Math.min.apply(null, [sim.data.steg.length].concat(sim.data.stopp.map(function (s) { return s.i; }).filter(function (i) { return i > sim.i; })))); });
+    $('simplass').addEventListener('input', function () { gaaSim(Number(this.value)); });
+    ['simhopp', 'simtett'].forEach(function (i) { $(i).addEventListener('change', function () { beSim(true); }); });
+    $('simforrige').addEventListener('click', function () { broNr--; lastSim(); visBroderi(); });
+    $('simneste').addEventListener('click', function () { broNr++; lastSim(); visBroderi(); });
+    new ResizeObserver(function () { if (sim.paa) beSim(); }).observe(c);
   }
   function be3D(ny) {
     if (ny) tre.fig = null;
@@ -14848,7 +15156,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       if (s) { e.preventDefault(); snu(s[0], s[1]); }
     });
     $('aapning').addEventListener('input', function () { be3D(true); });
-    $('tre').addEventListener('click', function () { tre.paa = !tre.paa; vis3D(); if (!tre.paa && vis.tilpasset) tilpass(); });
+    $('tre').addEventListener('click', function () { tre.paa = !tre.paa; if (tre.paa) sim.paa = false; vis3D(); if (!tre.paa && vis.tilpasset) tilpass(); });
     new ResizeObserver(function () { if (!$('treboks').hidden) be3D(); }).observe(c);
   }
   function visPanel(paa) { $('visvalg').hidden = !paa; $('visknapp').setAttribute('aria-expanded', String(paa)); }
@@ -14868,8 +15176,8 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     ['pointerup', 'pointercancel'].forEach(function (n) { r.addEventListener(n, function (e) { delete fingre[e.pointerId]; }); });
     r.addEventListener('wheel', function (e) { e.preventDefault(); var b = r.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * 0.0015), e.clientX - b.left, e.clientY - b.top); }, { passive: false });
     r.addEventListener('keydown', function (e) { if (e.key === '+') zoom(1.25); else if (e.key === '-') zoom(0.8); else if (e.key === '0') tilpass(); });
-    $('inn').addEventListener('click', function () { zoom(1.25); });
-    $('ut').addEventListener('click', function () { zoom(0.8); });
+    $('inn').addEventListener('click', function () { if (sim.paa) zoomSim(1.25); else zoom(1.25); });
+    $('ut').addEventListener('click', function () { if (sim.paa) zoomSim(0.8); else zoom(0.8); });
     /* samme valg som Papir i Eksport. Et trykk til skjuler arkgrensene. */
     ['a4', 'a3'].forEach(function (f) {
       $('vis' + f).addEventListener('click', function () {
@@ -15062,8 +15370,8 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   $('avvis').addEventListener('click', function () { $('forslag').hidden = true; });
   $('angre').addEventListener('click', function () { var v = state.versjon; state = JSON.parse(foerForslag); state.versjon = v; foerForslag = null; tegnAlt(); });
   $('brostatus').addEventListener('click', function () { if ($('side3').hidden) velgFane($('fane3')); $('vurder').scrollIntoView({ block: 'start' }); });
-  $('broforrige').addEventListener('click', function () { broNr--; visBroderi(); });
-  $('broneste').addEventListener('click', function () { broNr++; visBroderi(); });
+  $('broforrige').addEventListener('click', function () { broNr--; visBroderi(); if (sim.paa) lastSim(); });
+  $('broneste').addEventListener('click', function () { broNr++; visBroderi(); if (sim.paa) lastSim(); });
   $('aapne').addEventListener('click', function () { $('fil').click(); });
   $('fil').addEventListener('change', aapne);
   $('om').addEventListener('click', function () { $('omBoks').showModal(); });
@@ -15086,7 +15394,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   var spraak = 'nb'; try { spraak = localStorage.getItem(SPRAAKLAGER) || 'nb'; } catch (e) { /* norsk */ }
   visSpraak(spraak);
   new ResizeObserver(function () { document.documentElement.style.setProperty('--topp', $('topp').offsetHeight + 'px'); }).observe($('topp'));
-  kobleLerret(); koble3D();
+  kobleLerret(); koble3D(); kobleSim();
   tegnAlt();
 })();
 </script>
