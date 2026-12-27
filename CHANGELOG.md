@@ -5,6 +5,7 @@
 - Nye figurposer (Erfaren): hval, fisk, fugl, kylling, sitron, appelsin og onigiri.
 - Snorepose: tre nye former nederst (fiskehale, tupp som på en sitron, bredest nederst) og pynt i sidene (vinger, finner, nebb og stjert, hvalhale).
 - Kurv av stoff utenpå snoreposen, med to hanker.
+- Figurposene har egen avdeling i Base, og hver modell har sin egen tegning på knappen.
 - Tre nye ansikter som broderimotiv.
 - Wikien ligger i `wiki/` og kopieres til GitHub når den endres på main.
 
