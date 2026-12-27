@@ -36,6 +36,10 @@ Tallene er erfaringer fra enkeltpersoner, ikke målinger, og er ikke prøvesydd 
 - Underlag midt i satengsømmen er som «center-walk» i [Ink/Stitch](https://inkstitch.org/docs/stitches/satin-column/).
 - Eget: tegningene, breddene, lengdene, avstanden 0,5 mm i satengsømmen og grensen på 7 mm for lange sting.
 
+## Broderimotiver
+
+Alle motivene er egne tegninger. Forbildene er beskrevet hos [Greve Museum](https://grevemuseum.dk/arkiv-og-samling/hedebo-embroidery/about-hedebo-embroidery/hedebo-embroidery-and-motifs) (folkefugl, livstre, tulipanhjerte), Wikipedia ([Dalahest](https://en.wikipedia.org/wiki/Dala_horse), [Sankthanskors](https://en.wikipedia.org/wiki/Looped_square), [seksbladrose](https://en.wikipedia.org/wiki/Hexafoil), [triquetra](https://en.wikipedia.org/wiki/Triquetra)), [The Kimono Gallery](https://www.thekimonogallery.com/information/motifs-91a31) (japanske motiver) og [JAANUS](https://projects.mcah.columbia.edu/jaanus/node/4965) (chidori). Navnene på planter, dyr og ting er ikke sjekket mot kilde på alle språk. Minste høyde er regnet ut med appens egen tetthetskontroll, og er ikke prøvd i en broderimaskin.
+
 ## Sashiko
 
 Motivene er linjer i syrekkefølge og tegnes av `sashikoLinjer`. De holder avstand til sømlinjen, går opp i bredden og står riktig vei på den ferdige lommeboken.
