@@ -200,6 +200,14 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
 #versjonsmerke{color:var(--myk);font-size:.8rem;white-space:nowrap}
 #etuier { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .maaling summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+
+.malliste{display:flex;flex-wrap:wrap;gap:6px}
+.malliste .knapp{min-height:38px;padding:6px 10px;font-size:.84rem}
+#andre{margin:10px 0}
+#andre summary{cursor:pointer;padding:8px 0}
+.malgruppe{margin:6px 0 12px}
+.malgruppe b{display:block;font-size:.8rem;color:var(--myk);margin-bottom:4px}
+#varsler .knapp{justify-self:start;margin-top:2px}
 </style>
 </head>
 <body class="nybegynner">
@@ -221,9 +229,9 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
   <div id="panel">
     <button type="button" class="bolk" id="fane1" aria-expanded="false" aria-controls="side1">1 Base</button>
     <div class="side" id="side1" role="region" aria-labelledby="fane1" hidden>
-      <section><h2>Velg base</h2><div id="baser" class="kort"></div><p class="hint">Her er de flate lommebøkene. Dybde, firkantede hjørner, glidelås i kanten, bøylelommebok, boks og komebukuro finner du når du velger nivået Erfaren.</p></section>
+      <section><h2>Velg base</h2><div id="baser" class="kort"></div><p class="hint">Her er de flate modellene. Dybde, firkantede hjørner, glidelås i kanten, bøylelommebok, boks og komebukuro finner du når du velger nivået Erfaren.</p></section>
       <section class="maaling"><details><summary>Mål en gjenstand, og få et etui som passer</summary><div id="gr-ting"></div><p class="alltid" id="tingrad">Velg et etui. Målene fylles inn, og du kan endre dem etterpå.</p><div id="etuier"></div></details></section>
-      <section class="felt"><label for="mal">Eller start med en mal</label><select id="mal"></select><button type="button" class="knapp" id="tilfeldig">Tilfeldig design på denne basen</button></section>
+      <section class="felt"><h2>Maler</h2><div id="maler" class="malliste"></div><details id="andre"><summary><span>Andre maler</span> (<span id="andretall"></span>)</summary><div id="andremaler"></div></details><button type="button" class="knapp" id="tilfeldig">Tilfeldig design på denne basen</button></section>
       <section data-uten="rull omslag"><h2>Mål</h2><div id="gr-maal"></div></section>
       <section><h2>Form</h2><div id="gr-form"></div></section>
       <section id="innholddel"><h2>Tingene i rullen</h2><div id="gr-innhold"></div></section>
@@ -304,7 +312,7 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
     <button type="button" id="brostatus" hidden></button>
     <div id="lerret" tabindex="0" role="img" aria-label="Mønsterarket. Zoom med pluss og minus."><div id="rute"></div><div id="ark"></div><div id="over"></div><p id="maaletekst" hidden></p></div>
     <div id="treboks" hidden>
-      <canvas id="tretegning" tabindex="0" role="img" aria-label="Lommeboken i 3D. Snu den med piltastene."></canvas>
+      <canvas id="tretegning" tabindex="0" role="img" aria-label="Modellen i 3D. Snu den med piltastene."></canvas>
       <div class="trefot"><label for="aapning" id="aapningTekst">Åpne</label><input type="range" id="aapning" min="0" max="100" value="0"><span class="alltid">Dra i figuren for å snu den.</span></div>
     </div>
     <div id="fakta">
@@ -333,7 +341,7 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
   <p>Sashiko: at sting skal treffe hjørnene, at kryss holdes åpne, forholdet 3 : 2 og navnene på motivene er fra <a href="https://blog.treasurie.com/sashiko-embroidery/" target="_blank" rel="noopener">Treasurie</a> og <a href="https://www.gathered.how/sewing-and-quilting/quilting/5-top-tips-for-sashiko-stitching" target="_blank" rel="noopener">Gathered</a>. At shippo sys som bølgelinjer, er fra <a href="https://www.seamwork.com/articles/sashiko" target="_blank" rel="noopener">Seamwork</a>. Stinglengden på 5 mm er vårt eget forslag.</p>
   <p>Tidspunktet for sashiko for hånd, etter vending og før sidene sys, er Urticas egen beskrivelse. At sashiko i broderimaskin sys før delen klippes ut, er fra <a href="https://emblibrary.com/blogs/projects/sashiko-embroidery" target="_blank" rel="noopener">Embroidery Library</a>. Løpene og stinglengden for symaskin er våre egne forslag.</p>
   <p>Glidelås rundt hjørner: hakkene i båndet, 6 mm dype og 1 cm fra hverandre, er fra <a href="https://sew4home.com/how-to-insert-a-full-circle-zipper/" target="_blank" rel="noopener">Sew4Home</a>. Avrundingen på 2,5 cm og at låsen stopper 1 cm fra bretten, er våre egne forslag.</p>
-  <p>Snorepose: løpegangen 2,5 cm fra overkanten og 2 cm høy er fra <a href="https://blog.treasurie.com/how-to-make-drawstring-bags/" target="_blank" rel="noopener">Treasurie</a>. Snoren går rundt hele posen, pluss 30 cm til å knyte.</p>
+  <p>Snorepose: løpegangen på 2 cm er fra <a href="https://blog.treasurie.com/how-to-make-drawstring-bags/" target="_blank" rel="noopener">Treasurie</a>. Snoren går rundt hele posen, pluss 30 cm til å knyte. At bare ytterstoffet er åpent i sidene, og at løpegangen sys med to sømmer gjennom begge lagene, er fra <a href="https://www.incolororder.com/2011/10/lined-drawstring-bag-tutorial.html" target="_blank" rel="noopener">In Color Order</a>. Kanten over snoren er vårt eget forslag.</p>
   <p>Rulleetui: lommer med loddrette sømmer, klaff over tingene og bånd brettet på midten er vanlig, se <a href="https://weallsew.com/custom-pocket-tool-roll/" target="_blank" rel="noopener">WeAllSew</a> og <a href="https://hellosewing.com/diy-tool-roll/" target="_blank" rel="noopener">Hello Sewing</a>. Lengden på strikkepinner og heklenåler i malene er fra <a href="https://www.garnstudio.com/needles.php?cid=19" target="_blank" rel="noopener">Garnstudio</a>, og blyanten på 19 cm og 7 mm fra <a href="https://www.brainbound.blog/pencil-dimensions-specs" target="_blank" rel="noopener">Brainbound</a>. Mål på pensler, verktøy og trådrulle er våre egne forslag, så mål dine egne.</p>
   <p>Boks med glidelås: målene på stykkene og firkanten på halve høyden følger <a href="https://twelvebees.blogspot.com/2015/05/how-to-make-any-size-boxy-zipper-pouch.html" target="_blank" rel="noopener">Twelve Bees</a>.</p>
   <p>Komebukuro er en japansk rispose. Byggemåten med firkantet bunn, fôr og hemper, og størrelsen på hempene, er fra <a href="https://extension.usu.edu/sewing/files/Japanese-Rice-Bag.pdf" target="_blank" rel="noopener">Utah State University Extension</a>.</p>
@@ -372,7 +380,7 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.16.1';
+var UOPD_VERSJON = 'v0.16.2';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -454,7 +462,7 @@ function standardState() {
       konvolutt: { overlapp: 10, forlengelse: 25, toppform: 'spiss', toppRadius: 10, sideAvkort: 0 },
       glidelaas: { plass: 'midt', forskyv: 0, skraa: 0, skraaVei: 'hoyre', ettStykke: true, synligBredde: 10, form: 'flat', radius: 30, radiusTopp: 30, radiusRundt: 25, sider: 'rett', sideMaal: 15, bunn: 'rett', bunnMaal: 20, firkant: 30, hjorner: 'klipp', brettIBunn: false, dekkbredde: 0, endestykker: false },
       kort: { spor: 3, seddelrom: true },
-      snorepose: { topp: 25, kanal: 20, snorer: 2, bunn: 'flat', firkant: 25 },
+      snorepose: { loep: 'under', toppAuto: true, topp: 25, kanal: 20, snorer: 2, bunn: 'flat', firkant: 25 },
       boks: { dybde: 60, hempe: true },
       kome: { hemper: 4, snorer: 1 },
       omslag: { slag: 'bok', bredde: 88, hoyde: 125, tykk: 6, flik: 55, strikk: false, pbredde: 110, phoyde: 55, ptykk: 25, overlapp: 5 },
@@ -483,7 +491,7 @@ function standardState() {
     ui: { ting: { form: 'flat', lengde: 150, bredde: 75, tykkelse: 10, diameter: 30, rom: 10, vei: 'lang' }, utskrift: 'skriver', papir: 'a4', plotterArk: 'a3', kuttMarg: 6.5, bareKlipp: true, projFarge: 'lys', projStrek: 2, projRuter: true, syveiledning: true, oversiktskart: true, kontrollrute: true, maalSjekk: true, snuDeler: true, broderiFormat: 'dst', brovalg: 'sashiko',
       rutenett: true, ruteTall: true, ruteStrek: 'vanlig', linjemaal: false, linjestyrke: 'vanlig',
       vislag: { soem: true, hakk: true, brett: true, dekor: true, broderi: true, tekst: true, maal: true, ark: true },
-      stil: { klipp: 'hel', soem: 'stiplet', fjell: 'strekprikk', dal: 'lange', hakk: 'hel', dekor: 'korte', sashiko: 'hel', broderi: 'hel' } }
+      stil: { klipp: 'hel', soem: 'stiplet', fjell: 'strekprikk', dal: 'lange', loep: 'prikket', hakk: 'hel', dekor: 'korte', sashiko: 'hel', broderi: 'hel' } }
   };
 }
 
@@ -682,8 +690,8 @@ function harBrettet(s) { return lommetype(s, 'lomme') === 'brettet' || lommetype
 var STREKNAVN = { hel: 'Hel', stiplet: 'Stiplet', lange: 'Lange streker', korte: 'Korte streker', prikket: 'Prikket', strekprikk: 'Strek og prikk' };
 var STREKORD = { hel: 'hel linje', stiplet: 'stiplet linje', lange: 'lange streker', korte: 'korte streker', prikket: 'prikker', strekprikk: 'strek og prikk' };
 var STREKMOENSTER = { hel: '', stiplet: '4,2', lange: '9,3', korte: '1.5,1.5', prikket: '0.5,1.8', strekprikk: '6,2,1,2' };
-var LINJELAG = { klipp: 'layer-cut', soem: 'layer-seam', fjell: 'layer-fold', dal: 'layer-valley', hakk: 'layer-notches', dekor: 'layer-decoration', sashiko: 'layer-sashiko', broderi: 'layer-embroidery' };
-var LINJENAVN = { klipp: 'Klippelinje', soem: 'Sømlinje', fjell: 'Fjellbrett og trådretning', dal: 'Dalbrett', hakk: 'Hakk', dekor: 'Lukking, lommer og dekor', sashiko: 'Sashiko', broderi: 'Pyntesøm og broderi' };
+var LINJELAG = { klipp: 'layer-cut', soem: 'layer-seam', fjell: 'layer-fold', dal: 'layer-valley', loep: 'layer-casing', hakk: 'layer-notches', dekor: 'layer-decoration', sashiko: 'layer-sashiko', broderi: 'layer-embroidery' };
+var LINJENAVN = { klipp: 'Klippelinje', soem: 'Sømlinje', fjell: 'Fjellbrett og trådretning', dal: 'Dalbrett', loep: 'Løpegang', hakk: 'Hakk', dekor: 'Lukking, lommer og dekor', sashiko: 'Sashiko', broderi: 'Pyntesøm og broderi' };
 var STYRKE = { tynn: 0.6, vanlig: 1, tykk: 1.7 };
 /* Kniven i vinylkutteren trenger en hel klippelinje */
 function linjestil(s, type) { return STREKMOENSTER[type === 'klipp' && s.ui.utskrift === 'kutter' ? 'hel' : s.ui.stil[type]]; }
@@ -710,8 +718,8 @@ function festeSider(s) {
 function harFeste(s) { return festeSider(s).length > 0; }
 function festeY(s) { return s.details.fester.fra + s.details.fester.bredde / 2; }
 var FELT = [
-  { gr: 'maal', sti: 'base.bredde', navn: 'Bredde', type: 'mm', min: 40, maks: 400, vis: ikkeRull, hint: 'Bredden på den ferdige lommeboken.' },
-  { gr: 'maal', sti: 'base.hoyde', navn: 'Høyde, lukket', type: 'mm', min: 40, maks: 350, vis: ikkeRull, hint: 'Høyden når lommeboken er lukket.' },
+  { gr: 'maal', sti: 'base.bredde', navn: 'Bredde', type: 'mm', min: 40, maks: 400, vis: ikkeRull, hint: 'Bredden når alt er sydd.' },
+  { gr: 'maal', sti: 'base.hoyde', navn: 'Høyde, lukket', type: 'mm', min: 40, maks: 350, vis: ikkeRull, hint: 'Høyden når den er lukket.' },
   { gr: 'maal', sti: 'base.dybde', navn: 'Dybde', type: 'mm', min: 0, maks: 150, avansert: true, vis: function (s) { return s.base.type === 'klaff'; }, hint: 'Hvor tykk lommeboken blir. 0 gir en flat lommebok.' },
 
   { gr: 'form', sti: 'base.klaff.hoyde', navn: 'Klaffens lengde på forsiden', type: 'mm', min: 0, maks: 350, vis: erBase('klaff'), hint: 'Hvor langt klaffen går ned på forsiden. 0 gir en lommebok uten klaff.' },
@@ -763,7 +771,9 @@ var FELT = [
 
   { gr: 'form', sti: 'base.glidelaas.endestykker', navn: 'Endestykker på glidelåsen', type: 'ja', vis: function (s) { return s.base.type === 'glidelaas' && !laasRundt(s); }, hint: 'Små stoffbiter over endene, så glidelåsen ikke ligger i sidesømmen.' },
   { gr: 'form', sti: 'base.kort.spor', navn: 'Kortlommer på hver side', type: 'valg', tall: true, valg: { 1: '1', 2: '2', 3: '3', 4: '4' }, vis: erBase('kort') },
-  { gr: 'form', sti: 'base.snorepose.topp', navn: 'Kant over snoren', type: 'mm', min: 10, maks: 80, vis: erBase('snorepose') },
+  { gr: 'form', sti: 'base.snorepose.loep', navn: 'Løpegang for snoren', type: 'valg', valg: { under: 'Under overkanten, med rynkekant', topp: 'Helt øverst', kanal: 'Kanal i eget stoff' }, vis: erBase('snorepose') },
+  { gr: 'form', sti: 'base.snorepose.toppAuto', navn: 'La rynkekanten følge høyden på posen', type: 'ja', vis: poseKant },
+  { gr: 'form', sti: 'base.snorepose.topp', navn: 'Kant over snoren', type: 'mm', min: 5, maks: 80, vis: function (s) { return poseKant(s) && !s.base.snorepose.toppAuto; } },
   { gr: 'form', sti: 'base.snorepose.kanal', navn: 'Høyde på løpegangen', type: 'mm', min: 10, maks: 40, vis: erBase('snorepose'), hint: 'Gangen snoren går i. Den bør være minst dobbelt så høy som snoren er tykk.' },
   { gr: 'form', sti: 'base.snorepose.snorer', navn: 'Antall snorer', type: 'valg', tall: true, valg: { 1: 'Én, dras fra den ene siden', 2: 'To, dras fra hver sin side' }, vis: erBase('snorepose') },
   { gr: 'form', sti: 'base.snorepose.bunn', navn: 'Bunnen på posen', type: 'valg', valg: { firkant: 'Firkanter i hjørnene (gir bunn)', flat: 'Flat' }, avansert: true, vis: erBase('snorepose') },
@@ -826,7 +836,7 @@ var FELT = [
 
   { gr: 'soem', sti: 'base.soemrom', navn: 'Sømrom', type: 'mm', min: 5, maks: 20, hurtig: [7, 10] },
   { gr: 'soem', sti: 'base.klaff.vrengplass', navn: 'Plass til vrengeåpningen', type: 'valg', valg: { auto: 'Velg for meg', side: 'På siden av forsiden', topp: 'Øverst på forsiden' }, vis: function (s) { return s.base.type === 'klaff' && !harBrettet(s); }, hint: 'På siden blir den lukket av sidesømmen. Øverst på forsiden passer på små etuier.' },
-  { gr: 'soem', sti: 'base.vrengeaapning', navn: 'Vrengeåpning', type: 'mm', min: 30, maks: 120, hint: 'Hullet du vender lommeboken gjennom.' },
+  { gr: 'soem', sti: 'base.vrengeaapning', navn: 'Vrengeåpning', type: 'mm', min: 30, maks: 120, hint: 'Hullet du vender arbeidet gjennom.' },
   { gr: 'soem', sti: 'details.hakk.vev', navn: 'Stoffets veving', type: 'valg', valg: { tett: 'Tett: klipp til 2 mm fra sømmen', loes: 'Løs: klipp til 3 mm fra sømmen' } },
   { gr: 'soem', sti: 'details.hakk.auto', navn: 'Automatisk avstand mellom hakk', type: 'ja', hint: '10 mm på små buer, og tettere jo større buen er.' },
   { gr: 'soem', sti: 'details.hakk.avstand', navn: 'Avstand mellom hakk', type: 'mm', min: 4, maks: 30, vis: function (s) { return !s.details.hakk.auto; } },
@@ -837,7 +847,7 @@ var FELT = [
   { gr: 'detalj', sti: 'details.lukning.snorvei', navn: 'Snoren går', type: 'valg', valg: { rundt: 'Rundt hele lommeboken', knapp: 'Rundt en knapp på forsiden' }, vis: function (s) { return harKlaff(s) && lukketype(s) === 'snor'; } },
   { gr: 'detalj', sti: 'details.lukning.omganger', navn: 'Antall ganger rundt', type: 'valg', tall: true, valg: { 1: '1', 2: '2', 3: '3', 4: '4' }, vis: function (s) { return harKlaff(s) && lukketype(s) === 'snor' && s.details.lukning.snorvei === 'rundt'; }, hint: 'Lengden på snoren regnes ut. Den står under Mål ved siden av tegningen.' },
   { gr: 'detalj', sti: 'details.for.paa', navn: 'Fôr', type: 'ja', vis: erBase('glidelaas') },
-  { gr: 'detalj', sti: 'details.stivhet.type', navn: 'Stabilisator eller mellomlegg', type: 'valg', valg: { ingen: 'Ingen', stabilisator: 'Stabilisator', vattering: 'Mellomlegg, tynt vatt', vattykt: 'Mellomlegg, tykt vatt', gjenbruk: 'Mellomlegg, gjenbrukt stoff (isoli eller lignende)' }, hint: 'Mellomlegget er laget mellom ytterstoffet og fôret. Det gjør lommeboken myk og fyldig.' },
+  { gr: 'detalj', sti: 'details.stivhet.type', navn: 'Stabilisator eller mellomlegg', type: 'valg', valg: { ingen: 'Ingen', stabilisator: 'Stabilisator', vattering: 'Mellomlegg, tynt vatt', vattykt: 'Mellomlegg, tykt vatt', gjenbruk: 'Mellomlegg, gjenbrukt stoff (isoli eller lignende)' }, hint: 'Mellomlegget er laget mellom ytterstoffet og fôret. Det gjør resultatet mykt og fyldig.' },
   { gr: 'detalj', sti: 'details.stivhet.soemrom', navn: 'Den klippes', type: 'valg', valg: { uten: 'Uten sømrom, langs sømlinjen', med: 'Med sømrom, som stoffet' }, vis: function (s) { return s.details.stivhet.type !== 'ingen' && !quiltes(s); } },
 
   /* Lommene: samme innstillinger på fôret, på ytterstoffet og på skilleveggene */
@@ -860,9 +870,9 @@ var FELT = [
     { gr: gr, sti: sti + 'hjoerne', navn: 'Hvor mye formen avviker fra rett', type: 'mm', min: 5, maks: 150, dynMaks: function (s) { return Math.min(c(s).bredde / 2, c(s).hoyde - 10); }, vis: function (s) { return er(['innerlomme', 'ettlag'])(s) && lommeform(s, k) !== 'rett'; } },
     { gr: gr, sti: sti + 'lukking', navn: 'Lommen lukkes med', type: 'valg', valg: LOMMELUKKING, skjulValg: function (s) { return lommetype(s, k) === 'passpolert' ? ['trykknapp', 'knapp', 'borrelaas'] : []; }, vis: function (s) { return er(['innerlomme', 'ettlag', 'passpolert'])(s) || (er(['brettet'])(s) && c(s).antall === 1); } },
     { gr: gr, sti: sti + 'stikk', navn: 'Søm langs brettene', type: 'valg', valg: { ingen: 'Ingen', aapning: 'Ved åpningen', bunn: 'Ved bunnen', begge: 'Begge steder' }, vis: er(['brettet']) },
-    { gr: gr, sti: sti + 'side', navn: 'Flytt lommen til siden', type: 'mm', min: -180, maks: 180, avansert: true, vis: er(['innerlomme', 'ettlag', 'kortlommer', 'passpolert']), hint: 'Mot høyre på den ferdige lommeboken, sett forfra. Minus er mot venstre.' },
-    { gr: gr, sti: sti + 'opp', navn: 'Flytt lommen oppover', type: 'mm', min: -150, maks: 150, avansert: true, vis: er(['innerlomme', 'ettlag', 'kortlommer', 'passpolert', 'brettet']), hint: 'Mot overkanten på den ferdige lommeboken. Minus er nedover.' },
-    { gr: gr, sti: sti + 'snudd', navn: 'Snu åpningen den andre veien', type: 'ja', avansert: true, vis: er(['innerlomme', 'ettlag', 'kortlommer']), hint: 'Vanligvis vender åpningen opp når lommeboken er lukket.' }
+    { gr: gr, sti: sti + 'side', navn: 'Flytt lommen til siden', type: 'mm', min: -180, maks: 180, avansert: true, vis: er(['innerlomme', 'ettlag', 'kortlommer', 'passpolert']), hint: 'Mot høyre, sett forfra. Minus er mot venstre.' },
+    { gr: gr, sti: sti + 'opp', navn: 'Flytt lommen oppover', type: 'mm', min: -150, maks: 150, avansert: true, vis: er(['innerlomme', 'ettlag', 'kortlommer', 'passpolert', 'brettet']), hint: 'Mot overkanten. Minus er nedover.' },
+    { gr: gr, sti: sti + 'snudd', navn: 'Snu åpningen den andre veien', type: 'ja', avansert: true, vis: er(['innerlomme', 'ettlag', 'kortlommer']), hint: 'Vanligvis vender åpningen opp.' }
   ]);
 }), [
   { gr: 'vegg', sti: 'details.vegg.antall', navn: 'Skillevegger', type: 'valg', tall: true, valg: { 0: 'Ingen', 1: '1', 2: '2' }, vis: kanVegg, hint: 'Løse vegger som sys fast i dalbrettene på innsiden av trekkspillsidene, så lommeboken får flere rom.' },
@@ -871,14 +881,14 @@ var FELT = [
   { gr: 'vegg', sti: 'details.vegg.bunn', navn: 'Sy veggen fast i bunnen også', type: 'ja', vis: harVegg },
 
 
-  { gr: 'stropp', sti: 'details.fester.plass', navn: 'Stropper på lommeboken', type: 'valg', valg: { ingen: 'Ingen', hoyre: 'Én, på høyre side', venstre: 'Én, på venstre side', begge: 'To, én på hver side' }, skjulValg: utenStropp, vis: ikkeKort, hint: 'En stropp er en liten løkke som sys fast i lommeboken. Ringen sitter alltid i stroppen, aldri på hanken eller remmen.' },
+  { gr: 'stropp', sti: 'details.fester.plass', navn: 'Stropper i sidene', type: 'valg', valg: { ingen: 'Ingen', hoyre: 'Én, på høyre side', venstre: 'Én, på venstre side', begge: 'To, én på hver side' }, skjulValg: utenStropp, vis: ikkeKort, hint: 'En stropp er en liten løkke som sys fast i kanten. Ringen sitter alltid i stroppen, aldri på hanken eller remmen.' },
   { gr: 'stropp', sti: 'details.fester.ring', navn: 'Ring i stroppen', type: 'valg', valg: RINGNAVN, vis: harFeste },
   { gr: 'stropp', sti: 'details.fester.bredde', navn: 'Stroppens bredde', type: 'mm', min: 6, maks: 50, vis: harFeste, hint: 'Mål den rette siden av ringen innvendig, og bruk det målet.' },
   { gr: 'stropp', sti: 'details.fester.ut', navn: 'Så langt stikker stroppen ut', type: 'mm', min: 5, maks: 60, vis: harFeste, hint: 'Er den for kort, kan du komme til å sy i ringen. Er den for lang, ser det rart ut.' },
   { gr: 'stropp', sti: 'details.fester.fra', navn: 'Avstand fra overkanten', type: 'mm', min: 0, maks: 150, dynMaks: function (s) { return Math.max(5, s.base.hoyde / 2 - s.details.fester.bredde); }, vis: function (s) { return harFeste(s) && !(s.base.type === 'klaff' && s.base.dybde > 0); }, hint: 'Med klaff måles den fra bretten mellom klaffen og baksiden.' },
-  { gr: 'stropp', sti: 'details.fester.forsoem', navn: 'Festes først, så langt fra kanten', type: 'mm', min: 2, maks: 15, dynMaks: function (s) { return s.base.soemrom - 2; }, avansert: true, vis: harFeste, hint: 'Sømmen i sømrommet holder stroppen på plass til lommeboken er sydd.' },
+  { gr: 'stropp', sti: 'details.fester.forsoem', navn: 'Festes først, så langt fra kanten', type: 'mm', min: 2, maks: 15, dynMaks: function (s) { return s.base.soemrom - 2; }, avansert: true, vis: harFeste, hint: 'Sømmen i sømrommet holder stroppen på plass til delene er sydd sammen.' },
   { gr: 'stropp', sti: 'details.fester.begge', navn: 'Sy langs begge sidene av stroppen', type: 'ja', vis: harFeste },
-  { gr: 'stropp', sti: 'details.stropp.type', navn: 'Rem eller hank', type: 'valg', valg: { ingen: 'Ingen', haandsoem: 'Håndrem, sydd rett i sømmen', haandhekte: 'Håndrem med hekte', skulder: 'Skulderrem med to hekter', hank: 'Hank, sydd på baksiden' }, vis: ikkeKort, hint: 'Hekten festes i stroppen på lommeboken, med eller uten ring.', etter: function (s) { var st = s.details.stropp; st.lengde = { hank: 200, skulder: 1200 }[st.type] || 360; if (utenStropp(s).indexOf(s.details.fester.plass) >= 0) s.details.fester.plass = st.type === 'skulder' ? 'begge' : 'hoyre'; } },
+  { gr: 'stropp', sti: 'details.stropp.type', navn: 'Rem eller hank', type: 'valg', valg: { ingen: 'Ingen', haandsoem: 'Håndrem, sydd rett i sømmen', haandhekte: 'Håndrem med hekte', skulder: 'Skulderrem med to hekter', hank: 'Hank, sydd på baksiden' }, vis: ikkeKort, hint: 'Hekten festes i stroppen i siden, med eller uten ring.', etter: function (s) { var st = s.details.stropp; st.lengde = { hank: 200, skulder: 1200 }[st.type] || 360; if (utenStropp(s).indexOf(s.details.fester.plass) >= 0) s.details.fester.plass = st.type === 'skulder' ? 'begge' : 'hoyre'; } },
   { gr: 'stropp', sti: 'details.stropp.bredde', navn: 'Ferdig bredde', type: 'mm', min: 10, maks: 40, vis: harStropp },
   { gr: 'stropp', sti: 'details.stropp.lengde', navn: 'Ferdig lengde', type: 'mm', min: 100, maks: 1500, vis: harStropp, hint: 'For en håndrem er dette hele remsen før den legges dobbel.' },
 
@@ -904,7 +914,7 @@ var FELT = [
 
   { gr: 'pynt', sti: 'details.pynt.type', navn: 'Pyntesøm rundt kanten', type: 'valg', valg: { ingen: 'Ingen', rett: 'Enkel søm', dobbel: 'Dobbel søm', sikksakk: 'Sikksakk', boelge: 'Bølger' } },
   { gr: 'pynt', sti: 'details.pynt.flate', navn: 'Pyntesøm hvor', type: 'valg', valg: { alt: 'Rundt hele ytterstoffet', klaff: 'Rundt klaffen', forside: 'Rundt forsiden', bakside: 'Rundt baksiden' }, skjulValg: utenKlaff, vis: harPynt },
-  { gr: 'pynt', sti: 'details.pynt.avstand', navn: 'Avstand fra kanten', type: 'mm', min: 2, maks: 30, vis: harPynt, hint: 'Måles fra sømlinjen, som blir kanten når lommeboken er ferdig.' },
+  { gr: 'pynt', sti: 'details.pynt.avstand', navn: 'Avstand fra kanten', type: 'mm', min: 2, maks: 30, vis: harPynt, hint: 'Måles fra sømlinjen, som blir kanten når alt er sydd.' },
   { gr: 'pynt', sti: 'details.pynt.bredde', navn: 'Bredde på pyntesømmen', type: 'mm', min: 2, maks: 10, vis: function (s) { return harPynt(s) && s.details.pynt.type !== 'rett'; } },
   { gr: 'pynt', sti: 'details.motiv.type', navn: 'Broderimotiv', type: 'valg', valg: { ingen: 'Ingen', nesle: 'Nesleblad', blomst: 'Blomst', hjerte: 'Hjerte', rose: 'Åttebladrose', kvist: 'Kvist' } },
   { gr: 'pynt', sti: 'details.motiv.flate', navn: 'Broderimotiv hvor', type: 'valg', valg: { klaff: 'På klaffen', forside: 'På forsiden', bakside: 'På baksiden' }, skjulValg: utenKlaff, vis: harMotiv, hint: 'Motivet flyttes unna lukking og kanter hvis det trengs.' },
@@ -912,7 +922,7 @@ var FELT = [
   { gr: 'pynt', sti: 'details.motiv.side', navn: 'Flytt mot høyre', type: 'mm', min: -150, maks: 150, avansert: true, vis: harMotiv, hint: 'Et tall under null flytter motivet mot venstre.' },
   { gr: 'pynt', sti: 'details.motiv.opp', navn: 'Flytt oppover', type: 'mm', min: -150, maks: 150, avansert: true, vis: harMotiv, hint: 'Et tall under null flytter motivet nedover.' },
 
-  { gr: 'biter', sti: 'details.biter.type', navn: 'Del ytterstoffet i biter', type: 'valg', valg: { ingen: 'Nei, hele deler', antall: 'Ja, velg antall biter', rest: 'Ja, etter største stoffrest' }, hint: 'Til små stoffrester. Bitene sys sammen før du lager lommeboken.' },
+  { gr: 'biter', sti: 'details.biter.type', navn: 'Del ytterstoffet i biter', type: 'valg', valg: { ingen: 'Nei, hele deler', antall: 'Ja, velg antall biter', rest: 'Ja, etter største stoffrest' }, hint: 'Til små stoffrester. Bitene sys sammen først.' },
   { gr: 'biter', sti: 'details.biter.kolonner', navn: 'Biter i bredden', type: 'valg', tall: true, valg: ETT_TIL_AATTE, vis: function (s) { return s.details.biter.type === 'antall'; } },
   { gr: 'biter', sti: 'details.biter.rader', navn: 'Biter i høyden', type: 'valg', tall: true, valg: ETT_TIL_AATTE, vis: function (s) { return s.details.biter.type === 'antall'; } },
   { gr: 'biter', sti: 'details.biter.maksBredde', navn: 'Stoffrestene er minst så brede', type: 'mm', min: 40, maks: 500, vis: function (s) { return s.details.biter.type === 'rest'; }, hint: 'Med sømrom. Trådretningen går i høyden.' },
@@ -923,7 +933,7 @@ var FELT = [
   { gr: 'metode', sti: 'details.metode.pynt', navn: 'Pyntesømmen sys', type: 'valg', valg: METODE, vis: harPynt },
   { gr: 'metode', sti: 'details.metode.motiv', navn: 'Broderimotivet sys', type: 'valg', valg: METODE, vis: harMotiv },
   { gr: 'metode', sti: 'details.metode.quilting', navn: 'Quilting sys', type: 'valg', valg: METODE, vis: quiltes },
-  { gr: 'metode', sti: 'details.metode.sammen', navn: 'Lommeboken sys sammen', type: 'valg', valg: { haand: METODE.haand, maskin: METODE.maskin }, hint: 'Sammensying i broderimaskin (ITH) slår du på under Eksport.' },
+  { gr: 'metode', sti: 'details.metode.sammen', navn: 'Delene sys sammen', type: 'valg', valg: { haand: METODE.haand, maskin: METODE.maskin }, hint: 'Sammensying i broderimaskin (ITH) slår du på under Eksport.' },
 
   { gr: 'dekor', sti: 'details.dekor.felt', navn: 'Felt til dekor', type: 'valg', valg: { ingen: 'Ingen', haand: 'For hånd eller symaskin', r100: 'Broderiramme 100 × 100 mm', r130: 'Broderiramme 130 × 180 mm' }, hint: 'Feltet holder dekoren unna sømmer og lukking.' },
 
@@ -1064,6 +1074,8 @@ function rensState(inn) {
   if (typeof inn.egetNavn === 'boolean') { ut.egetNavn = inn.egetNavn; if (inn.navnFra === 'tilfeldig' || eier(MALER, String(inn.navnFra))) ut.navnFra = inn.navnFra; }
   else { var fra = finnNavnFra(ut, inn.designNavn); ut.egetNavn = !fra; ut.navnFra = fra || 'base'; }
   oppdaterNavn(ut);
+  /* før v0.16.2 var kanten over snoren alltid et fast mål */
+  if (typeof hentSti(inn, 'base.snorepose.topp') === 'number' && hentSti(inn, 'base.snorepose.toppAuto') === undefined && ut.base.snorepose.topp !== 25) ut.base.snorepose.toppAuto = false;
   ut.base.glidelaas.form = glidelaasForm(ut);
   if (glidelaasDybde(ut) && typeof hentSti(inn, 'base.glidelaas.firkant') !== 'number' && ut.base.dybde > 0) ut.base.glidelaas.firkant = Math.max(5, Math.min(100, ut.base.dybde / 2));
   return ut;
@@ -1137,7 +1149,7 @@ var TILFELDIG = {
   konvolutt: ['konvolutt.toppform', 'konvolutt.overlapp'],
   glidelaas: ['glidelaas.plass', 'glidelaas.form', 'glidelaas.radius', 'glidelaas.radiusTopp', 'glidelaas.firkant', 'glidelaas.sider', 'glidelaas.sideMaal', 'glidelaas.bunn', 'glidelaas.bunnMaal', 'glidelaas.forskyv', 'glidelaas.skraa', 'glidelaas.skraaVei'],
   kort: ['kort.spor', 'kort.seddelrom'],
-  snorepose: ['snorepose.topp', 'snorepose.kanal', 'snorepose.bunn', 'snorepose.firkant'],
+  snorepose: ['snorepose.loep', 'snorepose.kanal', 'snorepose.bunn', 'snorepose.firkant'],
   boeyle: ['boeyle.ut', 'boeyle.bunn'],
   boks: ['boks.hempe'],
   kome: ['kome.hemper', 'kome.snorer'],
@@ -1165,6 +1177,19 @@ function tilfeldigDesign(state, tall) {
     if (!bygg(s).varsler.length) return nyttDesign(s, 'tilfeldig', state);
   }
   return brukMal(state, maler[0]);
+}
+
+/* Snoreposen slik den ser ut når den er snurpet sammen. Formen på rynkene er bare en tegning. */
+function poseFigur(B, h, l, c) {
+  var o = l.over, my = l.snor + o, H = h + o, m = B / 2, hals = 0.2 * B, bunn = m - (c ? Math.min(c, 0.2 * B) : 0), magen = my + 0.45 * (H - my), r = c ? 0 : 0.12 * B, topp = [], n = 6;
+  function v(x, y) { return [x, y]; }
+  var side = kurve(function (t) { return v(hals + (m - hals) * Math.sin(Math.PI / 2 * t), my + (magen - my) * t); }, 12).concat(c ? [v(m, H - 1.2 * c), v(bunn, H)] : [v(m, H - r)].concat(kurve(function (t) { return v(m - r + r * Math.cos(Math.PI / 2 * t), H - r + r * Math.sin(Math.PI / 2 * t)); }, 8)));
+  for (var i = 0; i <= n; i++) topp.push(v((hals + 0.1 * B) * (2 * i / n - 1), i % 2 ? Math.min(my * 0.35, 6) : 0));
+  function flytt(p) { return [m + p[0], p[1]]; }
+  var omriss = topp.concat(side, side.slice().reverse().map(function (p) { return [-p[0], p[1]]; })).map(flytt);
+  var folder = [-0.66, -0.22, 0.22, 0.66].map(function (x) { return [[m + x * hals, my + 0.02 * H], [m + x * hals * 1.7, my + 0.16 * (H - my)]]; });
+  var snor = [-1, 1].map(function (t) { return kurve(function (q) { return [m + t * (hals * 0.5 + 0.5 * hals * q + 0.06 * B * Math.sin(Math.PI * q)), my + 0.36 * (H - my) * q]; }, 12); });
+  return { b: B, h: H, flater: [omriss], hel: [[[m - hals, my], [m + hals, my]]].concat(folder, snor), stiplet: [] };
 }
 
 /* ---------- Omriss ---------- */
@@ -1326,7 +1351,7 @@ function lagDel(state, o) {
     grov: o.ytter && !o.enkel && quiltesDel(state) ? grovMaal(state, ramme(poly).w, ramme(poly).h) : o.ytter && !o.enkel && sashikoGrov(state) ? [ramme(poly).w + SASHIKOMONN, ramme(poly).h + SASHIKOMONN] : null,
     b: ramme(poly), poly: poly, soemPoly: soem, soem: ramme(soem), 
     merkelapper: (o.soemStreker || []).concat(o.vreng && o.vreng.streker.length ? [o.vreng.streker.flat()] : []).map(fls).map(ramme), /* felter teksten og kontrollruten går utenom */
-    omriss: om, brettStreker: (o.brett || []).filter(function (l) { return !l.dal; }).map(fls), dalStreker: (o.brett || []).filter(function (l) { return l.dal; }).map(fls), soemStreker: (o.soemStreker || []).map(fls), hakk: hakk.map(fls), vattelinjer: o.ytter && !o.enkel ? vattelinjer(state, soem) : [], sashiko: o.ytter && !o.enkel && harSashiko(state) ? sashikoLinjer(state, om.pkt, o.flater).map(fls) : [],
+    loepStreker: (o.loepStreker || []).map(fls), omriss: om, brettStreker: (o.brett || []).filter(function (l) { return !l.dal; }).map(fls), dalStreker: (o.brett || []).filter(function (l) { return l.dal; }).map(fls), soemStreker: (o.soemStreker || []).map(fls), hakk: hakk.map(fls), vattelinjer: o.ytter && !o.enkel ? vattelinjer(state, soem) : [], sashiko: o.ytter && !o.enkel && harSashiko(state) ? sashikoLinjer(state, om.pkt, o.flater).map(fls) : [],
     pynt: o.ytter && !o.enkel && harPynt(state) ? pyntLinjer(state, om.pkt, o.flater).map(fls) : [], motiv: [], ytter: o.ytter && !o.enkel, antall: { ytter: o.ytter || 0, for: o.forAnt || 0, lag: o.ytter && !o.enkel && st.type !== 'ingen' ? o.ytter : 0 },
     flater: (o.flater || []).map(function (f) { return { n: f.n.split(' '), snu: f.snu, speil: f.speil, r: [f.r[0] - x0, f.r[1] - y0, f.r[2] - x0, f.r[3] - y0] }; }),
     folder: (o.folder || []).map(function (r) { return [r[0] - x0, r[1] - y0, r[2] - x0, r[3] - y0]; }),
@@ -2592,24 +2617,76 @@ function byggRundt(state) {
 /* ---------- Base 5: snorepose ---------- */
 /* Firkanter i bunnen er standard i Erfaren. Nybegynner har bare den flate posen. */
 function standardLukking(s) { if (s.base.type === 'rull' && LUKKE.rull.indexOf(s.details.lukning.type) < 0) s.details.lukning.type = 'knyte'; else if (lukkevalg(s).indexOf(s.details.lukning.type) < 0) s.details.lukning.type = 'trykknapp'; }
+/* Startmålene til hver modell, i mm. De gir et mønster uten varsler. Rulleetuiet og etuiet til pass har egne mål. */
+var BASEMAAL = { klaff: [120, 90], konvolutt: [120, 100], glidelaas: [120, 90], kort: [105, 95], snorepose: [150, 200], boeyle: [125, 105], boks: [200, 60], kome: [150, 165] };
+function erStandardmaal(b) {
+  return Object.keys(BASEMAAL).some(function (k) { return BASEMAAL[k][0] === b.bredde && BASEMAAL[k][1] === b.hoyde; }) || Object.keys(MALER).some(function (k) { return MALER[k].base.bredde === b.bredde && MALER[k].base.hoyde === b.hoyde; });
+}
+/* Bytter modell. Egne mål beholdes når de passer, ellers brukes startmålene. Svarer true når egne mål er byttet ut. */
+function byttBase(s, type) {
+  var b = s.base, maal = BASEMAAL[type], egne = !erStandardmaal(b), forrige = { designNavn: s.designNavn, egetNavn: s.egetNavn, versjon: s.versjon }, byttet = false;
+  function start() { b.bredde = maal[0]; b.hoyde = maal[1]; }
+  b.type = type;
+  if (maal && !egne) start();
+  standardBunn(s);
+  if (maal && egne && bygg(s).varsler.length) { start(); byttet = true; }
+  if (bygg(s).varsler.length) { if (eier(b, type)) b[type] = standardState().base[type]; standardBunn(s); }
+  /* lommer fra den forrige modellen kan kreve mer plass, og får de det ikke, går de ut */
+  var r = bygg(s).varsler.length ? rettForslag(s) : null;
+  if (r) { settSti(s, r.sti, r.verdi); byttet = true; }
+  else if (bygg(s).varsler.length) { ['lomme', 'utelomme', 'vegglomme'].forEach(function (k) { s.details[k].type = 'ingen'; }); byttet = true; }
+  nyttDesign(s, 'base', forrige);
+  return byttet;
+}
+/* Når målene er for små: det minste som må til for et mønster uten varsler, helst bare høyden. ms er tiden den får bruke. */
+function rettForslag(state, ms) {
+  if (!ikkeRull(state)) return null;
+  var slutt = Date.now() + (ms || 1e9), svar = null, proev = [['base.hoyde', 'Høyde'], ['base.bredde', 'Bredde']].concat(state.base.type === 'boks' ? [['base.boks.dybde', 'Dybde']] : []);
+  proev.some(function (p) {
+    var s = JSON.parse(JSON.stringify(state)), fra = hentSti(s, p[0]), maks = FELT.filter(function (f) { return f.sti === p[0]; })[0].maks;
+    for (var v = Math.floor(fra / 5) * 5 + 5; v <= Math.min(maks, fra + 200) && Date.now() < slutt; v += 5) {
+      settSti(s, p[0], v);
+      if (!bygg(s).varsler.length) { svar = { sti: p[0], navn: p[1], verdi: v }; return true; }
+    }
+    return false;
+  });
+  return svar;
+}
 function standardBunn(s) { standardLukking(s); if (s.base.type === 'snorepose' && s.nivaa === 'erfaren') s.base.snorepose.bunn = 'firkant'; }
 function poseDybde(s) { return s.base.type === 'snorepose' && s.base.snorepose.bunn === 'firkant'; }
+/* Løpegangen: y1 og y2 er sømmene, målt fra overkanten. Rynkekanten er 7 prosent av høyden, mellom 1 og 3 cm. Det er vårt eget forslag. */
+function poseKant(s) { return s.base.type === 'snorepose' && s.base.snorepose.loep === 'under'; }
+function poseLoep(s) {
+  var p = s.base.snorepose, kant = p.loep === 'topp' ? 0 : p.toppAuto ? Math.max(10, Math.min(30, Math.round(0.07 * s.base.hoyde))) : p.topp;
+  return p.loep === 'kanal' ? { y1: 0, y2: 0, snor: -p.kanal / 2, over: p.kanal } : { y1: kant, y2: kant + p.kanal, snor: kant + p.kanal / 2, over: 0 };
+}
 function byggSnorepose(state) {
-  var b = state.base, p = b.snorepose, W = b.bredde, h = b.hoyde, s = b.soemrom, c = poseDybde(state) ? Math.min(p.firkant, 0.4 * Math.min(W, h)) : 0, y1 = p.topp, y2 = p.topp + p.kanal, varsler = [], klipp = c > 0;
+  var b = state.base, p = b.snorepose, W = b.bredde, h = b.hoyde, s = b.soemrom, c = poseDybde(state) ? Math.min(p.firkant, 0.4 * Math.min(W, h)) : 0, lg = poseLoep(state), y1 = lg.y1, y2 = lg.y2, varsler = [], klipp = c > 0;
   if (klipp && 2 * c < 2 * s + 4) { klipp = false; varsler.push('Firkantene er for små til å klippes ut når bunnen er brettet. De er tegnet med strek i stedet.'); }
   var hj = klipp ? [[0, 0], [W, 0], [W, h - c], [W - c, h - c], [W - c, h + c], [W, h + c], [W, 2 * h], [0, 2 * h], [0, h + c], [c, h + c], [c, h - c], [0, h - c]] : [[0, 0], [W, 0], [W, 2 * h], [0, 2 * h]];
-  var streker = [y1, y2, 2 * h - y2, 2 * h - y1].map(function (y) { return [[0, y], [W, y]]; });
+  /* sømmene langs løpegangen, og merker i sidekanten der ytterstoffet skal være åpent */
+  var loep = [], streker = [];
+  if (y2) {
+    loep = [y1, y2, 2 * h - y2, 2 * h - y1].filter(function (y) { return y > 0 && y < 2 * h; }).map(function (y) { return [[0, y], [W, y]]; });
+    [[y1, y2], [2 * h - y2, 2 * h - y1]].forEach(function (q) { [[W, 1], [0, -1]].forEach(function (k) {
+      var ytre = k[0] + k[1] * s, midt = k[0] + k[1] * s / 2;
+      loep.push([[k[0], q[0]], [ytre, q[0]]], [[k[0], q[1]], [ytre, q[1]]], [[midt, q[0]], [midt, q[1]]]);
+    }); });
+  }
   if (c && !klipp) streker.push([[W + s, h - c], [W - c, h - c], [W - c, h + c], [W + s, h + c]], [[-s, h - c], [c, h - c], [c, h + c], [-s, h + c]]);
   var vr = vrengeMerke([W, y2 + 5], [W, h - c], b.vrengeaapning, s), rom = h - y2 - c;
   if (rom < 40) varsler.push('Det er lite plass under snoren. Gjør posen høyere, eller flytt snoren opp.');
   if (vr.l < 30) varsler.push('Det er ikke plass til vrengeåpningen. Gjør posen høyere.');
   else if (vr.l < b.vrengeaapning - 0.01) varsler.push('Vrengeåpningen er kortet ned til ' + Math.round(vr.l) + ' mm, så den holder seg unna hjørnene.');
   if (p.firkant > c + 0.5 && c) varsler.push('Firkantene er større enn det er plass til, og er gjort mindre.');
-  var del = lagDel(state, { id: 'hoveddel', navn: 'Forside og bakside i ett', ytter: 1, forAnt: 1, hjorner: hj, soemStreker: streker, vreng: vr, vrengTekst: 'Vrengeåpning, bare i fôret,', hakkBredde: W,
+  var del = lagDel(state, { id: 'hoveddel', navn: 'Forside og bakside i ett', ytter: 1, forAnt: 1, hjorner: hj, soemStreker: streker, loepStreker: loep, vreng: vr, vrengTekst: rom < 70 ? 'I fôret:' : 'Vrengeåpning, bare i fôret,', hakkBredde: W,
     flater: [{ n: 'forside', r: [0, 0, W, h] }, { n: 'bakside', r: [0, h, W, 2 * h], snu: true }], brett: [[[0, h], [W, h]]],
-    symboler: [y1 + (p.kanal + 3) / 2, 2 * h - y1 - (p.kanal - 3) / 2].map(function (y) { return { type: 'tekst', p: [W / 2, y], tekst: 'Løpegang: ikke sy sidene her', midt: true }; })
+    symboler: (y2 ? [y1 + (p.kanal + 3) / 2, 2 * h - y1 - (p.kanal - 3) / 2] : []).map(function (y) { return { type: 'tekst', p: [W / 2, y], tekst: W < 130 ? 'Løpegang, åpen i sidene' : 'Løpegang. Åpen i sidene, bare i ytterstoffet', midt: true }; })
       .concat(detaljmerker(state, { x: 0, y: h + c, w: W, h: rom }, [{ p: [W, 2 * h - y2 - Math.min(festeY(state), rom - 10)], inn: [-1, 0] }, { p: [0, 2 * h - y2 - Math.min(festeY(state), rom - 10)], inn: [1, 0] }], { x: 12, y: y2 + 6, w: W - 24, h: rom - 18 })), tekst: { x: 4, y: h + c + 4, w: W - 8, h: rom - 8 } });
-  return { deler: [del], par: [], varsler: varsler, dybde: c,
+  var deler = [del];
+  /* kanalen er dobbel og sys inn i overkanten, ett stykke foran og ett bak */
+  if (p.loep === 'kanal') deler.push(lagDel(state, { id: 'kanal', navn: 'Kanal til snoren', ytter: 2, forAnt: 0, enkel: true, hjorner: [[0, 0], [W, 0], [W, 2 * p.kanal], [0, 2 * p.kanal]], brett: [[[0, p.kanal], [W, p.kanal]]], hakkBredde: W, tekst: { x: 4, y: p.kanal + 1, w: W - 8, h: p.kanal } }));
+  return { deler: deler, par: [], varsler: varsler, dybde: c,
     info: [['Ferdig mål', c ? [W, b.hoyde - c, 2 * c] : [W, b.hoyde]]].concat(c ? [['Bunnen', [W - 2 * c, 2 * c]]] : []).concat([[p.snorer === 2 ? 'Snor, to stykker på' : 'Snor, ett stykke på', [2 * W + 300]]]) };
 }
 
@@ -3144,10 +3221,15 @@ function hovedsteg(state) {
   else if (b.type === 'kome') ut = ut.concat(komeSteg(state));
   else if (b.type === 'omslag') ut = ut.concat(omslagSteg(state));
   else if (b.type === 'snorepose') {
-    var po = b.snorepose, ned = maalTekst(state, [po.topp]), bort = maalTekst(state, [po.topp + po.kanal]);
-    ut.push('Brett ytterstoffet rett mot rett langs brettelinjen. Sy sidene, men la det være åpent mellom de to strekene øverst på hver side. Der skal snoren inn.', 'Sy fôret på samme måte, uten åpninger øverst, men la vrengeåpningen i siden stå.');
+    var po = b.snorepose, pl = poseLoep(state), ned = maalTekst(state, [pl.y1]), bort = maalTekst(state, [pl.y2]), egen = po.loep === 'kanal';
+    ut.push('Brett ytterstoffet rett mot rett langs brettelinjen. ' + (egen ? 'Sy sidene.' : 'Sy sidene, men la det være åpent ved merkene for løpegangen på hver side. Der skal snoren inn.'), egen ? 'Sy fôret på samme måte, men la vrengeåpningen i siden stå.' : 'Sy fôret på samme måte, uten åpninger til snoren, men la vrengeåpningen i siden stå.');
     if (po.bunn === 'firkant') ut.push('Brett hvert hjørne i bunnen så sidesømmen ligger midt på bunnen. Sy tvers over, både i ytterstoffet og i fôret.');
-    ut.push('Legg posene i hverandre, rett mot rett. Sy rundt hele overkanten.', 'Vend gjennom åpningen i fôret, og sy den igjen. Press overkanten.', 'Sy to sømmer rundt posen gjennom begge lagene, ' + ned + ' og ' + bort + ' fra overkanten. Snoren går mellom dem.',
+    if (egen) ut.push('Brett de korte endene på hvert kanalstykke inn langs sømlinjen, og sy dem. Brett stykket dobbelt langs brettelinjen, med vrangen inn, og press.', 'Legg ett kanalstykke på forsiden og ett på baksiden av ytterposen, på retten, med de åpne kantene langs overkanten. Tråkle dem fast.');
+    else ut.push('Press sømrommet i sidene fra hverandre ved åpningene, og sy det ned på hver side av dem.');
+    ut.push('Legg posene i hverandre, rett mot rett. Sy rundt hele overkanten.', 'Vend gjennom åpningen i fôret, og sy den igjen. Press overkanten.');
+    if (egen) ut.push('Press kanalen opp, og stikk rundt posen rett under den.');
+    else ut.push(po.loep === 'topp' ? 'Sy én søm rundt posen gjennom begge lagene, ' + bort + ' fra overkanten. Snoren går over den.' : 'Sy to sømmer rundt posen gjennom begge lagene, ' + ned + ' og ' + bort + ' fra overkanten. Snoren går mellom dem.');
+    ut.push(
       po.snorer === 2 ? 'Tre den ene snoren hele veien rundt fra høyre side, og den andre fra venstre side. Knyt endene sammen på hver side.' : 'Tre snoren hele veien rundt fra den ene siden, og knyt endene sammen.');
   } else if (b.type === 'boeyle') {
     ut.push('Legg de to ytterstoffene rett mot rett. Sy fra hengselet på den ene siden, ned og rundt bunnen, til hengselet på den andre. Sy fôret på samme måte.', 'Klipp hakk i buene. Vend ytterstoffet, og legg det ned i fôret, rett mot rett.', 'Sy overkantene sammen fra hengsel til hengsel, først på den ene siden og så på den andre. La vrengeåpningen øverst på den ene siden stå.',
@@ -3849,7 +3931,7 @@ function rullLommer(state) {
   if (m.klaff) ut.push({ linje: [[0, m.klaff], [m.B, m.klaff]], stiplet: true });
   return ut;
 }
-function ferdigFigur(state) {
+function ferdigFigur(state, apen) {
   var b = state.base, B = b.bredde, H = b.hoyde, hel = [], stiplet = [], ramme = [[0, 0], [B, 0], [B, H], [0, H]];
   if (b.type === 'rull') {
     var rl = rullMaal(state), bunn = rl.klaff + rl.H, Rf = rl.hussif ? [byggRull(state).deler[0].soemPoly.map(function (p) { return [rl.B - p[0], p[1]]; })] : [[[0, 0], [rl.B, 0], [rl.B, bunn], [0, bunn]]];
@@ -3889,8 +3971,9 @@ function ferdigFigur(state) {
     var e = b.konvolutt.forlengelse, o = b.konvolutt.overlapp;
     return { b: B, h: H, flater: [ramme, [[0, H], [B / 2, H / 2 - o], [B, H]], [[0, 0], [B, 0], [B / 2, H / 2 + e]]], hel: hel, stiplet: stiplet };
   } else if (b.type === 'snorepose') {
-    var sp = b.snorepose, dy = poseDybde(state) ? Math.min(sp.firkant, 0.4 * Math.min(B, H)) : 0, my = sp.topp + sp.kanal / 2, hs = H - dy;
-    return { b: B, h: hs, flater: [[[0, 0], [B, 0], [B - dy, hs], [dy, hs]]], hel: [[[0, sp.topp], [B, sp.topp]], [[0, sp.topp + sp.kanal], [B, sp.topp + sp.kanal]]], stiplet: [[[0, my], [B, my]]] };
+    var sp = b.snorepose, dy = poseDybde(state) ? Math.min(sp.firkant, 0.4 * Math.min(B, H)) : 0, pl = poseLoep(state), my = pl.snor, hs = H - dy;
+    if (!apen) return poseFigur(B, hs, pl, dy);
+    return { b: B, h: hs, flater: [[[0, 0], [B, 0], [B - dy, hs], [dy, hs]]], hel: [pl.y1, pl.y2].filter(function (y, i) { return i || y; }).map(function (y) { return [[0, y], [B, y]]; }), stiplet: [[[0, my], [B, my]]] };
   } else if (b.type === 'boeyle') {
     var bm = boeyleMaal(state), bo = lagOmriss(bm.hj).pkt;
     return { b: 2 * bm.c, h: bm.H, flater: [bo], hel: [boeyleKant(bo, bm.y, 0), boeyleKant(bo, bm.y, 5)], stiplet: [] };
@@ -4080,7 +4163,7 @@ function figur3D(state, aapen) {
       for (var j = 0; j < kt.spor; j++) { var yl = H - hi + tp + j * KORT.trinn, l = { p: [[x, yl], [x + B - 5, yl]].map(function (q) { return iRom(inn, q); }), n: [-n[0], -n[1], -n[2]], farge: 'kant' }; linjer.push(l); }
     });
   } else {
-    var laas = b.type === 'glidelaas', rundt = laasRundt(state), f = ferdigFigur(state), fig = f.flater[0], W = f.b, boeyle = b.type === 'boeyle';
+    var laas = b.type === 'glidelaas', rundt = laasRundt(state), f = ferdigFigur(state, true), fig = f.flater[0], W = f.b, boeyle = b.type === 'boeyle';
     var g = rundt ? rundtMaal(state) : laas ? glidelaasMaal(state) : { form: 'flat', midt: false, v: 0, fra: 0 }, dybde = m.dybde || (bunnFirkant(state) ? g.kropp.nede : 0), glid = laas ? b.glidelaas : {};
     var rom = function (p, ut) {
       var n = kryss3(sum3(p[1], p[0], -1), sum3(p[2], p[0], -1)), l = Math.sqrt(prikk3(n, n)) * (prikk3(n, ut) < 0 ? -1 : 1);
@@ -4102,7 +4185,8 @@ function figur3D(state, aapen) {
       f.hel.forEach(function (l) { strek(foran, l, 'laas'); }); f.stiplet.forEach(function (l) { strek(foran, l, 'laas'); });
       if (!g.midt) f.hel.concat(f.stiplet).forEach(function (l) { strek(bakre, l.map(function (p) { return [-p[0], p[1]]; }), 'laas'); });
       if (b.type === 'snorepose') { /* endene på snorene henger ut på sidene */
-        var ys = b.snorepose.topp + b.snorepose.kanal / 2;
+        var ys = poseLoep(state).snor, ov = poseLoep(state).over;
+        if (ov) [1, -1].forEach(function (t) { flater.push({ p: [[0, -ov, t], [W, -ov, t], [W, 0, t], [0, 0, t]], n: [0, 0, t], farge: 'ytter' }); });
         [0, W].slice(2 - b.snorepose.snorer).forEach(function (x) { var t = x ? 1 : -1; linjer.push({ p: kurve(function (q) { return [x + t * 22 * Math.sin(Math.PI * q), ys + 12 * Math.sin(Math.PI * q) + 10 * Math.sin(2 * Math.PI * q), 3 * Math.cos(Math.PI * q)]; }, 20), farge: 'laas' }); });
       }
       var topp = g.midt ? 0 : g.v / 2, ox = g.ox || 0;
@@ -4319,6 +4403,7 @@ var LAG = [
   { id: 'layer-seam',        label: 'Sømlinje',   farge: '#0055cc', stil: '4,2',     bredde: 0.3 },
   { id: 'layer-fold',        label: 'Fjellbrett/trådretning', farge: '#008844', stil: '6,2,1,2', bredde: 0.3 },
   { id: 'layer-valley',      label: 'Dalbrett',   farge: '#008844', stil: '9,3',     bredde: 0.3 },
+  { id: 'layer-casing',      label: 'Løpegang',   farge: '#8a5a00', stil: '1,1.6',   bredde: 0.35 },
   { id: 'layer-notches',     label: 'Klippemerker', farge: '#cc0000', stil: '',      bredde: 0.4 },
   { id: 'layer-decoration',  label: 'Dekorasjonsfelt', farge: '#8800aa', stil: '1.5,1.5', bredde: 0.3 },
   { id: 'layer-sashiko',     label: 'Sashiko',    farge: '#b03080', stil: '',        bredde: 0.35 },
@@ -4369,7 +4454,7 @@ function lengsteKant(d) {
 var PDF_PT = 72 / 25.4; /* 2.834645669 */
 
 var ACI_FARGER = {
-  'layer-cut': 7, 'layer-seam': 5, 'layer-fold': 3, 'layer-valley': 3, 'layer-notches': 1,
+  'layer-cut': 7, 'layer-seam': 5, 'layer-fold': 3, 'layer-valley': 3, 'layer-casing': 30, 'layer-notches': 1,
   'layer-decoration': 6, 'layer-sashiko': 6, 'layer-embroidery': 4, 'layer-branding': 8, 'layer-grid': 251,
   'layer-dimension': 30, 'layer-text': 4, 'layer-control': 9, 'layer-instructions': 30
 };
@@ -4558,7 +4643,7 @@ function kontrollplass(deler, tekster, lagLinjer, fliser, tittelHoyde, tittelfel
     return fliser.some(function (f) {
       plass = prov({ x: ox + d.soem.x + 2, y: oy + d.soem.y + 2, w: d.soem.w - 4, h: d.soem.h - 4 }, f, function (x, y) {
         if ((over && paaSashiko(x, y)) || !innenforPoly(d.soemPoly, x + S / 2 - ox, y + S / 2 - oy) || opptatt(x, y)) return false;
-        if (!paaSashiko(x, y) && !krysser(['layer-fold', 'layer-valley', 'layer-decoration'], x, y)) return true;
+        if (!paaSashiko(x, y) && !krysser(['layer-fold', 'layer-valley', 'layer-casing', 'layer-decoration'], x, y)) return true;
         if (!over) over = { x: x, y: y, over: true };
         return false;
       });
@@ -4675,7 +4760,7 @@ function finnTittelplass(deler, tekster, fliser, tittelHoyde, kontroll, w, h) {
 
 /* Lyse linjer på svart, til projektor */
 var MORKE_FARGER = {
-  'layer-cut': '#ffffff', 'layer-seam': '#7fb8ff', 'layer-fold': '#6fe09a', 'layer-valley': '#6fe09a', 'layer-notches': '#ff8a8a', 'layer-decoration': '#e3a6ff', 'layer-sashiko': '#ff9ad5', 'layer-embroidery': '#6fe3ea', 'layer-branding': '#ffffff',
+  'layer-cut': '#ffffff', 'layer-seam': '#7fb8ff', 'layer-fold': '#6fe09a', 'layer-valley': '#6fe09a', 'layer-casing': '#ffc266', 'layer-notches': '#ff8a8a', 'layer-decoration': '#e3a6ff', 'layer-sashiko': '#ff9ad5', 'layer-embroidery': '#6fe3ea', 'layer-branding': '#ffffff',
   'layer-grid': '#5a5a5a', 'layer-dimension': '#ffb566', 'layer-text': '#ffffff', 'layer-control': '#c4c4c4', 'layer-instructions': '#dddddd'
 };
 /* Sidene på sømlinjen, delt i hjørnene, og brettelinjene. Hver har lengden l, retningen e,
@@ -4726,6 +4811,7 @@ function byggTegning(state, deler, opts) {
     d.brettStreker.forEach(function (l) { strek('layer-fold', l); });
     d.dalStreker.forEach(function (l) { strek('layer-valley', l); });
     d.soemStreker.forEach(function (l) { strek('layer-seam', l); });
+    d.loepStreker.forEach(function (l) { strek('layer-casing', l); });
     d.vattelinjer.forEach(function (l) { strek('layer-decoration', l); });
     (d.skjoeter || []).forEach(function (l) { strek('layer-seam', l); });
     var sa = state.details.sashiko;
@@ -5051,7 +5137,7 @@ function pdfTekstOp(xMm, yMm, str, sizeMm, sideHoydeMm, font, dreid) {
 /* Mønsterlag = delenes egne geometri (klipp, søm, brett, merker, dekor).
    Alt annet (rutenett, målesjekk, tekst, logo) er hjelpeinnhold som
    ikke skal gjøre en tom flis til et utskriftsark. */
-var MONSTER_LAG = ['layer-cut', 'layer-seam', 'layer-fold', 'layer-valley', 'layer-notches', 'layer-decoration', 'layer-sashiko', 'layer-embroidery'];
+var MONSTER_LAG = ['layer-cut', 'layer-seam', 'layer-fold', 'layer-valley', 'layer-casing', 'layer-notches', 'layer-decoration', 'layer-sashiko', 'layer-embroidery'];
 
 function pdfSideOps(tegning, prosj, sideHoydeMm, klippRekt, skala, inkluderTekster) {
   var ops = [], harInnhold = false, harMonster = false;
@@ -7238,7 +7324,56 @@ ORDLISTER = {
 ", med fôr i tillegg.": ", med for som tilføjelse.",
 "Legg lagene oppå hverandre, og quilt dem sammen for hånd fra midten og utover.": "Læg lagene oven på hinanden, og quilt dem sammen i hånden fra midten og udad.",
 "Bit A# til bunn": "Stykke A# til bund",
-"Bit B# til bunn": "Stykke B# til bund"
+"Bit B# til bunn": "Stykke B# til bund",
+"Bredden når alt er sydd.": "Bredden når alt er syet.",
+"Høyden når den er lukket.": "Højden, når den er lukket.",
+"Hullet du vender arbeidet gjennom.": "Hullet, du vender arbejdet igennem.",
+"Det gjør resultatet mykt og fyldig.": "Det gør resultatet blødt og fyldigt.",
+"Stropper i sidene": "Stropper i siderne",
+"En stropp er en liten løkke som sys fast i kanten.": "En strop er en lille løkke, som sys fast i kanten.",
+"Hekten festes i stroppen i siden, med eller uten ring.": "Karabinhagen sættes i stroppen i siden, med eller uden ring.",
+"Måles fra sømlinjen, som blir kanten når alt er sydd.": "Måles fra sømlinjen, som bliver kanten, når alt er syet.",
+"Bitene sys sammen først.": "Stykkerne sys sammen først.",
+"Delene sys sammen": "Delene sys sammen",
+"Sømmen i sømrommet holder stroppen på plass til delene er sydd sammen.": "Sømmen i sømrummet holder stroppen på plads, til delene er syet sammen.",
+"Mot høyre, sett forfra.": "Mod højre, set forfra.",
+"Mot overkanten.": "Mod overkanten.",
+"Vanligvis vender åpningen opp.": "Normalt vender åbningen opad.",
+"Modellen i 3D.": "Modellen i 3D.",
+"Her er de flate modellene.": "Her er de flade modeller.",
+"Løpegang for snoren": "Løbegang til snoren",
+"Under overkanten, med rynkekant": "Under overkanten, med rynkekant",
+"Helt øverst": "Helt øverst",
+"Kanal i eget stoff": "Kanal i separat stof",
+"La rynkekanten følge høyden på posen": "Lad rynkekanten følge højden på posen",
+"Løpegang": "Løbegang",
+"Løpegang.": "Løbegang.",
+"Åpen i sidene, bare i ytterstoffet": "Åben i siderne, kun i yderstoffet",
+"Løpegang, åpen i sidene": "Løbegang, åben i siderne",
+"Sy sidene.": "Sy siderne.",
+"Sy sidene, men la det være åpent ved merkene for løpegangen på hver side.": "Sy siderne, men lad der være åbent ved mærkerne for løbegangen på hver side.",
+"Sy fôret på samme måte, uten åpninger til snoren, men la vrengeåpningen i siden stå.": "Sy foret på samme måde, uden åbninger til snoren, men lad vendehullet i siden stå åbent.",
+"Sy fôret på samme måte, men la vrengeåpningen i siden stå.": "Sy foret på samme måde, men lad vendehullet i siden stå åbent.",
+"Press sømrommet i sidene fra hverandre ved åpningene, og sy det ned på hver side av dem.": "Pres sømrummet i siderne fra hinanden ved åbningerne, og sy det ned på hver side af dem.",
+"Sy én søm rundt posen gjennom begge lagene, # cm fra overkanten.": "Sy én søm rundt om posen gennem begge lag, # cm fra overkanten.",
+"Sy én søm rundt posen gjennom begge lagene, # mm fra overkanten.": "Sy én søm rundt om posen gennem begge lag, # mm fra overkanten.",
+"Snoren går over den.": "Snoren går over den.",
+"Brett de korte endene på hvert kanalstykke inn langs sømlinjen, og sy dem.": "Fold de korte ender på hvert kanalstykke ind langs sømlinjen, og sy dem.",
+"Brett stykket dobbelt langs brettelinjen, med vrangen inn, og press.": "Fold stykket dobbelt langs foldelinjen, med vrangen indad, og pres.",
+"Legg ett kanalstykke på forsiden og ett på baksiden av ytterposen, på retten, med de åpne kantene langs overkanten.": "Læg ét kanalstykke på forsiden og ét på bagsiden af yderposen, på retten, med de åbne kanter langs overkanten.",
+"Press kanalen opp, og stikk rundt posen rett under den.": "Pres kanalen op, og stik rundt om posen lige under den.",
+"Kanal til snoren": "Kanal til snoren",
+"I fôret: # mm": "I foret: # mm",
+"Maler": "Skabeloner",
+"Andre maler": "Andre skabeloner",
+"Rett det": "Ret det",
+"og ett ark med kontrollrute": "og ét ark med kontrolfelt",
+"Målene passet ikke til denne modellen, så den starter med sine egne.": "Målene passede ikke til denne model, så den starter med sine egne.",
+"Du kan angre.": "Du kan fortryde.",
+"Snorepose: løpegangen på # cm er fra": "Snørepose: løbegangen på # cm er fra",
+"At bare ytterstoffet er åpent i sidene, og at løpegangen sys med to sømmer gjennom begge lagene, er fra": "At kun yderstoffet er åbent i siderne, og at løbegangen sys med to sømme gennem begge lag, er fra",
+"In Color Order": "In Color Order",
+"Kanten over snoren er vårt eget forslag.": "Kanten over snoren er vores eget forslag."
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -9045,7 +9180,56 @@ ORDLISTER = {
 ", med fôr i tillegg.": ", med foder som tillägg.",
 "Legg lagene oppå hverandre, og quilt dem sammen for hånd fra midten og utover.": "Lägg lagren på varandra och quilta ihop dem för hand från mitten och utåt.",
 "Bit A# til bunn": "Bit A# till botten",
-"Bit B# til bunn": "Bit B# till botten"
+"Bit B# til bunn": "Bit B# till botten",
+"Bredden når alt er sydd.": "Bredden när allt är sytt.",
+"Høyden når den er lukket.": "Höjden när den är stängd.",
+"Hullet du vender arbeidet gjennom.": "Hålet du vänder arbetet genom.",
+"Det gjør resultatet mykt og fyldig.": "Det gör resultatet mjukt och fylligt.",
+"Stropper i sidene": "Öglor i sidorna",
+"En stropp er en liten løkke som sys fast i kanten.": "En ögla är en liten slinga som sys fast i kanten.",
+"Hekten festes i stroppen i siden, med eller uten ring.": "Karbinhaken fästs i öglan i sidan, med eller utan ring.",
+"Måles fra sømlinjen, som blir kanten når alt er sydd.": "Mäts från sömlinjen, som blir kanten när allt är sytt.",
+"Bitene sys sammen først.": "Bitarna sys ihop först.",
+"Delene sys sammen": "Delarna sys ihop",
+"Sømmen i sømrommet holder stroppen på plass til delene er sydd sammen.": "Sömmen i sömsmånen håller öglan på plats tills delarna är hopsydda.",
+"Mot høyre, sett forfra.": "Åt höger, sett framifrån.",
+"Mot overkanten.": "Mot överkanten.",
+"Vanligvis vender åpningen opp.": "Vanligtvis vetter öppningen uppåt.",
+"Modellen i 3D.": "Modellen i 3D.",
+"Her er de flate modellene.": "Här är de platta modellerna.",
+"Løpegang for snoren": "Löpgång för snöret",
+"Under overkanten, med rynkekant": "Under överkanten, med rynkkant",
+"Helt øverst": "Allra överst",
+"Kanal i eget stoff": "Kanal i eget tyg",
+"La rynkekanten følge høyden på posen": "Låt rynkkanten följa påsens höjd",
+"Løpegang": "Löpgång",
+"Løpegang.": "Löpgång.",
+"Åpen i sidene, bare i ytterstoffet": "Öppen i sidorna, bara i yttertyget",
+"Løpegang, åpen i sidene": "Löpgång, öppen i sidorna",
+"Sy sidene.": "Sy sidorna.",
+"Sy sidene, men la det være åpent ved merkene for løpegangen på hver side.": "Sy sidorna, men lämna öppet vid märkena för löpgången på varje sida.",
+"Sy fôret på samme måte, uten åpninger til snoren, men la vrengeåpningen i siden stå.": "Sy fodret på samma sätt, utan öppningar för snöret, men lämna vändöppningen i sidan.",
+"Sy fôret på samme måte, men la vrengeåpningen i siden stå.": "Sy fodret på samma sätt, men lämna vändöppningen i sidan.",
+"Press sømrommet i sidene fra hverandre ved åpningene, og sy det ned på hver side av dem.": "Pressa isär sömsmånen i sidorna vid öppningarna och sy ner den på varje sida om dem.",
+"Sy én søm rundt posen gjennom begge lagene, # cm fra overkanten.": "Sy en söm runt påsen genom båda lagren, # cm från överkanten.",
+"Sy én søm rundt posen gjennom begge lagene, # mm fra overkanten.": "Sy en söm runt påsen genom båda lagren, # mm från överkanten.",
+"Snoren går over den.": "Snöret går ovanför den.",
+"Brett de korte endene på hvert kanalstykke inn langs sømlinjen, og sy dem.": "Vik in de korta ändarna på varje kanalstycke längs sömlinjen och sy dem.",
+"Brett stykket dobbelt langs brettelinjen, med vrangen inn, og press.": "Vik stycket dubbelt längs viklinjen, med avigsidan inåt, och pressa.",
+"Legg ett kanalstykke på forsiden og ett på baksiden av ytterposen, på retten, med de åpne kantene langs overkanten.": "Lägg ett kanalstycke på framsidan och ett på baksidan av ytterpåsen, på rätsidan, med de öppna kanterna längs överkanten.",
+"Press kanalen opp, og stikk rundt posen rett under den.": "Pressa upp kanalen och kantsticka runt påsen precis under den.",
+"Kanal til snoren": "Kanal för snöret",
+"I fôret: # mm": "I fodret: # mm",
+"Maler": "Mallar",
+"Andre maler": "Andra mallar",
+"Rett det": "Rätta till",
+"og ett ark med kontrollrute": "och ett ark med kontrollruta",
+"Målene passet ikke til denne modellen, så den starter med sine egne.": "Måtten passade inte den här modellen, så den börjar med sina egna.",
+"Du kan angre.": "Du kan ångra.",
+"Snorepose: løpegangen på # cm er fra": "Snörpåse: löpgången på # cm är från",
+"At bare ytterstoffet er åpent i sidene, og at løpegangen sys med to sømmer gjennom begge lagene, er fra": "Att bara yttertyget är öppet i sidorna, och att löpgången sys med två sömmar genom båda lagren, är från",
+"In Color Order": "In Color Order",
+"Kanten over snoren er vårt eget forslag.": "Kanten ovanför snöret är vårt eget förslag."
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -10852,7 +11036,56 @@ ORDLISTER = {
 ", med fôr i tillegg.": ", zusätzlich mit Futter.",
 "Legg lagene oppå hverandre, og quilt dem sammen for hånd fra midten og utover.": "Lege die Lagen aufeinander und quilte sie von Hand von der Mitte nach außen zusammen.",
 "Bit A# til bunn": "Stück A# für Boden",
-"Bit B# til bunn": "Stück B# für Boden"
+"Bit B# til bunn": "Stück B# für Boden",
+"Bredden når alt er sydd.": "Die Breite, wenn alles genäht ist.",
+"Høyden når den er lukket.": "Die Höhe im geschlossenen Zustand.",
+"Hullet du vender arbeidet gjennom.": "Die Öffnung, durch die du die Arbeit wendest.",
+"Det gjør resultatet mykt og fyldig.": "Das macht das Ergebnis weich und füllig.",
+"Stropper i sidene": "Schlaufen an den Seiten",
+"En stropp er en liten løkke som sys fast i kanten.": "Eine Schlaufe ist ein kleines Band, das in die Kante eingenäht wird.",
+"Hekten festes i stroppen i siden, med eller uten ring.": "Der Karabinerhaken wird in die Schlaufe an der Seite gehängt, mit oder ohne Ring.",
+"Måles fra sømlinjen, som blir kanten når alt er sydd.": "Gemessen ab der Nahtlinie, die zur Kante wird, wenn alles genäht ist.",
+"Bitene sys sammen først.": "Die Stücke werden zuerst zusammengenäht.",
+"Delene sys sammen": "Teile werden zusammengenäht",
+"Sømmen i sømrommet holder stroppen på plass til delene er sydd sammen.": "Die Naht in der Nahtzugabe hält die Schlaufe fest, bis die Teile zusammengenäht sind.",
+"Mot høyre, sett forfra.": "Nach rechts, von vorn gesehen.",
+"Mot overkanten.": "Zur Oberkante.",
+"Vanligvis vender åpningen opp.": "Normalerweise zeigt die Öffnung nach oben.",
+"Modellen i 3D.": "Das Modell in 3D.",
+"Her er de flate modellene.": "Hier sind die flachen Modelle.",
+"Løpegang for snoren": "Tunnelzug für die Kordel",
+"Under overkanten, med rynkekant": "Unter der Oberkante, mit Rüschenkante",
+"Helt øverst": "Ganz oben",
+"Kanal i eget stoff": "Tunnel aus eigenem Stoff",
+"La rynkekanten følge høyden på posen": "Rüschenkante an die Höhe des Beutels anpassen",
+"Løpegang": "Tunnelzug",
+"Løpegang.": "Tunnelzug.",
+"Åpen i sidene, bare i ytterstoffet": "An den Seiten offen, nur im Außenstoff",
+"Løpegang, åpen i sidene": "Tunnelzug, seitlich offen",
+"Sy sidene.": "Nähe die Seiten.",
+"Sy sidene, men la det være åpent ved merkene for løpegangen på hver side.": "Nähe die Seiten, aber lass sie an den Markierungen für den Tunnelzug auf jeder Seite offen.",
+"Sy fôret på samme måte, uten åpninger til snoren, men la vrengeåpningen i siden stå.": "Nähe das Futter genauso, ohne Öffnungen für die Kordel, aber lass die Wendeöffnung an der Seite offen.",
+"Sy fôret på samme måte, men la vrengeåpningen i siden stå.": "Nähe das Futter genauso, aber lass die Wendeöffnung an der Seite offen.",
+"Press sømrommet i sidene fra hverandre ved åpningene, og sy det ned på hver side av dem.": "Bügle die Nahtzugabe an den Öffnungen auseinander und nähe sie auf beiden Seiten davon fest.",
+"Sy én søm rundt posen gjennom begge lagene, # cm fra overkanten.": "Nähe eine Naht rund um den Beutel durch beide Lagen, # cm von der Oberkante.",
+"Sy én søm rundt posen gjennom begge lagene, # mm fra overkanten.": "Nähe eine Naht rund um den Beutel durch beide Lagen, # mm von der Oberkante.",
+"Snoren går over den.": "Die Kordel verläuft darüber.",
+"Brett de korte endene på hvert kanalstykke inn langs sømlinjen, og sy dem.": "Schlage die kurzen Enden jedes Tunnelstücks an der Nahtlinie ein und nähe sie fest.",
+"Brett stykket dobbelt langs brettelinjen, med vrangen inn, og press.": "Falte das Teil entlang der Faltlinie links auf links doppelt und bügle es.",
+"Legg ett kanalstykke på forsiden og ett på baksiden av ytterposen, på retten, med de åpne kantene langs overkanten.": "Lege ein Tunnelstück auf die Vorderseite und eines auf die Rückseite des Außenbeutels, auf die rechte Seite, die offenen Kanten an der Oberkante.",
+"Press kanalen opp, og stikk rundt posen rett under den.": "Bügle den Tunnel nach oben und steppe rund um den Beutel direkt darunter ab.",
+"Kanal til snoren": "Tunnel für die Kordel",
+"I fôret: # mm": "Im Futter: # mm",
+"Maler": "Vorlagen",
+"Andre maler": "Andere Vorlagen",
+"Rett det": "Korrigieren",
+"og ett ark med kontrollrute": "und ein Blatt mit Kontrollquadrat",
+"Målene passet ikke til denne modellen, så den starter med sine egne.": "Die Maße passten nicht zu diesem Modell, daher beginnt es mit eigenen.",
+"Du kan angre.": "Du kannst es rückgängig machen.",
+"Snorepose: løpegangen på # cm er fra": "Zugbeutel: Der Tunnelzug von # cm stammt von",
+"At bare ytterstoffet er åpent i sidene, og at løpegangen sys med to sømmer gjennom begge lagene, er fra": "Dass nur der Außenstoff an den Seiten offen ist und der Tunnelzug mit zwei Nähten durch beide Lagen genäht wird, stammt von",
+"In Color Order": "In Color Order",
+"Kanten over snoren er vårt eget forslag.": "Die Kante über der Kordel ist unser eigener Vorschlag."
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -12659,7 +12892,56 @@ ORDLISTER = {
 ", med fôr i tillegg.": ", with lining added.",
 "Legg lagene oppå hverandre, og quilt dem sammen for hånd fra midten og utover.": "Stack the layers and quilt them together by hand from the center outward.",
 "Bit A# til bunn": "Piece A# for bottom",
-"Bit B# til bunn": "Piece B# for bottom"
+"Bit B# til bunn": "Piece B# for bottom",
+"Bredden når alt er sydd.": "The width when everything is sewn.",
+"Høyden når den er lukket.": "The height when closed.",
+"Hullet du vender arbeidet gjennom.": "The gap you turn the work through.",
+"Det gjør resultatet mykt og fyldig.": "It makes the result soft and full.",
+"Stropper i sidene": "Loops at the sides",
+"En stropp er en liten løkke som sys fast i kanten.": "A loop is a short tab sewn into the edge.",
+"Hekten festes i stroppen i siden, med eller uten ring.": "The clasp hooks into the loop at the side, with or without a ring.",
+"Måles fra sømlinjen, som blir kanten når alt er sydd.": "Measured from the seam line, which becomes the edge when everything is sewn.",
+"Bitene sys sammen først.": "The pieces are sewn together first.",
+"Delene sys sammen": "Joining the pieces",
+"Sømmen i sømrommet holder stroppen på plass til delene er sydd sammen.": "The stitching in the seam allowance holds the loop in place until the pieces are sewn together.",
+"Mot høyre, sett forfra.": "To the right, seen from the front.",
+"Mot overkanten.": "Towards the top edge.",
+"Vanligvis vender åpningen opp.": "The opening usually faces up.",
+"Modellen i 3D.": "The model in 3D.",
+"Her er de flate modellene.": "These are the flat models.",
+"Løpegang for snoren": "Casing for the cord",
+"Under overkanten, med rynkekant": "Below the top edge, with a ruffle",
+"Helt øverst": "At the very top",
+"Kanal i eget stoff": "Separate fabric casing",
+"La rynkekanten følge høyden på posen": "Let the ruffle follow the height of the pouch",
+"Løpegang": "Casing",
+"Løpegang.": "Casing.",
+"Åpen i sidene, bare i ytterstoffet": "Open at the sides, outer fabric only",
+"Løpegang, åpen i sidene": "Casing, open at the sides",
+"Sy sidene.": "Sew the sides.",
+"Sy sidene, men la det være åpent ved merkene for løpegangen på hver side.": "Sew the sides, but leave them open at the casing marks on each side.",
+"Sy fôret på samme måte, uten åpninger til snoren, men la vrengeåpningen i siden stå.": "Sew the lining the same way, without openings for the cord, but leave the turning opening in the side.",
+"Sy fôret på samme måte, men la vrengeåpningen i siden stå.": "Sew the lining the same way, but leave the turning opening in the side.",
+"Press sømrommet i sidene fra hverandre ved åpningene, og sy det ned på hver side av dem.": "Press the side seam allowance open at the openings, and stitch it down on each side of them.",
+"Sy én søm rundt posen gjennom begge lagene, # cm fra overkanten.": "Sew one line around the pouch through both layers, # cm from the top edge.",
+"Sy én søm rundt posen gjennom begge lagene, # mm fra overkanten.": "Sew one line around the pouch through both layers, # mm from the top edge.",
+"Snoren går over den.": "The cord runs above it.",
+"Brett de korte endene på hvert kanalstykke inn langs sømlinjen, og sy dem.": "Fold in the short ends of each casing piece along the seam line, and sew them.",
+"Brett stykket dobbelt langs brettelinjen, med vrangen inn, og press.": "Fold the piece in half along the fold line, wrong sides together, and press.",
+"Legg ett kanalstykke på forsiden og ett på baksiden av ytterposen, på retten, med de åpne kantene langs overkanten.": "Place one casing piece on the front and one on the back of the outer pouch, on the right side, with the raw edges along the top edge.",
+"Press kanalen opp, og stikk rundt posen rett under den.": "Press the casing up, and topstitch around the pouch just below it.",
+"Kanal til snoren": "Casing for the cord",
+"I fôret: # mm": "In the lining: # mm",
+"Maler": "Templates",
+"Andre maler": "Other templates",
+"Rett det": "Fix it",
+"og ett ark med kontrollrute": "and one sheet with the test square",
+"Målene passet ikke til denne modellen, så den starter med sine egne.": "The measurements did not suit this model, so it starts with its own.",
+"Du kan angre.": "You can undo.",
+"Snorepose: løpegangen på # cm er fra": "Drawstring pouch: the # cm casing is from",
+"At bare ytterstoffet er åpent i sidene, og at løpegangen sys med to sømmer gjennom begge lagene, er fra": "That only the outer fabric is open at the sides, and that the casing is sewn with two lines through both layers, is from",
+"In Color Order": "In Color Order",
+"Kanten over snoren er vårt eget forslag.": "The edge above the cord is our own suggestion."
 }
 };
 /* KJERNE SLUTT */
@@ -12768,24 +13050,35 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     $('gr-' + f.gr).append(rot);
     felter.push({ f: f, rot: rot, oppdater: oppdater });
   }
+  /* Malene til den valgte modellen ligger øverst, og resten er brettet sammen under */
   function visMaler() {
+    var naa = state.nivaa + state.base.type;
+    if ($('maler').dataset.for === naa) return;
+    $('maler').dataset.for = naa;
     var valg = Object.keys(MALER).filter(function (id) { return state.nivaa === 'erfaren' || !trengerErfaren(brukMal(state, id)); });
-    if ($('mal').dataset.nivaa === state.nivaa) return;
-    $('mal').dataset.nivaa = state.nivaa;
-    $('mal').replaceChildren.apply($('mal'), [el('option', { value: '', tekst: t('Velg mal …') })].concat(Object.keys(BASENAVN).map(function (type) {
-      return el('optgroup', { label: t(BASENAVN[type]) }, valg.filter(function (id) { return MALER[id].base.type === type; }).map(function (id) { return el('option', { value: id, tekst: t(MALER[id].navn) }); }));
-    })));
+    function knapper(type) {
+      return valg.filter(function (id) { return MALER[id].base.type === type; }).map(function (id) {
+        var b = el('button', { type: 'button', class: 'knapp', 'data-mal': id, tekst: t(MALER[id].navn) });
+        b.addEventListener('click', function () { state = brukMal(state, id); skjult = null; vis.tilpasset = true; tegnAlt(); });
+        return b;
+      });
+    }
+    var egne = knapper(state.base.type), andre = Object.keys(BASENAVN).filter(function (type) { return type !== state.base.type; }).map(function (type) { return { type: type, l: knapper(type) }; }).filter(function (g) { return g.l.length; });
+    $('maler').replaceChildren.apply($('maler'), egne);
+    $('andretall').textContent = andre.reduce(function (n, g) { return n + g.l.length; }, 0);
+    $('andremaler').replaceChildren.apply($('andremaler'), andre.map(function (g) { return el('div', { class: 'malgruppe' }, [el('b', { tekst: t(BASENAVN[g.type]) }), el('div', { class: 'malliste' }, g.l)]); }));
+    $('andre').open = false;
   }
   /* Dybden, formen og plassen til glidelåsen huskes, så de kommer tilbake når nivået settes til Erfaren igjen */
   function byttNivaa(nivaa) {
     state.nivaa = nivaa;
     if (nivaa === 'nybegynner' && trengerErfaren(state)) {
-      skjult = { dybde: state.base.dybde, form: state.base.glidelaas.form, plass: state.base.glidelaas.plass, forskyv: state.base.glidelaas.forskyv, skraa: state.base.glidelaas.skraa, type: state.base.type, bunn: state.base.snorepose.bunn };
-      state.base.dybde = 0; state.base.snorepose.bunn = 'flat'; if (ERFARENBASER.indexOf(state.base.type) >= 0) state.base.type = 'klaff';
+      skjult = { dybde: state.base.dybde, form: state.base.glidelaas.form, plass: state.base.glidelaas.plass, forskyv: state.base.glidelaas.forskyv, skraa: state.base.glidelaas.skraa, type: state.base.type, bunn: state.base.snorepose.bunn, bredde: state.base.bredde, hoyde: state.base.hoyde };
+      state.base.dybde = 0; state.base.snorepose.bunn = 'flat'; if (ERFARENBASER.indexOf(state.base.type) >= 0) byttBase(state, 'klaff');
       state.base.glidelaas.plass = 'midt'; state.base.glidelaas.forskyv = state.base.glidelaas.skraa = 0; state.base.glidelaas.form = glidelaasForm(state);
       melding(t('Nybegynner viser bare flate lommebøker. Velg Erfaren for å få tilbake det du hadde.'));
     } else if (nivaa === 'erfaren' && skjult) {
-      state.base.dybde = skjult.dybde; state.base.glidelaas.form = skjult.form; state.base.glidelaas.plass = skjult.plass; state.base.glidelaas.forskyv = skjult.forskyv; state.base.glidelaas.skraa = skjult.skraa; state.base.type = skjult.type; state.base.snorepose.bunn = skjult.bunn; skjult = null;
+      state.base.dybde = skjult.dybde; state.base.glidelaas.form = skjult.form; state.base.glidelaas.plass = skjult.plass; state.base.glidelaas.forskyv = skjult.forskyv; state.base.glidelaas.skraa = skjult.skraa; if (state.base.type !== skjult.type) { state.base.type = skjult.type; state.base.bredde = skjult.bredde; state.base.hoyde = skjult.hoyde; } state.base.snorepose.bunn = skjult.bunn; skjult = null;
     } else if (nivaa === 'erfaren') standardBunn(state);
     vis.tilpasset = true; tegnAlt();
   }
@@ -12908,6 +13201,15 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       f.stiplet.map(function (l) { return sti(l, false, 'stroke-dasharray="3,2"'); }).join('') + '</svg>');
   }
   function lagreLokalt() { try { localStorage.setItem(LAGER, JSON.stringify(state)); } catch (e) { /* privat nettleservindu: designet huskes ikke */ } }
+  /* En knapp som gir det minste målet som passer */
+  var rettTid = 0;
+  function visRetting() {
+    var r = rettForslag(state, 400);
+    if (!r || $('varsler').querySelector('button')) return;
+    var b = el('button', { type: 'button', class: 'knapp', tekst: t('Rett det') + ': ' + t(r.navn) + ' ' + maalTekst(state, [r.verdi]) });
+    b.addEventListener('click', function () { settSti(state, r.sti, r.verdi); vis.tilpasset = true; tegnAlt(); });
+    $('varsler').append(b);
+  }
   function tegnAlt() {
     oppdaterNavn(state);
     var n = new Date();
@@ -12918,6 +13220,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     $('ark').replaceChildren(svgFra(genererSVGFraTegning(tegning, { visArk: true, fyllLogo: true })));
     visVindu(); husk();
     $('varsler').replaceChildren.apply($('varsler'), m.varsler.map(function (v) { return el('p', { tekst: t(v) }); }));
+    clearTimeout(rettTid); if (m.varsler.length) rettTid = setTimeout(visRetting, 350);
     $('ferdig').replaceChildren(figur(state, 110));
     $('maal').replaceChildren.apply($('maal'), m.info.reduce(function (a, i) { return a.concat(el('dt', { tekst: t(i[0]) }), el('dd', { tekst: maalTxt(i[1]) })); }, []));
     var forrige = null;
@@ -12929,7 +13232,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     }));
     $('sy').replaceChildren.apply($('sy'), syrekkefolge(state).map(function (s) { return el('li', { tekst: t(s) }); }));
     $('brettord').hidden = !m.deler.some(function (d) { return d.brettStreker.length || d.dalStreker.length; });
-    $('arkinfo').textContent = tegning.format ? tegning.fliser.length + ' ' + t('ark med mønster på') + ' ' + tegning.format : t('Én side') + ', ' + maalTxt([tegning.arkW, tegning.arkH]);
+    $('arkinfo').textContent = tegning.format ? tegning.fliser.length + ' ' + t('ark med mønster på') + ' ' + tegning.format + (tegning.kontrollrute && !tegning.kontroll ? ', ' + t('og ett ark med kontrollrute') : '') : t('Én side') + ', ' + maalTxt([tegning.arkW, tegning.arkH]);
     visUtskrift(m); vis3D(); visVurdering(m);
     if (vis.tilpasset) tilpass(); else plasser();
     lagreLokalt();
@@ -12942,7 +13245,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     tegnRute(); tegnMaaling();
   }
   /* ---------- Verktøyene i mønstervinduet ---------- */
-  var VINDULAG = { soem: ['layer-seam'], hakk: ['layer-notches'], brett: ['layer-fold', 'layer-valley'], dekor: ['layer-decoration'], broderi: ['layer-sashiko', 'layer-embroidery'], tekst: ['layer-text', 'layer-instructions'], maal: ['layer-dimension'], ark: ['layer-ark'] };
+  var VINDULAG = { soem: ['layer-seam', 'layer-casing'], hakk: ['layer-notches'], brett: ['layer-fold', 'layer-valley'], dekor: ['layer-decoration'], broderi: ['layer-sashiko', 'layer-embroidery'], tekst: ['layer-text', 'layer-instructions'], maal: ['layer-dimension'], ark: ['layer-ark'] };
   function strekProeve(e, moenster) { if (moenster) e.setAttribute('stroke-dasharray', moenster.split(',').map(function (v) { return v * 1.6; }).join(' ')); else e.removeAttribute('stroke-dasharray'); }
   function visVindu() {
     var ark = $('ark').firstChild;
@@ -13196,13 +13499,9 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   function byggBaser() { Object.keys(BASENAVN).forEach(function (type) {
     var s = standardState(); s.base.type = type;
     var b = el('button', { type: 'button', 'data-base': type }, [type === 'snorepose' ? svgFra(POSEIKON) : figur(s, 46), el('span', { tekst: t(BASENAVN[type]) })]);
-    b.addEventListener('click', function () { if (state.base.type !== type) { state.base.type = type; standardBunn(state); nyttDesign(state, 'base', { designNavn: state.designNavn, egetNavn: state.egetNavn, versjon: state.versjon }); } skjult = null; vis.tilpasset = true; tegnAlt(); });
+    b.addEventListener('click', function () { if (state.base.type !== type && byttBase(state, type)) melding(t('Målene passet ikke til denne modellen, så den starter med sine egne. Du kan angre.')); skjult = null; vis.tilpasset = true; tegnAlt(); });
     $('baser').append(b);
   }); }
-  $('mal').addEventListener('change', function () {
-    if (!this.value) return;
-    state = brukMal(state, this.value); skjult = null; this.value = ''; vis.tilpasset = true; tegnAlt();
-  });
   $('tilfeldig').addEventListener('click', function () { state = tilfeldigDesign(state); skjult = null; vis.tilpasset = true; tegnAlt(); });
   var IKON = { skriver: 'M14 18V6h32v12M8 18h44v18h-8M16 36H8V18M16 30h28v14H16z', projektor: 'M8 8h22v12H8zM30 11l22-5M30 17l22 24M18 20l-8 24h42', plotter: 'M6 42h48M10 42V10h40v32M10 16h40M28 12h8v10l-4 6-4-6z', kutter: 'M10 8h34v34H10zM18 16h10M18 24h6M52 6l-14 22-2 8 7-4L56 10z' };
   function byggUtskrift() { Object.keys(UTSKRIFT).forEach(function (ut) {
@@ -13229,7 +13528,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     });
     $('versjon').textContent = UOPD_VERSJON + ' · ' + t('testversjon');
     felter.forEach(function (x) { x.rot.remove(); }); felter = [];
-    $('baser').replaceChildren(); $('utskrift').replaceChildren(); delete $('mal').dataset.nivaa;
+    $('baser').replaceChildren(); $('utskrift').replaceChildren(); delete $('maler').dataset.for;
     byggBaser(); byggUtskrift();
     FELT.forEach(function (f) { if (VISES_IKKE.indexOf(f.sti) < 0) byggFelt(f); });
   }

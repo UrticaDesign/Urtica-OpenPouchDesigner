@@ -1,5 +1,16 @@
 # Endringer
 
+## v0.16.2 (2026-12-27)
+
+- Ingen modell starter med varsler. Hver modell har egne startmål, og dine egne mål følger med når de passer. En test bytter mellom alle modeller, maler og nivåer.
+- Er et mål for lite, viser appen det minste målet som passer, med en knapp som retter det.
+- Snorepose: løpegangen ligger høyere og følger høyden på posen. Den kan også ligge helt øverst eller sys i eget stoff.
+- Løpegangen har fått egen farge og linjetype, og åpningene for snoren er merket i sidekantene. Mønsteret sier at bare ytterstoffet er åpent der.
+- Snoreposen vises snurpet sammen under «Ferdig».
+- Malene til den valgte modellen ligger øverst. Resten ligger under «Andre maler», sortert etter modell.
+- Trenger kontrollruten et eget ark, står det over mønsteret.
+- Hjelpetekstene passer til alle modellene.
+
 ## v0.16.1 (2026-12-27)
 
 - Base er åpen ved oppstart på alle skjermer, også på mobil.

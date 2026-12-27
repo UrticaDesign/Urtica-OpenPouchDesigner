@@ -130,3 +130,46 @@ test('navn i lagrede design fra eldre versjoner: standardnavn følger modellen, 
   assert.equal(gammel('Brilleetui').navnFra, 'briller');
   const s = gammel('Til mormor'); assert.ok(s.egetNavn); assert.equal(s.designNavn, 'Til mormor');
 });
+test('ingen modell starter med varsler: bytte mellom alle baser, maler og nivåer', () => {
+  const typer = Object.keys(k.BASENAVN);
+  for (const nivaa of ['nybegynner', 'erfaren']) for (const a of typer) for (const b of typer) {
+    if (nivaa === 'nybegynner' && (k.ERFARENBASER.includes(a) || k.ERFARENBASER.includes(b))) continue;
+    const s = k.standardState(); s.nivaa = nivaa;
+    if (a !== s.base.type) assert.equal(k.byttBase(s, a), false);
+    assert.deepEqual([...k.bygg(s).varsler], [], nivaa + ' ' + a);
+    if (a !== b) k.byttBase(s, b);
+    assert.deepEqual([...k.bygg(s).varsler], [], `${nivaa} ${a} til ${b}`);
+    if (k.BASEMAAL[b]) assert.deepEqual([s.base.bredde, s.base.hoyde], [...k.BASEMAAL[b]]);
+    if (nivaa === 'nybegynner') assert.ok(!k.trengerErfaren(s), b);
+  }
+  for (const id of Object.keys(k.MALER)) {
+    const s = k.brukMal(k.standardState(), id); assert.deepEqual([...k.bygg(s).varsler], [], id);
+    for (const b of typer) { const n = JSON.parse(JSON.stringify(s)); n.nivaa = 'erfaren'; if (n.base.type !== b) k.byttBase(n, b); assert.deepEqual([...k.bygg(n).varsler], [], id + ' til ' + b); }
+  }
+});
+test('egne mål følger med når modellen byttes, så lenge de passer', () => {
+  let s = k.standardState(); s.base.bredde = 173; s.base.hoyde = 212;
+  assert.equal(k.byttBase(s, 'snorepose'), false); assert.deepEqual([s.base.bredde, s.base.hoyde], [173, 212]);
+  s = k.standardState(); s.base.bredde = 117; s.base.hoyde = 71;
+  assert.equal(k.byttBase(s, 'snorepose'), true); assert.deepEqual([s.base.bredde, s.base.hoyde], [150, 200]);
+});
+test('for små mål: forslaget gir et mønster uten varsler', () => {
+  for (const p of [[['base.type', 'snorepose'], ['base.hoyde', 70]], [['base.type', 'boks'], ['base.hoyde', 20]], [['base.type', 'kome'], ['base.hoyde', 60]]]) {
+    const s = k.lag(...p), r = k.rettForslag(s); assert.ok(k.bygg(s).varsler.length && r, String(p));
+    k.settSti(s, r.sti, r.verdi); assert.deepEqual([...k.bygg(s).varsler], []);
+  }
+});
+test('snorepose: løpegangen følger høyden, kan ligge øverst eller i eget stoff', () => {
+  const pose = (...p) => k.lag(['base.type', 'snorepose'], ['base.bredde', 150], ['base.hoyde', 200], ...p);
+  for (const [h, kant] of [[90, 10], [200, 14], [350, 25]]) assert.equal(k.poseLoep(pose(['base.hoyde', h])).y1, kant);
+  assert.equal(k.poseLoep(pose(['base.snorepose.toppAuto', false], ['base.snorepose.topp', 40])).y1, 40);
+  let m = alleTing(pose()); assert.equal(m.deler.length, 1);
+  /* fire sømmer, og et merke i hver sidekant foran og bak */
+  assert.equal(m.deler[0].loepStreker.length, 4 + 4 * 3); assert.equal(m.deler[0].soemStreker.length, 0);
+  m = alleTing(pose(['base.snorepose.loep', 'topp'])); assert.equal(m.deler[0].loepStreker.length, 2 + 4 * 3);
+  /* kontrollmål: pose på 13 × 14 cm med 2 cm kanal og 1 cm sømrom gir kanalstoff på 15 × 6 cm */
+  m = alleTing(pose(['base.bredde', 130], ['base.hoyde', 140], ['base.snorepose.loep', 'kanal']));
+  const d = m.deler.find((x) => x.id === 'kanal'); assert.deepEqual([Math.round(d.b.w), Math.round(d.b.h), d.antall.ytter, d.antall.for], [150, 60, 2, 0]);
+  assert.equal(m.deler[0].loepStreker.length, 0);
+  assert.equal(k.rensState({ base: { type: 'snorepose', snorepose: { topp: 35 } }, details: {} }).base.snorepose.toppAuto, false);
+});

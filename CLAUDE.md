@@ -27,6 +27,8 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Hver symetode har egen sashiko: `haandSting` (mellomrom der linjer krysser), `maskinLoep` (få, sammenhengende løp) og `broderiLoep`. `sashikoEtter` sier om den sys gjennom alle lag etter vending, og `sashikoSteg` gir teksten.
 - `details.fester` er stroppene på lommeboken (og ringen i dem), `details.stropp` er hank eller rem. `stroppSteg` gir teksten.
 - Verktøyene i mønstervinduet ligger i `state.ui` (rutenett, `vislag`, `linjestyrke`, `stil`, `linjemaal`) og teller ikke som endring av designet.
+- Startmål: `BASEMAAL`. Bytt alltid modell med `byttBase`, så den ikke starter med varsler. `rettForslag` finner minste mål som passer.
+- Snorepose: `poseLoep` gir løpegangen (`loep`: `under`, `topp` eller `kanal`), tegnet i laget `layer-casing`. `poseFigur` er figuren.
 - Navn: `autoNavn` følger basen eller malen (`navnFra`) til brukeren skriver et eget (`egetNavn`). `nyttDesign` kalles når modellen byttes.
 - Versjon og dato: `sjekkVersjon` øker nummeret når designet er endret etter en nedlasting, `merkVersjon` kalles ved nedlasting, og `filstamme` lager filnavnet. Skjermen sender inn dagens dato.
 - Pyntesøm og broderimotiver: `pyntLinjer` og `MOTIV`. `leggTilMotiv` kjøres etter at delene er laget, finner plass på flaten og fjerner sashiko og quilting under motivet.

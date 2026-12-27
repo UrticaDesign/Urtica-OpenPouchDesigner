@@ -228,7 +228,7 @@ test('glidelås rundt to og tre sider: delene, bretten og låsens lengde', () =>
 test('snorepose: løpegang, snor og bunn', () => {
   let m = k.bygg(k.lag(['base.type', 'snorepose'], ['base.bredde', 130], ['base.hoyde', 170]));
   nær(m.deler[0].b.h, 360, 'høyde'); nær(m.info[1][1][0], 560, 'snor');
-  assert.deepEqual([...m.deler[0].soemStreker].map((l) => Math.round(l[0][1] - 10)), [25, 45, 295, 315]);
+  assert.deepEqual([...m.deler[0].loepStreker].slice(0, 4).map((l) => Math.round(l[0][1] - 10)), [12, 32, 308, 328]); /* 7 prosent av 170 mm, og 20 mm gang */
   assert.ok(!k.trengerErfaren(k.lag(['base.type', 'snorepose'])) && k.trengerErfaren(k.lag(['base.type', 'snorepose'], ['base.snorepose.bunn', 'firkant'])));
   m = k.bygg(k.lag(['base.type', 'snorepose'], ['base.bredde', 280], ['base.hoyde', 340], ['base.snorepose.bunn', 'firkant'], ['base.snorepose.firkant', 50]));
   assert.deepEqual([...m.info[0][1]], [280, 290, 100]);
