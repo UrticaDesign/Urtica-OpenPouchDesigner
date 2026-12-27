@@ -66,7 +66,7 @@ Motivene er linjer i syrekkefølge og tegnes av `sashikoLinjer`. De holder avsta
 
 ## Klart for broderimaskin (ITH)
 
-Den flate lommeboken med klaff kan sys i broderirammen. Rekkefølgen er plasseringssøm, mellomlegg, ytterstoff, festesøm, dekor, fôr med retten ned og sluttsøm med vrengeåpning. Sidene sys etterpå, for hånd eller med symaskin.
+Den flate lommeboken med klaff kan sys i broderirammen. Rekkefølgen er plasseringssøm, mellomlegg, ytterstoff, festesøm, dekor, merker til stroppen, stroppen, festesøm til stroppen, fôr med retten ned, sluttsøm med vrengeåpning og klippemerker i sømrommet. Stroppen sys ferdig på forhånd, og festes før fôret fordi den ellers ikke kan nås. Sidene sys etterpå, for hånd eller med symaskin.
 
 Kilder til rekkefølgen: https://www.janome.com/wp-content/uploads/2025/03/ithappliquepouch.pdf og https://emblibrary.com/blogs/projects/zipper-pouches-in-the-hoop. At festesømmen ligger 3 mm og sømmen rundt mellomlegget 1 mm utenfor sømlinjen, er eget forslag. Er sømrommet smalere enn 5 mm, blir avstandene mindre.
 

@@ -1,5 +1,13 @@
 # Endringer
 
+## v0.34.0 (2026-12-27)
+
+- ITH: maskinen syr merker i sømrommet der stroppen skal ligge, stopper så du kan legge den på, og syr den fast før fôret legges over. Etter sømmen rundt syr den klippemerkene i sømrommet. Begge kan slås av.
+- ITH: er lommeboken større enn rammen, sier appen fra med målene og den største rammen du har valgt.
+- Parallelle sashikolinjer sys sammenhengende i broderimaskin. Overgangene ligger i sømrommet, så det blir langt færre trådklipp.
+- Sashiko og brettet lomme er aldri på samme side. Appen forklarer hvorfor og tilbyr å bytte til påsatt lomme.
+- Påsatte lommer kan ha egen sashiko, det samme motivet eller et annet, eller være den eneste flaten med sashiko.
+
 ## v0.33.0 (2026-12-27)
 
 - Merkelapp i sidesømmen, sydd av stoff eller ferdig vevd. Du velger side, størrelse og høyde.

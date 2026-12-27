@@ -564,7 +564,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.33.0';
+var UOPD_VERSJON = 'v0.34.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -668,7 +668,7 @@ function standardState() {
       stropp: { type: 'ingen', bredde: 15, lengde: 360 },
       merke: { side: 'ingen', slag: 'stoff', bredde: 20, ut: 15, fra: 40 }, nokkel: { side: 'ingen', bredde: 10, lengde: 50, fra: 15 },
       dekor: { linjer: 'ingen', avstand: 25, naar: 'del', krympAuto: true, krymp: 3, monn: 25, felt: 'ingen' },
-      sashiko: { motiv: 'ingen', flate: 'alt', stoerrelse: 30, tilpass: true, drei: 0, flyttX: 0, flyttY: 0, traad: 1,
+      sashiko: { motiv: 'ingen', flate: 'alt', lomme: 'ingen', stoerrelse: 30, tilpass: true, drei: 0, flyttX: 0, flyttY: 0, traad: 1,
         linjer: { retning: 0, avstand: 10, gruppe: 1, tett: 4, form: 'boelge', hoyde: 12, lengde: 40, speil: false, fordeling: 'jevn', froe: 1, kryss: 1, vinkel: 90, forskyv: false },
         hito: { rute: 6, rader: '011011011011', kolonner: '011011011011' }, kant: 'forbi', forbi: 4, rundt: true, marg: 5, ramme: true, visSting: true, sting: 5, naarHaand: 'foer', naarMaskin: 'foer', maskinsting: 3.5, visStart: true },
       pynt: { type: 'ingen', flate: 'alt', avstand: 4, bredde: 3, strekk: 100, tett: 0.5, snu: false, foelge: 'ingen', motiv: 'hjerte' },
@@ -676,7 +676,7 @@ function standardState() {
       tegning: { navn: '', forenkle: 0.2, korte: 1, egen: false, lag: [], strek: [] },
       metode: { sammen: 'maskin', quilting: 'maskin', dekor: 'haand', pynt: 'maskin', motiv: 'haand', rammemerke: 'janome', broderamme: 'auto', rammeB: 140, rammeH: 200, hopp: 3 },
       bro: { fest: true, klipp: true, farger: false, hakk: false, klippelinje: false, pass: false, stoff: 'vanlig', balanse: 1 },
-      ith: { paa: false, plass: true, feste: true, slutt: true, soem: 'bean' },
+      ith: { paa: false, plass: true, feste: true, stropp: true, slutt: true, hakk: true, soem: 'bean' },
       brosting: { vattelinjer: brosting('loep'), sashiko: brosting('redwork'), pynt: brosting('loep'), motiv: brosting('loep') },
       biter: { type: 'ingen', kolonner: 2, rader: 2, maksBredde: 120, maksHoyde: 120, soemrom: 6, moenster: true },
       hakk: { auto: true, avstand: 10, vev: 'tett', hjorner: true }
@@ -894,8 +894,8 @@ function valgtArk(s) { return s.ui.utskrift === 'kutter' ? '12 × 12 inch' : { a
 var SASHIKONAAR = { foer: 'På ytterstoffet, før delene sys sammen', etter: 'Gjennom alle lag, etter vending' };
 /* Etter vending er det bare den flate klaffen og konvolutten som fortsatt ligger flatt, og en lomme ville blitt sydd igjen */
 function kanSashikoEtter(s) {
-  if (s.base.type !== 'klaff' && s.base.type !== 'konvolutt') return false;
-  var flate = flateEller(s, s.details.sashiko.flate, 'alt');
+  if ((s.base.type !== 'klaff' && s.base.type !== 'konvolutt') || harLommeSashiko(s)) return false;
+  var flate = sashikoFlate(s);
   return FLATELOMMER.every(function (k) { return lommetype(s, k) === 'ingen' || (flate !== 'alt' && flate !== lommeflate(s, k)); });
 }
 function sashikoEtter(s) {
@@ -931,11 +931,13 @@ function kantInfo(s, l) { return [['Kantbånd, lengde', [Math.ceil(l / 10) * 10]
 /* Merkelapp i sidesømmen, og stropp i fôret til nøkler. Begge trenger en sidesøm på baksiden. */
 function kanMerkes(s) {
   var b = s.base;
-  if (harBrettet(s) || (harIth(s) && s.details.ith.slutt)) return false;
+  if (harBrettet(s)) return false;
   return erLiten(s) || (b.type === 'klaff' && (b.dybde === 0 || b.klaff.vinger !== 'integrert')) || b.type === 'snorepose' || (b.type === 'glidelaas' && !laasRundt(s) && b.glidelaas.form !== 'tetraeder');
 }
 function harMerke(s) { return kanMerkes(s) && s.details.merke.side !== 'ingen'; }
-function harNokkel(s) { return kanMerkes(s) && s.details.nokkel.side !== 'ingen'; }
+/* i broderirammen ligger fôret løst oppå, så stroppen inni kan ikke festes der */
+function kanNokkel(s) { return kanMerkes(s) && !(harIth(s) && s.details.ith.slutt); }
+function harNokkel(s) { return kanNokkel(s) && s.details.nokkel.side !== 'ingen'; }
 function sideHoyde(s) { return s.base.type === 'rund' ? s.base.rund.diameter : s.base.hoyde; }
 function harIth(s) { return kanIth(s) && s.details.ith.paa; }
 /* Rammene er største broderifelt i mm, stående. Kilder: Janome MC550E, thesewingstudio.co.uk (spesifikasjon) og janome.com/machines/embroidery/memory-craft-550e;
@@ -1357,6 +1359,8 @@ function pyntIkon(n) {
   f.hel = pyntLinjer(s, [[0, 0], [160, 0], [160, 160], [0, 160]], []).flatMap(function (l) { return klippLinje(l.map(function (q) { return [q[0] + 0, q[1]]; }), function (x, y) { return x < 84 && y < 60; }, 1); });
   return f;
 }
+var SASHIKOVALG = { ingen: 'Ingen', linjer: 'Linjer', hitomezashi: 'Hitomezashi', asanoha: 'Asanoha, hampblad', seigaiha: 'Seigaiha, bølger', shippo: 'Shippo, syv skatter', kikko: 'Kikko, skilpaddeskall', fundo: 'Fundo, lodd', tatewaku: 'Tatewaku, damp', amime: 'Amime, fiskegarn', uroko: 'Uroko, skjell', yamagata: 'Yamagata, fjell', hishi: 'Hishi, ruter', masu: 'Masu, målebeger', kagome: 'Kagome, flettverk', yabane: 'Yabane, pilfjær' };
+var LOMMESASHIKO = Object.assign({ ingen: 'Ingen', samme: 'Samme som ellers' }, Object.keys(SASHIKOVALG).reduce(function (o, k) { if (k !== 'ingen') o[k] = SASHIKOVALG[k]; return o; }, {}));
 var FELT = [
   { gr: 'maal', sti: 'base.bredde', navn: 'Bredde', type: 'mm', min: 40, maks: 400, vis: ikkeRull, hint: 'Bredden når alt er sydd.' },
   { gr: 'maal', sti: 'base.hoyde', navn: 'Høyde, lukket', type: 'mm', min: 40, maks: 350, vis: ikkeRull, hint: 'Høyden når den er lukket.' },
@@ -1584,7 +1588,7 @@ var FELT = [
   { gr: 'merke', sti: 'details.merke.bredde', navn: 'Bredde langs sømmen', type: 'mm', min: 10, maks: 60, vis: harMerke },
   { gr: 'merke', sti: 'details.merke.ut', navn: 'Så langt stikker merkelappen ut', type: 'mm', min: 6, maks: 40, vis: harMerke },
   { gr: 'merke', sti: 'details.merke.fra', navn: 'Merkelappen starter så langt ned', type: 'mm', min: 10, maks: 200, dynMaks: function (s) { return Math.max(10, sideHoyde(s) - s.details.merke.bredde - 10); }, vis: harMerke, hint: 'Målt fra overkanten. På en snorepose måles det fra løpegangen.' },
-  { gr: 'merke', sti: 'details.nokkel.side', navn: 'Stropp til nøkler, inne i fôret', type: 'valg', valg: { ingen: 'Ingen', auto: 'Ja, velg side for meg', hoyre: 'På høyre side', venstre: 'På venstre side' }, vis: kanMerkes, hint: 'En smal stropp med karabinkrok eller nøkkelring, sydd fast i sømmen på fôret.' },
+  { gr: 'merke', sti: 'details.nokkel.side', navn: 'Stropp til nøkler, inne i fôret', type: 'valg', valg: { ingen: 'Ingen', auto: 'Ja, velg side for meg', hoyre: 'På høyre side', venstre: 'På venstre side' }, vis: kanNokkel, hint: 'En smal stropp med karabinkrok eller nøkkelring, sydd fast i sømmen på fôret.' },
   { gr: 'merke', sti: 'details.nokkel.bredde', navn: 'Bredde på stroppen til nøkler', type: 'mm', min: 6, maks: 25, vis: harNokkel },
   { gr: 'merke', sti: 'details.nokkel.lengde', navn: 'Ferdig lengde på stroppen til nøkler', type: 'mm', min: 20, maks: 200, dynMaks: function (s) { return Math.max(20, sideHoyde(s) - 20); }, vis: harNokkel },
   { gr: 'merke', sti: 'details.nokkel.fra', navn: 'Stroppen til nøkler sitter så langt ned', type: 'mm', min: 5, maks: 150, dynMaks: function (s) { return Math.max(5, sideHoyde(s) / 2); }, vis: harNokkel },
@@ -1595,7 +1599,7 @@ var FELT = [
   { gr: 'dekor', sti: 'details.dekor.krympAuto', navn: 'Regn ut krympingen for meg', type: 'ja', vis: quiltesDel, hint: '1,5 % når det er minst 3,8 cm mellom sømmene, og 3 % når de er tettere. Halvparten til for tykt vatt er vårt eget anslag. Kildene står under Om og hjelp.' },
   { gr: 'dekor', sti: 'details.dekor.krymp', navn: 'Krymping', type: 'tall', min: 0, maks: 15, vis: function (s) { return quiltesDel(s) && !s.details.dekor.krympAuto; } },
   { gr: 'dekor', sti: 'details.dekor.monn', navn: 'Ekstra å klippe av', type: 'mm', min: 0, maks: 80, vis: quiltesDel, hint: 'Legges til samlet i bredden og i høyden. Quiltere anbefaler 2,5 til 5 cm.' },
-  { gr: 'sashiko', sti: 'details.sashiko.motiv', navn: 'Sashiko på ytterstoffet', type: 'valg', valg: { ingen: 'Ingen', linjer: 'Linjer', hitomezashi: 'Hitomezashi', asanoha: 'Asanoha, hampblad', seigaiha: 'Seigaiha, bølger', shippo: 'Shippo, syv skatter', kikko: 'Kikko, skilpaddeskall', fundo: 'Fundo, lodd', tatewaku: 'Tatewaku, damp', amime: 'Amime, fiskegarn', uroko: 'Uroko, skjell', yamagata: 'Yamagata, fjell', hishi: 'Hishi, ruter', masu: 'Masu, målebeger', kagome: 'Kagome, flettverk', yabane: 'Yabane, pilfjær' },
+  { gr: 'sashiko', sti: 'details.sashiko.motiv', navn: 'Sashiko på ytterstoffet', type: 'valg', valg: SASHIKOVALG,
     velger: true, gruppe: function (n) { return n === 'ingen' ? '' : ['linjer', 'hitomezashi'].indexOf(n) >= 0 ? 'Bestem selv' : 'Faste mønstre'; }, bilde: function (n) { return sashikoIkon({ motiv: n }); } },
   { gr: 'sashiko', sti: 'sashikovalg.linjer', navn: 'Begynn med', type: 'figur', valg: LINJEVALG, vis: erLinjer, les: function (s) { return finnFerdig(s.details.sashiko.linjer, LINJEFERDIG); }, skriv: function (s, n) { brukFerdig(s.details.sashiko.linjer, LINJEFERDIG[n]); }, bilde: function (n) { return sashikoIkon({ motiv: 'linjer', linjer: LINJEFERDIG[n] }); } },
   { gr: 'sashiko', sti: 'details.sashiko.linjer.form', navn: 'Formen på linjene', type: 'valg', valg: { rett: 'Rett', boelge: 'Bølge', sikksakk: 'Sikksakk', bue: 'Buer' }, avansert: true, vis: erLinjer },
@@ -1617,7 +1621,8 @@ var FELT = [
   { gr: 'sashiko', sti: 'details.sashiko.hito.rader', navn: 'Rader som begynner med et sting', type: 'rekke', vis: erHito, hint: 'Hver knapp er en rad, ovenfra og ned. Mønsteret gjentas etter tolv rader.' },
   { gr: 'sashiko', sti: 'details.sashiko.hito.kolonner', navn: 'Kolonner som begynner med et sting', type: 'rekke', vis: erHito, hint: 'Hver knapp er en kolonne, fra venstre mot høyre.' },
   { gr: 'sashiko', sti: 'sashikovalg.kast', navn: 'Nytt tilfeldig mønster', type: 'handling', vis: erHito, skriv: function (s) { ['rader', 'kolonner'].forEach(function (k) { var r = ''; while (r.length < 12) r += Math.random() < 0.5 ? '0' : '1'; s.details.sashiko.hito[k] = r; }); } },
-  { gr: 'sashiko', sti: 'details.sashiko.flate', navn: 'Hvor', type: 'valg', valg: { alt: 'Hele ytterstoffet', bakside: 'Baksiden', forside: 'Forsiden', klaff: 'Klaffen' }, skjulValg: utenKlaff, vis: harSashiko },
+  { gr: 'sashiko', sti: 'details.sashiko.flate', navn: 'Hvor', type: 'valg', valg: { alt: 'Hele ytterstoffet', bakside: 'Baksiden', forside: 'Forsiden', klaff: 'Klaffen', lomme: 'Bare på de påsatte lommene' }, skjulValg: function (s) { return utenKlaff(s).concat(paasatte(s).length ? [] : ['lomme']); }, vis: harSashiko },
+  { gr: 'sashiko', sti: 'details.sashiko.lomme', navn: 'Sashiko på de påsatte lommene', type: 'valg', valg: LOMMESASHIKO, vis: function (s) { return harSashiko(s) && paasatte(s).length > 0; }, hint: 'Sashikoen sys på lommen før lommen sys på.' },
   { gr: 'sashiko', sti: 'details.sashiko.stoerrelse', navn: 'Størrelse på motivet', type: 'mm', min: 15, maks: 80, vis: harRapport },
   { gr: 'sashiko', sti: 'details.sashiko.tilpass', navn: 'Tilpass til bredden, så motivet går opp', type: 'ja', vis: harRapport },
   { gr: 'sashiko', sti: 'details.sashiko.drei', navn: 'Drei mønsteret', type: 'tall', enhet: '°', trinn: 1, min: 0, maks: 175, avansert: true, vis: harRapport },
@@ -1687,6 +1692,8 @@ var FELT = [
   { gr: 'ith', sti: 'details.ith.plass', navn: 'Plasseringssøm, viser hvor stoffet skal ligge', type: 'ja', vis: harIth },
   { gr: 'ith', sti: 'details.ith.feste', navn: 'Festesøm, holder stoffet på plass', type: 'ja', vis: harIth },
   { gr: 'ith', sti: 'details.ith.slutt', navn: 'Sluttsøm, syr ytterstoff og fôr sammen', type: 'ja', vis: harIth, hint: 'Vrengeåpningen blir stående åpen.' },
+  { gr: 'ith', sti: 'details.ith.stropp', navn: 'Fest stroppene i rammen, med merker i sømrommet', type: 'ja', vis: function (s) { return harIth(s) && s.details.ith.slutt; }, hint: 'Selve stroppen syr du ferdig først, for hånd eller med symaskin.' },
+  { gr: 'ith', sti: 'details.ith.hakk', navn: 'Klippemerker i sømrommet, etter sluttsømmen', type: 'ja', vis: function (s) { return harIth(s) && s.details.ith.slutt; } },
   { gr: 'ith', sti: 'details.ith.soem', navn: 'Sluttsømmen sys', type: 'valg', valg: { bean: 'Med beanstitch, tre lag tråd', dobbel: 'To ganger', enkel: 'Én gang' }, vis: function (s) { return harIth(s) && s.details.ith.slutt; } },
   { gr: 'broramme', sti: 'details.bro.hakk', navn: 'Merk hakk, brett og lukking', type: 'ja', hint: 'Maskinen syr merkene fra mønsteret på ytterstoffet.' },
   { gr: 'broramme', sti: 'details.bro.klippelinje', navn: 'Sy klippelinjen', type: 'ja' },
@@ -2417,6 +2424,22 @@ var SASHIKO = {
 };
 function flateEller(s, flate, ellers) { return utenKlaff(s).indexOf(flate) >= 0 ? ellers : flate; }
 function harSashiko(s) { return s.details.sashiko.motiv !== 'ingen'; }
+/* Sashiko og brettet lomme kan ikke være på samme side av ytterstoffet. Påsatte lommer kan ha egen sashiko. */
+function paasatte(s) { return LOMMEPLASSER.utelomme.filter(function (k) { return ['innerlomme', 'ettlag'].indexOf(lommetype(s, k)) >= 0; }); }
+function sashikoFlate(s) { var f = s.details.sashiko.flate; return f === 'lomme' ? (paasatte(s).length ? 'lomme' : 'alt') : flateEller(s, f, 'alt'); }
+function harLommeSashiko(s) { return harSashiko(s) && (sashikoFlate(s) === 'lomme' || s.details.sashiko.lomme !== 'ingen') && paasatte(s).length > 0; }
+function lommeMotiv(s) { var d = s.details.sashiko; return d.lomme === 'ingen' || d.lomme === 'samme' ? d.motiv : d.lomme; }
+/* de brettede lommene som ligger der sashikoen skulle vært */
+function sashikoKrasj(s) {
+  var f = harSashiko(s) ? sashikoFlate(s) : 'lomme';
+  return f === 'lomme' ? [] : LOMMEPLASSER.utelomme.filter(function (k) { return lommetype(s, k) === 'brettet' && (f === 'alt' || f === lommeflate(s, k)); });
+}
+function tilPaasatt(s) { sashikoKrasj(s).forEach(function (k) { s.details[k].type = 'innerlomme'; }); }
+function lommeSashiko(state, del, r) {
+  var d = Object.assign({}, state.details, { sashiko: Object.assign({}, state.details.sashiko, { motiv: lommeMotiv(state), flate: 'lomme' }) }), s = Object.assign({}, state, { details: d });
+  del.flater = [{ n: ['lomme'], r: r }];
+  del.sashiko = lagSashikoLinjer(s, del.soemPoly, [{ n: 'lomme', r: r }], del.poly);
+}
 /* Minste og største tall i en liste. Math.min.apply stopper med feil når listen er lang, og i Safari alt ved 65 536 tall. */
 function minstAv(l) { var m = Infinity; for (var i = 0; i < l.length; i++) if (l[i] < m || l[i] !== l[i]) m = l[i]; return m; }
 function storstAv(l) { var m = -Infinity; for (var i = 0; i < l.length; i++) if (l[i] > m || l[i] !== l[i]) m = l[i]; return m; }
@@ -2495,7 +2518,7 @@ function klippLinje(l, test, minst) {
    { n: navn, r: [x0, y0, x1, y1], snu: står på hodet på mønsteret } */
 var LINJELAGER = {}, LINJEANTALL = 0;
 function sashikoLinjer(state, pkt, flater, klipp) {
-  var navn = JSON.stringify([state.details.sashiko, sashikoForbi(state), pyntPlass(state), utenKlaff(state), pkt, flater, klipp]);
+  var navn = JSON.stringify([state.details.sashiko, sashikoForbi(state), pyntPlass(state), utenKlaff(state), sashikoFlate(state), sashikoKrasj(state).map(function (k) { return lommeflate(state, k); }), pkt, flater, klipp]);
   if (!LINJELAGER[navn]) {
     if (++LINJEANTALL > 20) { LINJELAGER = {}; LINJEANTALL = 1; }
     LINJELAGER[navn] = lagSashikoLinjer(state, pkt, flater, klipp);
@@ -2503,7 +2526,7 @@ function sashikoLinjer(state, pkt, flater, klipp) {
   return LINJELAGER[navn];
 }
 function lagSashikoLinjer(state, pkt, flater, klipp) {
-  var d = state.details.sashiko, motiv = SASHIKO[d.motiv], flate = flateEller(state, d.flate, 'alt'), ut = [], forbi = sashikoForbi(state), marg = forbi ? 0 : Math.max(d.marg, pyntPlass(state)), E = forbi + 1;
+  var d = state.details.sashiko, motiv = SASHIKO[d.motiv], flate = sashikoFlate(state), sperret = sashikoKrasj(state).map(function (k) { return lommeflate(state, k); }), ut = [], forbi = sashikoForbi(state), marg = forbi ? 0 : Math.max(d.marg, pyntPlass(state)), E = forbi + 1;
   var x = pkt.map(function (p) { return p[0]; }), y = pkt.map(function (p) { return p[1]; }), hele = [minstAv(x), minstAv(y), storstAv(x), storstAv(y)];
   var felt;
   if (flate !== 'alt') felt = (flater || []).filter(function (f) { return f.n.split(' ').indexOf(flate) >= 0; }).map(function (f) {
@@ -2536,6 +2559,9 @@ function lagSashikoLinjer(state, pkt, flater, klipp) {
       klippLinje(p, test, d.motiv === 'hitomezashi' ? 1.5 : 4).forEach(function (q) { if (l.forsk) q.forsk = 1; ut.push(q); });
     });
   });
+  /* siden med brettet lomme skal være fri for sashiko */
+  var fri = (flater || []).filter(function (f) { return f.n.split(' ').some(function (n) { return sperret.indexOf(n) >= 0; }); });
+  if (fri.length) ut = ut.flatMap(function (l) { return klippLinje(l, function (x, y) { return !fri.some(function (f) { return y > f.r[1] - 1 && y < f.r[3] + 1; }); }, d.motiv === 'hitomezashi' ? 1.5 : 4).map(function (q) { if (l.forsk) q.forsk = 1; return q; }); });
   return ut;
 }
 /* Omrisset flyttet innover, uten punktene som havner for nær en annen kant */
@@ -2639,6 +2665,7 @@ function sashikoSteg(state) {
   var me = state.details.metode.dekor, d = state.details.sashiko, etter = sashikoEtter(state), grov = sashikoGrov(state), ut = [];
   if (grov) ut.push('Klipp ytterstoffet grovt, i målene som står på delene. Sashiko kan trekke stoffet litt sammen.');
   ut.push(etter ? 'Overfør sashikolinjene til retten av ytterstoffet. Lommeboken ligger fortsatt flat.' : 'Overfør sashikolinjene til retten av ytterstoffet.');
+  if (harLommeSashiko(state)) ut.push('Sashikoen på lommen sys på samme måte, før du syr lommen.');
   if (me === 'haand') {
     ut.push('Sy sashiko for hånd med forsting' + (etter ? ', gjennom både ytterstoff og fôr. Skjul knutene mellom lagene.' : ', bare gjennom ytterstoffet' + (erMellomlegg(state) ? ' og mellomlegget' : '') + '.') + ' ' + SASHIKOREKKE[d.motiv]);
     if (sashikoForbi(state)) ut.push('Sy helt ut til enden av linjene, litt forbi sømlinjen. Sømmen låser trådendene når delene sys sammen.');
@@ -3355,7 +3382,10 @@ function lommedeler(state, ut, k, l) {
     if (l.lukking === 'knapp') sym.push({ type: 'knapphull', p: [w / 2, y0 + (to ? 14 : 5)], tekst: 'Knapphull' });
     if (l.lukking === 'loekke') sym.push({ type: 'kryss', p: [w / 2, y0 + (to ? S[0][1] / 2 : 0)], tekst: 'Løkke' });
     ut.deler.push(del({ n: n * (to ? 2 : 1), hjorner: hj, brett: to ? [] : [[[0, h], [w, h]]], vreng: vr, symboler: sym, hakkBredde: w }));
-    if (to) ut.deler[ut.deler.length - 1].klippTillegg = 'Klipp halvparten speilvendt.';
+    var ny = ut.deler[ut.deler.length - 1];
+    if (to) ny.klippTillegg = 'Klipp halvparten speilvendt.';
+    /* forsiden av lommen er halvdelen under bretten */
+    if (ytter && harLommeSashiko(state)) lommeSashiko(state, ny, [-ny.start[0], y0 - ny.start[1], w - ny.start[0], y0 + h - ny.start[1]]);
   } else if (l.type === 'ettlag') {
     var H2 = lommeHjorner(state, k, l), topp = Math.min(0, s - 20), sy = [];
     H2[0] = [0, topp]; H2[1] = [w, topp];
@@ -3363,6 +3393,8 @@ function lommedeler(state, ut, k, l) {
     if (l.lukking === 'borrelaas') sy.push({ type: 'felt', p: [w / 2, 12], w: Math.min(40, w * 0.5), h: 15, tekst: 'Borrelås' });
     if (l.lukking === 'loekke') sy.push({ type: 'kryss', p: [w / 2, 0], tekst: 'Løkke' });
     ut.deler.push(del({ n: n, hjorner: H2, brett: [[[0, -10], [w, -10]], [[0, 0], [w, 0]]], symboler: sy, hakkBredde: w }));
+    var en = ut.deler[ut.deler.length - 1];
+    if (ytter && harLommeSashiko(state)) lommeSashiko(state, en, [-en.start[0], -en.start[1], w - en.start[0], h - en.start[1]]);
   } else if (l.type === 'kortlommer') ut.deler.push(kortdel(state, w, h, c.spor, n, 'Kortlommer', ytter));
   else if (l.type === 'passpolert') {
     /* uten lommepose er stykket større, og det klippes til etterpå */
@@ -3574,7 +3606,7 @@ function merkeSteg(state) {
   var ut = [], m = state.details.merke, kant = maalTekst(state, [Math.min(state.details.fester.forsoem, state.base.soemrom - 2)]);
   if (harMerke(state)) {
     if (m.slag === 'stoff') ut.push('Brett merkelappen rett mot rett på midten. Sy de to korte sidene, vend og press.');
-    ut.push((m.slag === 'stoff' ? 'Legg merkelappen' : 'Brett merkelappen dobbelt, og legg den') + ' på retten av ytterstoffet ved merket, med de åpne endene mot kanten. Fest den med en søm ' + kant + ' fra kanten.');
+    if (!(harIth(state) && state.details.ith.slutt)) ut.push((m.slag === 'stoff' ? 'Legg merkelappen' : 'Brett merkelappen dobbelt, og legg den') + ' på retten av ytterstoffet ved merket, med de åpne endene mot kanten. Fest den med en søm ' + kant + ' fra kanten.');
   }
   if (harNokkel(state)) ut.push('Lag stroppen til nøkler. Brett remsen på midten av langsiden, og åpne den igjen. Brett langsidene inn til midten, og brett remsen sammen. Sy den åpne siden, 2–3 mm fra kanten.',
     'Tre stroppen gjennom karabinkroken eller nøkkelringen, og brett den dobbelt. Legg den på retten av fôret ved merket, med endene mot kanten. Fest den med en søm ' + kant + ' fra kanten.');
@@ -3592,6 +3624,8 @@ function leggTilDetaljer(state, ut) {
     });
   });
   leggTilLommer(state, ut);
+  var krasj = sashikoKrasj(state);
+  if (krasj.length) ut.varsler.push('Sashiko og brettet lomme kan ikke være på samme side, for lommen er foldet av det samme stoffet. Derfor er det ingen sashiko på ' + krasj.map(function (k) { return { bakside: 'baksiden', forside: 'forsiden', klaff: 'klaffen' }[lommeflate(state, k)]; }).filter(function (n, i, l) { return l.indexOf(n) === i; }).join(' og ') + '. Velg påsatt lomme i stedet, så kan lommen få sin egen sashiko.');
   leggTilMerker(state, ut);
   var fe = state.details.fester, antall = festeSider(state).length, hekte = st.type === 'haandhekte' || st.type === 'skulder';
   if (antall) {
@@ -4895,6 +4929,7 @@ function hovedsteg(state) {
   if (harPynt(state) && bro.indexOf('pynt') < 0) ut.push('Sy pyntesømmen på ytterstoffet ' + (state.details.metode.pynt === 'haand' ? 'for hånd' : 'med symaskin') + '.' + (state.details.metode.pynt === 'maskin' && state.details.pynt.type === 'sateng' ? ' Still inn sikksakk, ' + maalTekst(state, [state.details.pynt.bredde]) + ' bred og med korte sting.' : '') + (flateEller(state, state.details.pynt.flate, 'alt') === 'klaff' ? ' Du kan også vente til lommeboken er vendt og presset. Da holder sømmen klaffen flat, og den synes på fôret.' : ''));
   if (dk.felt !== 'ingen') ut.push('Lag dekoren i feltet på ytterstoffet før du syr delene sammen.');
   if (hand) ut.push('Sammensyingen gjøres for hånd: sy med attersting, 2–3 mm lange, der det står «sy».');
+  if (harLommeSashiko(state) && state.details.metode.dekor === 'broderi') ut.push('Broder sashikoen på lommen før du syr lommen.');
   if (ikkeKort(state)) {
     if (LOMMEPLASSER.lomme.some(function (k) { return ['ingen', 'brettet'].indexOf(lommetype(state, k)) < 0; }) && !harBrettet(state)) ut.push(state.details.for.paa ? 'Merket for lommen på fôret er tegnet sett fra ytterstoffet. Overfør det med mønsteret oppå vrangen av fôret, så kommer lommen på riktig side.' : 'Merket for lommen på innsiden er tegnet sett fra retten av ytterstoffet. Overfør det til vrangen.');
     ut = ut.concat(FLATELOMMER.flatMap(function (k) { return lommeSteg(state, k); }));
@@ -4918,6 +4953,7 @@ function hovedsteg(state) {
     if (harKantbaand(state)) ut.push('Legg ytterstoff og fôr vrang mot vrang. Sy dem sammen 3 mm fra kanten, hele veien rundt.');
     else if (!(ith && i.slutt)) ut.push('Legg ytterstoff og fôr rett mot rett. Sy rundt på sømlinjen, og la vrengeåpningen stå.');
     if (!harKantbaand(state)) ut.push('Klipp hjørner og hakk som merket. Vend gjennom åpningen, og press.' + (b.type === 'klaff' && vrengOeverst(state) ? ' Sy igjen åpningen øverst på forsiden for hånd.' : ''));
+    if (ith && i.slutt) ut.push('Stikk rundt kanten hvis du vil, med symaskin eller for hånd.');
     if (sashikoEtter(state)) ut = ut.concat(sashikoSteg(state));
     if (b.dybde > 0) {
       if (harSidelomme(state)) ut.push('Sidelommene: brett ytterstoffet på sidene ved merkene, fjellbrett i åpningen og dalbrett på begge sider av den. Press, og fest lommen med en søm i sømrommet.');
@@ -5119,11 +5155,18 @@ function finnRamme(state, deler) {
   return alle.map(function (r) { return { r: r, n: broderiPlan(state, deler, r, true) }; }).sort(function (a, b) { return a.n - b.n || a.r[0] * a.r[1] - b.r[0] * b.r[1]; })[0].r;
 }
 /* Hakk, korte streker der bretten møter kanten, og kryss der lukkingen skal sitte */
-function broderiMerker(del) {
+function broderiMerker(del) { return broderiKantmerker(del).concat(broderiKryss(del)); }
+/* alt i sømrommet: hakk, vrengeåpning og enden av brettelinjene */
+function broderiKantmerker(del) {
   var ut = del.hakk.slice();
   del.brettStreker.concat(del.dalStreker).forEach(function (l) {
     [[l[0], l[1]], [l[1], l[0]]].forEach(function (e) { var u = enhetsvektor(minus(e[0], e[1])); ut.push([e[0], pluss(e[0], u, 6)]); });
   });
+  return ut;
+}
+/* lukkingen, inne på delen */
+function broderiKryss(del) {
+  var ut = [];
   del.symboler.forEach(function (m) {
     if (['tekst', 'omriss', 'felt'].indexOf(m.type) >= 0 || m.paaFor) return;
     if (m.type === 'knapphull') ut.push([m.p, pluss(m.p, [0, 1], 16)]); else ut.push([pluss(m.p, [-3, 0]), pluss(m.p, [3, 0])], [pluss(m.p, [0, -3]), pluss(m.p, [0, 3])]);
@@ -5164,7 +5207,7 @@ function broderiPlan(state, deler, r, bareTell) {
   }
   function har(n) { return hva.indexOf(n) >= 0; }
   deler.forEach(function (del) {
-    if (!del.ytter) return;
+    if (!del.ytter && !del.sashiko.length) return;
     if (har('vattelinjer')) legg(del, 'quilting', ['vattelinjer']);
     var rest = (bro.klippelinje ? ['klippelinje'] : []).concat(bro.hakk ? ['merker'] : [], ['sashiko', 'pynt'].filter(har)), motiv = har('motiv') && del.motiv.length, alle = rest.concat(motiv ? ['motiv'] : []).flatMap(function (n) { return linjerTil(del, n); });
     if (!alle.length) return;
@@ -5197,19 +5240,51 @@ function ithLag(state, del) {
   gjoer.push((i.plass ? 'Legg ytterstoffet over strekene med retten opp, så det dekker dem hele veien rundt.' : 'Legg ytterstoffet med retten opp, med krysset fra mønsteret midt i rammen.') + ' Teip kantene utenfor sømmene.');
   if (i.feste) sy('feste', [kant(3)]);
   if (hva.indexOf('vattelinjer') >= 0) sy('vattelinjer', del.vattelinjer);
-  if (d.bro.klippelinje) sy('klippelinje', [del.poly.concat([del.poly[0]])]);
-  if (d.bro.hakk) sy('merker', broderiMerker(del));
+  if (d.bro.klippelinje && !i.slutt) sy('klippelinje', [del.poly.concat([del.poly[0]])]);
+  if (d.bro.hakk) sy('merker', i.slutt ? broderiKryss(del) : broderiMerker(del));
   ['sashiko', 'pynt', 'motiv'].forEach(function (n) { if (hva.indexOf(n) >= 0) sy(n, del[n]); });
   if (i.slutt) {
-    var ring = d.fester.ring !== 'ingen';
-    if (harFeste(state)) gjoer.push((ring ? 'Tre stroppen rundt den rette siden av ringen, og brett den dobbelt.' : 'Brett stroppen dobbelt.') + ' Teip den ved merket, med endene mot kanten og ' + (ring ? 'ringen' : 'bretten') + ' inn mot midten, unna sømmen.');
+    var ring = d.fester.ring !== 'ingen', plasser = i.stropp ? kantfester(del) : [], imellom = plasser.length ? ' Legg den mellom strekene i sømrommet og teip den, med endene mot kanten og ' : ' Teip den ved merket, med endene mot kanten og ';
+    if (plasser.length) sy('stroppmerke', stroppstreker(state, plasser));
+    if (harFeste(state)) gjoer.push((ring ? 'Tre stroppen rundt den rette siden av ringen, og brett den dobbelt.' : 'Brett stroppen dobbelt.') + imellom + (ring ? 'ringen' : 'bretten') + ' inn mot midten, unna sømmen.');
     if (sr === 'haandsoem') gjoer.push('Legg håndremmen dobbelt, og teip endene mot kanten ved merket. Resten skal ligge inn mot midten, unna sømmen.');
     if (LUKKE.bort[lukketype(state)] && harKlaff(state)) gjoer.push('Teip ' + { knyte: 'det ene knytebåndet', strikkloekke: 'løkken', pinneknapp: 'løkken', spenne: 'den lange stroppen', dring: 'den lange stroppen' }[lukketype(state)] + ' ved merket på klaffens kant. Resten skal ligge inn mot midten, unna sømmen.');
     if (lukketype(state) === 'snor') gjoer.push('Teip snoren midt på klaffens kant. Den skal ligge inn mot midten, unna sømmen.');
+    if (harMerke(state)) gjoer.push((d.merke.slag === 'stoff' ? 'Legg merkelappen' : 'Brett merkelappen dobbelt, og legg den') + ' på retten av ytterstoffet ved merket, med de åpne endene mot kanten. Teip den.');
+    if (plasser.length) sy('stroppfeste', stroppsoem(state, plasser));
     gjoer.push('Legg fôret oppå med retten ned, så det dekker alt. Teip kantene utenfor sømmene.');
     sy('slutt', [sluttsoem(del)]);
+    /* merkene kommer til slutt, så de synes på fôret når alt klippes ut */
+    if (i.hakk || d.bro.hakk) sy('kantmerker', broderiKantmerker(del));
+    if (d.bro.klippelinje) sy('klippelinje', [del.poly.concat([del.poly[0]])]);
   }
   return ut;
+}
+/* Det som skal stikke ut av sømmen: stropp, håndrem, merkelapp og bånd til lukkingen. p er på sømlinjen, u peker ut mot kanten. */
+function kantfester(del) {
+  var pkt = del.soemPoly, ut = [];
+  del.symboler.forEach(function (m) {
+    if (m.paaFor || !(m.feste || m.type === 'kryss')) return;
+    var best = null;
+    pkt.forEach(function (a, i) {
+      var b = pkt[(i + 1) % pkt.length], ab = minus(b, a), l = prikk(ab, ab); if (l < 1e-9) return;
+      var q = pluss(a, ab, Math.max(0, Math.min(1, prikk(minus(m.p, a), ab) / l))), d = lengde(q, m.p);
+      if (!best || d < best.d - 1e-6) best = { d: d, p: q, u: utover(enhetsvektor(ab)) };
+    });
+    if (m.type === 'kryss' ? best.d > 1 : false) return;
+    ut.push({ p: best.p, u: best.u, b: m.type === 'kryss' ? 10 : Math.abs(best.u[0]) > 0.7 ? m.h : m.w });
+  });
+  return ut;
+}
+/* To streker i sømrommet, én på hver side av stroppen */
+function stroppstreker(state, l) {
+  var s = state.base.soemrom;
+  return l.flatMap(function (f) { var v = [-f.u[1], f.u[0]]; return [-1, 1].map(function (t) { var q = pluss(f.p, v, t * (f.b / 2 + 1)); return [pluss(q, f.u, 1), pluss(q, f.u, s - 1)]; }); });
+}
+/* Sømmen som holder stroppen til sluttsømmen er sydd, tre ganger tvers over i sømrommet */
+function stroppsoem(state, l) {
+  var ut = state.base.soemrom - Math.min(state.details.fester.forsoem, state.base.soemrom - 2);
+  return l.map(function (f) { var v = [-f.u[1], f.u[0]], m = pluss(f.p, f.u, ut), a = pluss(m, v, -f.b / 2 - 1), b = pluss(m, v, f.b / 2 + 1); return [a, b]; });
 }
 /* quiltet ferdig før stoffet legges i rammen */
 function quiltesFoer(state) { return quiltes(state) && state.details.metode.quilting !== 'broderi'; }
@@ -5223,11 +5298,14 @@ function ithPlan(state, ut) {
   var b = polyRamme(lag.flatMap(function (x) { return x.linjer; }).flat()), w = b[2] - b[0], h = b[3] - b[1], r = ithRamme(state, w, h);
   if (!r) {
     ut.ithFeil = true;
-    ut.varsler.push('Lommeboken får ikke plass i broderirammen. Den trenger ' + maalTekst(state, [w, h]) + ' med sømrom. Velg en større ramme, eller gjør lommeboken mindre.');
+    ut.varsler.push('Lommeboken får ikke plass i broderirammen. Den trenger ' + maalTekst(state, [w, h]) + ' med sømrom. Den største rammen du har valgt, er ' + maalTekst(state, storsteRamme(state)) + '. Da kan ikke sømmen rundt sys i én omgang. Velg en større ramme, eller gjør lommeboken mindre. Ellers broderer du bare dekoren i rammen, og syr sammen på symaskin eller for hånd.');
     return false;
   }
   ut.ramme = r;
   ut.rammer = [{ nr: 1, del: del, gruppe: 'ith', antall: 1, snudd: !(w <= r[0] + 0.01 && h <= r[1] + 0.01), p: [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], w: w, h: h, lag: lag, ramme: r }];
+  /* sashiko på påsatte lommer broderes for seg */
+  var lommer = ut.deler.filter(function (d) { return !d.ytter && d.sashiko.length; });
+  if (lommer.length) broderiPlan(state, lommer, finnRamme(state, lommer)).forEach(function (x) { x.nr = ut.rammer.length + 1; ut.rammer.push(x); });
   return true;
 }
 function leggTilRammer(state, ut) {
@@ -5436,8 +5514,20 @@ function broderiRekkefolge(linjer, fra) {
   return ut;
 }
 /* Alt maskinen skal gjøre: [hva, dx, dy] i tideler av en millimeter, x mot høyre og y nedover, fra midten av rammen */
+var SASHIKOBRO = 40; /* mm, eget forslag */
+/* Hvor langt ute på linjen punktet nærmest p ligger */
+function stedPaa(l, p) {
+  var best = Infinity, sted = 0, gaatt = 0;
+  for (var i = 1; i < l.length; i++) {
+    var ab = minus(l[i], l[i - 1]), n = Math.hypot(ab[0], ab[1]); if (n < 1e-9) continue;
+    var k = Math.max(0, Math.min(1, prikk(minus(p, l[i - 1]), ab) / n / n)), d = lengde(p, pluss(l[i - 1], ab, k));
+    if (d < best) { best = d; sted = gaatt + k * n; }
+    gaatt += n;
+  }
+  return sted;
+}
 function broderiOrdre(state, ramme, vedLag) {
-  var ut = [], x = 0, y = 0, naermest = state.details.metode.hopp, bro = state.details.bro, siste = null;
+  var ut = [], x = 0, y = 0, naermest = state.details.metode.hopp, bro = state.details.bro, siste = null, sisteLag = null;
   function flytt(p) { var v = minus(p, ramme.p); return ramme.snudd ? [v[1], -v[0]] : v; }
   function til(hva, p, feste) {
     var X = Math.round(p[0] * 10), Y = Math.round(p[1] * 10), n = Math.max(1, Math.ceil(Math.max(Math.abs(X - x), Math.abs(Y - y)) / 120)), x0 = x, y0 = y;
@@ -5450,17 +5540,30 @@ function broderiOrdre(state, ramme, vedLag) {
     til('sting', n, 1); til('sting', q, 1); til('sting', n, 1); til('sting', q, 1); til('sting', n, 1);
   }
   /* korte hopp festes og klippes ikke, som «Minimum jump stitch length» i Ink/Stitch */
+  /* Naboer i sashikoen som begge slutter i sømrommet, bindes sammen med sting i sømrommet i stedet for et trådklipp */
+  var innside = ramme.del ? ramme.del.soemPoly.map(flytt) : null, ringer = {};
+  function bindes(a, b, type) {
+    if (!innside) return null;
+    var merker = type === 'kantmerker', ut0 = merker ? state.base.soemrom - 1 : sashikoForbi(state);
+    if (!ut0 || (!merker && (lengde(a, b) > SASHIKOBRO || innenforPoly(innside, a[0], a[1]) || innenforPoly(innside, b[0], b[1])))) return null;
+    var rand = ringer[type] = ringer[type] || utvid(ramme.del.soemPoly, ut0).map(flytt);
+    var hel = rand.concat([rand[0]]), T = linjeLengde(hel), sa = stedPaa(hel, a), sb = stedPaa(hel, b), d = Math.abs(sa - sb), fra = Math.min(sa, sb), til = Math.max(sa, sb);
+    var vei = d <= T / 2 ? linjeBit(hel, fra, til) : linjeBit(hel, til, T).concat(linjeBit(hel, 0, fra));
+    if ((d <= T / 2) === (sa > sb)) vei.reverse();
+    return !merker && linjeLengde(vei) > 1.5 * SASHIKOBRO ? null : broderiStikk([a].concat(vei, [b]).filter(function (p, i, l) { return !i || lengde(p, l[i - 1]) > 0.3; }), 2.5, 0.2).slice(1);
+  }
   function avslutt() { if (siste) { if (bro.fest) fest(siste[siste.length - 1], siste[siste.length - 2]); if (bro.klipp) ut.push(['klipp', 0, 0]); } siste = null; }
   ramme.lag.forEach(function (lag, nr) {
     if (vedLag) vedLag(nr, ut.length);
     if (nr && (bro.farger || lag.stopp || ramme.lag[nr - 1].type === 'pass')) { avslutt(); ut.push(['farge', 0, 0]); }
     stinggrupper(state, lag).forEach(function (g) { broderiLoep(g[0].map(function (l) { return l.map(flytt); }), g[1], [x / 10, y / 10]).forEach(function (s) {
-      var kort = siste && lengde(siste[siste.length - 1], s[0]) <= naermest;
+      var bro2 = siste && (lag.type === 'sashiko' || lag.type === 'kantmerker') && ramme.lag[nr] === sisteLag && lengde(siste[siste.length - 1], s[0]) > 0.3 ? bindes(siste[siste.length - 1], s[0], lag.type) : null, kort = !!bro2 || (siste && lengde(siste[siste.length - 1], s[0]) <= naermest);
+      if (bro2) bro2.forEach(function (p) { til('sting', p); });
       if (!kort) avslutt();
       til('hopp', s[0]);
       if (!kort) { ut.push(['sting', 0, 0]); if (bro.fest) fest(s[0], s[1]); }
       s.slice(1).forEach(function (p) { til('sting', p); });
-      siste = s;
+      siste = s; sisteLag = lag;
     }); });
   });
   avslutt();
@@ -5501,7 +5604,7 @@ function broderiVurdering(state, m) {
   var pr = punkter ? 100 * rod / punkter : 0, pk = sting ? 100 * korte / sting : 0;
   if (pr > 5 || mest >= 3 * TETT[state.details.bro.stoff]) funn.push({ grad: pr > 15 || mest >= 4 * TETT[state.details.bro.stoff] ? 2 : 1, tekst: 'Nålen treffer nesten samme sted mange ganger. Det kan ødelegge stoffet eller ryke tråden.' });
   if (pk > 20) funn.push({ grad: pk > 50 ? 2 : 1, tekst: 'Mange sting er kortere enn 0,8 mm. Motivet er lite, eller har små detaljer.' });
-  if (klipp > 25) funn.push({ grad: 1, tekst: 'Det er mange hopp og trådklipp i én fil. ' + (state.details.pynt.type === 'motiv' && broderes(state).indexOf('pynt') >= 0 ? 'Større motiver med lengre avstand gir færre.' : 'Redwork gir færre.') });
+  if (klipp > 25) funn.push({ grad: 1, tekst: 'Det er mange hopp og trådklipp i én fil. ' + (state.details.pynt.type === 'motiv' && broderes(state).indexOf('pynt') >= 0 ? 'Større motiver med lengre avstand gir færre.' : broderes(state).some(function (n) { return state.details.brosting[n].type !== 'redwork' && n !== 'pynt'; }) ? 'Redwork gir færre.' : harSashiko(state) && !sashikoForbi(state) && kanForbi(state) ? 'La sashikoen gå litt forbi sømlinjen, så blir det færre.' : 'Større avstand mellom linjene gir færre.') });
   if (plan.length > 2) funn.push({ grad: 1, tekst: 'Rammen må flyttes flere ganger. En større ramme gjør det lettere.' });
   if (plan.some(function (r) { return Math.max(r.w, r.h) > Math.max(stor[0], stor[1]) + 0.1; })) funn.push({ grad: 2, tekst: 'Motivet får ikke plass i rammen.' });
   if (m.ithFeil) funn.push({ grad: 2, tekst: 'Lommeboken får ikke plass i broderirammen.' });
@@ -5622,7 +5725,7 @@ function lagDST(ordre, navn) {
   return ut;
 }
 /* Janome JEF. Kilder: community.kde.org/Projects/Liberty/File_Formats/Janome_Embroidery_Format og pyembroidery (MIT) */
-var JEF_TRAAD = { klippelinje: 1, merker: 1, pass: 3, vattelinjer: 24, sashiko: 2, pynt: 13, motiv: 6, plass: 1, mellomlegg: 6, feste: 3, slutt: 5 }; /* koder i Janomes trådliste. Naboer i ITH har ulik kode, så maskinen stopper mellom dem. */
+var JEF_TRAAD = { klippelinje: 1, merker: 1, pass: 3, vattelinjer: 24, sashiko: 2, pynt: 13, motiv: 6, plass: 1, mellomlegg: 6, feste: 3, stroppmerke: 7, stroppfeste: 8, slutt: 5, kantmerker: 9 }; /* koder i Janomes trådliste. Naboer i ITH har ulik kode, så maskinen stopper mellom dem. */
 /* rammekodene i JEF, valgt etter størrelsen på motivet slik pyembroidery gjør. Større rammer har ingen kjent kode. */
 function jefRamme(w, h) { return w < 500 && h < 500 ? 1 : w < 1260 && h < 1100 ? 3 : w < 1400 && h < 2000 ? 2 : w < 2000 && h < 2000 ? 4 : 0; }
 function lagJEF(ordre, typer, tid) {
@@ -5648,11 +5751,12 @@ function lagJEF(ordre, typer, tid) {
 var MINSTE_STING = 0.5; /* mm mellom stikkene i en egen tegning, vårt eget forslag */
 var FASTE_STING = { klippelinje: { type: 'loep', lengde: 3, toleranse: 0.2, gjenta: 1 }, merker: { type: 'loep', lengde: 2, toleranse: 0.2, gjenta: 1 }, pass: { type: 'loep', lengde: 3, toleranse: 0.2, gjenta: 1 } };
 ['plass', 'mellomlegg', 'feste'].forEach(function (n) { FASTE_STING[n] = FASTE_STING.klippelinje; });
+FASTE_STING.stroppmerke = FASTE_STING.kantmerker = FASTE_STING.merker; FASTE_STING.stroppfeste = { type: 'loep', lengde: 2, toleranse: 0.2, gjenta: 3 };
 function stingFor(state, type) {
   if (type === 'slutt') { var s = state.details.ith.soem; return { type: s === 'bean' ? 'bean' : 'loep', bean: 1, lengde: 2.5, toleranse: 0.2, gjenta: s === 'dobbel' ? 2 : 1 }; }
   return FASTE_STING[type] || state.details.brosting[type];
 }
-var BRODERINAVN = { klippelinje: 'klippelinje', merker: 'hakk og merker', pass: 'passmerker', vattelinjer: 'quilting', sashiko: 'sashiko', pynt: 'pyntesøm', motiv: 'broderimotiv', plass: 'plasseringssøm', mellomlegg: 'festesøm rundt mellomlegget', feste: 'festesøm', slutt: 'sluttsøm' };
+var BRODERINAVN = { klippelinje: 'klippelinje', merker: 'hakk og merker', pass: 'passmerker', vattelinjer: 'quilting', sashiko: 'sashiko', pynt: 'pyntesøm', motiv: 'broderimotiv', plass: 'plasseringssøm', mellomlegg: 'festesøm rundt mellomlegget', feste: 'festesøm', stroppmerke: 'merker til stroppen', stroppfeste: 'festesøm på stroppen', slutt: 'sluttsøm', kantmerker: 'klippemerker' };
 /* En farge per stopp. Uten stopp sys alt med den første, bortsett fra passmerkene, som skal sprettes. */
 function fargetyper(state, lag) { return lag.filter(function (l, i) { return i === 0 || state.details.bro.farger || l.stopp || lag[i - 1].type === 'pass'; }).map(function (l) { return l.type; }); }
 /* Filene til ZIP-en: én per plassering av rammen, og en liste over hvor de hører hjemme */
@@ -5703,7 +5807,7 @@ function lagZip(filer) {
 }
 
 
-var ITHNAVN = { plass: 'plasseringssømmen', mellomlegg: 'festesømmen rundt mellomlegget', feste: 'festesømmen', slutt: 'sluttsømmen', klippelinje: 'klippelinjen', merker: 'hakk og merker', vattelinjer: 'quiltingen', sashiko: 'sashikoen', pynt: 'pyntesømmen', motiv: 'motivet' };
+var ITHNAVN = { plass: 'plasseringssømmen', mellomlegg: 'festesømmen rundt mellomlegget', feste: 'festesømmen', slutt: 'sluttsømmen', klippelinje: 'klippelinjen', merker: 'hakk og merker', vattelinjer: 'quiltingen', sashiko: 'sashikoen', pynt: 'pyntesømmen', motiv: 'motivet', stroppmerke: 'merkene til det som skal stikke ut av sømmen', stroppfeste: 'sømmen som fester det', kantmerker: 'klippemerkene i sømrommet' };
 /* Det brukeren gjør i rammen, og hva maskinen syr etterpå */
 function ithSteg(p) {
   var ut = [];
@@ -10390,7 +10494,37 @@ ORDLISTER = {
 "Tråkle den fast.": "Ri den fast.",
 "Sy kantbånd rundt hele kanten og klaffen.": "Sy kantbånd rundt om hele kanten og klappen.",
 "Begynn nederst, og brett inn enden.": "Begynd forneden, og fold enden ind.",
-"Rund myntlommebok med kantbånd": "Rund møntpung med kantbånd"
+"Rund myntlommebok med kantbånd": "Rund møntpung med kantbånd",
+"Fest stroppene i rammen, med merker i sømrommet": "Fastgør stropperne i rammen, med mærker i sømrummet",
+"Selve stroppen syr du ferdig først, for hånd eller med symaskin.": "Selve stroppen syr du færdig først, i hånden eller på symaskine.",
+"Klippemerker i sømrommet, etter sluttsømmen": "Klippemærker i sømrummet, efter slutsømmen",
+"Legg den mellom strekene i sømrommet og teip den, med endene mot kanten og ringen inn mot midten, unna sømmen.": "Læg den mellem stregerne i sømrummet, og tape den, med enderne mod kanten og ringen ind mod midten, væk fra sømmen.",
+"Legg den mellom strekene i sømrommet og teip den, med endene mot kanten og bretten inn mot midten, unna sømmen.": "Læg den mellem stregerne i sømrummet, og tape den, med enderne mod kanten og folden ind mod midten, væk fra sømmen.",
+"Teip den.": "Tape den.",
+"merker til stroppen": "mærker til stroppen",
+"festesøm på stroppen": "hæftesøm på stroppen",
+"klippemerker": "klippemærker",
+"merkene til det som skal stikke ut av sømmen": "mærkerne til det, der skal stikke ud af sømmen",
+"sømmen som fester det": "sømmen, der fastgør det",
+"klippemerkene i sømrommet": "klippemærkerne i sømrummet",
+"Den største rammen du har valgt, er # × # cm.": "Den største ramme, du har valgt, er # × # cm.",
+"Den største rammen du har valgt, er # × # mm.": "Den største ramme, du har valgt, er # × # mm.",
+"Da kan ikke sømmen rundt sys i én omgang.": "Så kan sømmen rundt ikke sys på én gang.",
+"Ellers broderer du bare dekoren i rammen, og syr sammen på symaskin eller for hånd.": "Ellers broderer du kun dekorationen i rammen og syr sammen på symaskine eller i hånden.",
+"Stikk rundt kanten hvis du vil, med symaskin eller for hånd.": "Stik rundt langs kanten, hvis du vil, på symaskine eller i hånden.",
+"Legg merkelappen på retten av ytterstoffet ved merket, med de åpne endene mot kanten. Teip den.": "Læg mærket på retsiden af yderstoffet ved markeringen, med de åbne ender mod kanten. Tape det.",
+"La sashikoen gå litt forbi sømlinjen, så blir det færre.": "Lad sashikoen gå lidt forbi sømlinjen, så bliver der færre.",
+"Større avstand mellom linjene gir færre.": "Større afstand mellem linjerne giver færre.",
+"Bare på de påsatte lommene": "Kun på de påsatte lommer",
+"Sashiko på de påsatte lommene": "Sashiko på de påsatte lommer",
+"Samme som ellers": "Samme som ellers",
+"Sashikoen sys på lommen før lommen sys på.": "Sashikoen sys på lommen, før lommen sys på.",
+"Sashiko og brettet lomme kan ikke være på samme side, for lommen er foldet av det samme stoffet.": "Sashiko og en foldet lomme kan ikke være på samme side, for lommen er foldet af det samme stof.",
+"Derfor er det ingen sashiko på {}.": "Derfor er der ingen sashiko på {}.",
+"Velg påsatt lomme i stedet, så kan lommen få sin egen sashiko.": "Vælg en påsat lomme i stedet, så kan lommen få sin egen sashiko.",
+"Bytt til påsatt lomme": "Skift til påsat lomme",
+"Sashikoen på lommen sys på samme måte, før du syr lommen.": "Sashikoen på lommen sys på samme måde, før du syr lommen.",
+"Broder sashikoen på lommen før du syr lommen.": "Broder sashikoen på lommen, før du syr lommen."
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -13170,7 +13304,37 @@ ORDLISTER = {
 "Tråkle den fast.": "Tråckla fast den.",
 "Sy kantbånd rundt hele kanten og klaffen.": "Sy kantband runt hela kanten och klaffen.",
 "Begynn nederst, og brett inn enden.": "Börja nedtill och vik in änden.",
-"Rund myntlommebok med kantbånd": "Rund myntbörs med kantband"
+"Rund myntlommebok med kantbånd": "Rund myntbörs med kantband",
+"Fest stroppene i rammen, med merker i sømrommet": "Fäst hällorna i ramen, med märken i sömsmånen",
+"Selve stroppen syr du ferdig først, for hånd eller med symaskin.": "Själva hällan syr du klar först, för hand eller med symaskin.",
+"Klippemerker i sømrommet, etter sluttsømmen": "Klippmärken i sömsmånen, efter slutsömmen",
+"Legg den mellom strekene i sømrommet og teip den, med endene mot kanten og ringen inn mot midten, unna sømmen.": "Lägg den mellan strecken i sömsmånen och tejpa den, med ändarna mot kanten och ringen in mot mitten, bort från sömmen.",
+"Legg den mellom strekene i sømrommet og teip den, med endene mot kanten og bretten inn mot midten, unna sømmen.": "Lägg den mellan strecken i sömsmånen och tejpa den, med ändarna mot kanten och vikningen in mot mitten, bort från sömmen.",
+"Teip den.": "Tejpa den.",
+"merker til stroppen": "märken för hällan",
+"festesøm på stroppen": "fästsöm på hällan",
+"klippemerker": "klippmärken",
+"merkene til det som skal stikke ut av sømmen": "märkena för det som ska sticka ut ur sömmen",
+"sømmen som fester det": "sömmen som fäster det",
+"klippemerkene i sømrommet": "klippmärkena i sömsmånen",
+"Den største rammen du har valgt, er # × # cm.": "Den största ramen du har valt är # × # cm.",
+"Den største rammen du har valgt, er # × # mm.": "Den största ramen du har valt är # × # mm.",
+"Da kan ikke sømmen rundt sys i én omgang.": "Då kan sömmen runt inte sys i ett svep.",
+"Ellers broderer du bare dekoren i rammen, og syr sammen på symaskin eller for hånd.": "Annars broderar du bara dekoren i ramen och syr ihop på symaskin eller för hand.",
+"Stikk rundt kanten hvis du vil, med symaskin eller for hånd.": "Kantsticka runt om du vill, med symaskin eller för hand.",
+"Legg merkelappen på retten av ytterstoffet ved merket, med de åpne endene mot kanten. Teip den.": "Lägg etiketten på yttertygets rätsida vid markeringen, med de öppna ändarna mot kanten. Tejpa den.",
+"La sashikoen gå litt forbi sømlinjen, så blir det færre.": "Låt sashikon gå lite förbi sömlinjen, så blir de färre.",
+"Større avstand mellom linjene gir færre.": "Större avstånd mellan linjerna ger färre.",
+"Bare på de påsatte lommene": "Bara på de påsydda fickorna",
+"Sashiko på de påsatte lommene": "Sashiko på de påsydda fickorna",
+"Samme som ellers": "Samma som i övrigt",
+"Sashikoen sys på lommen før lommen sys på.": "Sashikon sys på fickan innan fickan sys på.",
+"Sashiko og brettet lomme kan ikke være på samme side, for lommen er foldet av det samme stoffet.": "Sashiko och en vikt ficka kan inte vara på samma sida, eftersom fickan är vikt av samma tyg.",
+"Derfor er det ingen sashiko på {}.": "Därför finns ingen sashiko på {}.",
+"Velg påsatt lomme i stedet, så kan lommen få sin egen sashiko.": "Välj en påsydd ficka i stället, så kan fickan få egen sashiko.",
+"Bytt til påsatt lomme": "Byt till påsydd ficka",
+"Sashikoen på lommen sys på samme måte, før du syr lommen.": "Sashikon på fickan sys på samma sätt innan du syr fickan.",
+"Broder sashikoen på lommen før du syr lommen.": "Brodera sashikon på fickan innan du syr fickan."
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -15950,7 +16114,37 @@ ORDLISTER = {
 "Tråkle den fast.": "Festheften.",
 "Sy kantbånd rundt hele kanten og klaffen.": "Die ganze Kante und die Klappe mit Schrägband einfassen.",
 "Begynn nederst, og brett inn enden.": "Unten beginnen und das Ende einschlagen.",
-"Rund myntlommebok med kantbånd": "Runde Münzbörse mit Schrägband"
+"Rund myntlommebok med kantbånd": "Runde Münzbörse mit Schrägband",
+"Fest stroppene i rammen, med merker i sømrommet": "Schlaufen im Rahmen befestigen, mit Markierungen in der Nahtzugabe",
+"Selve stroppen syr du ferdig først, for hånd eller med symaskin.": "Die Schlaufe selbst nähst du vorher fertig, von Hand oder mit der Nähmaschine.",
+"Klippemerker i sømrommet, etter sluttsømmen": "Knipsmarkierungen in der Nahtzugabe, nach der Schlussnaht",
+"Legg den mellom strekene i sømrommet og teip den, med endene mot kanten og ringen inn mot midten, unna sømmen.": "Zwischen die Striche in der Nahtzugabe legen und festkleben, Enden zur Kante und Ring zur Mitte, abseits der Naht.",
+"Legg den mellom strekene i sømrommet og teip den, med endene mot kanten og bretten inn mot midten, unna sømmen.": "Zwischen die Striche in der Nahtzugabe legen und festkleben, Enden zur Kante und Bruch zur Mitte, abseits der Naht.",
+"Teip den.": "Festkleben.",
+"merker til stroppen": "Markierungen für die Schlaufe",
+"festesøm på stroppen": "Heftnaht der Schlaufe",
+"klippemerker": "Knipsmarkierungen",
+"merkene til det som skal stikke ut av sømmen": "die Markierungen für das, was aus der Naht ragen soll",
+"sømmen som fester det": "die Naht, die es befestigt",
+"klippemerkene i sømrommet": "die Knipsmarkierungen in der Nahtzugabe",
+"Den største rammen du har valgt, er # × # cm.": "Der größte gewählte Rahmen ist # × # cm.",
+"Den største rammen du har valgt, er # × # mm.": "Der größte gewählte Rahmen ist # × # mm.",
+"Da kan ikke sømmen rundt sys i én omgang.": "Dann lässt sich die Naht rundum nicht in einem Zug nähen.",
+"Ellers broderer du bare dekoren i rammen, og syr sammen på symaskin eller for hånd.": "Sonst stickst du nur die Verzierung im Rahmen und nähst mit der Nähmaschine oder von Hand zusammen.",
+"Stikk rundt kanten hvis du vil, med symaskin eller for hånd.": "Die Kante nach Wunsch ringsum absteppen, mit der Nähmaschine oder von Hand.",
+"Legg merkelappen på retten av ytterstoffet ved merket, med de åpne endene mot kanten. Teip den.": "Das Etikett an der Markierung auf die rechte Seite des Außenstoffs legen, offene Enden zur Kante. Festkleben.",
+"La sashikoen gå litt forbi sømlinjen, så blir det færre.": "Sashiko etwas über die Nahtlinie hinausgehen lassen, dann werden es weniger.",
+"Større avstand mellom linjene gir færre.": "Mehr Abstand zwischen den Linien ergibt weniger.",
+"Bare på de påsatte lommene": "Nur auf den aufgesetzten Taschen",
+"Sashiko på de påsatte lommene": "Sashiko auf den aufgesetzten Taschen",
+"Samme som ellers": "Wie auf dem Rest",
+"Sashikoen sys på lommen før lommen sys på.": "Das Sashiko wird auf die Tasche genäht, bevor sie aufgenäht wird.",
+"Sashiko og brettet lomme kan ikke være på samme side, for lommen er foldet av det samme stoffet.": "Sashiko und eine gefaltete Tasche passen nicht auf dieselbe Seite, denn die Tasche wird aus demselben Stoff gefaltet.",
+"Derfor er det ingen sashiko på {}.": "Deshalb gibt es kein Sashiko auf {}.",
+"Velg påsatt lomme i stedet, så kan lommen få sin egen sashiko.": "Wähle stattdessen eine aufgesetzte Tasche, die ihr eigenes Sashiko haben kann.",
+"Bytt til påsatt lomme": "Zu aufgesetzter Tasche wechseln",
+"Sashikoen på lommen sys på samme måte, før du syr lommen.": "Das Sashiko auf der Tasche wird genauso genäht, bevor du die Tasche nähst.",
+"Broder sashikoen på lommen før du syr lommen.": "Das Sashiko auf die Tasche sticken, bevor du die Tasche nähst."
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -18730,7 +18924,37 @@ ORDLISTER = {
 "Tråkle den fast.": "Baste it in place.",
 "Sy kantbånd rundt hele kanten og klaffen.": "Bind the whole edge and the flap.",
 "Begynn nederst, og brett inn enden.": "Start at the bottom, and fold in the end.",
-"Rund myntlommebok med kantbånd": "Round coin purse with binding"
+"Rund myntlommebok med kantbånd": "Round coin purse with binding",
+"Fest stroppene i rammen, med merker i sømrommet": "Attach the loops in the hoop, with marks in the seam allowance",
+"Selve stroppen syr du ferdig først, for hånd eller med symaskin.": "Sew the loop itself first, by hand or on a sewing machine.",
+"Klippemerker i sømrommet, etter sluttsømmen": "Clipping marks in the seam allowance, after the final seam",
+"Legg den mellom strekene i sømrommet og teip den, med endene mot kanten og ringen inn mot midten, unna sømmen.": "Place it between the lines in the seam allowance and tape it, ends toward the edge and ring toward the middle, clear of the seam.",
+"Legg den mellom strekene i sømrommet og teip den, med endene mot kanten og bretten inn mot midten, unna sømmen.": "Place it between the lines in the seam allowance and tape it, ends toward the edge and fold toward the middle, clear of the seam.",
+"Teip den.": "Tape it.",
+"merker til stroppen": "marks for the loop",
+"festesøm på stroppen": "tack-down seam for the loop",
+"klippemerker": "clipping marks",
+"merkene til det som skal stikke ut av sømmen": "the marks for anything that sticks out of the seam",
+"sømmen som fester det": "the seam that holds it",
+"klippemerkene i sømrommet": "the clipping marks in the seam allowance",
+"Den største rammen du har valgt, er # × # cm.": "The largest hoop you have chosen is # × # cm.",
+"Den største rammen du har valgt, er # × # mm.": "The largest hoop you have chosen is # × # mm.",
+"Da kan ikke sømmen rundt sys i én omgang.": "The seam around the edge then cannot be sewn in one go.",
+"Ellers broderer du bare dekoren i rammen, og syr sammen på symaskin eller for hånd.": "Otherwise, embroider only the decoration in the hoop, and sew it together on a sewing machine or by hand.",
+"Stikk rundt kanten hvis du vil, med symaskin eller for hånd.": "Topstitch around the edge if you like, by machine or by hand.",
+"Legg merkelappen på retten av ytterstoffet ved merket, med de åpne endene mot kanten. Teip den.": "Place the label on the right side of the outer fabric at the mark, open ends toward the edge. Tape it.",
+"La sashikoen gå litt forbi sømlinjen, så blir det færre.": "Let the sashiko run slightly past the seam line to reduce them.",
+"Større avstand mellom linjene gir færre.": "More space between the lines gives fewer.",
+"Bare på de påsatte lommene": "Only on the patch pockets",
+"Sashiko på de påsatte lommene": "Sashiko on the patch pockets",
+"Samme som ellers": "Same as elsewhere",
+"Sashikoen sys på lommen før lommen sys på.": "Sew the sashiko on the pocket before attaching the pocket.",
+"Sashiko og brettet lomme kan ikke være på samme side, for lommen er foldet av det samme stoffet.": "Sashiko and a folded pocket cannot be on the same side, because the pocket is folded from the same fabric.",
+"Derfor er det ingen sashiko på {}.": "So there is no sashiko on {}.",
+"Velg påsatt lomme i stedet, så kan lommen få sin egen sashiko.": "Choose a patch pocket instead, and it can have its own sashiko.",
+"Bytt til påsatt lomme": "Switch to a patch pocket",
+"Sashikoen på lommen sys på samme måte, før du syr lommen.": "Sew the sashiko on the pocket the same way before making the pocket.",
+"Broder sashikoen på lommen før du syr lommen.": "Embroider the sashiko on the pocket before making the pocket."
 }
 };
 /* KJERNE SLUTT */
@@ -19136,6 +19360,12 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   /* En knapp som gir det minste målet som passer */
   var rettTid = 0;
   function visRetting() {
+    if (sashikoKrasj(state).length) {
+      var k = el('button', { type: 'button', class: 'knapp', tekst: t('Bytt til påsatt lomme') });
+      k.addEventListener('click', function () { tilPaasatt(state); tegnAlt(); });
+      if (!$('varsler').querySelector('button')) $('varsler').append(k);
+      return;
+    }
     var r = rettForslag(state, 400);
     if (!r || $('varsler').querySelector('button')) return;
     var b = el('button', { type: 'button', class: 'knapp', tekst: t('Rett det') + ': ' + t(r.navn) + ' ' + maalTekst(state, [r.verdi]) });
