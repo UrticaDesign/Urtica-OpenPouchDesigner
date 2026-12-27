@@ -5,7 +5,8 @@ const tegn = (s, format) => k.byggTegning(s, k.bygg(s).deler, { papir: k.arkFlat
 test('appen er én fil uten nettkall og uten eval', () => {
   assert.doesNotMatch(k.html, /<script[^>]+src=|<link(?! rel="(?:icon|apple-touch-icon)"[^>]* href="data:image\/png;base64,)|@import|fetch\(|XMLHttpRequest|WebSocket|sendBeacon|\beval\(|new Function|\.innerHTML/);
   const adresser = [...k.html.matchAll(/https?:\/\/[^"' )]+/g)].map((m) => m[0]).filter((a) => !/w3\.org|inkscape\.org/.test(a) && !k.html.includes(`<a href="${a}"`));
-  assert.deepEqual(adresser, []);
+  /* adressen i delingslenker. Den åpnes av mottakeren, ikke av appen */
+  assert.deepEqual(adresser, ['https://urticadesign.github.io/Urtica-OpenPouchDesigner/Urtica_OpenPouchDesigner.html']);
 });
 test('norsk tekst bruker aldri det forbudte ordet', () => {
   /* i fagordboken og de danske oversettelsene er ordet riktig dansk, så der sjekkes bare den norske kolonnen */
@@ -28,17 +29,22 @@ for (const type of typer) for (const format of ['A4', 'A3', 'A2', null]) test(`$
   const dxf = k.genererDXF(g, {});
   assert.ok(!/NaN|undefined/.test(dxf) && /AC1009/.test(dxf) && /EOF$/.test(dxf));
 });
-test('kontrollruten ligger inne på en mønsterdel, uten å røre noe annet', () => {
+test('kontrollruten ligger ved siden av delene når det er plass, uten å røre noe annet eller koste et ark', () => {
+  let ute = 0, ikkePlass = 0;
   for (const id of Object.keys(k.MALER)) for (const format of ['A4', 'A3']) {
     const g = tegn(k.brukMal(k.standardState(), id), format), q = g.kontroll, hva = `${id} ${format}`;
     assert.equal(q.s, 50);
     assert.ok(g.fliser.some((f) => q.x >= f.x && q.y >= f.y && q.x + 50 <= f.x + f.w && q.y + 50 <= f.y + f.h), hva);
-    /* delene til syskrinet er for små, så der står ruten på ledig plass på arket */
-    if (id !== 'syskrin') assert.ok(g.deler.some((d) => [[0, 0], [50, 0], [50, 50], [0, 50]].every(([x, y]) => k.innenforPoly(d.soemPoly, q.x + x - d.pos.x, q.y + y - d.pos.y - g.tittelHoyde))), hva);
+    const inne = g.deler.map((d) => [[0, 0], [50, 0], [50, 50], [0, 50]].filter(([x, y]) => k.innenforPoly(d.soemPoly, q.x + x - d.pos.x, q.y + y - d.pos.y - g.tittelHoyde)).length);
+    assert.ok(inne.every((n) => n === 0) || inne.includes(4), hva); /* helt utenfor, eller helt inne i én del */
+    if (inne.includes(4)) ikkePlass++; else ute++;
+    const uten = k.byggTegning(k.brukMal(k.standardState(), id), k.bygg(k.brukMal(k.standardState(), id)).deler, { papir: k.arkFlate(format), kontrollrute: false });
+    assert.equal(g.fliser.length, uten.fliser.length, hva);
     for (const lag of ['layer-cut', 'layer-seam', 'layer-fold', 'layer-valley', 'layer-notches', 'layer-decoration']) for (const l of g.lagLinjer[lag])
       l.p.forEach((a, i) => { const b = l.p[(i + 1) % l.p.length]; if (l.lukket || i < l.p.length - 1) assert.ok(!k.klippSegment(a[0], a[1], b[0], b[1], q.x, q.y, 50, 50), hva + ' ' + lag); });
     g.tekster.filter((t) => t.lag !== 'layer-control').map(k.tekstRute).forEach((r) => assert.ok(r.x >= q.x + 50 || r.x + r.w <= q.x || r.y >= q.y + 50 || r.y + r.h <= q.y, hva + ' tekst'));
   }
+  assert.ok(ute > ikkePlass);
 });
 test('kontrollruten får eget ark bare når den ikke har plass', () => {
   const sider = (g) => k.genererPDF(g, { flislagt: true, format: 'A4' }).match(/\/Type \/Page /g).length - g.fliser.length;
@@ -68,10 +74,10 @@ test('designfiler kontrolleres før de brukes', () => {
 });
 test('design med dybde åpnes på nivået Erfaren', () => {
   const nivaa = (...e) => k.lesDesignfil(JSON.stringify(k.lag(...e))).nivaa;
-  assert.equal(nivaa(['base.type', 'glidelaas']), 'nybegynner');
+  assert.equal(nivaa(['base.type', 'klaff']), 'nybegynner'); assert.equal(nivaa(['base.type', 'glidelaas']), 'erfaren');
   for (const form of ['innsydd', 'tetraeder']) assert.equal(nivaa(['base.type', 'glidelaas'], ['base.glidelaas.plass', 'kant'], ['base.glidelaas.form', form]), 'erfaren');
   assert.equal(nivaa(['base.type', 'glidelaas'], ['base.glidelaas.plass', 'kant']), 'erfaren');
   assert.equal(nivaa(['base.dybde', 30]), 'erfaren');
-  assert.equal(nivaa(['base.type', 'konvolutt']), 'nybegynner');
+  assert.equal(nivaa(['base.type', 'konvolutt']), 'erfaren');
   assert.equal(k.FELT.find((f) => f.sti === 'base.dybde').avansert, true);
 });

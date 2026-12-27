@@ -1,5 +1,108 @@
 # Endringer
 
+## v0.25.0 (2026-12-27)
+
+- Del design: en lenke som åpner nøyaktig samme design, med mål, valg, navn og versjon. Alt ligger i selve lenken, og ingenting lagres på nett.
+- Lenken åpner den offentlige utgaven av appen på GitHub Pages. Den kan også limes inn i en nedlastet utgave. Er designet for stort, for eksempel med en stor tegning, foreslår appen en designfil.
+- Den som åpner en delt lenke, blir spurt før et eget design byttes ut, og kan angre.
+
+## v0.24.0 (2026-12-27)
+
+- Snorepose, seks nye løpeganger i Erfaren: hemper i overkanten, maljer eller knapphull, buet løpegang, kanal på innsiden, hullbånd eller blonde, og trådhemper.
+- Avstanden mellom hemper og hull kan stilles inn, og blir lik hele veien rundt. Buen kan være 0,5 til 6 cm høy.
+
+## v0.23.0 (2026-12-27)
+
+- Hent tegning: en SVG med streker, for eksempel fra Urtica OpenPlot, blir til motiv på lommeboken. Den kan broderes for hånd, sys i maskin (DST og JEF), tegnes av penplotteren, eller skjæres ut når formene er lukket.
+- Flytt, skaler og drei motivet rett i designvinduet. Speilvending og nøyaktige tall ligger i Detaljer.
+- Rediger strekene: slett, slå sammen, del, snu, velg startpunkt, rekkefølge og stingtype. Lag kan slås av, og linjene kan forenkles.
+- Appen foreslår rekkefølgen, og spør før den bytter ut noe du har endret selv.
+- Bare streker leses fra filen. Script, lenker, bilder og innebygd HTML blir ikke med.
+- Motivet holder nå navnet på delen unna.
+
+## v0.22.0 (2026-12-27)
+
+- Simuler broderiet: se det bli sydd sting for sting i samme rekkefølge som i DST- og JEF-filen. Spill av, pause, fart, ett sting om gangen, og hopp til neste stopp.
+- Simuleringen viser hopp, trådklipp og tetthet, og stopper med beskjed ved fargebytte, passmerker og stegene i ITH.
+- Dra for å flytte, og knip eller bruk pluss og minus for å zoome.
+
+## v0.21.0 (2026-12-27)
+
+- Snorepose, kanal i eget stoff: velg antall kanaler (1 til 4 på hver side) og bredden på dem. Mellomrommet blir likt hele veien rundt, og standard er 2 cm smalere enn posen. Antall i «Klipp», stofflisten, figuren, 3D og syveiledningen følger med.
+- Snorepose, bånd som kanal: et vevd bånd sys på utsiden, og snoren går under det. Finnes også i Nybegynner.
+- Løpegangene vises som små figurer med forklaring.
+
+## v0.20.0 (2026-12-27)
+
+- Modellene i Base står i avdelinger: Lommebøker, Poser, Etuier og bokser, Sy og reparere, og Japanske modeller. Avdelingen vises bare når den har noe som passer nivået, og «Japanske modeller» finnes bare i Erfaren.
+- Nybegynner har bare de enkleste modellene, og ingen glidelås noe sted: lommebok med klaff, flat snorepose, etui til papirlommetørklær, rulleetui med én rad lommer, og nålebok. En lommebok har høyst én enkel lomme.
+- Bytter du fra Erfaren til Nybegynner, sier appen fra om det som tas bort. Det kommer tilbake når du velger Erfaren igjen. Lagrede design med noe fra Erfaren åpnes i Erfaren.
+- Ny modell: nålebok med ark av ullfilt.
+- Ny modell: azuma-bukuro, en japansk pose av én stripe på 1:3.
+- Kinchaku og gamaguchi står som egne innganger til snorepose og bøylelommebok.
+- Knapper for A4 og A3 i designvinduet viser utskriften. Et trykk til skjuler arkgrensene.
+- Strekene i mønsteret er alltid tydeligere enn rutenettet, også på mobil.
+- Rulleetuiet til heklenåler har nå bare lommer. Bånd kan velges i Erfaren.
+
+## v0.19.1 (2026-12-27)
+
+- Delene ligger samlet i designvinduet. Arkene med mønster legges ved siden av hverandre uten tomme ark imellom, også i oversikten i PDF-en. Arktallet er det samme.
+- Vinduet zoomer inn til delene. «Alle arkene» ligger som eget valg.
+- Rutenettet er mye lysere og tynnere. Tykkelsen kan fortsatt velges.
+- Navn og ytre mål på delene vises større på små skjermer. Utskriften er uendret.
+- Kontrollruten finner oftere plass ved siden av delene.
+- Stofflisten har plass til hele teksten på nettbrett.
+
+## v0.19.0 (2026-12-27)
+
+- Ny modell i Erfaren: syskrin til trådrulle. En stripe går rundt rullen og fortsetter som klaff, og to runde endestykker lukker sidene. Klaffen har plass til et nåleblad på innsiden.
+- Du skriver inn diameteren og lengden på rullen, og velger åpning, overlapp, avrunding og lukking (trykknapp eller løkke rundt en knapp).
+- «Mål en gjenstand» foreslår det runde etuiet når gjenstanden er rund.
+- Gamle syskrin med firkantede sider åpnes som før.
+
+## v0.18.0 (2026-12-27)
+
+- Lommetypene vises som små figurer med en kort forklaring, og brettet lomme står først. Der brettede lommer ikke går, sier appen hvorfor.
+- Du kan ha lommer på baksiden, forsiden og klaffen samtidig, hver med sin type og sine mål. Det gjelder fôret og ytterstoffet hver for seg.
+- Brettet lomme på sidestykkene når dybden er minst 5 cm og sidene er påsatt.
+- Lommene vises på hver flate under «Ferdig».
+- Ny mal: Lommebok med brettede lommer.
+- Er det ikke plass til vrengeåpningen ved siden av de brettede lommene, flyttes den øverst på forsiden.
+- Kontrollruten ligger ved siden av delene når det er plass på et ark som skrives ut uansett. Ellers ligger den inne i en del. Den koster aldri et ekstra ark så lenge den får plass.
+
+## v0.17.0 (2026-12-27)
+
+- Skrå klaff: velg mellom rett diagonal, buet inn, buet ut, bølge, skjev spiss og avkuttet hjørne, vist som små figurer.
+- Lengden på hver side settes i cm eller mm i stedet for prosent, og en knapp speilvender klaffen.
+- Dra i punkter på mønsteret for å endre lengde, spiss og bue, med mus, finger eller piltaster. Punktene er merket med venstre og høyre på den ferdige lommeboken, og kan slås av under «Vis og skjul».
+- Lukkingen sitter ute i spissen. Den kan også settes midt på.
+- Gamle design beholder formen og lukkingen de hadde.
+
+## v0.16.2 (2026-12-27)
+
+- Ingen modell starter med varsler. Hver modell har egne startmål, og dine egne mål følger med når de passer. En test bytter mellom alle modeller, maler og nivåer.
+- Er et mål for lite, viser appen det minste målet som passer, med en knapp som retter det.
+- Snorepose: løpegangen ligger høyere og følger høyden på posen. Den kan også ligge helt øverst eller sys i eget stoff.
+- Løpegangen har fått egen farge og linjetype, og åpningene for snoren er merket i sidekantene. Mønsteret sier at bare ytterstoffet er åpent der.
+- Snoreposen vises snurpet sammen under «Ferdig».
+- Malene til den valgte modellen ligger øverst. Resten ligger under «Andre maler», sortert etter modell.
+- Trenger kontrollruten et eget ark, står det over mønsteret.
+- Hjelpetekstene passer til alle modellene.
+
+## v0.16.1 (2026-12-27)
+
+- Base er åpen ved oppstart på alle skjermer, også på mobil.
+- Navnet på designet følger modellen eller malen du velger, og språket. Skriver du et eget navn, beholdes det. Tømmer du feltet, kommer det automatiske navnet tilbake. En ny modell begynner på v1.
+- Navnet har fått plass på mobil.
+
+## v0.16.0 (2026-12-27)
+
+- Ny base i Erfaren: boks med glidelås, med fri lengde, høyde og dybde. Maler for pennal og stor boks.
+- Ny base i Erfaren: komebukuro, japansk rispose med firkantet bunn, fire eller åtte hemper og én eller to snorer.
+- Ny base: etui til pass, notatbok og papirlommetørklær. Du skriver inn målene på boken eller pakken.
+- Nye maler: trekantpose med glidelås og trekkspillommebok med skillevegger og kortlommer.
+- «Mål en gjenstand» foreslår også boks med glidelås og omslag til bok.
+
 ## v0.15.1 (2026-12-27)
 
 Åtte feil rettet etter en egen kontroll av utregningene. Hver har fått en test i `tests/kontroll.test.js`.

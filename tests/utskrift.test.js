@@ -73,11 +73,6 @@ test('skrå glidelås: delene blir skrå firkanter, låsen følger linjen, og f�
   assert.equal(d.length, 4);
   assert.ok(Math.abs(k.lengde(d[0], d[3]) - k.lengde(d[1], d[2])) < 1e-9);
 });
-test('Nybegynner har glidelåsen midt på', () => {
-  const g = (sti, v) => k.trengerErfaren(med(['base.type', 'glidelaas'], ['base.glidelaas.' + sti, v]));
-  assert.ok(!g('sider', 'ut') && !g('form', 'rundet'));
-  assert.ok(g('plass', 'kant') && g('forskyv', 10) && g('skraa', 10));
-});
 test('dalbrett og fjellbrett: kortlommene og trekkspillsidene veksler', () => {
   const kort = k.bygg(med(['base.type', 'kort'], ['base.kort.spor', 3])).deler.find((d) => d.id === 'kortdel');
   assert.deepEqual([kort.dalStreker.length, kort.brettStreker.length], [3, 3]);
@@ -89,7 +84,7 @@ test('dalbrett og fjellbrett: kortlommene og trekkspillsidene veksler', () => {
 test('tilfeldig design: riktig base og nivå, og aldri varsler', () => {
   let n = 7; const tall = () => (n = (n * 16807) % 2147483647) / 2147483647;
   for (const nivaa of ['nybegynner', 'erfaren']) for (const type of Object.keys(k.BASENAVN)) {
-    if (nivaa === 'nybegynner' && type === 'boeyle') continue; /* bøylelommebok finnes bare i Erfaren */
+    if (nivaa === 'nybegynner' && k.ERFARENBASER.includes(type)) continue; /* finnes bare i Erfaren */
     const ulike = new Set();
     for (let i = 0; i < 60; i++) {
       const s = k.tilfeldigDesign(med(['base.type', type], ['nivaa', nivaa]), tall), m = k.bygg(s);
@@ -168,7 +163,8 @@ test('pyntesøm holder avstanden til kanten, på alle baser', () => {
     for (const d of m.deler) d.pynt.flat().forEach((p) => {
       assert.ok(k.innenforPoly(d.soemPoly, p[0], p[1]), hva);
       const a = k.avstandTilOmriss(p, d.soemPoly);
-      assert.ok(a > 3.4 && a < 7.6, hva + ' ' + a);
+      /* i hjørner som går innover, er hjørnet av sømmen lenger unna (roten av to) */
+      assert.ok(a > 3.4 && a < (type === 'boks' ? 7.6 * Math.SQRT2 : 7.6), hva + ' ' + a);
     });
   }
 });
@@ -224,5 +220,13 @@ test('rådet om 100 % og kontrollruten står på første side og i syveiledninge
   for (const oversiktskart of [true, false]) {
     const sider = k.byggPDFSider(g, { flislagt: true, format: 'A4', oversiktskart, raad });
     assert.deepEqual([...sider.map((p) => p.ops.includes('Skriv ut i 100 %, og m'))], [...sider.map((_, i) => i === 0)]);
+  }
+});
+test('arkene: delene ligger samlet uten tomme ark imellom, og uten å overlappe', () => {
+  for (const mal of Object.keys(k.MALER)) for (const f of ['A4', 'A3']) {
+    const s = k.brukMal(k.standardState(), mal), g = k.byggTegning(s, k.bygg(s).deler, { papir: k.arkFlate(f), maalSjekk: true, kontrollrute: true });
+    const kol = Math.max(...g.fliser.map((x) => x.c)) + 1, rad = Math.max(...g.fliser.map((x) => x.r)) + 1;
+    assert.ok(kol * rad <= g.fliser.length + 2, mal + ' ' + f + ' ' + g.fliser.map((x) => x.merke).join(' '));
+    g.deler.forEach((a, i) => g.deler.forEach((b, j) => { if (i < j) assert.ok(a.pos.x >= b.pos.x + b.b.w || b.pos.x >= a.pos.x + a.b.w || a.pos.y >= b.pos.y + b.b.h || b.pos.y >= a.pos.y + a.b.h, mal + ' ' + f); }));
   }
 });

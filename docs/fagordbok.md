@@ -34,6 +34,9 @@ Listen ligger også i appen, med søk.
 | Kile / bunnkile | Kile / bundkile | Kil / bottenkil | Bodenfalte / Keil / Zwickel | Gusset / base gusset |
 | Innsydde hjørner | Hjørnefolder / kassehjørner | Insydda hörn | Abgenähte Ecken | Boxed corners |
 | Lomme / innerlomme | Lomme / inderlomme | Ficka / innerficka | Tasche / Innentasche | Pocket / interior pocket |
+| Brettet lomme | Foldet lomme | Vikt ficka | Gefaltete Tasche | Folded pocket |
+| Påsatt lomme | Påsat lomme | Påsydd ficka | Aufgesetzte Tasche | Patch pocket |
+| Passpolert lomme | Paspoleret lomme | Passpoalficka | Paspeltasche | Welt pocket |
 | Kortlomme / kortspor | Kortslidse | Kortfack | Kartenfach / Steckfach | Card slot |
 | Trekkspillside | Harmonikaside | Dragspelsveck / bälg | Ziehharmonikafalte / Fächerfalte | Accordion gusset |
 | Stropp (kort løkke på lommeboken) | Strop | Ögla | Schlaufe | Loop / tab |

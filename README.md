@@ -2,27 +2,31 @@
 
 Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker uten nett, uten konto og uten eksterne biblioteker.
 
-**Versjon v0.13.0, testversjon.** Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.
+**Versjon v0.25.0, testversjon.** Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.
 
 ## Kom i gang
 
-1. Last ned `Urtica_OpenPouchDesigner.html` og åpne filen i en nettleser.
+1. Åpne [appen på nett](https://urticadesign.github.io/Urtica-OpenPouchDesigner/), eller last ned `Urtica_OpenPouchDesigner.html` og åpne filen i en nettleser.
 2. Velg base og still inn målene. Under Eksport velger du printer, projektor, penplotter eller vinylkutter.
 3. Skriv ut i 100 %, og mål kontrollruten (50 × 50 mm) før du klipper.
 
 ## Baser
 
-- **Brettet lommebok med klaff:** rett, avrundet, spiss eller skrå klaff, eller uten klaff. Kan få dybde.
+- **Syskrin til trådrulle:** en stripe med klaff og to runde endestykker, med plass til nåleblad.
+- **Brettet lommebok med klaff:** rett, avrundet, spiss eller skrå klaff, eller uten klaff. Den skrå klaffen har seks former, og kan formes ved å dra i punkter på mønsteret. Brettede lommer kan ligge på baksiden, forsiden, klaffen og sidene. Kan få dybde.
 - **Konvolutt-lommebok:** alle fire hjørner brettes mot midten.
 - **Lommebok med glidelås:** glidelåsen sitter midt på, forskjøvet, på skrå eller i overkanten. Sidene, bunnen og hjørnene formes hver for seg. I Erfaren kan den også gå rundt to eller tre sider.
 - **Snorepose:** flat eller med bunn, med én eller to snorer.
 - **Bøylelommebok:** tilpasset målene på bøylen din.
+- **Boks med glidelås:** til pennal, toalettsaker eller sysaker, med fri lengde, høyde og dybde (Erfaren).
+- **Komebukuro:** japansk rispose med firkantet bunn, hemper og snor (Erfaren).
+- **Etui til pass, notatbok og papirlommetørklær:** etter målene på boken eller pakken.
 - **Rulleetui:** til verktøy, strikkepinner, blyanter, pensler, heklenåler og sysaker (hussif), med lommer, bånd eller begge deler.
 - **Brettet kortlommebok:** én til fire kortlommer på hver side, med eller uten seddelrom.
 
 Du kan også måle en gjenstand og få forslag til et etui som passer.
 
-Nivået Nybegynner viser de flate lommebøkene. Dybde, og glidelås som ikke sitter midt på, finner du under Erfaren.
+**Nybegynner** har bare de enkleste modellene: lommebok med klaff, flat snorepose, etui til papirlommetørklær, rulleetui med én rad lommer, og nålebok. Der er det ingen glidelås. **Erfaren** har alt: glidelås, dybde, bøyle, mange lommer, de japanske modellene og 3D-visning. Bytter du til Nybegynner, sier appen fra om det som tas bort, og du får det tilbake når du velger Erfaren igjen.
 
 Alle baser får vrengeåpning, hakk på runde kanter, klipping av hjørner og stabilisator. Du kan også legge til lukking (trykknapp, knapp, magnetlås, knytebånd, strikk, hekter, spenne, vridelås, snøring, kohaze og flere), lommer på fôret og ytterstoffet (påsatte, brettede, passpolerte og kortlommer), skillevegger, stropp, sashiko, pyntesøm, broderimotiver, quilting og et felt til dekor. Appen finnes på norsk, dansk, svensk, tysk og engelsk. Hva som gjenstår, står i [planen](docs/plan.md). Faguttrykk på fem språk står i [fagordboken](docs/fagordbok.md).
 
