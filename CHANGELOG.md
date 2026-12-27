@@ -1,5 +1,12 @@
 # Endringer
 
+## v0.12.0 (2026-12-27), testversjon
+
+- ITH: den flate lommeboken med klaff kan sys i broderirammen. Maskinen syr plasseringssøm, festesøm, dekor og sluttsøm med vrengeåpning, og stopper når du skal legge på mellomlegg, ytterstoff og fôr
+- Hver ITH-søm kan slås av og på, og sluttsømmen kan sys med beanstitch, to ganger eller én gang
+- Stegene i rammen står i appen, i syveiledningen og i filen som følger broderifilen
+- Appen sier fra når lommeboken ikke får plass i rammen
+
 ## v0.11.0 (2026-12-27), testversjon
 
 - Broderirammer fra Janome, Brother, Bernina, Husqvarna Viking og Pfaff, med Janome MC550E, DST og én tråd som standard. Appen velger den minste rammen som passer
