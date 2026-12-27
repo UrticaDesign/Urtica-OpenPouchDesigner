@@ -2768,7 +2768,8 @@ function etuiForslag(state) {
     legg('Flatt, med klaff', { type: 'klaff', bredde: opp(x + T + mer + 6), hoyde: h, dybde: 0, klaff: klaff(h) }); /* sidesømmen tar 3 mm på hver side */
     legg('Flatt, med glidelås', { type: 'glidelaas', bredde: b, hoyde: h, glidelaas: { plass: 'midt', form: 'flat', ettStykke: true } });
     legg('Flat snorepose', { type: 'snorepose', bredde: b, hoyde: h + 55, snorepose: { bunn: 'flat' } });
-    if (T <= 8 && !rund) legg('Konvolutt', { type: 'konvolutt', bredde: b, hoyde: h });
+    var konv = standardState(); konv.base.type = 'konvolutt'; konv.base.bredde = b; konv.base.hoyde = h; konv.base.soemrom = state.base.soemrom; konv.details.lukning = state.details.lukning;
+    if (T <= 8 && !rund && !bygg(konv).varsler.length) legg('Konvolutt', { type: 'konvolutt', bredde: b, hoyde: h });
   }
   if (rund && T <= 40 && L >= 50) legg('Rulleetui med plass til flere', { type: 'rull', rull: { slag: 'verktoy', t1: ting(6, L, T) } });
   return ut;
