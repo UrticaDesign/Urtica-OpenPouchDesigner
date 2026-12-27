@@ -1,5 +1,12 @@
 # Endringer
 
+## v0.35.0 (2026-12-27)
+
+- ITH: filene har teknisk fargeskift bare der du skal legge på noe eller gjøre noe for hånd. Skal maskinen bare sy videre, er det ikke noe fargeskift. Stoppene har nummer, og de er like i filene, syveiledningen og simuleringen.
+- Simuleringen stopper ved hvert tekniske fargeskift og viser tydelig hva du skal gjøre, og hvor stoffet eller stroppen skal ligge. Stoppene er merket på tidslinjen, og du kan hoppe til dem. Trådbytte ser annerledes ut.
+- ITH: ta bort teipen før fôret legges på, brett inn kantene ved vrengeåpningen, og lukk den med stikningen. Kildene står i «Om».
+- Lommebok med klaff og dybde kan ha side bare til høyre eller venstre, eller to sider med ulik dybde. Bunnen brettes inn der siden er smal eller mangler.
+
 ## v0.34.0 (2026-12-27)
 
 - ITH: maskinen syr merker i sømrommet der stroppen skal ligge, stopper så du kan legge den på, og syr den fast før fôret legges over. Etter sømmen rundt syr den klippemerkene i sømrommet. Begge kan slås av.

@@ -54,7 +54,7 @@ test('ITH: standardmålene er broderiklare, og filene får like mange stopp i DS
     assert.equal(k.broderiVurdering(s).grad, 0, soem);
     const f = k.broderiFiler(s, '20261227120000');
     assert.match(Buffer.from(f[0].innhold).toString('latin1').slice(0, 200), /CO:\s*2/);
-    assert.match(f[f.length - 1].innhold, /behold den samme tråden/);
+    assert.match(f[f.length - 1].innhold, /Behold den samme tråden/);
   }
 });
 test('JEF: alle slags sømmer har en trådkode, og naboer i ITH har ulik kode', () => {
@@ -79,4 +79,27 @@ test('ITH: rekkefølgen er dekor, merker til stroppen, stroppen, fôret, sømmen
 });
 test('ITH: for stor lommebok får beskjed med målene, og at sømmen rundt ikke går i én omgang', () => {
   const v = k.bygg(ith(['base.bredde', 300])).varsler.find((x) => /broderirammen/.test(x)); assert.match(v, /største rammen du har valgt/); assert.match(v, /i én omgang/);
+});
+test('teknisk fargeskift: bare der noe skal gjøres, og likt i veiledningen, simuleringen, DST og JEF', () => {
+  const grunn = [['details.sashiko.motiv', 'linjer'], ['details.metode.dekor', 'broderi'], ['details.bro.hakk', true], ['details.bro.klippelinje', true]];
+  for (const mer of [[], [['details.fester.plass', 'begge'], ['details.merke.side', 'venstre']], [['details.fester.plass', 'hoyre'], ['details.bro.farger', true]]]) {
+    const s = ith(...grunn, ...mer), r = k.bygg(s).rammer[0], d = k.broderiSteg(s, r), tekn = d.stopp.filter((x) => x.slag === 'teknisk');
+    /* veiledningen: ett punkt per stopp, i tillegg til det du gjør før start */
+    const steg = k.ithSteg(r); assert.equal(steg.length - 1, tekn.length);
+    steg.slice(1).forEach((x, i) => assert.ok(x.startsWith('Teknisk fargeskift ' + (i + 1) + '. ')));
+    assert.deepEqual(tekn.map((x) => x.nr), tekn.map((x, i) => i + 1));
+    /* hvert stopp har noe å gjøre, og viser hva som skal legges på */
+    for (const x of tekn) assert.ok(x.legg.length > 0 && x.tekst.length > 20);
+    const traad = d.stopp.filter((x) => x.slag === 'traad'); if (!s.details.bro.farger) assert.equal(traad.length, 0);
+    const ordre = k.broderiOrdre(s, r), dst = k.lagDST(ordre, 'a'), jef = k.lagJEF(ordre, k.fargetyper(s, r.lag), '20260101000000');
+    /* DST: kode C3, på samme sted i rekkefølgen som i simuleringen (et trådklipp er tre poster) */
+    const plass = []; let post = 0; for (let i = 512; i < dst.length; i += 3) { if (dst[i + 2] === 0xC3) plass.push(post); post++; }
+    let n = 0; const vent = []; ordre.forEach((o) => { if (o[0] === 'farge') vent.push(n); n += o[0] === 'klipp' ? 3 : 1; });
+    assert.deepEqual(plass, vent); assert.equal(plass.length, tekn.length + traad.length);
+    assert.equal(Number(String.fromCharCode(...dst.slice(0, 80)).match(/CO:\s*(\d+)/)[1]), plass.length);
+    /* JEF: kode 80 01, og ulik farge på hver side av et stopp, ellers kan de bli slått sammen */
+    const v = new DataView(jef.buffer), farger = v.getInt32(24, true), start = v.getInt32(0, true); assert.equal(farger, plass.length + 1);
+    let j = 0; for (let i = start; i < jef.length; ) { if (jef[i] === 0x80) { if (jef[i + 1] === 1) j++; if (jef[i + 1] === 0x10) break; i += 4; } else i += 2; } assert.equal(j, plass.length);
+    for (let i = 1; i < farger; i++) assert.notEqual(v.getInt32(116 + 4 * i, true), v.getInt32(112 + 4 * i, true));
+  }
 });
