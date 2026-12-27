@@ -60,6 +60,25 @@ test('dekkant: bare baksiden forlenges, med to ganger bredden', () => {
   nær(m.deler[0].b.h - m.deler[1].b.h, 24, 'forlengelse');
 });
 
+test('skrå klaff kan avrundes, like eller ulike hjørner, og 0 gir skarpe hjørner', () => {
+  const buer = (...e) => k.bygg(klaff(['base.klaff.form', 'skraa'], ...e)).deler[0].omriss.buer.map((b) => b.r);
+  assert.deepEqual([...buer(['base.klaff.radiusV', 0])], []);
+  assert.deepEqual([...buer(['base.klaff.radiusV', 20])], [20, 20]);
+  assert.deepEqual([...buer(['base.klaff.symmetrisk', false], ['base.klaff.radiusV', 10], ['base.klaff.radiusH', 30])], [10, 30]);
+  assert.ok(buehakk(klaff(['base.klaff.form', 'skraa'], ['base.klaff.radiusV', 20])).length >= 10);
+});
+test('største avrunding gir alltid et gyldig omriss', () => {
+  for (const form of ['rundet', 'skraa']) for (const [b, h, K] of [[120, 90, 60], [60, 200, 150], [300, 100, 40]]) for (const [v, r] of [[350, 350], [0, 350], [350, 0]]) for (const sym of [true, false]) {
+    const s = klaff(['base.klaff.form', form], ['base.bredde', b], ['base.hoyde', h], ['base.klaff.hoyde', K], ['base.klaff.radiusV', v], ['base.klaff.radiusH', r], ['base.klaff.symmetrisk', sym]);
+    const d = k.bygg(s).deler[0], hva = [form, b, h, K, v, r, sym].join();
+    d.poly.forEach((p) => assert.ok(k.avstandTilOmriss(p, d.soemPoly) >= 9.9, hva));
+    /* omrisset snur aldri tilbake på seg selv */
+    const q = d.soemPoly; let sum = 0;
+    q.forEach((p, i) => { const a = q[(i + q.length - 1) % q.length], c = q[(i + 1) % q.length], t = Math.atan2(k.kryss(k.minus(p, a), k.minus(c, p)), k.prikk(k.minus(p, a), k.minus(c, p))); sum += Math.abs(t); });
+    nær(sum, 2 * Math.PI, hva);
+  }
+});
+
 /* Alle former ved ytterpunktene */
 function* alle() {
   const maal = [[40, 40], [400, 350], [40, 350], [400, 40], [120, 90]];

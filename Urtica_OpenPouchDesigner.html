@@ -121,7 +121,7 @@ tbody th{background:var(--blaa-lys)}
       <button type="button" role="tab" id="fane3" aria-controls="side3" aria-selected="false" tabindex="-1">3 Eksport</button>
     </div>
     <div class="side" id="side1" role="tabpanel" aria-labelledby="fane1">
-      <section><h2>Velg base</h2><div id="baser"></div><p class="hint">Her er de flate lommebøkene. Glidelås, dybde og innsydde hjørner finner du når du velger nivået Erfaren øverst.</p></section>
+      <section><h2>Velg base</h2><div id="baser"></div><p class="hint">Her er de flate lommebøkene. Dybde og innsydde hjørner finner du når du velger nivået Erfaren øverst.</p></section>
       <section class="felt"><label for="mal">Eller start med en mal</label><select id="mal"></select></section>
       <section><h2>Mål</h2><div id="gr-maal"></div></section>
       <section><h2>Form</h2><div id="gr-form"></div></section>
@@ -192,7 +192,7 @@ tbody th{background:var(--blaa-lys)}
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.2.1';
+var UOPD_VERSJON = 'v0.2.2';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* Tekst i appen går gjennom t(). Norsk tekst er nøkkelen, så andre
@@ -231,11 +231,22 @@ function standardState() {
 function erBase(b) { return function (s) { return s.base.type === b; }; }
 function harKlaff(s) { return s.base.type === 'klaff' && s.base.klaff.hoyde > 0; }
 function klaffBredde(s) { var k = s.base.klaff; return k.tunge ? Math.min(k.bredde, s.base.bredde) : s.base.bredde; }
-function maksRadius(s, annen) {
-  var k = s.base.klaff, w = klaffBredde(s);
-  return Math.max(0, Math.min(k.hoyde, k.symmetrisk ? w / 2 : w - Math.min(annen, w)));
+/* Hvor mye av kantene en avrunding bruker, per mm radius: [venstre, høyre], og hvor lange kantene er */
+function klaffKanter(s) {
+  var K = s.base.klaff.hoyde, w = klaffBredde(s);
+  if (s.base.klaff.form !== 'skraa') return { v: 1, h: 1, sideV: K, sideH: K, topp: w };
+  var a = Math.atan2(K * SKRAA, w);
+  return { v: Math.tan((Math.PI / 2 - a) / 2), h: Math.tan((Math.PI / 2 + a) / 2), sideV: K * (1 - SKRAA), sideH: K, topp: Math.hypot(w, K * SKRAA) };
 }
+/* Største radius på side 'v' eller 'h'. Med like hjørner deler de overkanten. */
+function maksRadius(s, side) {
+  var k = s.base.klaff, m = klaffKanter(s);
+  if (k.symmetrisk) return Math.max(0, Math.min(m.sideV / m.v, m.sideH / m.h, m.topp / (m.v + m.h)));
+  return side === 'v' ? Math.min(m.sideV / m.v, m.topp / m.v) : Math.max(0, Math.min(m.sideH / m.h, (m.topp - Math.min(k.radiusV, maksRadius(s, 'v')) * m.v) / m.h));
+}
+function kanAvrundes(s) { return harKlaff(s) && (s.base.klaff.form === 'rundet' || s.base.klaff.form === 'skraa'); }
 function glidelaasDybde(s) { return s.base.type === 'glidelaas' && s.base.glidelaas.form === 'innsydd'; }
+var GLIDELAASFORM_ERFAREN = ['innsydd', 'tetraeder'], SKRAA = 0.4; /* skrå klaff: så mye kortere er den ene siden */
 function ikkeKort(s) { return s.base.type !== 'kort'; }
 function harStropp(s) { return ikkeKort(s) && s.details.stropp.type !== 'ingen'; }
 var FELT = [
@@ -245,9 +256,9 @@ var FELT = [
 
   { gr: 'form', sti: 'base.klaff.hoyde', navn: 'Klaffens lengde på forsiden', type: 'mm', min: 0, maks: 350, vis: erBase('klaff'), hint: 'Hvor langt klaffen går ned på forsiden. 0 gir en lommebok uten klaff.' },
   { gr: 'form', sti: 'base.klaff.form', navn: 'Klaffens form', type: 'valg', valg: { rett: 'Rett', rundet: 'Avrundet', spiss: 'Spiss', skraa: 'Skrå' }, vis: harKlaff },
-  { gr: 'form', sti: 'base.klaff.symmetrisk', navn: 'Like hjørner på klaffen', type: 'ja', vis: function (s) { return harKlaff(s) && s.base.klaff.form === 'rundet'; } },
-  { gr: 'form', sti: 'base.klaff.radiusV', navn: 'Avrunding', navnTo: 'Avrunding, venstre', type: 'mm', min: 0, maks: 350, dynMaks: function (s) { return maksRadius(s, s.base.klaff.radiusH); }, vis: function (s) { return harKlaff(s) && s.base.klaff.form === 'rundet'; }, hint: 'Dra helt til høyre for en halvsirkel. Det krever at klaffen er minst halvparten så lang som bredden.' },
-  { gr: 'form', sti: 'base.klaff.radiusH', navn: 'Avrunding, høyre', type: 'mm', min: 0, maks: 350, dynMaks: function (s) { return maksRadius(s, s.base.klaff.radiusV); }, vis: function (s) { return harKlaff(s) && s.base.klaff.form === 'rundet' && !s.base.klaff.symmetrisk; } },
+  { gr: 'form', sti: 'base.klaff.symmetrisk', navn: 'Like hjørner på klaffen', type: 'ja', vis: kanAvrundes },
+  { gr: 'form', sti: 'base.klaff.radiusV', navn: 'Avrunding', navnTo: 'Avrunding, venstre', type: 'mm', min: 0, maks: 350, dynMaks: function (s) { return maksRadius(s, 'v'); }, vis: kanAvrundes, hint: 'Dra helt til høyre for størst mulig bue. En rett klaff som er lang nok, blir da en halvsirkel. 0 gir skarpe hjørner.' },
+  { gr: 'form', sti: 'base.klaff.radiusH', navn: 'Avrunding, høyre', type: 'mm', min: 0, maks: 350, dynMaks: function (s) { return maksRadius(s, 'h'); }, vis: function (s) { return kanAvrundes(s) && !s.base.klaff.symmetrisk; } },
   { gr: 'form', sti: 'base.klaff.spissRadius', navn: 'Avrunding av spissen', type: 'mm', min: 0, maks: 40, vis: function (s) { return harKlaff(s) && s.base.klaff.form === 'spiss'; } },
   { gr: 'form', sti: 'base.klaff.tunge', navn: 'Smalere klaff (tunge)', type: 'ja', avansert: true, vis: harKlaff },
   { gr: 'form', sti: 'base.klaff.bredde', navn: 'Klaffens bredde', type: 'mm', min: 30, maks: 400, dynMaks: function (s) { return s.base.bredde; }, avansert: true, vis: function (s) { return harKlaff(s) && s.base.klaff.tunge; } },
@@ -262,7 +273,7 @@ var FELT = [
   { gr: 'form', sti: 'base.konvolutt.toppRadius', navn: 'Hvor mye avrunding eller avkorting', type: 'mm', min: 2, maks: 40, vis: function (s) { return s.base.type === 'konvolutt' && s.base.konvolutt.toppform !== 'spiss'; } },
   { gr: 'form', sti: 'base.konvolutt.sideAvkort', navn: 'Kort av sidespissene', type: 'mm', min: 0, maks: 40, avansert: true, vis: erBase('konvolutt') },
 
-  { gr: 'form', sti: 'base.glidelaas.form', navn: 'Form i bunnen', type: 'valg', valg: { flat: 'Flat, rette hjørner', rundet: 'Runde hjørner', innsydd: 'Innsydde hjørner (får bunn)', tetraeder: 'Tetraeder' }, vis: erBase('glidelaas') },
+  { gr: 'form', sti: 'base.glidelaas.form', navn: 'Form i bunnen', type: 'valg', valg: { flat: 'Flat, rette hjørner', rundet: 'Runde hjørner', innsydd: 'Innsydde hjørner (får bunn)', tetraeder: 'Tetraeder' }, kunErfaren: GLIDELAASFORM_ERFAREN, vis: erBase('glidelaas') },
   { gr: 'form', sti: 'base.glidelaas.radius', navn: 'Avrunding', type: 'mm', min: 5, maks: 200, dynMaks: function (s) { return Math.min(s.base.bredde / 2, s.base.hoyde - s.base.glidelaas.synligBredde / 2); }, vis: function (s) { return s.base.type === 'glidelaas' && s.base.glidelaas.form === 'rundet'; } },
   { gr: 'form', sti: 'base.glidelaas.hjorner', navn: 'Hjørnene', type: 'valg', valg: { strek: 'Merkes med strek', klipp: 'Klippes ut' }, vis: glidelaasDybde },
   { gr: 'form', sti: 'base.glidelaas.brettIBunn', navn: 'Brett i bunnen (ett stykke)', type: 'ja', vis: function (s) { return s.base.type === 'glidelaas' && (s.base.glidelaas.form === 'flat' || s.base.glidelaas.form === 'innsydd') && !s.base.glidelaas.dekkbredde; } },
@@ -310,8 +321,8 @@ var FELT = [
   { gr: 'topp', sti: 'nivaa', navn: 'Nivå', type: 'valg', valg: { nybegynner: 'Nybegynner', erfaren: 'Erfaren' } },
   { gr: 'topp', sti: 'base.type', navn: 'Base', type: 'valg', valg: BASENAVN }
 ];
-/* Nybegynner viser bare flate lommebøker uten glidelås */
-function trengerErfaren(s) { return s.base.type === 'glidelaas' || (s.base.type === 'klaff' && s.base.dybde > 0); }
+/* Nybegynner viser bare flate lommebøker. Alt med dybde hører til Erfaren. */
+function trengerErfaren(s) { return (s.base.type === 'glidelaas' && GLIDELAASFORM_ERFAREN.indexOf(s.base.glidelaas.form) >= 0) || (s.base.type === 'klaff' && s.base.dybde > 0); }
 function hentSti(o, sti) { return sti.split('.').reduce(function (a, k) { return a === undefined || a === null ? undefined : a[k]; }, o); }
 function settSti(o, sti, v) { var d = sti.split('.'), siste = d.pop(); d.reduce(function (a, k) { return a[k]; }, o)[siste] = v; }
 function eier(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -588,14 +599,13 @@ function klaffMaal(state) {
 }
 function klaffHjorner(state, m) {
   var k = state.base.klaff, x = (m.B - m.w) / 2, x2 = x + m.w, K = m.K, r1 = k.radiusV, r2 = k.symmetrisk ? k.radiusV : k.radiusH, topp;
-  if (k.form === 'rundet') {
-    r1 = Math.min(r1, K, k.symmetrisk ? m.w / 2 : m.w); r2 = Math.min(r2, K, k.symmetrisk ? m.w / 2 : m.w - r1);
-    topp = [[x, 0, r1], [x2, 0, r2]];
+  if (k.form === 'rundet' || k.form === 'skraa') {
+    r1 = Math.min(r1, maksRadius(state, 'v')); r2 = Math.min(r2, maksRadius(state, 'h'));
+    topp = [[x, k.form === 'skraa' ? K * SKRAA : 0, r1], [x2, 0, r2]];
   } else if (k.form === 'spiss') {
     var sp = Math.min(K * 0.7, m.w / 2);
     topp = [[x, sp], [m.B / 2, 0, k.spissRadius], [x2, sp]];
-  } else if (k.form === 'skraa') topp = [[x, K * 0.4], [x2, 0]];
-  else topp = [[x, 0], [x2, 0]];
+  } else topp = [[x, 0], [x2, 0]];
   return [[x, m.yB]].concat(topp, [[x2, m.yB]]);
 }
 function byggKlaff(state) {
@@ -615,6 +625,8 @@ function byggKlaff(state) {
 
   /* Lukkingen: på klaffen, og der klaffen treffer forsiden */
   var luk = state.details.lukning, symboler = [], omriss = lagOmriss(hj).pkt, n = luk.type === 'borrelaas' || luk.type === 'snor' ? 1 : luk.antall, d = 15, navn = LUKKENAVN[luk.type];
+  var toppMidt = 0; /* klaffens kant midt på */
+  while (m.K > 0 && toppMidt < m.K && !innenforPoly(omriss, m.B / 2, toppMidt + 0.1)) toppMidt += 0.1;
   if (luk.type !== 'ingen') {
     if (m.K > 0) {
       var xs = [];
@@ -623,7 +635,7 @@ function byggKlaff(state) {
       var ned = m.K - d - skraa, yFor = m.yE - ned;
       if (d >= m.K) { varsler.push('Lukkingen får ikke plass på klaffen. Gjør klaffen lengre eller bredere, eller velg færre.'); }
       else if (ned < 10) varsler.push('Lukkingen treffer for nær kanten av forsiden. Gjør klaffen lengre, eller gjør forsiden høyere.');
-      if (luk.type === 'snor') symboler.push({ type: 'kryss', p: [m.B / 2, k.form === 'skraa' ? m.K * 0.2 : 0], tekst: 'Snor festes i sømmen her' });
+      if (luk.type === 'snor') symboler.push({ type: 'kryss', p: [m.B / 2, toppMidt], tekst: 'Snor festes i sømmen her' });
       else if (d < m.K) xs.forEach(function (x, nr) {
         if (luk.type === 'borrelaas') {
           var bw = Math.max(20, m.w * 0.4);
@@ -642,7 +654,7 @@ function byggKlaff(state) {
 
   var bak = { x: 0, y: m.yB, w: m.B, h: m.H }, dekor = bak, inset = 12;
   if (m.K > 0) {
-    var y1 = luk.type === 'ingen' || luk.type === 'snor' ? 12 : d + (luk.type === 'borrelaas' ? 20 : luk.type === 'knapp' ? 24 : 12), kant = k.form === 'skraa' ? m.K * 0.4 + 5 : k.form === 'spiss' ? Math.min(m.K * 0.7, m.w / 2) + 5 : y1, rr = k.form === 'rundet' ? Math.max(k.radiusV, k.symmetrisk ? 0 : k.radiusH) * 0.3 : 0;
+    var y1 = luk.type === 'ingen' || luk.type === 'snor' ? 12 : d + (luk.type === 'borrelaas' ? 20 : luk.type === 'knapp' ? 24 : 12), kant = k.form === 'skraa' ? m.K * SKRAA + 5 : k.form === 'spiss' ? Math.min(m.K * 0.7, m.w / 2) + 5 : y1, rr = kanAvrundes(state) ? Math.max(k.radiusV, k.symmetrisk ? 0 : k.radiusH) * 0.3 : 0;
     var paaKlaff = { x: fx + inset + rr, y: Math.max(y1, kant), w: m.w - 2 * inset - 2 * rr };
     paaKlaff.h = m.K - 5 - paaKlaff.y;
     if (paaKlaff.h >= 20) dekor = paaKlaff;
@@ -664,9 +676,8 @@ function byggKlaff(state) {
 
   if (m.K > m.F) varsler.push('Klaffen er lengre enn forsiden. Gjør klaffen kortere.');
   if (m.K > 0 && m.K < 30) varsler.push('Klaffen er kortere enn 3 cm og holder dårlig lukket.');
-  if (m.K > 0 && k.form === 'rundet') {
-    var mr = maksRadius(state, k.radiusH);
-    if (k.radiusV > mr + 0.5) varsler.push('Avrundingen er større enn klaffen har plass til, og er gjort mindre.');
+  if (kanAvrundes(state)) {
+    if (k.radiusV > maksRadius(state, 'v') + 0.5 || (!k.symmetrisk && k.radiusH > maksRadius(state, 'h') + 0.5)) varsler.push('Avrundingen er større enn klaffen har plass til, og er gjort mindre.');
   }
   if (k.tunge && m.K > 0 && m.w < 45) varsler.push('Klaffen er smal. Den bør være minst 3 cm bredere enn lukkingen.');
   if (vr.l < 30) varsler.push('Det er ikke plass til vrengeåpningen på siden av forsiden. Gjør lommeboken høyere.');
@@ -2201,7 +2212,12 @@ var FAGORDBOK = [
       var velg = el('select', { id: id }, Object.keys(f.valg).map(function (k) { return el('option', { value: k, tekst: t(f.valg[k]) }); }));
       rot.append(label, velg);
       velg.addEventListener('change', function () { endre(f.tall ? Number(velg.value) : velg.value); });
-      oppdater = function () { velg.value = String(hentSti(state, f.sti)); };
+      oppdater = function () {
+        if (f.kunErfaren && velg.dataset.nivaa !== state.nivaa) {
+          velg.dataset.nivaa = state.nivaa;
+          velg.replaceChildren.apply(velg, Object.keys(f.valg).filter(function (k) { return state.nivaa === 'erfaren' || f.kunErfaren.indexOf(k) < 0; }).map(function (k) { return el('option', { value: k, tekst: t(f.valg[k]) }); }));
+        }
+        velg.value = String(hentSti(state, f.sti)); };
     }
     if (f.hint) rot.append(el('p', { class: 'hint', tekst: t(f.hint) }));
     $('gr-' + f.gr).append(rot);
@@ -2213,16 +2229,16 @@ var FAGORDBOK = [
     $('mal').dataset.nivaa = state.nivaa;
     $('mal').replaceChildren.apply($('mal'), [el('option', { value: '', tekst: t('Velg mal …') })].concat(valg.map(function (id) { return el('option', { value: id, tekst: t(MALER[id].navn) }); })));
   }
-  /* Dybde og glidelås huskes, så de kommer tilbake når nivået settes til Erfaren igjen */
+  /* Dybden og formen huskes, så de kommer tilbake når nivået settes til Erfaren igjen */
   function byttNivaa(nivaa) {
     state.nivaa = nivaa;
     if (nivaa === 'nybegynner' && trengerErfaren(state)) {
-      skjult = { type: state.base.type, dybde: state.base.dybde };
-      if (skjult.type === 'glidelaas') state.base.type = 'klaff';
+      skjult = { dybde: state.base.dybde, form: state.base.glidelaas.form };
       state.base.dybde = 0;
-      melding(t('Nybegynner viser bare flate lommebøker uten glidelås. Velg Erfaren for å få tilbake det du hadde.'));
+      if (GLIDELAASFORM_ERFAREN.indexOf(skjult.form) >= 0) state.base.glidelaas.form = 'flat';
+      melding(t('Nybegynner viser bare flate lommebøker. Velg Erfaren for å få tilbake det du hadde.'));
     } else if (nivaa === 'erfaren' && skjult) {
-      state.base.type = skjult.type; state.base.dybde = skjult.dybde; skjult = null;
+      state.base.dybde = skjult.dybde; state.base.glidelaas.form = skjult.form; skjult = null;
     }
     vis.tilpasset = true; tegnAlt();
   }
@@ -2236,7 +2252,7 @@ var FAGORDBOK = [
     document.body.className = state.nivaa;
     $('nivaa').value = state.nivaa; $('enhet').value = state.enhet;
     if (document.activeElement !== $('navn')) $('navn').value = state.designNavn;
-    document.querySelectorAll('#baser button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.base === state.base.type)); b.hidden = b.dataset.base === 'glidelaas' && state.nivaa !== 'erfaren'; });
+    document.querySelectorAll('#baser button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.base === state.base.type)); });
   }
 
   /* ---------- Tegning ---------- */

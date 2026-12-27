@@ -1,5 +1,10 @@
 # Endringer
 
+## v0.2.2 (2026-12-27), testversjon
+
+- Flat og rund lommebok med glidelås er tilbake i Nybegynner. Innsydde hjørner og tetraeder ligger under Erfaren
+- Hjørnene på en skrå klaff kan avrundes, like mye eller hver for seg
+
 ## v0.2.1 (2026-12-27), testversjon
 
 - Kontrollruten står med grå strek inne i en mønsterdel, uten å røre linjer, merker eller tekst

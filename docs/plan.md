@@ -29,6 +29,7 @@ Hakk: 10 mm mellom hakkene på små buer, jevnt ned til 6 mm når radien er halv
 - [x] Stropper og hanker, endestykker på glidelås
 - [x] Innerlomme og kortlommer
 - [x] Trekkspillsider på klaffbasen
+- [ ] Kantglidelås rundt to eller tre sider (Erfaren)
 - [ ] 3D-visning
 - [x] Vattelinjer og felt til dekor
 - [ ] Ferdige dekormotiver
