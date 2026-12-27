@@ -1,5 +1,11 @@
 # Endringer
 
+## v0.33.0 (2026-12-27)
+
+- Merkelapp i sidesømmen, sydd av stoff eller ferdig vevd. Du velger side, størrelse og høyde.
+- Stropp til nøkler inne i fôret, med karabinkrok eller nøkkelring. Appen kan velge siden som ikke har vrengeåpning.
+- Kantbånd rundt kanten i stedet for å sy og vende, på den flate lommeboken med klaff og på den runde myntlommeboken. Delene klippes da uten sømrom, og appen regner ut lengde og bredde på båndet.
+
 ## v0.32.0 (2026-12-27)
 
 - Ny modell: lommebok med kryssende klaffer. To skrå klaffer går over hverandre på midten, og hver har sin egen trykknapp eller knapp.

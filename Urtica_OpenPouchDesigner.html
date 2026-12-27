@@ -365,6 +365,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
       <details class="boks" id="b-dekor" data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Quilting og dekor</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-dekor"></div></div></details>
       <h3 class="delt" data-uten="kort rull omslag boks kome skrin azuma hakoseko">Tilbehør</h3>
       <details class="boks" id="b-stropp" data-felt data-uten="kort rull omslag boks kome skrin azuma hakoseko"><summary><span class="ikon"></span><span class="btekst"><h2>Stropp</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-stropp"></div></div></details>
+      <details class="boks" id="b-merke" data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Merkelapp og nøkkelstropp</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-merke"></div></div></details>
     </div>
     <button type="button" class="bolk" id="fane3" aria-expanded="false" aria-controls="side3">3 Eksport</button>
     <div class="side" id="side3" role="region" aria-labelledby="fane3" hidden>
@@ -563,7 +564,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.32.0';
+var UOPD_VERSJON = 'v0.33.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -639,7 +640,7 @@ function standardState() {
   return {
     app: APP_ID, schemaVersion: 1, nivaa: 'nybegynner', enhet: 'cm', designNavn: BASENAVN.klaff, navnFra: 'base', egetNavn: false, versjon: { nr: 1, auto: true, avtrykk: '', dato: '' },
     base: {
-      type: 'klaff', bredde: 120, hoyde: 90, dybde: 0, soemrom: 10, vrengeaapning: 50,
+      type: 'klaff', bredde: 120, hoyde: 90, dybde: 0, soemrom: 10, vrengeaapning: 50, kant: { type: 'vrengt', bredde: 8 },
       klaff: { hoyde: 60, form: 'rundet', symmetrisk: true, radiusV: 20, radiusH: 20, radiusL: 20, spissRadius: 0, skraaV: 25, skraaH: 25, skraaLavest: 100, skraaLukk: 'spiss', skraaKant: 'rett', skraaBue: 60, bredde: 120, tunge: false,
         forsideProsent: 100, tillegg: 'auto', sidesoem: 'retten', vinger: 'integrert', trekkslutt: 10, vifte: 0, vrengplass: 'auto' },
       konvolutt: { overlapp: 10, forlengelse: 25, toppform: 'spiss', toppRadius: 10, sideAvkort: 0 },
@@ -665,6 +666,7 @@ function standardState() {
       vegg: { antall: 0, form: 'rett', bue: 15, bunn: false },
       fester: { plass: 'ingen', ring: 'dring', bredde: 15, ut: 12, fra: 10, forsoem: 5, begge: false },
       stropp: { type: 'ingen', bredde: 15, lengde: 360 },
+      merke: { side: 'ingen', slag: 'stoff', bredde: 20, ut: 15, fra: 40 }, nokkel: { side: 'ingen', bredde: 10, lengde: 50, fra: 15 },
       dekor: { linjer: 'ingen', avstand: 25, naar: 'del', krympAuto: true, krymp: 3, monn: 25, felt: 'ingen' },
       sashiko: { motiv: 'ingen', flate: 'alt', stoerrelse: 30, tilpass: true, drei: 0, flyttX: 0, flyttY: 0, traad: 1,
         linjer: { retning: 0, avstand: 10, gruppe: 1, tett: 4, form: 'boelge', hoyde: 12, lengde: 40, speil: false, fordeling: 'jevn', froe: 1, kryss: 1, vinkel: 90, forskyv: false },
@@ -902,7 +904,7 @@ function sashikoEtter(s) {
 }
 /* Hvor langt sashikoen går forbi sømlinjen, eller 0 når den stopper før. 4 mm er vårt eget forslag.
    Etter vending finnes det ikke noe sømrom, og langs en pyntesøm, en bøyle eller en glidelås rundt kanten må mønsteret stoppe før. */
-function kanForbi(s) { return !sashikoEtter(s) && !harPynt(s) && s.base.type !== 'boeyle' && !laasRundt(s); }
+function kanForbi(s) { return !harKantbaand(s) && !sashikoEtter(s) && !harPynt(s) && s.base.type !== 'boeyle' && !laasRundt(s); }
 function sashikoForbi(s) { var d = s.details.sashiko; return d.kant === 'forbi' && kanForbi(s) ? Math.max(1, Math.min(d.forbi, s.base.soemrom - 2)) : 0; }
 /* Sashiko på flatt ytterstoff trekker det litt sammen, så delen klippes grovt først */
 function sashikoGrov(s) { return harSashiko(s) && s.details.metode.dekor !== 'broderi' && !sashikoEtter(s) && !quiltes(s) && !harBiter(s) && !harIth(s) && !broderes(s).length && !harMerker(s); }
@@ -918,7 +920,23 @@ function broValgt(s) { var b = broderes(s); return b.indexOf(s.ui.brovalg) >= 0 
 var STINGTYPE = { loep: 'Forsting (running stitch)', bean: 'Beanstitch, flere lag tråd', redwork: 'Redwork, hver linje to ganger' };
 function harBroderi(s) { return broderes(s).length > 0 || harMerker(s) || harIth(s); }
 /* ITH, «in the hoop»: ytterstoff og fôr sys sammen i broderirammen. Finnes for den flate lommeboken med klaff. */
-function kanIth(s) { return s.base.type === 'klaff' && s.base.dybde === 0 && !harBrettet(s); }
+function kanIth(s) { return s.base.type === 'klaff' && s.base.dybde === 0 && !harBrettet(s) && !harKantbaand(s); }
+/* Kantbånd rundt kanten i stedet for å sy og vende. Går på de flate basene som ellers sys rett mot rett hele veien rundt. */
+function kanKantes(s) { return (s.base.type === 'klaff' && s.base.dybde === 0 && !harBrettet(s)) || s.base.type === 'rund'; }
+function harKantbaand(s) { return kanKantes(s) && s.base.kant.type === 'baand'; }
+function ikkeKantbaand(s) { return !harKantbaand(s); }
+/* Med kantbånd klippes delene uten sømrom */
+function kantState(s) { return harKantbaand(s) ? Object.assign({}, s, { base: Object.assign({}, s.base, { soemrom: 0 }) }) : s; }
+function kantInfo(s, l) { return [['Kantbånd, lengde', [Math.ceil(l / 10) * 10]], ['Kantbånd, bredde før det brettes', [4 * s.base.kant.bredde]]]; }
+/* Merkelapp i sidesømmen, og stropp i fôret til nøkler. Begge trenger en sidesøm på baksiden. */
+function kanMerkes(s) {
+  var b = s.base;
+  if (harBrettet(s) || (harIth(s) && s.details.ith.slutt)) return false;
+  return erLiten(s) || (b.type === 'klaff' && (b.dybde === 0 || b.klaff.vinger !== 'integrert')) || b.type === 'snorepose' || (b.type === 'glidelaas' && !laasRundt(s) && b.glidelaas.form !== 'tetraeder');
+}
+function harMerke(s) { return kanMerkes(s) && s.details.merke.side !== 'ingen'; }
+function harNokkel(s) { return kanMerkes(s) && s.details.nokkel.side !== 'ingen'; }
+function sideHoyde(s) { return s.base.type === 'rund' ? s.base.rund.diameter : s.base.hoyde; }
 function harIth(s) { return kanIth(s) && s.details.ith.paa; }
 /* Rammene er største broderifelt i mm, stående. Kilder: Janome MC550E, thesewingstudio.co.uk (spesifikasjon) og janome.com/machines/embroidery/memory-craft-550e;
    Brother, support.brother.com og echidnasewing.com.au; Bernina, bernina.com; Husqvarna Viking og Pfaff, singer.com. ekstra: følger ikke med maskinen. */
@@ -1498,9 +1516,11 @@ var FELT = [
 
   { gr: 'form', sti: 'base.kort.seddelrom', navn: 'Seddelrom bak kortene', type: 'ja', vis: erBase('kort') },
 
+  { gr: 'soem', sti: 'base.kant.type', navn: 'Slik blir kanten ferdig', type: 'valg', valg: { vrengt: 'Sydd og vendt', baand: 'Kantbånd rundt kanten' }, vis: kanKantes, hint: 'Med kantbånd klippes delene uten sømrom, og du trenger ingen vrengeåpning.' },
+  { gr: 'soem', sti: 'base.kant.bredde', navn: 'Synlig bredde på kantbåndet', type: 'mm', min: 5, maks: 15, vis: harKantbaand, hint: 'Skråbånd følger buene. Det klippes fire ganger så bredt som det du ser.' },
   { gr: 'soem', sti: 'base.soemrom', navn: 'Sømrom', type: 'mm', min: 5, maks: 20, hurtig: [7, 10] },
-  { gr: 'soem', sti: 'base.klaff.vrengplass', navn: 'Plass til vrengeåpningen', type: 'valg', valg: { auto: 'Velg for meg', side: 'På siden av forsiden', topp: 'Øverst på forsiden' }, vis: erBase('klaff'), hint: 'På siden blir den lukket av sidesømmen. Øverst på forsiden passer på små etuier.' },
-  { gr: 'soem', sti: 'base.vrengeaapning', navn: 'Vrengeåpning', type: 'mm', min: 30, maks: 120, hint: 'Hullet du vender arbeidet gjennom.' },
+  { gr: 'soem', sti: 'base.klaff.vrengplass', navn: 'Plass til vrengeåpningen', type: 'valg', valg: { auto: 'Velg for meg', side: 'På siden av forsiden', topp: 'Øverst på forsiden' }, vis: function (s) { return s.base.type === 'klaff' && !harKantbaand(s); }, hint: 'På siden blir den lukket av sidesømmen. Øverst på forsiden passer på små etuier.' },
+  { gr: 'soem', sti: 'base.vrengeaapning', navn: 'Vrengeåpning', type: 'mm', min: 30, maks: 120, vis: ikkeKantbaand, hint: 'Hullet du vender arbeidet gjennom.' },
   { gr: 'soem', sti: 'details.hakk.vev', navn: 'Stoffets veving', type: 'valg', valg: { tett: 'Tett: klipp til 2 mm fra sømmen', loes: 'Løs: klipp til 3 mm fra sømmen' } },
   { gr: 'soem', sti: 'details.hakk.auto', navn: 'Automatisk avstand mellom hakk', type: 'ja', hint: '10 mm på små buer, og tettere jo større buen er.' },
   { gr: 'soem', sti: 'details.hakk.avstand', navn: 'Avstand mellom hakk', type: 'mm', min: 4, maks: 30, vis: function (s) { return !s.details.hakk.auto; } },
@@ -1558,6 +1578,16 @@ var FELT = [
   { gr: 'stropp', sti: 'details.stropp.type', navn: 'Rem eller hank', type: 'valg', valg: { ingen: 'Ingen', haandsoem: 'Håndrem, sydd rett i sømmen', haandhekte: 'Håndrem med hekte', skulder: 'Skulderrem med to hekter', hank: 'Hank, sydd på baksiden' }, skjulValg: function (s) { return erLiten(s) ? ['hank'] : []; }, vis: kanStroppes, hint: 'Hekten festes i stroppen i siden, med eller uten ring.', etter: function (s) { var st = s.details.stropp; st.lengde = { hank: 200, skulder: 1200 }[st.type] || 360; if (utenStropp(s).indexOf(s.details.fester.plass) >= 0) s.details.fester.plass = st.type === 'skulder' ? 'begge' : 'hoyre'; } },
   { gr: 'stropp', sti: 'details.stropp.bredde', navn: 'Ferdig bredde', type: 'mm', min: 10, maks: 40, vis: harStropp },
   { gr: 'stropp', sti: 'details.stropp.lengde', navn: 'Ferdig lengde', type: 'mm', min: 100, maks: 1500, vis: harStropp, hint: 'For en håndrem er dette hele remsen før den legges dobbel.' },
+
+  { gr: 'merke', sti: 'details.merke.side', navn: 'Merkelapp i sidesømmen', type: 'valg', valg: { ingen: 'Ingen', hoyre: 'På høyre side', venstre: 'På venstre side' }, vis: kanMerkes, hint: 'En liten lapp som stikker ut av sømmen, for eksempel med logoen din.' },
+  { gr: 'merke', sti: 'details.merke.slag', navn: 'Slags merkelapp', type: 'valg', valg: { stoff: 'Sydd av stoff', ferdig: 'Ferdig vevd eller trykt' }, vis: harMerke },
+  { gr: 'merke', sti: 'details.merke.bredde', navn: 'Bredde langs sømmen', type: 'mm', min: 10, maks: 60, vis: harMerke },
+  { gr: 'merke', sti: 'details.merke.ut', navn: 'Så langt stikker merkelappen ut', type: 'mm', min: 6, maks: 40, vis: harMerke },
+  { gr: 'merke', sti: 'details.merke.fra', navn: 'Merkelappen starter så langt ned', type: 'mm', min: 10, maks: 200, dynMaks: function (s) { return Math.max(10, sideHoyde(s) - s.details.merke.bredde - 10); }, vis: harMerke, hint: 'Målt fra overkanten. På en snorepose måles det fra løpegangen.' },
+  { gr: 'merke', sti: 'details.nokkel.side', navn: 'Stropp til nøkler, inne i fôret', type: 'valg', valg: { ingen: 'Ingen', auto: 'Ja, velg side for meg', hoyre: 'På høyre side', venstre: 'På venstre side' }, vis: kanMerkes, hint: 'En smal stropp med karabinkrok eller nøkkelring, sydd fast i sømmen på fôret.' },
+  { gr: 'merke', sti: 'details.nokkel.bredde', navn: 'Bredde på stroppen til nøkler', type: 'mm', min: 6, maks: 25, vis: harNokkel },
+  { gr: 'merke', sti: 'details.nokkel.lengde', navn: 'Ferdig lengde på stroppen til nøkler', type: 'mm', min: 20, maks: 200, dynMaks: function (s) { return Math.max(20, sideHoyde(s) - 20); }, vis: harNokkel },
+  { gr: 'merke', sti: 'details.nokkel.fra', navn: 'Stroppen til nøkler sitter så langt ned', type: 'mm', min: 5, maks: 150, dynMaks: function (s) { return Math.max(5, sideHoyde(s) / 2); }, vis: harNokkel },
 
   { gr: 'dekor', sti: 'details.dekor.linjer', navn: 'Quilting', type: 'valg', valg: { ingen: 'Ingen', ruter: 'Skrå ruter', skraa: 'Skrå striper', loddrett: 'Loddrette striper', vannrett: 'Vannrette striper' } },
   { gr: 'dekor', sti: 'details.dekor.avstand', navn: 'Avstand mellom linjene', type: 'mm', min: 10, maks: 80, vis: function (s) { return s.details.dekor.linjer !== 'ingen'; }, hint: 'Quilting er sømmene som holder lagene sammen.' },
@@ -1708,7 +1738,7 @@ Object.keys(LINJENAVN).forEach(function (n) { FELT.push({ gr: 'vindustil', sti: 
 [['soem', 'Sømlinje'], ['hakk', 'Hakk'], ['brett', 'Brettelinjer'], ['dekor', 'Lukking, lommer og dekor'], ['broderi', 'Sashiko, pyntesøm og broderi'], ['tekst', 'Tekst'], ['maal', 'Mål rundt delene'], ['ark', 'Sidedeling'], ['punkter', 'Punkter å dra i']].forEach(function (l) { FELT.push({ gr: 'vindulag', sti: 'ui.vislag.' + l[0], navn: l[1], type: 'ja' }); });
 function rullTing(s) { return [1, 2, 3, 4, 5, 6].map(function (n) { return Object.assign({ nr: n }, s.base.rull['t' + n]); }).filter(function (x) { return Math.round(x.antall) > 0; }); }
 /* Det som ikke vises i Nybegynner. Verdien som alt er valgt, vises likevel, så den ikke forsvinner stille. */
-var ERFARENVALG = { 'details.motiv.type': motivErfaren(), 'details.pynt.motiv': motivErfaren(), 'details.pynt.type': Object.keys(PYNT).filter(function (n) { return ['rett', 'dobbel', 'sikksakk', 'boelge', 'kors', 'tunger', 'motiv'].indexOf(n) < 0; }), 'details.sashiko.motiv': ['hitomezashi', 'fundo', 'tatewaku', 'amime', 'uroko', 'yamagata', 'hishi', 'masu', 'kagome', 'yabane'], 'base.klaff.form': ['skraa'], 'base.rull.slag': ['hussif'], 'base.rull.hold': ['baand', 'begge'], 'base.omslag.slag': ['bok'], 'base.snorepose.bunn': ['firkant'], 'base.snorepose.loep': ['topp', 'kanal', 'hemper', 'hull', 'bue', 'inni', 'hullbaand', 'traad'],
+var ERFARENVALG = { 'base.kant.type': ['baand'], 'details.motiv.type': motivErfaren(), 'details.pynt.motiv': motivErfaren(), 'details.pynt.type': Object.keys(PYNT).filter(function (n) { return ['rett', 'dobbel', 'sikksakk', 'boelge', 'kors', 'tunger', 'motiv'].indexOf(n) < 0; }), 'details.sashiko.motiv': ['hitomezashi', 'fundo', 'tatewaku', 'amime', 'uroko', 'yamagata', 'hishi', 'masu', 'kagome', 'yabane'], 'base.klaff.form': ['skraa'], 'base.rull.slag': ['hussif'], 'base.rull.hold': ['baand', 'begge'], 'base.omslag.slag': ['bok'], 'base.snorepose.bunn': ['firkant'], 'base.snorepose.loep': ['topp', 'kanal', 'hemper', 'hull', 'bue', 'inni', 'hullbaand', 'traad'],
   'details.lomme.type': ['kortlommer', 'passpolert'], 'details.utelomme.type': ['kortlommer', 'passpolert'], 'details.lomme.antall': ['2', '3'], 'details.utelomme.antall': ['2', '3'], 'details.lomme.lukking': ['glidelaas'], 'details.utelomme.lukking': ['glidelaas'] };
 FELT.forEach(function (f) {
   if (!eier(ERFARENVALG, f.sti)) return;
@@ -1727,6 +1757,7 @@ function forNybegynner(s) {
   var b = s.base, d = s.details, ut = [], har = false;
   if (ERFARENBASER.indexOf(b.type) >= 0 || erBok(s) || erHussif(s)) return null;
   if (b.type === 'klaff') { if (b.dybde > 0) ut.push(['base.dybde', 0]); if (b.klaff.form === 'skraa') ut.push(['base.klaff.form', 'rundet']); }
+  if (harKantbaand(s)) ut.push(['base.kant.type', 'vrengt']);
   if (poseDybde(s)) ut.push(['base.snorepose.bunn', 'flat']);
   if (b.type === 'snorepose' && ERFARENVALG['base.snorepose.loep'].indexOf(b.snorepose.loep) >= 0) ut.push(['base.snorepose.loep', 'under']);
   if (b.type === 'rull') { if (b.rull.hold !== 'lommer') ut.push(['base.rull.hold', 'lommer']); if (b.rull.skraa) ut.push(['base.rull.skraa', false]); }
@@ -1904,6 +1935,7 @@ var MALER = {
   kryss: { navn: 'Lommebok med kryssende klaffer', base: { type: 'kryss', bredde: 125, hoyde: 85 } },
   kryssbred: { navn: 'Kryssende klaffer, bred', base: { type: 'kryss', bredde: 170, hoyde: 100, kryss: { dyp: 70, kort: 16, overlapp: 90, radius: 26 } } },
   rundmynt: { navn: 'Rund myntlommebok', base: { type: 'rund' } },
+  rundkant: { navn: 'Rund myntlommebok med kantbånd', base: { type: 'rund', kant: { type: 'baand' } }, details: { fester: { plass: 'hoyre' } } },
   rundring: { navn: 'Rund myntlommebok med ring til nøkler', base: { type: 'rund' }, details: { fester: { plass: 'hoyre' } } },
   miniboks: { navn: 'Liten boks med klaff', base: { type: 'klaff', bredde: 85, hoyde: 60, dybde: 30, vrengeaapning: 40, klaff: { hoyde: 38, radiusV: 15, radiusH: 15, vinger: 'paasatt' } } },
   syskrin: { navn: 'Lite syskrin til en trådrulle', base: { type: 'skrin' } },
@@ -2194,7 +2226,7 @@ function lagDel(state, o) {
   });
   if (o.vreng && o.vreng.streker.length) symboler.push({ type: 'tekst', p: pluss(o.vreng.midt, o.vreng.inn, 5), tekst: (o.vrengTekst || 'Vrengeåpning') + ' ' + Math.round(o.vreng.l) + ' mm', midt: Math.abs(o.vreng.inn[1]) > 0.9, venstre: o.vreng.inn[0] < -0.1 });
   return {
-    id: o.id, navn: o.navn, start: [x0, y0], klippAntall: 1, klippTekst: klippTekst(state, o.ytter, o.forAnt, o.enkel),
+    id: o.id, navn: o.navn, start: [x0, y0], kantet: !s, klippAntall: 1, klippTekst: klippTekst(state, o.ytter, o.forAnt, o.enkel),
     klippTillegg: ((o.halvt ? 'Klipp halvparten speilvendt. ' : o.speil && o.ytter && o.forAnt ? 'Klipp fôret speilvendt. ' : '') + (o.ytter && !o.enkel && sashikoGrov(state) ? 'Grovklipp til sashiko: ' + maalTekst(state, [ramme(poly).w + SASHIKOMONN, ramme(poly).h + SASHIKOMONN]) : o.ytter && !o.enkel && quiltesDel(state) ? 'Grovklipp til quilting: ' + maalTekst(state, grovMaal(state, ramme(poly).w, ramme(poly).h)) : o.ytter && !o.enkel && !quiltes(state) && st.type !== 'ingen' && st.soemrom === 'uten' ? (erMellomlegg(state) ? 'Mellomlegg' : 'Stabilisator') + ': klipp langs sømlinjen' : '')).trim(),
     grov: o.ytter && !o.enkel && quiltesDel(state) ? grovMaal(state, ramme(poly).w, ramme(poly).h) : o.ytter && !o.enkel && sashikoGrov(state) ? [ramme(poly).w + SASHIKOMONN, ramme(poly).h + SASHIKOMONN] : null,
     b: ramme(poly), poly: poly, soemPoly: soem, soem: ramme(soem), 
@@ -2710,7 +2742,8 @@ function delIBiter(state, ut) {
 /* ---------- Pyntesøm og broderimotiver ---------- */
 function pyntRett(s) { return ['rett', 'dobbel', 'tre', 'kraftig'].indexOf(s.details.pynt.type) >= 0; }
 /* Plassen pyntesømmen tar fra sømlinjen og innover, med 2 mm luft */
-function pyntPlass(s) { var p = s.details.pynt; return harPynt(s) ? p.avstand + pyntBredde(s) + (pyntFoelge(s) ? PYNTLUFT * (p.foelge === 'begge' ? 2 : 1) : 0) + 2 : 0; }
+function kantLuft(s) { return harKantbaand(s) ? s.base.kant.bredde : 0; }
+function pyntPlass(s) { var p = s.details.pynt; return kantLuft(s) + (harPynt(s) ? p.avstand + pyntBredde(s) + (pyntFoelge(s) ? PYNTLUFT * (p.foelge === 'begge' ? 2 : 1) : 0) + 2 : 0); }
 /* Bredden på selve mønsteret. Én linje har ingen bredde. */
 function pyntBredde(s) { var t = s.details.pynt.type; return t === 'rett' || t === 'kraftig' ? 0 : s.details.pynt.bredde; }
 function pyntFoelge(s) { return harPynt(s) && !pyntRett(s) && s.details.pynt.foelge !== 'ingen'; }
@@ -2821,7 +2854,7 @@ function pyntMotiv(state) {
   return { R: m.w * k / d.bredde * 1.4, motiv: m.linjer.map(function (l) { return somLinje(l, l.map(function (p) { return [p[0] * k, p[1] * k]; })); }) };
 }
 function pyntLinjer(state, pkt, flater) {
-  var d = state.details.pynt, flate = flateEller(state, d.flate, 'alt'), ut = [], w = pyntBredde(state), linjer = [], a0 = d.avstand;
+  var d = state.details.pynt, flate = flateEller(state, d.flate, 'alt'), ut = [], w = pyntBredde(state), linjer = [], a0 = d.avstand + kantLuft(state);
   var felt = flate === 'alt' ? [null] : (flater || []).filter(function (f) { return f.n.split(' ').indexOf(flate) >= 0; }).map(function (f) { return f.r; });
   var m = d.type === 'motiv' ? pyntMotiv(state) : PYNT[d.type];
   if (!m) return ut;
@@ -3498,6 +3531,55 @@ function remse(state, id, navn, antall, bredde, l) {
   return lagDel(state, { id: id, navn: navn, ytter: antall, forAnt: 0, enkel: true, hjorner: [[0, 0], [w, 0], [w, l], [0, l]], klipp: [[0, -s], [w, -s], [w, l + s], [0, l + s]],
     brett: [1, 2, 3].map(function (i) { return [[bredde * i, -s], [bredde * i, l + s]]; }) });
 }
+/* Merkelappen og nøkkelstroppen legges på sidekanten av baksiden. Høyre og venstre er sett forfra. */
+function leggTilMerker(state, ut) {
+  if (!harMerke(state) && !harNokkel(state)) return;
+  var del = null, f = null, s = state.base.soemrom, ned = state.base.type === 'snorepose' ? poseLoep(state).y2 || 0 : 0;
+  ut.deler.forEach(function (d) { if (!del && d.ytter) d.flater.forEach(function (x) { if (!del && x.n.indexOf('bakside') >= 0) { del = d; f = x; } }); });
+  if (!del) return;
+  /* på baksiden sett fra retten er høyre side til venstre, og motsatt når den står på hodet */
+  function sted(side, fra, b) {
+    var y = Math.min(ned + fra + b / 2, f.r[3] - f.r[1] - b / 2 - 5); y = f.snu ? f.r[3] - y : f.r[1] + y;
+    var x = breddeVed(del.soemPoly, y), v = (side === 'hoyre') !== !!f.snu;
+    return { p: [v ? x[0] : x[1], y], inn: v ? 1 : -1 };
+  }
+  function felt(q, b, l, tekst, mer) { del.symboler.push(Object.assign({ type: 'felt', feste: true, p: [q.p[0] + q.inn * l / 2, q.p[1]], w: l, h: b, tekst: tekst }, mer)); }
+  /* siden der vrengeåpningen i fôret er, når den er på siden */
+  function aapenSide() {
+    var ute = null;
+    ut.deler.forEach(function (d) {
+      if (!d.vreng || !d.antall.for || Math.abs(d.vreng.midt[0] - d.soem.x) > 15 && Math.abs(d.vreng.midt[0] - d.soem.x - d.soem.w) > 15) return;
+      d.flater.forEach(function (x) { if (d.vreng.midt[1] < x.r[1] || d.vreng.midt[1] > x.r[3]) return; var hoyreKant = d.vreng.midt[0] > d.soem.x + d.soem.w / 2, forfra = x.n.indexOf('forside') >= 0; ute = hoyreKant === (forfra !== !!x.snu) ? 'hoyre' : 'venstre'; });
+    });
+    return ute;
+  }
+  var m = state.details.merke, n = state.details.nokkel;
+  if (harMerke(state)) {
+    var q = sted(m.side, m.fra, m.bredde);
+    var kolliderer = del.symboler.some(function (x) { return x.type === 'felt' && x.feste && Math.abs(x.p[0] - q.p[0]) < 40 && Math.abs(x.p[1] - q.p[1]) < (x.h + m.bredde) / 2 + 2; });
+    if (kolliderer) ut.varsler.push('Merkelappen ligger oppå stroppen. Flytt den ned, eller velg den andre siden.');
+    felt(q, m.bredde, m.ut, 'Merkelapp');
+    if (m.slag === 'stoff') ut.deler.push(lagDel(state, { id: 'merkelapp', navn: 'Merkelapp', ytter: 1, forAnt: 0, enkel: true, hjorner: [[0, 0], [m.bredde, 0], [m.bredde, 2 * m.ut], [0, 2 * m.ut]], brett: [[[0, m.ut], [m.bredde, m.ut]]] }));
+    else ut.info.push(['Merkelapp, 1 stk, før den brettes', [m.bredde, 2 * (m.ut + s)]]);
+  }
+  if (harNokkel(state)) {
+    var lukket = state.base.type === 'klaff' ? null : aapenSide(), side = n.side === 'auto' ? (lukket === 'venstre' ? 'hoyre' : lukket ? 'venstre' : harMerke(state) && m.side === 'venstre' ? 'hoyre' : 'venstre') : n.side;
+    if (side === lukket) ut.varsler.push('Stroppen til nøkler er på samme side som vrengeåpningen i fôret. Velg den andre siden, så sitter den bedre.');
+    felt(sted(side, n.fra, n.bredde), n.bredde, Math.min(n.lengde, 25), 'Nøkkelstropp, på fôret', { paaFor: true });
+    ut.deler.push(remse(state, 'nokkel', 'Stropp til nøkler', 1, n.bredde, 2 * n.lengde));
+    ut.info.push(['Karabinkrok eller nøkkelring, bredde innvendig', [n.bredde]]);
+  }
+}
+function merkeSteg(state) {
+  var ut = [], m = state.details.merke, kant = maalTekst(state, [Math.min(state.details.fester.forsoem, state.base.soemrom - 2)]);
+  if (harMerke(state)) {
+    if (m.slag === 'stoff') ut.push('Brett merkelappen rett mot rett på midten. Sy de to korte sidene, vend og press.');
+    ut.push((m.slag === 'stoff' ? 'Legg merkelappen' : 'Brett merkelappen dobbelt, og legg den') + ' på retten av ytterstoffet ved merket, med de åpne endene mot kanten. Fest den med en søm ' + kant + ' fra kanten.');
+  }
+  if (harNokkel(state)) ut.push('Lag stroppen til nøkler. Brett remsen på midten av langsiden, og åpne den igjen. Brett langsidene inn til midten, og brett remsen sammen. Sy den åpne siden, 2–3 mm fra kanten.',
+    'Tre stroppen gjennom karabinkroken eller nøkkelringen, og brett den dobbelt. Legg den på retten av fôret ved merket, med endene mot kanten. Fest den med en søm ' + kant + ' fra kanten.');
+  return ut;
+}
 function leggTilDetaljer(state, ut) {
   var st = state.details.stropp, s = state.base.soemrom;
   ut.deler.forEach(function (d) {
@@ -3510,6 +3592,7 @@ function leggTilDetaljer(state, ut) {
     });
   });
   leggTilLommer(state, ut);
+  leggTilMerker(state, ut);
   var fe = state.details.fester, antall = festeSider(state).length, hekte = st.type === 'haandhekte' || st.type === 'skulder';
   if (antall) {
     ut.deler.push(remse(state, 'fane', 'Stropp', antall, fe.bredde, 2 * fe.ut));
@@ -3540,7 +3623,7 @@ function klaffMaal(state) {
   var t0 = k.tillegg === 'auto' ? (D > 0 || erMellomlegg(state) ? 3 : 0) : Number(k.tillegg);
   var F = b.hoyde * k.forsideProsent / 100, yB = K > 0 ? K + t0 + D : 0;
   return { B: b.bredde, H: b.hoyde, D: D, K: K, t: K > 0 ? t0 : 0, F: F, w: klaffBredde(state), yB: yB, yBu: yB + b.hoyde, yF: yB + b.hoyde + D, yE: yB + b.hoyde + D + F,
-    k: D === 0 && k.sidesoem === 'vrangen' ? VRANGSOEM : 0 };
+    k: D === 0 && k.sidesoem === 'vrangen' && !harKantbaand(state) ? VRANGSOEM : 0 };
 }
 function klaffHjorner(state, m) {
   var k = state.base.klaff, x = (m.B - m.w) / 2, x2 = x + m.w, K = m.K, topp;
@@ -3661,6 +3744,7 @@ function byggKlaff(state) {
     soem.push([[0, m.yBu + m.D * q / 4], [m.B, m.yBu + m.D * q / 4]]);
     symboler.push({ type: 'tekst', midt: true, p: [m.B / 2, m.yBu + m.D * q / 4 - 3], tekst: 'Skillevegg sys her, på fôret' });
   });
+  if (harKantbaand(state)) vr = { l: 1e3, streker: [] };
   var hoved = { id: 'hoveddel', navn: m.K > 0 ? 'Klaff, bakside og forside' : 'Bakside og forside', ytter: 1, forAnt: 1, hjorner: hj, speil: m.K > 0 && k.form === 'skraa', brett: brett, symboler: symboler, vreng: vr, hakkBredde: m.w,
     flater: (m.K > 0 ? [{ n: 'klaff', r: [fx, k.form === 'skraa' ? 0 : toppMidt, fx + m.w, m.K], snu: true }] : []).concat([{ n: 'bakside', r: [0, m.yB, m.B, m.yBu] }, { n: 'forside', r: [0, m.yF, m.B, m.yE], snu: true }]),
     soemStreker: soem,
@@ -3668,7 +3752,7 @@ function byggKlaff(state) {
   if (harBrettet(state)) {
     var br = brettedeDeler(state, Object.assign({ sidekant: x2, bunnkant: [[x2, m.yE], [x1, m.yE]], klaffslutt: m.yB, utenKlaff: !m.K }, hoved), varsler);
     deler = br.deler; vr = br.vr;
-  } else deler.push(lagDel(state, hoved));
+  } else deler.push(lagDel(kantState(state), hoved));
   if (m.D > 0) {
     if (!integrert) {
       var sm = sideMaal(state), sideSym = [];
@@ -3698,6 +3782,8 @@ function byggKlaff(state) {
   if (trekk && m.D > 0 && m.D < 20) varsler.push('Trekkspillsider trenger minst 2 cm dybde for å kunne foldes.');
   /* rundt: omkretsen for hver omgang og 15 cm til å stikke enden inn. Rundt en knapp: 25 cm. Våre egne forslag. */
   var snor = luk.type === 'snor' && m.K > 0 ? [['Snor, lengde', [luk.snorvei === 'knapp' ? 250 : Math.ceil(luk.omganger * 2 * (m.H + m.D) / 10) * 10 + 150]]] : [];
+  /* båndet går opp den ene siden, rundt klaffen og ned den andre, og for seg selv langs overkanten av forsiden. 2 cm til å brette inn i hver ende. */
+  if (harKantbaand(state)) snor = snor.concat(kantInfo(state, linjeLengde(omriss.concat([omriss[0]])) - 2 * m.F + 40 + 40));
   return { deler: deler, par: par, varsler: varsler, info: [['Ferdig mål', [m.B, m.H].concat(m.D ? [m.D] : [])], ['Utbrettet, uten sømrom', [m.B + 2 * m.k + (integrert ? 2 * m.D : 0), m.yE]]].concat(snor, ekstra.info) };
 }
 
@@ -4564,15 +4650,21 @@ function byggRund(state) {
   }
   bs.push({ type: 'kryss', p: [R - m.aap / 2, m.c], tekst: '' }, { type: 'kryss', p: [R + m.aap / 2, m.c], tekst: 'Åpningen slutter her' });
   var bunn = []; for (var i = 0; i <= 40; i++) { var v = P * (0.1 + 0.8 * i / 40); bunn.push([R + R * Math.cos(v), R + R * Math.sin(v)]); }
-  var vr = vrengeLangs(bunn, state.base.vrengeaapning, s), i1 = m.D * 0.2, foran = lagOmriss(m.foran).pkt, linje = foran.concat([foran[0]]);
+  var vr = vrengeLangs(bunn, state.base.vrengeaapning, s), i1 = m.D * 0.2, foran = lagOmriss(m.foran).pkt, linje = foran.concat([foran[0]]), band = harKantbaand(state);
+  if (band) vr = { l: 1e3, streker: [] };
   if (vr.l < state.base.vrengeaapning - 0.01) varsler.push('Vrengeåpningen er kortet ned til ' + Math.round(vr.l) + ' mm, så den holder seg unna hjørnene.');
   bs = bs.concat(detaljmerker(state, { x: i1, y: i1, w: m.D - 2 * i1, h: m.D - 2 * i1 }, [{ p: [0, R], inn: [1, 0] }, { p: [m.D, R], inn: [-1, 0] }], { x: i1, y: i1, w: m.D - 2 * i1, h: m.D - 2 * i1 }));
-  return { varsler: varsler, info: [['Ferdig mål', [m.D, m.D]], ['Åpningen', [m.aap]]], par: [{ navn: 'Forsiden mot baksiden', a: linjeLengde(linje) - m.aap, b: m.bue }], deler: [
-    lagDel(state, { id: 'bakside', navn: 'Bakside med klaff', ytter: 1, forAnt: 1, hjorner: m.bak, hakkBredde: m.D, brett: [[[R - m.w / 2, m.yb], [R + m.w / 2, m.yb]]], symboler: bs, vreng: vr, vrengTekst: 'Vrengeåpning, bare i fôret,',
+  return { varsler: varsler, info: [['Ferdig mål', [m.D, m.D]], ['Åpningen', [m.aap]]].concat(band ? kantInfo(state, m.aap + linjeLengde(om.concat([om[0]])) + 20) : []), par: [{ navn: 'Forsiden mot baksiden', a: linjeLengde(linje) - m.aap, b: m.bue }], deler: [
+    lagDel(kantState(state), { id: 'bakside', navn: 'Bakside med klaff', ytter: 1, forAnt: 1, hjorner: m.bak, hakkBredde: m.D, brett: [[[R - m.w / 2, m.yb], [R + m.w / 2, m.yb]]], symboler: bs, vreng: vr, vrengTekst: 'Vrengeåpning, bare i fôret,',
       flater: [{ n: 'klaff', r: [R - m.w / 2, m.topp, R + m.w / 2, m.yb], snu: true }, { n: 'bakside', r: [0, m.yb, m.D, m.D] }], tekst: { x: m.D * 0.18, y: m.D * 0.3, w: m.D * 0.64, h: m.D * 0.4 } }),
-    lagDel(state, { id: 'forside', navn: 'Forside', ytter: 1, forAnt: 1, hjorner: m.foran, hakkBredde: m.D, symboler: fs, flater: [{ n: 'forside', r: [0, m.c, m.D, m.D] }], tekst: { x: m.D * 0.18, y: Math.max(m.D * 0.45, yf + 8), w: m.D * 0.64, h: m.D * 0.25 } })] };
+    lagDel(kantState(state), { id: 'forside', navn: 'Forside', ytter: 1, forAnt: 1, hjorner: m.foran, hakkBredde: m.D, symboler: fs, flater: [{ n: 'forside', r: [0, m.c, m.D, m.D] }], tekst: { x: m.D * 0.18, y: Math.max(m.D * 0.45, yf + 8), w: m.D * 0.64, h: m.D * 0.25 } })] };
 }
+/* Kantbånd: brettes rundt kanten. Metoden er vår egen korte beskrivelse. */
+var KANTSTEG = ['Press kantbåndet dobbelt på langs. Åpne det, brett langsidene inn til midten, og press igjen.', 'Kantbåndet brettes rundt kanten og sys gjennom alle lag, 2 mm fra bretten.'];
+function kantStropp(state) { return harFeste(state) || harMerke(state) || state.details.stropp.type === 'haandsoem' ? ['Brett det som stikker ut av sidesømmen, ut over kantbåndet, og sy det fast.'] : []; }
 function rundSteg(state) {
+  if (harKantbaand(state)) return ['Legg ytterstoff og fôr vrang mot vrang på begge delene. Sy dem sammen 3 mm fra kanten.'].concat(KANTSTEG, 'Sy kantbånd på den rette kanten av forsiden.', 'Legg forsiden på baksiden med fôrsidene mot hverandre. Åpningen skal ligge ved de to merkene. Tråkle den fast.', 'Sy kantbånd rundt hele kanten og klaffen. Begynn nederst, og brett inn enden.', kantStropp(state),
+    state.base.rund.lukking === 'knapp' ? 'Lag knapphullet i klaffen, og sy knappen på forsiden.' : 'Sett i trykknappene, på klaffen og på forsiden.');
   return ['Legg ytterstoff og fôr til forsiden rett mot rett. Sy den rette kanten øverst. Vend, press og stikk langs kanten.',
     'Legg forsiden på baksiden av ytterstoffet, rett mot rett. Åpningen skal ligge ved de to merkene. Sy den fast på sømlinjen bare der vrengeåpningen skal være, og tråkle resten.',
     'Legg fôret til baksiden rett mot rett oppå. Sy rundt hele kanten og klaffen gjennom alle lag, og la vrengeåpningen i fôret stå.', 'Klipp hakk i buene, og klipp rett inn i de to hjørnene der klaffen begynner. Klipp ikke i sømmen.', 'Vend gjennom åpningen, så forsiden kommer ut. Press, og sy igjen fôret for hånd.',
@@ -4808,6 +4900,7 @@ function hovedsteg(state) {
     ut = ut.concat(FLATELOMMER.flatMap(function (k) { return lommeSteg(state, k); }));
     ut = ut.concat(stroppSteg(state, true));
   } else if (erLiten(state)) ut = ut.concat(stroppSteg(state, true));
+  ut = ut.concat(merkeSteg(state));
   if (b.type === 'kort') {
     ut.push('Brett kortremsene opp og ned langs linjene, og press.');
     if (b.kort.seddelrom) ut.push('Brett innerdelen dobbel, med vrangen inn. Bretten er kanten foran sedlene.');
@@ -4822,8 +4915,9 @@ function hovedsteg(state) {
       if (luk === 'borrelaas' || ls.foer.length || FLATELOMMER.some(function (k) { return lommetype(state, k) !== 'ingen'; }) || sr === 'hank' || quiltesFoer(state) || (harMotiv(state) && bro.indexOf('motiv') < 0) || (harSashiko(state) && bro.indexOf('sashiko') < 0 && !sashikoEtter(state)) || (harPynt(state) && bro.indexOf('pynt') < 0) || harBiter(state)) ut.push('Tegn klippelinjen på stykkene du alt har sydd noe på. Stikk nåler gjennom hjørnene, så linjen treffer strekene i rammen når du legger dem på.');
       ut = ut.concat(ithSteg(ith), 'Ta arbeidet ut av rammen. Klipp gjennom alle lag ' + (i.plass || state.details.bro.klippelinje ? 'langs den ytterste sømmen, som du ser på stabilisatoren.' : maalTekst(state, [b.soemrom]) + ' utenfor sømmen.'), 'Riv bort stabilisatoren.');
     }
-    if (!(ith && i.slutt)) ut.push('Legg ytterstoff og fôr rett mot rett. Sy rundt på sømlinjen, og la vrengeåpningen stå.');
-    ut.push('Klipp hjørner og hakk som merket. Vend gjennom åpningen, og press.' + (b.type === 'klaff' && vrengOeverst(state) ? ' Sy igjen åpningen øverst på forsiden for hånd.' : ''));
+    if (harKantbaand(state)) ut.push('Legg ytterstoff og fôr vrang mot vrang. Sy dem sammen 3 mm fra kanten, hele veien rundt.');
+    else if (!(ith && i.slutt)) ut.push('Legg ytterstoff og fôr rett mot rett. Sy rundt på sømlinjen, og la vrengeåpningen stå.');
+    if (!harKantbaand(state)) ut.push('Klipp hjørner og hakk som merket. Vend gjennom åpningen, og press.' + (b.type === 'klaff' && vrengOeverst(state) ? ' Sy igjen åpningen øverst på forsiden for hånd.' : ''));
     if (sashikoEtter(state)) ut = ut.concat(sashikoSteg(state));
     if (b.dybde > 0) {
       if (harSidelomme(state)) ut.push('Sidelommene: brett ytterstoffet på sidene ved merkene, fjellbrett i åpningen og dalbrett på begge sider av den. Press, og fest lommen med en søm i sømrommet.');
@@ -4834,7 +4928,8 @@ function hovedsteg(state) {
       if (b.klaff.vinger !== 'integrert') ut.push('Sy de to sidene til baksiden.');
       if (harVegg(state) && state.details.vegg.bunn) ut.push('Sy underkanten på skilleveggen til bunnen, på streken som er merket på fôret.');
       ut.push('Press brettelinjene. Sy siden til bunnen og til forsiden, på begge sider.');
-    } else if (b.klaff.sidesoem === 'vrangen') ut.push('Brett forsiden opp med fôret ut. Sy sidene ' + VRANGSOEM + ' mm fra kanten, og vend.');
+    } else if (harKantbaand(state)) ut = ut.concat(KANTSTEG, 'Sy kantbånd på den øverste kanten av forsiden.', 'Brett forsiden opp med ytterstoffet ut, og tråkle sidene.', harKlaff(state) ? 'Sy kantbånd opp den ene siden, rundt klaffen og ned den andre siden. Brett inn endene nederst.' : 'Sy kantbånd opp den ene siden, langs overkanten av baksiden og ned den andre siden. Brett inn endene nederst.', kantStropp(state));
+    else if (b.klaff.sidesoem === 'vrangen') ut.push('Brett forsiden opp med fôret ut. Sy sidene ' + VRANGSOEM + ' mm fra kanten, og vend.');
     else if (b.klaff.sidesoem === 'haand') ut.push('Brett forsiden opp med ytterstoffet ut. Sy ytterkantene sammen med skjulte sting, og så fôrkantene.');
     else ut.push('Brett forsiden opp med ytterstoffet ut. Sy sidene 3 mm fra kanten.' + (vrengOeverst(state) ? '' : ' Det lukker også vrengeåpningen.'));
     ut = ut.concat(ls.etter);
@@ -6855,7 +6950,7 @@ function byggTegning(state, deler, opts) {
     saksPunkter(lk.mx, lk.my, lk.ux, lk.uy).forEach(function (l) { strek('layer-instructions', l); });
 
     /* Delens navn: flyttes når det ellers dekker teksten til et merke */
-    var blokk = [{ str: t(d.navn), size: S.delnavn, fet: true }, { str: designTittel(state) + ' · ' + t(d.klippTekst) + ' · ' + t(d.soemrom ? 'Sømrom mellom bitene' : 'Sømrom') + ' ' + fmtMaal(d.soemrom || state.base.soemrom) + ' mm', size: d.b.w >= 100 ? 3.8 : S.etikett }];
+    var blokk = [{ str: t(d.navn), size: S.delnavn, fet: true }, { str: designTittel(state) + ' · ' + t(d.klippTekst) + ' · ' + (d.kantet && !d.soemrom ? t('Uten sømrom') : t(d.soemrom ? 'Sømrom mellom bitene' : 'Sømrom') + ' ' + fmtMaal(d.soemrom || state.base.soemrom) + ' mm'), size: d.b.w >= 100 ? 3.8 : S.etikett }];
     if (d.klippTillegg) blokk.push({ str: t(d.klippTillegg), size: S.etikett });
     var opptatt = tekster.slice(teksterFor).map(tekstRute), navn = null, x0 = gx + 4, bredde = f.x + f.w - x0;
     if (opts.smalTekst && bredde > 80) bredde -= KONTROLL_S + 4;
@@ -10231,7 +10326,71 @@ ORDLISTER = {
 "Klipp hakk i buene, og klipp rett inn i de to hjørnene der klaffen begynner.": "Klip hak i buerne, og klip lige ind i de to hjørner, hvor klappen begynder.",
 "Klipp ikke i sømmen.": "Klip ikke i sømmen.",
 "Vend gjennom åpningen, så forsiden kommer ut.": "Vend gennem åbningen, så forsiden kommer ud.",
-"Press, og sy igjen fôret for hånd.": "Pres, og sy foret til i hånden."
+"Press, og sy igjen fôret for hånd.": "Pres, og sy foret til i hånden.",
+"Slik blir kanten ferdig": "Sådan bliver kanten færdig",
+"Sydd og vendt": "Syet og vendt",
+"Kantbånd rundt kanten": "Kantbånd rundt om kanten",
+"Med kantbånd klippes delene uten sømrom, og du trenger ingen vrengeåpning.": "Med kantbånd klippes delene uden sømrum, og du behøver ingen vendeåbning.",
+"Synlig bredde på kantbåndet": "Synlig bredde på kantbåndet",
+"Skråbånd følger buene.": "Skråbånd følger buerne.",
+"Det klippes fire ganger så bredt som det du ser.": "Det klippes fire gange så bredt som det, du ser.",
+"Kantbånd, lengde": "Kantbånd, længde",
+"Kantbånd, bredde før det brettes": "Kantbånd, bredde før det foldes",
+"Uten sømrom": "Uden sømrum",
+"Merkelapp og nøkkelstropp": "Mærke og nøglestrop",
+"Merkelapp i sidesømmen": "Mærke i sidesømmen",
+"På høyre side": "På højre side",
+"På venstre side": "På venstre side",
+"En liten lapp som stikker ut av sømmen, for eksempel med logoen din.": "Et lille mærke, der stikker ud af sømmen, for eksempel med dit logo.",
+"Slags merkelapp": "Slags mærke",
+"Sydd av stoff": "Syet af stof",
+"Ferdig vevd eller trykt": "Færdigt vævet eller trykt",
+"Bredde langs sømmen": "Bredde langs sømmen",
+"Så langt stikker merkelappen ut": "Så langt stikker mærket ud",
+"Merkelappen starter så langt ned": "Mærket starter så langt nede",
+"Målt fra overkanten.": "Målt fra overkanten.",
+"På en snorepose måles det fra løpegangen.": "På en snørepose måles der fra løbegangen.",
+"Stropp til nøkler, inne i fôret": "Strop til nøgler, inde i foret",
+"Ja, velg side for meg": "Ja, vælg side for mig",
+"En smal stropp med karabinkrok eller nøkkelring, sydd fast i sømmen på fôret.": "En smal strop med karabinhage eller nøglering, syet fast i forets søm.",
+"Bredde på stroppen til nøkler": "Bredde på stroppen til nøgler",
+"Ferdig lengde på stroppen til nøkler": "Færdig længde på stroppen til nøgler",
+"Stroppen til nøkler sitter så langt ned": "Stroppen til nøgler sidder så langt nede",
+"Merkelappen ligger oppå stroppen.": "Mærket ligger oven på stroppen.",
+"Flytt den ned, eller velg den andre siden.": "Flyt det ned, eller vælg den anden side.",
+"Merkelapp": "Mærke",
+"Merkelapp, # stk, før den brettes": "Mærke, # stk., før det foldes",
+"Stroppen til nøkler er på samme side som vrengeåpningen i fôret.": "Stroppen til nøgler er på samme side som vendeåbningen i foret.",
+"Velg den andre siden, så sitter den bedre.": "Vælg den anden side, så sidder den bedre.",
+"Nøkkelstropp, på fôret": "Nøglestrop, på foret",
+"Stropp til nøkler": "Strop til nøgler",
+"Karabinkrok eller nøkkelring, bredde innvendig": "Karabinhage eller nøglering, indvendig bredde",
+"Brett merkelappen rett mot rett på midten.": "Fold mærket ret mod ret på midten.",
+"Sy de to korte sidene, vend og press.": "Sy de to korte sider, vend og pres.",
+"Legg merkelappen på retten av ytterstoffet ved merket, med de åpne endene mot kanten.": "Læg mærket på retsiden af yderstoffet ved markeringen, med de åbne ender mod kanten.",
+"Brett merkelappen dobbelt, og legg den på retten av ytterstoffet ved merket, med de åpne endene mot kanten.": "Fold mærket dobbelt, og læg det på retsiden af yderstoffet ved markeringen, med de åbne ender mod kanten.",
+"Lag stroppen til nøkler.": "Lav stroppen til nøgler.",
+"Tre stroppen gjennom karabinkroken eller nøkkelringen, og brett den dobbelt.": "Træk stroppen gennem karabinhagen eller nøgleringen, og fold den dobbelt.",
+"Legg den på retten av fôret ved merket, med endene mot kanten.": "Læg den på retsiden af foret ved markeringen, med enderne mod kanten.",
+"Legg ytterstoff og fôr vrang mot vrang.": "Læg yderstof og for vrang mod vrang.",
+"Sy dem sammen 3 mm fra kanten, hele veien rundt.": "Sy dem sammen 3 mm fra kanten hele vejen rundt.",
+"Sy dem sammen 3 mm fra kanten.": "Sy dem sammen 3 mm fra kanten.",
+"Legg ytterstoff og fôr vrang mot vrang på begge delene.": "Læg yderstof og for vrang mod vrang på begge dele.",
+"Press kantbåndet dobbelt på langs.": "Pres kantbåndet dobbelt på langs.",
+"Åpne det, brett langsidene inn til midten, og press igjen.": "Åbn det, fold langsiderne ind til midten, og pres igen.",
+"Kantbåndet brettes rundt kanten og sys gjennom alle lag, 2 mm fra bretten.": "Kantbåndet foldes rundt om kanten og sys gennem alle lag, 2 mm fra folden.",
+"Sy kantbånd på den øverste kanten av forsiden.": "Sy kantbånd på forsidens øverste kant.",
+"Sy kantbånd på den rette kanten av forsiden.": "Sy kantbånd på forsidens lige kant.",
+"Brett forsiden opp med ytterstoffet ut, og tråkle sidene.": "Fold forsiden op med yderstoffet ud, og ri siderne.",
+"Sy kantbånd opp den ene siden, rundt klaffen og ned den andre siden.": "Sy kantbånd op ad den ene side, rundt om klappen og ned ad den anden side.",
+"Sy kantbånd opp den ene siden, langs overkanten av baksiden og ned den andre siden.": "Sy kantbånd op ad den ene side, langs bagsidens overkant og ned ad den anden side.",
+"Brett inn endene nederst.": "Fold enderne ind forneden.",
+"Brett det som stikker ut av sidesømmen, ut over kantbåndet, og sy det fast.": "Fold det, der stikker ud af sidesømmen, ud over kantbåndet, og sy det fast.",
+"Legg forsiden på baksiden med fôrsidene mot hverandre.": "Læg forsiden på bagsiden med foret mod hinanden.",
+"Tråkle den fast.": "Ri den fast.",
+"Sy kantbånd rundt hele kanten og klaffen.": "Sy kantbånd rundt om hele kanten og klappen.",
+"Begynn nederst, og brett inn enden.": "Begynd forneden, og fold enden ind.",
+"Rund myntlommebok med kantbånd": "Rund møntpung med kantbånd"
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -12947,7 +13106,71 @@ ORDLISTER = {
 "Klipp hakk i buene, og klipp rett inn i de to hjørnene der klaffen begynner.": "Klipp jack i kurvorna och klipp rakt in i de två hörnen där klaffen börjar.",
 "Klipp ikke i sømmen.": "Klipp inte i sömmen.",
 "Vend gjennom åpningen, så forsiden kommer ut.": "Vänd genom öppningen så att framsidan kommer ut.",
-"Press, og sy igjen fôret for hånd.": "Pressa och sy igen fodret för hand."
+"Press, og sy igjen fôret for hånd.": "Pressa och sy igen fodret för hand.",
+"Slik blir kanten ferdig": "Så blir kanten färdig",
+"Sydd og vendt": "Sydd och vänd",
+"Kantbånd rundt kanten": "Kantband runt kanten",
+"Med kantbånd klippes delene uten sømrom, og du trenger ingen vrengeåpning.": "Med kantband klipps delarna utan sömsmån, och du behöver ingen vändöppning.",
+"Synlig bredde på kantbåndet": "Kantbandets synliga bredd",
+"Skråbånd følger buene.": "Snedremsa följer kurvorna.",
+"Det klippes fire ganger så bredt som det du ser.": "Det klipps fyra gånger så brett som det du ser.",
+"Kantbånd, lengde": "Kantband, längd",
+"Kantbånd, bredde før det brettes": "Kantband, bredd före vikning",
+"Uten sømrom": "Utan sömsmån",
+"Merkelapp og nøkkelstropp": "Etikett och nyckelhank",
+"Merkelapp i sidesømmen": "Etikett i sidsömmen",
+"På høyre side": "På höger sida",
+"På venstre side": "På vänster sida",
+"En liten lapp som stikker ut av sømmen, for eksempel med logoen din.": "En liten etikett som sticker ut ur sömmen, till exempel med din logotyp.",
+"Slags merkelapp": "Typ av etikett",
+"Sydd av stoff": "Sydd av tyg",
+"Ferdig vevd eller trykt": "Färdig, vävd eller tryckt",
+"Bredde langs sømmen": "Bredd längs sömmen",
+"Så langt stikker merkelappen ut": "Så långt sticker etiketten ut",
+"Merkelappen starter så langt ned": "Etiketten börjar så långt ner",
+"Målt fra overkanten.": "Mätt från överkanten.",
+"På en snorepose måles det fra løpegangen.": "På en snörpåse mäts det från löpgången.",
+"Stropp til nøkler, inne i fôret": "Hank för nycklar, inne i fodret",
+"Ja, velg side for meg": "Ja, välj sida åt mig",
+"En smal stropp med karabinkrok eller nøkkelring, sydd fast i sømmen på fôret.": "En smal hank med karbinhake eller nyckelring, fastsydd i fodrets söm.",
+"Bredde på stroppen til nøkler": "Bredd på nyckelhanken",
+"Ferdig lengde på stroppen til nøkler": "Färdig längd på nyckelhanken",
+"Stroppen til nøkler sitter så langt ned": "Nyckelhanken sitter så långt ner",
+"Merkelappen ligger oppå stroppen.": "Etiketten ligger ovanpå hällan.",
+"Flytt den ned, eller velg den andre siden.": "Flytta ner den eller välj den andra sidan.",
+"Merkelapp": "Etikett",
+"Merkelapp, # stk, før den brettes": "Etikett, # st, före vikning",
+"Stroppen til nøkler er på samme side som vrengeåpningen i fôret.": "Nyckelhanken är på samma sida som vändöppningen i fodret.",
+"Velg den andre siden, så sitter den bedre.": "Välj den andra sidan, så sitter den bättre.",
+"Nøkkelstropp, på fôret": "Nyckelhank, på fodret",
+"Stropp til nøkler": "Hank för nycklar",
+"Karabinkrok eller nøkkelring, bredde innvendig": "Karbinhake eller nyckelring, invändig bredd",
+"Brett merkelappen rett mot rett på midten.": "Vik etiketten räta mot räta på mitten.",
+"Sy de to korte sidene, vend og press.": "Sy de två korta sidorna, vänd och pressa.",
+"Legg merkelappen på retten av ytterstoffet ved merket, med de åpne endene mot kanten.": "Lägg etiketten på yttertygets rätsida vid markeringen, med de öppna ändarna mot kanten.",
+"Brett merkelappen dobbelt, og legg den på retten av ytterstoffet ved merket, med de åpne endene mot kanten.": "Vik etiketten dubbel och lägg den på yttertygets rätsida vid markeringen, med de öppna ändarna mot kanten.",
+"Lag stroppen til nøkler.": "Gör hanken för nycklar.",
+"Tre stroppen gjennom karabinkroken eller nøkkelringen, og brett den dobbelt.": "Trä hanken genom karbinhaken eller nyckelringen och vik den dubbel.",
+"Legg den på retten av fôret ved merket, med endene mot kanten.": "Lägg den på fodrets rätsida vid markeringen, med ändarna mot kanten.",
+"Legg ytterstoff og fôr vrang mot vrang.": "Lägg yttertyg och foder aviga mot aviga.",
+"Sy dem sammen 3 mm fra kanten, hele veien rundt.": "Sy ihop dem 3 mm från kanten, hela vägen runt.",
+"Sy dem sammen 3 mm fra kanten.": "Sy ihop dem 3 mm från kanten.",
+"Legg ytterstoff og fôr vrang mot vrang på begge delene.": "Lägg yttertyg och foder aviga mot aviga på båda delarna.",
+"Press kantbåndet dobbelt på langs.": "Pressa kantbandet dubbelt på längden.",
+"Åpne det, brett langsidene inn til midten, og press igjen.": "Öppna det, vik in långsidorna mot mitten och pressa igen.",
+"Kantbåndet brettes rundt kanten og sys gjennom alle lag, 2 mm fra bretten.": "Kantbandet viks runt kanten och sys genom alla lager, 2 mm från vikningen.",
+"Sy kantbånd på den øverste kanten av forsiden.": "Sy kantband på framsidans överkant.",
+"Sy kantbånd på den rette kanten av forsiden.": "Sy kantband på framstyckets raka kant.",
+"Brett forsiden opp med ytterstoffet ut, og tråkle sidene.": "Vik upp framsidan med yttertyget utåt och tråckla sidorna.",
+"Sy kantbånd opp den ene siden, rundt klaffen og ned den andre siden.": "Sy kantband upp längs ena sidan, runt klaffen och ner längs andra sidan.",
+"Sy kantbånd opp den ene siden, langs overkanten av baksiden og ned den andre siden.": "Sy kantband upp längs ena sidan, längs baksidans överkant och ner längs andra sidan.",
+"Brett inn endene nederst.": "Vik in ändarna nedtill.",
+"Brett det som stikker ut av sidesømmen, ut over kantbåndet, og sy det fast.": "Vik det som sticker ut ur sidsömmen ut över kantbandet och sy fast det.",
+"Legg forsiden på baksiden med fôrsidene mot hverandre.": "Lägg framstycket på bakstycket med fodersidorna mot varandra.",
+"Tråkle den fast.": "Tråckla fast den.",
+"Sy kantbånd rundt hele kanten og klaffen.": "Sy kantband runt hela kanten och klaffen.",
+"Begynn nederst, og brett inn enden.": "Börja nedtill och vik in änden.",
+"Rund myntlommebok med kantbånd": "Rund myntbörs med kantband"
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -15663,7 +15886,71 @@ ORDLISTER = {
 "Klipp hakk i buene, og klipp rett inn i de to hjørnene der klaffen begynner.": "Die Rundungen einknipsen und die beiden Ecken am Klappenansatz gerade einschneiden.",
 "Klipp ikke i sømmen.": "Nicht in die Naht schneiden.",
 "Vend gjennom åpningen, så forsiden kommer ut.": "Durch die Öffnung wenden, sodass die Vorderseite außen liegt.",
-"Press, og sy igjen fôret for hånd.": "Bügeln und das Futter von Hand schließen."
+"Press, og sy igjen fôret for hånd.": "Bügeln und das Futter von Hand schließen.",
+"Slik blir kanten ferdig": "Kantenverarbeitung",
+"Sydd og vendt": "Genäht und gewendet",
+"Kantbånd rundt kanten": "Schrägband rund um die Kante",
+"Med kantbånd klippes delene uten sømrom, og du trenger ingen vrengeåpning.": "Mit Schrägband werden die Teile ohne Nahtzugabe zugeschnitten, und eine Wendeöffnung ist nicht nötig.",
+"Synlig bredde på kantbåndet": "Sichtbare Breite des Schrägbands",
+"Skråbånd følger buene.": "Schrägband legt sich um Rundungen.",
+"Det klippes fire ganger så bredt som det du ser.": "Es wird viermal so breit zugeschnitten, wie es am Ende sichtbar ist.",
+"Kantbånd, lengde": "Schrägband, Länge",
+"Kantbånd, bredde før det brettes": "Schrägband, Breite vor dem Falten",
+"Uten sømrom": "Ohne Nahtzugabe",
+"Merkelapp og nøkkelstropp": "Etikett und Schlüsselband",
+"Merkelapp i sidesømmen": "Etikett in der Seitennaht",
+"På høyre side": "Rechts",
+"På venstre side": "Links",
+"En liten lapp som stikker ut av sømmen, for eksempel med logoen din.": "Ein kleines Etikett, das aus der Naht ragt, zum Beispiel mit deinem Logo.",
+"Slags merkelapp": "Art des Etiketts",
+"Sydd av stoff": "Aus Stoff genäht",
+"Ferdig vevd eller trykt": "Fertig, gewebt oder bedruckt",
+"Bredde langs sømmen": "Breite entlang der Naht",
+"Så langt stikker merkelappen ut": "So weit ragt das Etikett heraus",
+"Merkelappen starter så langt ned": "So tief beginnt das Etikett",
+"Målt fra overkanten.": "Gemessen von der Oberkante.",
+"På en snorepose måles det fra løpegangen.": "Beim Zugbeutel wird ab dem Tunnel gemessen.",
+"Stropp til nøkler, inne i fôret": "Schlüsselband innen im Futter",
+"Ja, velg side for meg": "Ja, Seite automatisch wählen",
+"En smal stropp med karabinkrok eller nøkkelring, sydd fast i sømmen på fôret.": "Ein schmales Band mit Karabinerhaken oder Schlüsselring, in der Futternaht festgenäht.",
+"Bredde på stroppen til nøkler": "Breite des Schlüsselbands",
+"Ferdig lengde på stroppen til nøkler": "Fertige Länge des Schlüsselbands",
+"Stroppen til nøkler sitter så langt ned": "So tief sitzt das Schlüsselband",
+"Merkelappen ligger oppå stroppen.": "Das Etikett liegt auf der Schlaufe.",
+"Flytt den ned, eller velg den andre siden.": "Weiter nach unten setzen oder die andere Seite wählen.",
+"Merkelapp": "Etikett",
+"Merkelapp, # stk, før den brettes": "Etikett, # Stück, vor dem Falten",
+"Stroppen til nøkler er på samme side som vrengeåpningen i fôret.": "Das Schlüsselband liegt auf derselben Seite wie die Wendeöffnung im Futter.",
+"Velg den andre siden, så sitter den bedre.": "Auf der anderen Seite hält es besser.",
+"Nøkkelstropp, på fôret": "Schlüsselband, auf dem Futter",
+"Stropp til nøkler": "Schlüsselband",
+"Karabinkrok eller nøkkelring, bredde innvendig": "Karabinerhaken oder Schlüsselring, Innenbreite",
+"Brett merkelappen rett mot rett på midten.": "Das Etikett in der Mitte rechts auf rechts falten.",
+"Sy de to korte sidene, vend og press.": "Die beiden kurzen Seiten nähen, wenden und bügeln.",
+"Legg merkelappen på retten av ytterstoffet ved merket, med de åpne endene mot kanten.": "Das Etikett an der Markierung auf die rechte Seite des Außenstoffs legen, offene Enden zur Kante.",
+"Brett merkelappen dobbelt, og legg den på retten av ytterstoffet ved merket, med de åpne endene mot kanten.": "Das Etikett doppelt falten und an der Markierung auf die rechte Seite des Außenstoffs legen, offene Enden zur Kante.",
+"Lag stroppen til nøkler.": "Das Schlüsselband anfertigen.",
+"Tre stroppen gjennom karabinkroken eller nøkkelringen, og brett den dobbelt.": "Das Band durch Karabinerhaken oder Schlüsselring ziehen und doppelt legen.",
+"Legg den på retten av fôret ved merket, med endene mot kanten.": "An der Markierung auf die rechte Seite des Futters legen, Enden zur Kante.",
+"Legg ytterstoff og fôr vrang mot vrang.": "Außenstoff und Futter links auf links legen.",
+"Sy dem sammen 3 mm fra kanten, hele veien rundt.": "Ringsum 3 mm von der Kante zusammennähen.",
+"Sy dem sammen 3 mm fra kanten.": "3 mm von der Kante zusammennähen.",
+"Legg ytterstoff og fôr vrang mot vrang på begge delene.": "Bei beiden Teilen Außenstoff und Futter links auf links legen.",
+"Press kantbåndet dobbelt på langs.": "Das Schrägband der Länge nach zur Hälfte bügeln.",
+"Åpne det, brett langsidene inn til midten, og press igjen.": "Öffnen, die Längskanten zur Mitte falten und erneut bügeln.",
+"Kantbåndet brettes rundt kanten og sys gjennom alle lag, 2 mm fra bretten.": "Das Schrägband um die Kante legen und durch alle Lagen nähen, 2 mm vom Bruch entfernt.",
+"Sy kantbånd på den øverste kanten av forsiden.": "Die Oberkante der Vorderseite mit Schrägband einfassen.",
+"Sy kantbånd på den rette kanten av forsiden.": "Die gerade Kante des Vorderteils mit Schrägband einfassen.",
+"Brett forsiden opp med ytterstoffet ut, og tråkle sidene.": "Die Vorderseite mit dem Außenstoff nach außen hochklappen und die Seiten heften.",
+"Sy kantbånd opp den ene siden, rundt klaffen og ned den andre siden.": "Schrägband an einer Seite hoch, um die Klappe herum und an der anderen Seite hinunter annähen.",
+"Sy kantbånd opp den ene siden, langs overkanten av baksiden og ned den andre siden.": "Schrägband an einer Seite hoch, entlang der Oberkante der Rückseite und an der anderen Seite hinunter annähen.",
+"Brett inn endene nederst.": "Die Enden unten einschlagen.",
+"Brett det som stikker ut av sidesømmen, ut over kantbåndet, og sy det fast.": "Was aus der Seitennaht ragt, über das Schrägband nach außen klappen und festnähen.",
+"Legg forsiden på baksiden med fôrsidene mot hverandre.": "Vorderteil auf das Rückenteil legen, Futterseiten aufeinander.",
+"Tråkle den fast.": "Festheften.",
+"Sy kantbånd rundt hele kanten og klaffen.": "Die ganze Kante und die Klappe mit Schrägband einfassen.",
+"Begynn nederst, og brett inn enden.": "Unten beginnen und das Ende einschlagen.",
+"Rund myntlommebok med kantbånd": "Runde Münzbörse mit Schrägband"
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -18379,7 +18666,71 @@ ORDLISTER = {
 "Klipp hakk i buene, og klipp rett inn i de to hjørnene der klaffen begynner.": "Notch the curves, and clip straight into the two corners where the flap begins.",
 "Klipp ikke i sømmen.": "Do not cut the stitching.",
 "Vend gjennom åpningen, så forsiden kommer ut.": "Turn through the opening so the front comes out.",
-"Press, og sy igjen fôret for hånd.": "Press, and close the lining by hand."
+"Press, og sy igjen fôret for hånd.": "Press, and close the lining by hand.",
+"Slik blir kanten ferdig": "How the edge is finished",
+"Sydd og vendt": "Sewn and turned",
+"Kantbånd rundt kanten": "Binding around the edge",
+"Med kantbånd klippes delene uten sømrom, og du trenger ingen vrengeåpning.": "With binding, the pieces are cut without seam allowance and you need no turning opening.",
+"Synlig bredde på kantbåndet": "Visible width of the binding",
+"Skråbånd følger buene.": "Bias binding follows the curves.",
+"Det klippes fire ganger så bredt som det du ser.": "Cut it four times as wide as the part you see.",
+"Kantbånd, lengde": "Binding, length",
+"Kantbånd, bredde før det brettes": "Binding, width before folding",
+"Uten sømrom": "No seam allowance",
+"Merkelapp og nøkkelstropp": "Label and key strap",
+"Merkelapp i sidesømmen": "Label in the side seam",
+"På høyre side": "On the right side",
+"På venstre side": "On the left side",
+"En liten lapp som stikker ut av sømmen, for eksempel med logoen din.": "A small tag that sticks out of the seam, for example with your logo.",
+"Slags merkelapp": "Type of label",
+"Sydd av stoff": "Sewn from fabric",
+"Ferdig vevd eller trykt": "Ready-made, woven or printed",
+"Bredde langs sømmen": "Width along the seam",
+"Så langt stikker merkelappen ut": "How far the label sticks out",
+"Merkelappen starter så langt ned": "How far down the label starts",
+"Målt fra overkanten.": "Measured from the top edge.",
+"På en snorepose måles det fra løpegangen.": "On a drawstring pouch, measure from the casing.",
+"Stropp til nøkler, inne i fôret": "Key strap, inside the lining",
+"Ja, velg side for meg": "Yes, choose the side for me",
+"En smal stropp med karabinkrok eller nøkkelring, sydd fast i sømmen på fôret.": "A narrow strap with a swivel clip or key ring, sewn into the lining seam.",
+"Bredde på stroppen til nøkler": "Width of the key strap",
+"Ferdig lengde på stroppen til nøkler": "Finished length of the key strap",
+"Stroppen til nøkler sitter så langt ned": "How far down the key strap sits",
+"Merkelappen ligger oppå stroppen.": "The label overlaps the loop.",
+"Flytt den ned, eller velg den andre siden.": "Move it down, or choose the other side.",
+"Merkelapp": "Label",
+"Merkelapp, # stk, før den brettes": "Label, # pc, before folding",
+"Stroppen til nøkler er på samme side som vrengeåpningen i fôret.": "The key strap is on the same side as the turning opening in the lining.",
+"Velg den andre siden, så sitter den bedre.": "Choose the other side for a firmer hold.",
+"Nøkkelstropp, på fôret": "Key strap, on the lining",
+"Stropp til nøkler": "Key strap",
+"Karabinkrok eller nøkkelring, bredde innvendig": "Swivel clip or key ring, inside width",
+"Brett merkelappen rett mot rett på midten.": "Fold the label in half, right sides together.",
+"Sy de to korte sidene, vend og press.": "Sew the two short sides, turn and press.",
+"Legg merkelappen på retten av ytterstoffet ved merket, med de åpne endene mot kanten.": "Place the label on the right side of the outer fabric at the mark, open ends toward the edge.",
+"Brett merkelappen dobbelt, og legg den på retten av ytterstoffet ved merket, med de åpne endene mot kanten.": "Fold the label in half and place it on the right side of the outer fabric at the mark, open ends toward the edge.",
+"Lag stroppen til nøkler.": "Make the key strap.",
+"Tre stroppen gjennom karabinkroken eller nøkkelringen, og brett den dobbelt.": "Thread the strap through the swivel clip or key ring, and fold it in half.",
+"Legg den på retten av fôret ved merket, med endene mot kanten.": "Place it on the right side of the lining at the mark, ends toward the edge.",
+"Legg ytterstoff og fôr vrang mot vrang.": "Place outer fabric and lining wrong sides together.",
+"Sy dem sammen 3 mm fra kanten, hele veien rundt.": "Sew them together 3 mm from the edge, all the way around.",
+"Sy dem sammen 3 mm fra kanten.": "Sew them together 3 mm from the edge.",
+"Legg ytterstoff og fôr vrang mot vrang på begge delene.": "Place outer fabric and lining wrong sides together for both pieces.",
+"Press kantbåndet dobbelt på langs.": "Press the binding in half lengthwise.",
+"Åpne det, brett langsidene inn til midten, og press igjen.": "Open it, fold the long edges to the middle, and press again.",
+"Kantbåndet brettes rundt kanten og sys gjennom alle lag, 2 mm fra bretten.": "Fold the binding around the edge and sew through all layers, 2 mm from the fold.",
+"Sy kantbånd på den øverste kanten av forsiden.": "Bind the top edge of the front.",
+"Sy kantbånd på den rette kanten av forsiden.": "Bind the straight edge of the front.",
+"Brett forsiden opp med ytterstoffet ut, og tråkle sidene.": "Fold the front up with the outer fabric outside, and baste the sides.",
+"Sy kantbånd opp den ene siden, rundt klaffen og ned den andre siden.": "Bind up one side, around the flap and down the other side.",
+"Sy kantbånd opp den ene siden, langs overkanten av baksiden og ned den andre siden.": "Bind up one side, along the top edge of the back and down the other side.",
+"Brett inn endene nederst.": "Fold in the ends at the bottom.",
+"Brett det som stikker ut av sidesømmen, ut over kantbåndet, og sy det fast.": "Fold whatever sticks out of the side seam outward over the binding, and stitch it down.",
+"Legg forsiden på baksiden med fôrsidene mot hverandre.": "Place the front on the back with the lining sides facing each other.",
+"Tråkle den fast.": "Baste it in place.",
+"Sy kantbånd rundt hele kanten og klaffen.": "Bind the whole edge and the flap.",
+"Begynn nederst, og brett inn enden.": "Start at the bottom, and fold in the end.",
+"Rund myntlommebok med kantbånd": "Round coin purse with binding"
 }
 };
 /* KJERNE SLUTT */
@@ -18646,7 +18997,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   var BOKSIKON = { 'b-base': 'M4 9h16v10H4zM4 9l8 6 8-6', 'b-maler': 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', 'b-ting': 'M3 8h18v8H3zM7 8v4M11 8v3M15 8v4M19 8v3', 'b-maal': 'M4 4v16M20 4v16M4 12h16M8 9l-4 3 4 3M16 9l4 3-4 3', 'b-form': 'M4 20V10a8 6 0 0 1 16 0v10z',
     innholddel: 'M6 20V8l2-4 2 4v12zM14 20V6h4v14z', 'b-soem': 'M4 6h16M4 18h16M12 6v5M9 18l3-5 3 5', 'b-lukking': 'M12 5a7 7 0 1 0 .01 0M9.5 10v.01M14.5 10v.01M9.5 14v.01M14.5 14v.01', 'b-lomme': 'M4 4h16v16H4zM8 11h8v6H8z', 'b-utelomme': 'M4 4h16v16H4zM4 12h16',
     veggdel: 'M4 6v14h16V6M9.5 8v12M14.5 8v12', 'b-stoff': 'M4 7l8-3 8 3-8 3zM4 12l8 3 8-3M4 17l8 3 8-3', 'b-biter': 'M4 4h9v7H4zM13 4h7v11h-7zM4 11h9v9H4zM13 15h7v5h-7z', 'b-metode': 'M4 20h16M6 20V7h12v4h-3v5M9 7V4M15 16v2', 'b-sashiko': 'M3 18a5 5 0 0 1 9 0M12 18a5 5 0 0 1 9 0M7.5 10a5 5 0 0 1 9 0',
-    'b-pynt': 'M4 20L18 6M18 6l2-2M4 20c5 1 4-5 8-4s3 4 8 3', 'b-dekor': 'M4 4h16v16H4zM4 12l8-8M4 20L20 4M12 20l8-8', 'b-stropp': 'M9 4h6v7H9zM7 11h10a5 5 0 0 1-10 0z', 'b-ut': 'M7 9V4h10v5M4 9h16v8H4zM7 14h10v6H7z', 'b-ned': 'M12 4v11M8 11l4 4 4-4M4 20h16', 'b-eksport': 'M6 3h9l4 4v14H6zM9 11h7M9 15h7',
+    'b-pynt': 'M4 20L18 6M18 6l2-2M4 20c5 1 4-5 8-4s3 4 8 3', 'b-dekor': 'M4 4h16v16H4zM4 12l8-8M4 20L20 4M12 20l8-8', 'b-merke': 'M4 4h9l7 8-7 8H4zM8 9v6M11 9v6', 'b-stropp': 'M9 4h6v7H9zM7 11h10a5 5 0 0 1-10 0z', 'b-ut': 'M7 9V4h10v5M4 9h16v8H4zM7 14h10v6H7z', 'b-ned': 'M12 4v11M8 11l4 4 4-4M4 20h16', 'b-eksport': 'M6 3h9l4 4v14H6zM9 11h7M9 15h7',
     'b-navn': 'M4 7h9l7 5-7 5H4zM8 12v.01', 'b-bro': 'M4 12a8 6 0 1 0 16 0 8 6 0 1 0-16 0M12 6V3M9 12l3-2 3 2-3 2z', sashikoark: 'M5 3h14v18H5zM8 8h2M12 8h2M8 12h2M12 12h2M8 16h2M12 16h2', kuttmotiv: 'M12 20l-7-8a4 4 0 0 1 7-5 4 4 0 0 1 7 5z', 'b-del': 'M6 12a2 2 0 1 0 .01 0M18 5a2 2 0 1 0 .01 0M18 17a2 2 0 1 0 .01 0M8 13l8-5M8 15l8 4', 'b-andre': 'M8 7l-5 5 5 5M16 7l5 5-5 5' };
   document.querySelectorAll('.boks').forEach(function (d) {
     d.querySelector('.ikon').append(svgFra('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="' + BOKSIKON[d.id] + '"/></svg>'));
