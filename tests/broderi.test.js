@@ -50,7 +50,7 @@ test('broderi: stingene ligger på linjene i mønsteret, også når rammen er dr
       const linjer = r.lag.flatMap((l) => l.linjer), d = lesDST(k.lagDST(k.broderiOrdre(s, r), 'x'));
       d.ut.filter((_, i) => i % 7 === 0).forEach(([x, y]) => {
         const v = r.snudd ? [-y / 10, x / 10] : [x / 10, y / 10], p = [r.p[0] + v[0], r.p[1] + v[1]];
-        assert.ok(Math.min(...linjer.map((l) => avstand(p, l))) < 0.1);
+        assert.ok(Math.min(...linjer.map((l) => avstand(p, l))) < 0.6); /* redwork flytter ender inntil 0,5 mm til samme node */
       });
     });
   }
@@ -72,4 +72,39 @@ test('broderi: ZIP-en har riktig hode og innhold', () => {
   const f = k.broderiFiler(bro(['ui.broderiFormat', 'dst']), T), z = Buffer.from(k.lagZip(f));
   assert.equal(z.readUInt32LE(0), 0x04034b50); assert.equal(z.readUInt16LE(z.length - 12), f.length);
   assert.ok(f.every((x) => /\.(dst|txt)$/.test(x.navn))); assert.ok(z.includes(Buffer.from(f[0].innhold)));
+});
+const innst = (n, o) => Object.entries(o).map(([a, v]) => ['details.brosting.' + n + '.' + a, v]);
+test('sting: beanstitch gir 3, 5 og 7 lag tråd, og gjentakelser går fram og tilbake', () => {
+  const l = [[[0, 0], [20, 0]]], v = (o) => ({ type: 'loep', lengde: 2.5, toleranse: 0.2, bean: 1, gjenta: 1, ...o });
+  const lengde = (o) => k.linjeLengde(k.broderiLoep(l, v(o), [0, 0])[0]);
+  [[{}, 20], [{ type: 'bean' }, 60], [{ type: 'bean', bean: 2 }, 100], [{ type: 'bean', bean: 3 }, 140], [{ gjenta: 2 }, 40], [{ gjenta: 3 }, 60]].forEach(([o, ventet]) => assert.ok(Math.abs(lengde(o) - ventet) < 0.01, json(o)));
+  assert.deepEqual([...k.broderiLoep(l, v({ gjenta: 2 }), [0, 0])[0].slice(-1)[0]], [0, 0]);
+  assert.equal(k.broderiLoep(l, v({ lengde: 4 }), [0, 0])[0].length, 6);
+});
+test('sting: redwork syr hver linje nøyaktig to ganger i ett løp, og slutter der den startet', () => {
+  /* et rutenett der linjene bare krysser hverandre */
+  const l = [0, 10, 20].flatMap((a) => [[[a, 0], [a, 20]], [[0, a], [20, a]]]), v = { type: 'redwork', lengde: 2.5, toleranse: 0.2, bean: 0, gjenta: 1 };
+  const g = k.redworkGraf(l); assert.equal(g.noder.length, 9); assert.equal(g.kanter.length, 12);
+  const r = k.broderiLoep(l, v, [0, 0]); assert.equal(r.length, 1);
+  assert.ok(Math.abs(k.linjeLengde(r[0]) - 240) < 0.01); assert.ok(k.lengde(r[0][0], r[0][r[0].length - 1]) < 1e-9);
+  assert.ok(Math.abs(k.linjeLengde(k.broderiLoep(l, { ...v, bean: 1 }, [0, 0])[0]) - 480) < 0.01);
+});
+test('sting: redwork dekker hele sashikomønsteret, med langt færre trådklipp', () => {
+  for (const motiv of ['asanoha', 'seigaiha', 'shippo', 'kikko']) {
+    const lag = (type) => bro(['details.sashiko.motiv', motiv], ...innst('sashiko', { type })), s = lag('redwork'), r = k.bygg(s).rammer[0];
+    const kanter = k.redworkGraf(r.lag[0].linjer).kanter;
+    r.lag[0].linjer.map((l) => l.filter((p, i) => !i || k.lengde(p, l[i - 1]) > 1e-6)).forEach((l) => { for (let d = 0, T = k.linjeLengde(l); d < T; d += 1.5) { const p = k.linjeBit(l, d, d + 0.01)[0]; assert.ok(kanter.some((e) => avstand(p, e.p) < 0.55), `${motiv} mangler ${p}`); } });
+    const klipp = (x) => k.broderiBilde(x, k.bygg(x).rammer[0]).klipp;
+    assert.ok(klipp(s) <= klipp(lag('loep')), motiv);
+  }
+});
+test('sting: ingen ugyldige tall i noen fil, for alle motiver og stingtyper', () => {
+  for (const motiv of ['asanoha', 'seigaiha', 'shippo', 'kikko']) for (const type of ['loep', 'bean', 'redwork']) {
+    const s = bro(['details.sashiko.motiv', motiv], ['details.pynt.type', 'boelge'], ['details.metode.pynt', 'broderi'], ...innst('sashiko', { type }), ...innst('pynt', { type }), ...innst('motiv', { type }));
+    k.bygg(s).rammer.forEach((r) => k.broderiOrdre(s, r).forEach((o) => assert.ok(Number.isInteger(o[1]) && Number.isInteger(o[2]) && Math.abs(o[1]) <= 121 && Math.abs(o[2]) <= 121, `${motiv} ${type} ${o}`)));
+  }
+});
+test('sting: innstillingene lagres og leses med designet', () => {
+  const s = bro(...innst('motiv', { type: 'bean', bean: 2, lengde: 3.4 })), t = k.rensState(JSON.parse(JSON.stringify(s)));
+  assert.equal(json(t.details.brosting), json(s.details.brosting));
 });

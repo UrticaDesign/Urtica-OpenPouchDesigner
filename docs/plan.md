@@ -81,6 +81,7 @@ På sikt skal lommeboken kunne sys helt eller delvis i broderirammen (in-the-hoo
 - [x] Sashiko tilpasset delens form: asanoha, seigaiha, shippo og kikko
 - [x] Symetode for hver sying: hånd, symaskin eller broderimaskin
 - [x] Broderifiler i DST og JEF. Kilder: https://edutechwiki.unige.ch/en/Embroidery_format_DST, https://community.kde.org/Projects/Liberty/File_Formats/Janome_Embroidery_Format, https://github.com/EmbroidePy/pyembroidery (MIT) og, for stinglengde, https://docs.wilcom.com/embroiderystudio/28/en/OnlineHelp/Digitizing/stitches/stitches-4.htm. Ikke prøvd i en maskin
+- [x] Stingvalg etter Ink/Stitch: https://inkstitch.org/docs/stitches/running-stitch/ og https://inkstitch.org/docs/stroke-tools/ (standardtallene er lest i kildekoden på github.com/inkstitch/inkstitch)
 - [ ] Flere broderiformater: PES (Brother og Baby Lock), VP3 (Husqvarna Viking og Pfaff) og EXP (Bernina), etter https://mygirlfriendsquiltshoppe.com/blogs/tips-tricks/embroidery-file-formats-by-machine-brand
 - [ ] ITH, sying i broderirammen
 - [x] Dekormotiver: pyntesøm rundt kanten, enkle broderimotiver

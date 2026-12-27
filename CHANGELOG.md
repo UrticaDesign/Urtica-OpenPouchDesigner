@@ -1,5 +1,11 @@
 # Endringer
 
+## v0.10.0 (2026-12-27), testversjon
+
+- Still på stingene før du laster ned broderifilene: løpesting, beanstitch eller redwork, stinglengde, gjentakelser og avvik i buer, hver for seg for sashiko, pyntesøm, motiv og quilting
+- Redwork er standard for sashiko. Hele flaten sys i ett, nesten uten trådklipp
+- Forhåndsvisning av stingene i rammen, med antall sting, trådklipp og trådfarger
+
 ## v0.9.1 (2026-12-27), testversjon
 
 - Mobil: én smal rad øverst, enhet, nivå og hjelp i en meny, og nedlasting fast nederst
