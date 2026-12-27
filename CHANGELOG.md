@@ -1,5 +1,14 @@
 # Endringer
 
+## v0.15.0 (2026-12-27)
+
+- Nye lukkinger på klaff og konvolutt: knytebånd, strikkløkke, bredt strikk, klaff som stikkes inn i en stropp, avlang knapp med snorløkke, hekter, magnetlås, skjult magnet, stropp med spenne eller to D-ringer, vridelås, snøring og kohaze. De mer krevende hører til Erfaren.
+- Lukkingen merkes på klaffen og på forsiden, og er med i beslaglisten, stofflisten og syveiledningen. Appen sier fra når klaffen er for kort eller for lang.
+- Mål en gjenstand: skriv inn målene på det du vil ha etui til, og få forslag som passer.
+- Ny base: rulleetui, med lommer, bånd eller begge deler. Kanalene følger tykkelsen på tingene, og gjenbrukt gardinbånd kan brukes. Maler for verktøy, strikkepinner, blyanter, pensler og heklenåler.
+- Hussif, det historiske rulleetuiet til sysaker, med nåleblad, nålepute og kort historie med kilder.
+- Lite syskrin til en trådrulle. På små etuier ligger vrengeåpningen øverst på forsiden.
+
 ## v0.14.0 (2026-12-27)
 
 - Lommer etter Urticas beskrivelse, hver for seg på fôret og på ytterstoffet, og på baksiden, forsiden eller klaffen: påsatt i dobbelt eller ett lag stoff, kortlommer, brettet og passpolert.

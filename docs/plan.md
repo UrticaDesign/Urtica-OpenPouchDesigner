@@ -91,8 +91,12 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Dele en mønsterdel i flere stoffbiter. ¼ tomme (6 mm) sømrom i lappeteknikk: https://www.favequilts.com/Beginner-Basics/What-Seam-Allowance-is-Used-in-Quilting
 - [x] Flere språk: dansk, svensk, tysk og engelsk. Bør leses av en som syr på språket
 - [x] Lommer etter Urticas beskrivelse: brettede, passpolerte, påsatte med valgfri form, glidelåslommer og løse skillevegger. Bredden på åpningen (10 mm), trinnet mellom brettede lommer (15 mm), lengden på snoren og luften rundt skilleveggene (2 mm) er egne forslag
-- [ ] Fra samme beskrivelse: merkelapp i sidesømmen, stropp i fôret til nøkler, side bare på den ene siden, valg av plass for vrengeåpningen
-- [ ] Mål en gjenstand, og få et etui som passer
-- [ ] Verktøysrulle (lommer, bånd eller gjenbrukt gardinbånd), hussif, syskrin til trådrulle, komebukuro, boks med glidelås, lommetørkleetui, passetui, trekantpose, trekkspillommebok og snoreposer med figur
+- [ ] Fra samme beskrivelse: merkelapp i sidesømmen, stropp i fôret til nøkler, side bare på den ene siden
+- [x] Mål en gjenstand, og få et etui som passer. Ekstra plass (1 cm) er eget forslag
+- [x] Rulleetui (lommer, bånd eller gjenbrukt gardinbånd), hussif og syskrin til trådrulle. Kilder: https://weallsew.com/custom-pocket-tool-roll/, https://hellosewing.com/diy-tool-roll/, https://hylandhouse.org/learn-our-story/museum-collection-objects-of-interest/the-huswife-a-colonial-travel-sewing-kit/, https://nzhistory.govt.nz/media/photo/boer-war-housewife, https://www.garnstudio.com/needles.php?cid=19. Plass i kanalene, lommehøyde og båndlengder er egne forslag
+- [x] Flere lukkinger. Mål på beslag: https://www.prym.com/en/magnetic-snaps, https://sew4home.com/how-to-insert-a-magnetic-snap/, https://www.korps.se/produkt/sybehor/somnadstillbehor/spannen/vasklas-vridlas-38-x-26mm-massingsfargat, https://store.japan-zone.com/products/kohaze-tabs-for-tabi-jikatabi. Plassering og lengder er egne forslag
+- [ ] Komebukuro, boks med glidelås, lommetørkleetui, passetui, trekantpose, trekkspillommebok og snoreposer med figur
+- [ ] Rulletopp og fjærbøyle, sammen med snoreposene
+- [ ] Snorepose satt sammen av valg: bunn, kropp, topp og snor
 - [x] Ny base: brettet kortlommebok
 - [x] Flere baser: snorepose og bøylelommebok (bøylen i Erfaren)

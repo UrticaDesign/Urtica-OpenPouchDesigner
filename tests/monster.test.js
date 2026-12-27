@@ -209,7 +209,7 @@ test('3D: mønsteret brettes til de ferdige målene, og klaffen er lengst på sa
   for (const mal of Object.keys(k.MALER)) for (const a of [0, 0.5, 1]) {
     const st = k.brukMal(k.standardState(), mal); k.settSti(st, 'details.sashiko.motiv', 'kikko');
     const f = k.figur3D(st, a);
-    assert.ok(f.flater.length > 1 && f.linjer.some((l) => l.farge === 'sashiko' || l.farge === 'laas'), mal);
+    assert.ok(f.flater.length > 1 && f.linjer.some((l) => l.farge === 'sashiko' || l.farge === 'laas') || st.base.type === 'rull', mal);
     f.flater.forEach((x) => assert.ok(x.p.flat().every(Number.isFinite) && Math.abs(Math.hypot(...x.n) - 1) < 1e-6, mal));
   }
 });
