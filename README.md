@@ -2,7 +2,7 @@
 
 Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker uten nett, uten konto og uten eksterne biblioteker.
 
-**Versjon v0.6.0, testversjon.** Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.
+**Versjon v0.7.0, testversjon.** Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.
 
 ## Kom i gang
 
@@ -14,7 +14,9 @@ Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker ut
 
 - **Brettet lommebok med klaff:** rett, avrundet, spiss eller skrå klaff, eller uten klaff. Kan få dybde.
 - **Konvolutt-lommebok:** alle fire hjørner brettes mot midten.
-- **Lommebok med glidelås:** glidelåsen sitter midt på, forskjøvet, på skrå eller i overkanten. Sidene, bunnen og hjørnene formes hver for seg.
+- **Lommebok med glidelås:** glidelåsen sitter midt på, forskjøvet, på skrå eller i overkanten. Sidene, bunnen og hjørnene formes hver for seg. I Erfaren kan den også gå rundt to eller tre sider.
+- **Snorepose:** flat eller med bunn, med én eller to snorer.
+- **Bøylelommebok:** tilpasset målene på bøylen din.
 - **Brettet kortlommebok:** én til fire kortlommer på hver side, med eller uten seddelrom.
 
 Nivået Nybegynner viser de flate lommebøkene. Dybde, og glidelås som ikke sitter midt på, finner du under Erfaren.

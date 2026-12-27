@@ -1,5 +1,12 @@
 # Endringer
 
+## v0.7.0 (2026-12-27), testversjon
+
+- Glidelås rundt to eller tre sider (Erfaren)
+- Ny base: snorepose, flat, eller med bunn i Erfaren
+- Ny base: bøylelommebok, tilpasset målene på din egen bøyle (Erfaren)
+- Seks nye maler, og nye ord i fagordboken
+
 ## v0.6.0 (2026-12-27), testversjon
 
 - 3D-visning i Erfaren: snu lommeboken, og åpne og lukk den. Sashiko, pyntesøm og broderimotiv vises på stoffet

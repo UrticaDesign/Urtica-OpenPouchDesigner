@@ -7,6 +7,8 @@ Listen ligger også i appen, med søk.
 | Norsk | Dansk | Svensk | Tysk | Engelsk |
 |---|---|---|---|---|
 | Lommebok | Pung / lommebog | Plånbok | Geldbörse / Portemonnaie | Wallet / pouch |
+| Snorepose | Snørepose | Snörpåse | Zugbeutel | Drawstring pouch |
+| Bøylelommebok | Bøjlepung | Bygelbörs | Bügelbörse | Frame purse / kiss-lock purse |
 | Myntlommebok | Møntpung | Myntbörs / portmonnä | Münzbörse / Münztäschchen | Coin purse |
 | Tetraederveske / trekantveske | Tetraeder-pung | Tetraederbörs / trekantsväska | Tetraeder-Täschchen / Pyramidentasche | Pyramid pouch / tetrahedron pouch |
 | Liten poseveske | Pose-pung | Dragskoväska / påse | Beuteltäschchen / Kordelzugbeutel | Drawstring pouch |
@@ -65,6 +67,8 @@ Listen ligger også i appen, med søk.
 | Norsk | Dansk | Svensk | Tysk | Engelsk |
 |---|---|---|---|---|
 | Uten lukking | Uden lukning | Utan knäppning | Ohne Verschluss | No closure / open top |
+| Bøyle | Bøjle | Bygel | Taschenbügel | Purse frame |
+| Løpegang | Løbegang | Löpgång | Tunnelzug | Casing / drawstring channel |
 | Glidelås | Lynlås | Dragkedja / blixtlås | Reißverschluss | Zipper |
 | Skjult glidelås | Skjult lynlås | Dold dragkedja | Nahtverdeckter Reißverschluss | Hidden / invisible zipper |
 | Dobbel glidelås | Dobbelt lynlås | Dubbel dragkedja | Doppelreißverschluss | Double zipper |

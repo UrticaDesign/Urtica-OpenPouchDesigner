@@ -212,3 +212,33 @@ test('3D: mønsteret brettes til de ferdige målene, og klaffen er lengst på sa
     f.flater.forEach((x) => assert.ok(x.p.flat().every(Number.isFinite) && Math.abs(Math.hypot(...x.n) - 1) < 1e-6, mal));
   }
 });
+
+test('glidelås rundt to og tre sider: delene, bretten og låsens lengde', () => {
+  const b = (plass, ...e) => k.bygg(k.lag(['base.type', 'glidelaas'], ['base.bredde', 200], ['base.hoyde', 110], ['base.glidelaas.plass', plass], ...e));
+  /* 10 mm synlig lås: 5 mm tas av hver kant med lås */
+  let m = b('tre'); assert.deepEqual([m.deler[0].b.w, m.deler[0].b.h].map(Math.round), [190 + 20, 210 + 20]);
+  nær(m.info[1][1][0], Math.ceil(2 * (110 - 10 - 30) + Math.PI * 30 + 200 - 60) + 20, 'lås');
+  assert.equal(m.deler[0].omriss.buer.length, 4);
+  m = b('to'); assert.deepEqual([m.deler[0].b.w, m.deler[0].b.h].map(Math.round), [390 + 20, 105 + 20]);
+  assert.equal(m.deler[0].omriss.buer.length, 2);
+  assert.ok(b('tre', ['base.glidelaas.radiusRundt', 15]).varsler.some((v) => /krappe/.test(v)));
+  for (const p of ['to', 'tre']) assert.ok(k.trengerErfaren(k.lag(['base.type', 'glidelaas'], ['base.glidelaas.plass', p])));
+});
+test('snorepose: løpegang, snor og bunn', () => {
+  let m = k.bygg(k.lag(['base.type', 'snorepose'], ['base.bredde', 130], ['base.hoyde', 170]));
+  nær(m.deler[0].b.h, 360, 'høyde'); nær(m.info[1][1][0], 430, 'snor');
+  assert.deepEqual([...m.deler[0].soemStreker].map((l) => Math.round(l[0][1] - 10)), [25, 45, 295, 315]);
+  assert.ok(!k.trengerErfaren(k.lag(['base.type', 'snorepose'])) && k.trengerErfaren(k.lag(['base.type', 'snorepose'], ['base.snorepose.bunn', 'firkant'])));
+  m = k.bygg(k.lag(['base.type', 'snorepose'], ['base.bredde', 280], ['base.hoyde', 340], ['base.snorepose.bunn', 'firkant'], ['base.snorepose.firkant', 50]));
+  assert.deepEqual([...m.info[0][1]], [180, 290, 100]);
+});
+test('bøylelommebok: stoffkanten er like lang som bøylen, og omrisset er gyldig', () => {
+  for (const [br, bein, hj, ut] of [[85, 40, 10, 15], [165, 60, 15, 25], [100, 50, 40, 0], [200, 30, 0, 21], [60, 60, 25, 40]]) for (const [B, H] of [[100, 120], [230, 150], [400, 300]]) for (const bunn of [0, 30, 150]) {
+    const hva = [br, bein, hj, ut, B, H, bunn].join(), m = k.bygg(k.lag(['base.type', 'boeyle'], ['base.bredde', B], ['base.hoyde', H], ['base.boeyle.bredde', br], ['base.boeyle.bein', bein], ['base.boeyle.hjorne', hj], ['base.boeyle.ut', ut], ['base.boeyle.bunn', bunn]));
+    nær(m.par[0].a, m.par[0].b, hva);
+    const q = m.deler[0].soemPoly; let sum = 0;
+    q.forEach((p, i) => { const a = q[(i + q.length - 1) % q.length], c = q[(i + 1) % q.length]; sum += Math.atan2(k.kryss(k.minus(p, a), k.minus(c, p)), k.prikk(k.minus(p, a), k.minus(c, p))); });
+    nær(sum, 2 * Math.PI, hva);
+    m.deler[0].poly.forEach((p) => assert.ok(k.avstandTilOmriss(p, q) >= 9.8, hva));
+  }
+});

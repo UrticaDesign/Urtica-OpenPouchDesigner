@@ -39,6 +39,12 @@ Motivene er linjer i syrekkefølge og tegnes av `sashikoLinjer`. De holder avsta
 - [Seamwork](https://www.seamwork.com/articles/sashiko): shippo sys som bølgelinjer, ikke som sirkler.
 - Eget forslag: 5 mm lange sting.
 
+## Glidelås rundt kanten, snorepose og bøyle
+
+- Glidelås rundt hjørner: hakk i båndet, 6 mm dype og 1 cm fra hverandre ([Sew4Home](https://sew4home.com/how-to-insert-a-full-circle-zipper/)). Eget forslag: 2,5 cm avrunding, og at låsen stopper 1 cm fra bretten.
+- Snorepose: løpegang 2,5 cm fra kanten, 2 cm høy, og snor på posens bredde pluss 30 cm ([Treasurie](https://blog.treasurie.com/how-to-make-drawstring-bags/)).
+- Bøylelommebok: kanten svinges ut ved hengselet, rundt 2,5 cm på en bøyle på 10 cm ([Guthrie & Ghani](https://guthrie-ghani.co.uk/blogs/blog/how-to-draft-your-own-pattern-to-make-a-metal-frame-purse)). Eget forslag: 1,5 cm som utgangspunkt.
+
 ## Vinylkutter
 
 [Cricut](https://help.cricut.com/hc/en-us/articles/360009504333) oppgir største skjæreflate 11,5 × 11,5 inch på en matte på 12 × 12 inch. Det gir 6,35 mm marg rundt, og appen bruker 6,5 mm.
@@ -69,7 +75,7 @@ På sikt skal lommeboken kunne sys helt eller delvis i broderirammen (in-the-hoo
 - [x] Stropper og hanker, endestykker på glidelås
 - [x] Innerlomme og kortlommer
 - [x] Trekkspillsider på klaffbasen
-- [ ] Kantglidelås rundt to eller tre sider (Erfaren)
+- [x] Kantglidelås rundt to eller tre sider (Erfaren)
 - [x] 3D-visning (Erfaren)
 - [x] Mellomlegg og quilting hver for seg, med krympemonn, og felt til dekor
 - [x] Sashiko tilpasset delens form: asanoha, seigaiha, shippo og kikko
@@ -81,4 +87,4 @@ På sikt skal lommeboken kunne sys helt eller delvis i broderirammen (in-the-hoo
 - [ ] Dele en mønsterdel i flere stoffbiter (venter på svar fra brukeren)
 - [ ] Flere språk
 - [x] Ny base: brettet kortlommebok
-- [ ] Flere baser: snorepose og bøylelommebok
+- [x] Flere baser: snorepose og bøylelommebok (bøylen i Erfaren)

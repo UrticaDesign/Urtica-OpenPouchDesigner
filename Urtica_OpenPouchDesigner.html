@@ -141,7 +141,7 @@ tbody th{background:var(--blaa-lys)}
   <div id="panel">
     <button type="button" class="bolk" id="fane1" aria-expanded="false" aria-controls="side1">1 Base</button>
     <div class="side" id="side1" role="region" aria-labelledby="fane1" hidden>
-      <section><h2>Velg base</h2><div id="baser" class="kort"></div><p class="hint">Her er de flate lommebøkene. Dybde, firkantede hjørner og glidelås i overkanten finner du når du velger nivået Erfaren øverst.</p></section>
+      <section><h2>Velg base</h2><div id="baser" class="kort"></div><p class="hint">Her er de flate lommebøkene. Dybde, firkantede hjørner, glidelås i kanten og bøylelommebok finner du når du velger nivået Erfaren øverst.</p></section>
       <section class="felt"><label for="mal">Eller start med en mal</label><select id="mal"></select><button type="button" class="knapp" id="tilfeldig">Tilfeldig design på denne basen</button></section>
       <section><h2>Mål</h2><div id="gr-maal"></div></section>
       <section><h2>Form</h2><div id="gr-form"></div></section>
@@ -218,6 +218,9 @@ tbody th{background:var(--blaa-lys)}
   <h3>Kilder</h3>
   <p>Marg på vinylkutter: <a href="https://help.cricut.com/hc/en-us/articles/360009504333" target="_blank" rel="noopener">Cricut</a> oppgir at de kan skjære 11,5 × 11,5 inch på en matte på 12 × 12 inch, altså 6,35 mm marg rundt.</p>
   <p>Sashiko: at sting skal treffe hjørnene, at kryss holdes åpne, forholdet 3 : 2 og navnene på motivene er fra <a href="https://blog.treasurie.com/sashiko-embroidery/" target="_blank" rel="noopener">Treasurie</a> og <a href="https://www.gathered.how/sewing-and-quilting/quilting/5-top-tips-for-sashiko-stitching" target="_blank" rel="noopener">Gathered</a>. At shippo sys som bølgelinjer, er fra <a href="https://www.seamwork.com/articles/sashiko" target="_blank" rel="noopener">Seamwork</a>. Stinglengden på 5 mm er vårt eget forslag.</p>
+  <p>Glidelås rundt hjørner: hakkene i båndet, 6 mm dype og 1 cm fra hverandre, er fra <a href="https://sew4home.com/how-to-insert-a-full-circle-zipper/" target="_blank" rel="noopener">Sew4Home</a>. Avrundingen på 2,5 cm og at låsen stopper 1 cm fra bretten, er våre egne forslag.</p>
+  <p>Snorepose: løpegangen 2,5 cm fra overkanten, 2 cm høy, og snor på posens bredde pluss 30 cm er fra <a href="https://blog.treasurie.com/how-to-make-drawstring-bags/" target="_blank" rel="noopener">Treasurie</a>.</p>
+  <p>Bøylelommebok: å svinge kanten ut ved hengselet, så stoffet dekker det, er fra <a href="https://guthrie-ghani.co.uk/blogs/blog/how-to-draft-your-own-pattern-to-make-a-metal-frame-purse" target="_blank" rel="noopener">Guthrie &amp; Ghani</a>. De bruker rundt 2,5 cm på en bøyle på 10 cm. Forslaget vårt på 1,5 cm er mindre, så prøv i et billig stoff først.</p>
   <p>Krymping ved quilting: <a href="https://forum.apqs.com/topic/40164-shrinkage-when-quilting-batiks/" target="_blank" rel="noopener">APQS-forumet</a> oppgir ca. 1,5 % med 3,8 cm mellom sømmene og ca. 3 % når de er tettere, for tynt bomullsvatt. Brukere i <a href="https://www.quiltingboard.com/main-f1/quiltling-purse-t189509.html?nojs=1" target="_blank" rel="noopener">Quiltingboard</a> klipper vesker 2,5 til 5 cm for stort. Halvparten til for tykt vatt er vårt eget anslag. Tallene er erfaringer, ikke målinger, så sy en prøvelapp først. Om quilting og lagene: <a href="https://snl.no/quilting" target="_blank" rel="noopener">Store norske leksikon</a>.</p>
   <p>Programmet er fri programvare (GPL-3.0). Mønstrene du lager, er CC0 og kan brukes fritt.</p>
   <button type="button" class="knapp" id="lukk">Lukk</button>
@@ -239,7 +242,7 @@ tbody th{background:var(--blaa-lys)}
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.6.0';
+var UOPD_VERSJON = 'v0.7.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* Tekst i appen går gjennom t(). Norsk tekst er nøkkelen, så andre
@@ -247,7 +250,7 @@ var APP_ID = 'urtica-openpouchdesigner';
 var ORDLISTER = {}, SPRAAK = 'nb';
 function t(s) { return (ORDLISTER[SPRAAK] && ORDLISTER[SPRAAK][s]) || s; }
 
-var BASENAVN = { klaff: 'Brettet lommebok med klaff', konvolutt: 'Konvolutt-lommebok', glidelaas: 'Lommebok med glidelås', kort: 'Brettet kortlommebok' };
+var BASENAVN = { klaff: 'Brettet lommebok med klaff', konvolutt: 'Konvolutt-lommebok', glidelaas: 'Lommebok med glidelås', kort: 'Brettet kortlommebok', snorepose: 'Snorepose', boeyle: 'Bøylelommebok' };
 var LUKKENAVN = { ingen: 'Uten lukking', trykknapp: 'Trykknapp', knapp: 'Knapp og knapphull', borrelaas: 'Borrelås', snor: 'Snor eller bånd' };
 
 function standardState() {
@@ -258,8 +261,10 @@ function standardState() {
       klaff: { hoyde: 60, form: 'rundet', symmetrisk: true, radiusV: 20, radiusH: 20, radiusL: 20, spissRadius: 0, skraaV: 60, skraaH: 60, skraaLavest: 100, skraaKant: 'rett', skraaBue: 60, bredde: 120, tunge: false,
         forsideProsent: 100, tillegg: 'auto', sidesoem: 'retten', vinger: 'integrert' },
       konvolutt: { overlapp: 10, forlengelse: 25, toppform: 'spiss', toppRadius: 10, sideAvkort: 0 },
-      glidelaas: { plass: 'midt', forskyv: 0, skraa: 0, skraaVei: 'hoyre', ettStykke: true, synligBredde: 10, form: 'flat', radius: 30, radiusTopp: 30, sider: 'rett', sideMaal: 15, bunn: 'rett', bunnMaal: 20, firkant: 30, hjorner: 'klipp', brettIBunn: false, dekkbredde: 0, endestykker: false },
-      kort: { spor: 3, seddelrom: true }
+      glidelaas: { plass: 'midt', forskyv: 0, skraa: 0, skraaVei: 'hoyre', ettStykke: true, synligBredde: 10, form: 'flat', radius: 30, radiusTopp: 30, radiusRundt: 25, sider: 'rett', sideMaal: 15, bunn: 'rett', bunnMaal: 20, firkant: 30, hjorner: 'klipp', brettIBunn: false, dekkbredde: 0, endestykker: false },
+      kort: { spor: 3, seddelrom: true },
+      snorepose: { topp: 25, kanal: 20, snorer: 2, bunn: 'flat', firkant: 25 },
+      boeyle: { bredde: 85, bein: 40, hjorne: 10, ut: 15, bunn: 30 }
     },
     details: {
       for: { paa: true }, stivhet: { type: 'ingen', soemrom: 'uten' },
@@ -355,10 +360,11 @@ function klaffRadius(k, side) { return k.symmetrisk || side === 'v' ? k.radiusV 
 function skraaSpiss(s) { var k = s.base.klaff; return harKlaff(s) && k.form === 'skraa' && k.skraaLavest > 5 && k.skraaLavest < 95; }
 function erSkraa(s) { return harKlaff(s) && s.base.klaff.form === 'skraa'; }
 function kanAvrundes(s) { return harKlaff(s) && (s.base.klaff.form === 'rundet' || s.base.klaff.form === 'skraa'); }
+function laasRundt(s) { return s.base.type === 'glidelaas' && (s.base.glidelaas.plass === 'to' || s.base.glidelaas.plass === 'tre'); }
 function laasMidt(s) { return s.base.type === 'glidelaas' && s.base.glidelaas.plass === 'midt'; }
 /* Firkantede hjørner og tetraeder kan bare sys med glidelåsen i overkanten */
-function glidelaasForm(s) { var g = s.base.glidelaas; return g.plass === 'midt' && GLIDELAASFORM_ERFAREN.indexOf(g.form) >= 0 ? 'flat' : g.form; }
-function friForm(s) { return s.base.type === 'glidelaas' && glidelaasForm(s) !== 'tetraeder'; }
+function glidelaasForm(s) { var g = s.base.glidelaas; return laasRundt(s) || g.plass === 'midt' && GLIDELAASFORM_ERFAREN.indexOf(g.form) >= 0 ? 'flat' : g.form; }
+function friForm(s) { return s.base.type === 'glidelaas' && !laasRundt(s) && glidelaasForm(s) !== 'tetraeder'; }
 function rettKropp(s) { var g = s.base.glidelaas; return g.sider === 'rett' && g.bunn === 'rett' && g.form !== 'rundet'; }
 /* Glidelåsen på forsiden stopper så langt fra kanten */
 var LAAS_FRA_KANT = 35;
@@ -428,13 +434,14 @@ var FELT = [
   { gr: 'form', sti: 'base.konvolutt.toppRadius', navn: 'Hvor mye avrunding eller avkorting', type: 'mm', min: 2, maks: 40, vis: function (s) { return s.base.type === 'konvolutt' && s.base.konvolutt.toppform !== 'spiss'; } },
   { gr: 'form', sti: 'base.konvolutt.sideAvkort', navn: 'Kort av sidespissene', type: 'mm', min: 0, maks: 40, avansert: true, vis: erBase('konvolutt') },
 
-  { gr: 'form', sti: 'base.glidelaas.plass', navn: 'Hvor glidelåsen sitter', type: 'valg', valg: { midt: 'Midt på forsiden (enklest)', kant: 'I overkanten (vanskeligst)' }, avansert: true, vis: erBase('glidelaas'), etter: function (s) { s.base.glidelaas.form = glidelaasForm(s); } },
+  { gr: 'form', sti: 'base.glidelaas.plass', navn: 'Hvor glidelåsen sitter', type: 'valg', valg: { midt: 'Midt på forsiden (enklest)', kant: 'I overkanten', to: 'Rundt to sider (vanskeligst)', tre: 'Rundt tre sider (vanskeligst)' }, avansert: true, vis: erBase('glidelaas'), etter: function (s) { s.base.glidelaas.form = glidelaasForm(s); } },
   { gr: 'form', sti: 'base.glidelaas.forskyv', navn: 'Flytt glidelåsen mot overkanten', type: 'mm', min: 0, maks: 200, avansert: true, dynMaks: maksForskyv, vis: function (s) { return laasMidt(s) && maksForskyv(s) > 0; }, hint: '0 er midt på. Glidelåsen stopper 3,5 cm fra kanten, så den er lett å sy.' },
   { gr: 'form', sti: 'base.glidelaas.skraa', navn: 'Skrå glidelås', type: 'mm', min: 0, maks: 300, avansert: true, dynMaks: maksSkraa, vis: function (s) { return laasMidt(s) && maksSkraa(s) > 0; }, hint: 'Hvor mye høyere den ene enden sitter. 0 er rett.' },
   { gr: 'form', sti: 'base.glidelaas.skraaVei', navn: 'Glidelåsen er høyest', type: 'valg', valg: { hoyre: 'Til høyre', venstre: 'Til venstre' }, avansert: true, vis: function (s) { return laasMidt(s) && s.base.glidelaas.skraa > 0 && maksSkraa(s) > 0; } },
-  { gr: 'form', sti: 'base.glidelaas.form', navn: 'Hjørner', type: 'valg', valg: { flat: 'Rette hjørner', rundet: 'Runde hjørner', innsydd: 'Firkantede hjørner (får bunn)', tetraeder: 'Tetraeder' }, skjulValg: function (s) { return laasMidt(s) ? GLIDELAASFORM_ERFAREN : []; }, vis: erBase('glidelaas') },
+  { gr: 'form', sti: 'base.glidelaas.form', navn: 'Hjørner', type: 'valg', valg: { flat: 'Rette hjørner', rundet: 'Runde hjørner', innsydd: 'Firkantede hjørner (får bunn)', tetraeder: 'Tetraeder' }, skjulValg: function (s) { return laasMidt(s) ? GLIDELAASFORM_ERFAREN : []; }, vis: function (s) { return s.base.type === 'glidelaas' && !laasRundt(s); } },
+  { gr: 'form', sti: 'base.glidelaas.radiusRundt', navn: 'Avrunding der glidelåsen svinger', type: 'mm', min: 15, maks: 200, dynMaks: maksRundt, avansert: true, vis: laasRundt, hint: 'Jo større bue, jo lettere er glidelåsen å sy.' },
   { gr: 'form', sti: 'base.glidelaas.radiusTopp', navn: 'Avrunding oppe', type: 'mm', min: 0, maks: 200, dynMaks: function (s) { return Math.min(s.base.bredde, s.base.hoyde) / 2; }, vis: function (s) { return laasMidt(s) && s.base.glidelaas.form === 'rundet'; } },
-  { gr: 'form', sti: 'base.glidelaas.radius', navn: 'Avrunding nede', type: 'mm', min: 5, maks: 200, dynMaks: function (s) { return Math.min(s.base.bredde / 2, laasMidt(s) ? s.base.hoyde : s.base.hoyde - s.base.glidelaas.synligBredde / 2); }, vis: function (s) { return s.base.type === 'glidelaas' && s.base.glidelaas.form === 'rundet'; } },
+  { gr: 'form', sti: 'base.glidelaas.radius', navn: 'Avrunding nede', type: 'mm', min: 5, maks: 200, dynMaks: function (s) { return Math.min(s.base.bredde / 2, laasMidt(s) ? s.base.hoyde : s.base.hoyde - s.base.glidelaas.synligBredde / 2); }, vis: function (s) { return friForm(s) && s.base.glidelaas.form === 'rundet'; } },
   { gr: 'form', sti: 'base.glidelaas.firkant', navn: 'Firkant i hjørnene', type: 'mm', min: 5, maks: 100, dynMaks: function (s) { return Math.min(s.base.bredde, s.base.hoyde) * 0.4; }, vis: glidelaasDybde, hint: 'Siden på firkanten i hvert bunnhjørne. Lommeboken blir dobbelt så dyp som firkanten.' },
   { gr: 'form', sti: 'base.glidelaas.hjorner', navn: 'Firkantene', type: 'valg', valg: { klipp: 'Klippes ut', strek: 'Tegnes som strek, og klippes etterpå' }, vis: glidelaasDybde },
   { gr: 'form', sti: 'base.glidelaas.sider', navn: 'Sidene', type: 'valg', valg: { rett: 'Rette', smal: 'Skrå, smalere nede', bred: 'Skrå, bredere nede', ut: 'Buet ut', inn: 'Buet inn' }, vis: friForm },
@@ -442,12 +449,22 @@ var FELT = [
   { gr: 'form', sti: 'base.glidelaas.bunn', navn: 'Bunnen', type: 'valg', valg: { rett: 'Rett', ut: 'Buet ned', inn: 'Buet opp', spiss: 'Spiss' }, vis: friForm },
   { gr: 'form', sti: 'base.glidelaas.bunnMaal', navn: 'Så mye i bunnen', type: 'mm', min: 2, maks: 150, dynMaks: maksBunn, vis: function (s) { return friForm(s) && s.base.glidelaas.bunn !== 'rett'; } },
   { gr: 'form', sti: 'base.glidelaas.ettStykke', navn: 'Ett stykke, med brett oppe og nede', type: 'ja', vis: function (s) { return laasMidt(s) && rettKropp(s); }, hint: 'Da er det bare sidene som sys.' },
-  { gr: 'form', sti: 'base.glidelaas.brettIBunn', navn: 'Brett i bunnen (ett stykke)', type: 'ja', vis: function (s) { return s.base.type === 'glidelaas' && !laasMidt(s) && s.base.glidelaas.form !== 'tetraeder' && rettKropp(s) && !s.base.glidelaas.dekkbredde; } },
+  { gr: 'form', sti: 'base.glidelaas.brettIBunn', navn: 'Brett i bunnen (ett stykke)', type: 'ja', vis: function (s) { return friForm(s) && !laasMidt(s) && rettKropp(s) && !s.base.glidelaas.dekkbredde; } },
   { gr: 'form', sti: 'base.glidelaas.synligBredde', navn: 'Synlig glidelås', type: 'mm', min: 4, maks: 30, vis: erBase('glidelaas'), hint: 'Bredden på den delen av glidelåsen som synes.' },
-  { gr: 'form', sti: 'base.glidelaas.dekkbredde', navn: 'Dekkant over glidelåsen', type: 'mm', min: 0, maks: 30, avansert: true, vis: function (s) { return s.base.type === 'glidelaas' && !laasMidt(s); }, hint: 'Ytterstoffet på baksiden forlenges, så det dekker glidelåsen. 0 er uten.' },
+  { gr: 'form', sti: 'base.glidelaas.dekkbredde', navn: 'Dekkant over glidelåsen', type: 'mm', min: 0, maks: 30, avansert: true, vis: function (s) { return s.base.type === 'glidelaas' && !laasMidt(s) && !laasRundt(s); }, hint: 'Ytterstoffet på baksiden forlenges, så det dekker glidelåsen. 0 er uten.' },
 
-  { gr: 'form', sti: 'base.glidelaas.endestykker', navn: 'Endestykker på glidelåsen', type: 'ja', vis: erBase('glidelaas'), hint: 'Små stoffbiter over endene, så glidelåsen ikke ligger i sidesømmen.' },
+  { gr: 'form', sti: 'base.glidelaas.endestykker', navn: 'Endestykker på glidelåsen', type: 'ja', vis: function (s) { return s.base.type === 'glidelaas' && !laasRundt(s); }, hint: 'Små stoffbiter over endene, så glidelåsen ikke ligger i sidesømmen.' },
   { gr: 'form', sti: 'base.kort.spor', navn: 'Kortlommer på hver side', type: 'valg', tall: true, valg: { 1: '1', 2: '2', 3: '3', 4: '4' }, vis: erBase('kort') },
+  { gr: 'form', sti: 'base.snorepose.topp', navn: 'Kant over snoren', type: 'mm', min: 10, maks: 80, vis: erBase('snorepose') },
+  { gr: 'form', sti: 'base.snorepose.kanal', navn: 'Høyde på løpegangen', type: 'mm', min: 10, maks: 40, vis: erBase('snorepose'), hint: 'Gangen snoren går i. Den bør være minst dobbelt så høy som snoren er tykk.' },
+  { gr: 'form', sti: 'base.snorepose.snorer', navn: 'Antall snorer', type: 'valg', tall: true, valg: { 1: 'Én, dras fra den ene siden', 2: 'To, dras fra hver sin side' }, vis: erBase('snorepose') },
+  { gr: 'form', sti: 'base.snorepose.bunn', navn: 'Bunnen på posen', type: 'valg', valg: { flat: 'Flat', firkant: 'Med bunn (firkantede hjørner)' }, avansert: true, vis: erBase('snorepose') },
+  { gr: 'form', sti: 'base.snorepose.firkant', navn: 'Firkant i hvert hjørne', type: 'mm', min: 5, maks: 100, dynMaks: function (s) { return Math.min(s.base.bredde, s.base.hoyde) * 0.4; }, avansert: true, vis: poseDybde, hint: 'Posen blir dobbelt så dyp som firkanten.' },
+  { gr: 'form', sti: 'base.boeyle.bredde', navn: 'Bredde på bøylen', type: 'mm', min: 40, maks: 300, vis: erBase('boeyle'), hint: 'Mål den lukkede bøylen utvendig, fra side til side.' },
+  { gr: 'form', sti: 'base.boeyle.bein', navn: 'Høyde på bøylen', type: 'mm', min: 15, maks: 120, vis: erBase('boeyle'), hint: 'Mål fra overkanten og ned til midten av hengselet.' },
+  { gr: 'form', sti: 'base.boeyle.hjorne', navn: 'Avrunding på bøylen', type: 'mm', min: 0, maks: 60, dynMaks: function (s) { return Math.min(s.base.boeyle.bredde / 2, s.base.boeyle.bein) - 1; }, vis: erBase('boeyle'), hint: 'Legg en mynt eller et glass inntil hjørnet for å finne radien.' },
+  { gr: 'form', sti: 'base.boeyle.ut', navn: 'Plass ved hengselet', type: 'mm', min: 0, maks: 60, dynMaks: function (s) { return s.base.boeyle.bein * 0.7; }, vis: erBase('boeyle'), hint: 'Så mye svinger stoffet ut på hver side, så det dekker hengselet og lommeboken kan åpnes.' },
+  { gr: 'form', sti: 'base.boeyle.bunn', navn: 'Avrunding nede', type: 'mm', min: 0, maks: 150, vis: erBase('boeyle') },
   { gr: 'form', sti: 'base.kort.seddelrom', navn: 'Seddelrom bak kortene', type: 'ja', vis: erBase('kort') },
 
   { gr: 'soem', sti: 'base.soemrom', navn: 'Sømrom', type: 'mm', min: 5, maks: 20, hurtig: [7, 10] },
@@ -525,7 +542,7 @@ var FELT = [
   { gr: 'topp', sti: 'base.type', navn: 'Base', type: 'valg', valg: BASENAVN }
 ];
 /* Nybegynner viser bare flate lommebøker. Alt med dybde, og glidelås som ikke sitter midt på, hører til Erfaren. */
-function trengerErfaren(s) { return (s.base.type === 'glidelaas' && (!laasMidt(s) || s.base.glidelaas.forskyv > 0 || s.base.glidelaas.skraa > 0)) || (s.base.type === 'klaff' && s.base.dybde > 0); }
+function trengerErfaren(s) { return (s.base.type === 'glidelaas' && (!laasMidt(s) || s.base.glidelaas.forskyv > 0 || s.base.glidelaas.skraa > 0)) || s.base.type === 'boeyle' || poseDybde(s) || (s.base.type === 'klaff' && s.base.dybde > 0); }
 function hentSti(o, sti) { return sti.split('.').reduce(function (a, k) { return a === undefined || a === null ? undefined : a[k]; }, o); }
 function settSti(o, sti, v) { var d = sti.split('.'), siste = d.pop(); d.reduce(function (a, k) { return a[k]; }, o)[siste] = v; }
 function eier(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -569,6 +586,12 @@ var MALER = {
   toalett: { navn: 'Liten toalettveske', base: { type: 'glidelaas', bredde: 240, hoyde: 180, glidelaas: { plass: 'kant', form: 'innsydd', firkant: 40 } } },
   kortlommebok: { navn: 'Kortlommebok', base: { type: 'kort', bredde: 105, hoyde: 95 } },
   haandledd: { navn: 'Glidelåslommebok med håndleddsreim', base: { type: 'glidelaas', bredde: 180, hoyde: 110, glidelaas: { endestykker: true } }, details: { stropp: { type: 'haandledd' }, lomme: { type: 'kortlommer' } } },
+  rundtre: { navn: 'Lommebok med glidelås rundt tre sider', base: { type: 'glidelaas', bredde: 200, hoyde: 110, glidelaas: { plass: 'tre' } } },
+  rundto: { navn: 'Etui med glidelås rundt to sider', base: { type: 'glidelaas', bredde: 180, hoyde: 130, glidelaas: { plass: 'to' } } },
+  smykkepose: { navn: 'Liten snorepose', base: { type: 'snorepose', bredde: 130, hoyde: 170 } },
+  garnpose: { navn: 'Stor snorepose med bunn', base: { type: 'snorepose', bredde: 280, hoyde: 340, snorepose: { bunn: 'firkant', firkant: 50, topp: 40 } } },
+  boeyleliten: { navn: 'Liten bøylelommebok', base: { type: 'boeyle', bredde: 125, hoyde: 105 } },
+  boeylestor: { navn: 'Stor bøylelommebok', base: { type: 'boeyle', bredde: 230, hoyde: 150, boeyle: { bredde: 165, bein: 60, hjorne: 15, ut: 25, bunn: 40 } } },
   halvmaane: { navn: 'Halvmåne', base: { type: 'glidelaas', bredde: 200, hoyde: 120, glidelaas: { plass: 'kant', form: 'rundet', radius: 100 } } },
   rund: { navn: 'Avrundet myntlommebok', base: { type: 'glidelaas', bredde: 160, hoyde: 120, glidelaas: { form: 'rundet', radius: 40, radiusTopp: 20 } } },
   buet: { navn: 'Flat veske med buet bunn', base: { type: 'glidelaas', bredde: 200, hoyde: 160, glidelaas: { form: 'rundet', radius: 25, radiusTopp: 10, sider: 'bred', sideMaal: 15, bunn: 'ut', bunnMaal: 30 } } }
@@ -593,13 +616,16 @@ var TILFELDIG = {
   klaff: ['klaff.form', 'klaff.skraaLavest', 'klaff.skraaV', 'klaff.skraaH', 'klaff.skraaKant', 'klaff.skraaBue', 'klaff.hoyde', 'klaff.radiusV', 'dybde', 'klaff.vinger'],
   konvolutt: ['konvolutt.toppform', 'konvolutt.overlapp'],
   glidelaas: ['glidelaas.plass', 'glidelaas.form', 'glidelaas.radius', 'glidelaas.radiusTopp', 'glidelaas.firkant', 'glidelaas.sider', 'glidelaas.sideMaal', 'glidelaas.bunn', 'glidelaas.bunnMaal', 'glidelaas.forskyv', 'glidelaas.skraa', 'glidelaas.skraaVei'],
-  kort: ['kort.spor', 'kort.seddelrom']
+  kort: ['kort.spor', 'kort.seddelrom'],
+  snorepose: ['snorepose.topp', 'snorepose.kanal', 'snorepose.bunn', 'snorepose.firkant'],
+  boeyle: ['boeyle.ut', 'boeyle.bunn']
 };
 function tilfeldigDesign(state, tall) {
   tall = tall || Math.random;
   var type = state.base.type, erfaren = state.nivaa === 'erfaren';
   function velg(l) { return l[Math.min(l.length - 1, Math.floor(tall() * l.length))]; }
   var maler = Object.keys(MALER).filter(function (id) { return MALER[id].base.type === type && (erfaren || !trengerErfaren(brukMal(state, id))); });
+  if (!maler.length) { erfaren = true; maler = Object.keys(MALER).filter(function (id) { return MALER[id].base.type === type; }); }
   for (var n = 0; n < 200; n++) {
     var s = brukMal(state, velg(maler));
     ['bredde', 'hoyde'].forEach(function (k) { s.base[k] = Math.round(s.base[k] * (0.85 + 0.4 * tall()) / 5) * 5; });
@@ -1505,8 +1531,95 @@ function byggKort(state) {
   return { deler: deler, par: [{ navn: 'Kortlommene mot ' + (k.seddelrom ? 'innerdelen' : 'fôret'), a: r.topp + (k.spor - 1) * KORT.trinn + KORT.dybde, b: hi }], varsler: varsler, info: [['Lukket', [B, H]], ['Åpen', [2 * B, H]]] };
 }
 
+/* ---------- Base 3 med glidelås rundt kanten ---------- */
+var LAAS_STOPP = 10; /* glidelåsen stopper så langt fra bretten, vårt eget forslag */
+/* 'tre' går opp den ene siden, over toppen og ned den andre, med brett i bunnen.
+   'to' går over toppen og ned høyre side, med brett til venstre og søm i bunnen. */
+function rundtMaal(s) {
+  var b = s.base, g = b.glidelaas, v = g.synligBredde, tre = g.plass === 'tre', w = b.bredde - (tre ? v : v / 2), h = b.hoyde - v / 2;
+  var r = Math.min(g.radiusRundt, maksRundt(s)), R = r + v / 2, W = b.bredde, H = b.hoyde;
+  return { rundt: true, tre: tre, form: 'flat', midt: false, v: v, w: w, h: h, r: r, W: W, H: H, ox: tre ? v / 2 : 0, fall: 0,
+    laas: tre ? 2 * (H - LAAS_STOPP - R) + Math.PI * R + W - 2 * R : H - R + Math.PI * R / 2 + W - LAAS_STOPP - R };
+}
+function maksRundt(s) { var b = s.base, g = b.glidelaas, h = b.hoyde - g.synligBredde / 2; return Math.max(15, g.plass === 'tre' ? Math.min((b.bredde - g.synligBredde) / 2, h - 15) : Math.min(b.bredde - g.synligBredde / 2 - 15, h)); }
+function byggRundt(state) {
+  var m = rundtMaal(state), w = m.w, h = m.h, r = m.r, varsler = [], f1 = state.details.for.paa ? 1 : 0, b = state.base;
+  var hj = m.tre ? [[0, 0, r], [w, 0, r], [w, 2 * h, r], [0, 2 * h, r]] : [[0, 0, r], [2 * w, 0, r], [2 * w, h], [0, h]];
+  /* der glidelåsen starter og stopper */
+  var ender = m.tre ? [[w, h - LAAS_STOPP], [w, h + LAAS_STOPP], [0, h - LAAS_STOPP], [0, h + LAAS_STOPP]] : [[w - LAAS_STOPP, 0], [w + LAAS_STOPP, 0]];
+  var streker = ender.map(function (p) { return m.tre ? [[p[0] ? w : 0, p[1]], [p[0] ? w - 6 : 6, p[1]]] : [[p[0], 0], [p[0], 6]]; });
+  var bak = m.tre ? { x: r * 0.3, y: h, w: w - r * 0.6, h: h - r * 0.3 } : { x: r * 0.3, y: r * 0.3, w: w - r * 0.3, h: h - r * 0.3 };
+  var felt = m.tre ? { x: 12, y: 12 + r * 0.3, w: w - 24, h: h - 24 - r * 0.3 } : { x: w + 12, y: 12, w: w - 24 - r * 0.3, h: h - 24 };
+  var fane = m.tre ? [[w, 2 * h - r - 5], [0, 2 * h - r - 5]] : [[0, r + 5], [2 * w, r + 5]];
+  var deler = [lagDel(state, { id: 'hoveddel', navn: 'Forside og bakside i ett', ytter: 1, forAnt: f1, hjorner: hj, hakkBredde: m.tre ? w : 2 * w, soemStreker: streker,
+    flater: m.tre ? [{ n: 'forside', r: [0, 0, w, h] }, { n: 'bakside', r: [0, h, w, 2 * h], snu: true }] : [{ n: 'bakside', r: [0, 0, w, h] }, { n: 'forside', r: [w, 0, 2 * w, h] }],
+    brett: [m.tre ? [[0, h], [w, h]] : [[w, 0], [w, h]]],
+    symboler: (m.tre ? [{ type: 'tekst', p: [w / 2, 6], tekst: 'Glidelåsen sys rundt hele kanten, unntatt mellom strekene ved bretten', midt: true }] : [{ type: 'tekst', p: [w * 1.5 - r * 0.2, 6], tekst: 'Glidelåsen sys oppe og på siden', midt: true }, { type: 'tekst', p: [w * 1.5, h - 4], tekst: 'Bunnen sys sammen', midt: true }]).concat(detaljmerker(state, bak, fane, felt)),
+    tekst: m.tre ? { x: 4, y: h + 6, w: w - 8, h: h - 12 - r * 0.3 } : { x: 4 + r * 0.2, y: 10, w: w - 8 - r * 0.2, h: h - 20 } })];
+  if (b.glidelaas.radiusRundt > r + 0.5) varsler.push('Avrundingen er større enn det er plass til, og er gjort mindre.');
+  if (r < 20) varsler.push('Glidelåsen er vanskelig å bøye rundt så krappe hjørner. Øk avrundingen til minst 2 cm.');
+  if (Math.min(w, h) < 70) varsler.push('Glidelås rundt kanten er vanskelig på små lommebøker. Gjør lommeboken større.');
+  return { deler: deler, par: [], varsler: varsler,
+    info: [['Ferdig mål', [b.bredde, b.hoyde]], ['Glidelås, minst', [Math.ceil(m.laas - 0.01) + 20]]] };
+}
+
+/* ---------- Base 5: snorepose ---------- */
+function poseDybde(s) { return s.base.type === 'snorepose' && s.base.snorepose.bunn === 'firkant'; }
+function byggSnorepose(state) {
+  var b = state.base, p = b.snorepose, W = b.bredde, h = b.hoyde, s = b.soemrom, c = poseDybde(state) ? Math.min(p.firkant, 0.4 * Math.min(W, h)) : 0, y1 = p.topp, y2 = p.topp + p.kanal, varsler = [], klipp = c > 0;
+  if (klipp && 2 * c < 2 * s + 4) { klipp = false; varsler.push('Firkantene er for små til å klippes ut når bunnen er brettet. De er tegnet med strek i stedet.'); }
+  var hj = klipp ? [[0, 0], [W, 0], [W, h - c], [W - c, h - c], [W - c, h + c], [W, h + c], [W, 2 * h], [0, 2 * h], [0, h + c], [c, h + c], [c, h - c], [0, h - c]] : [[0, 0], [W, 0], [W, 2 * h], [0, 2 * h]];
+  var streker = [y1, y2, 2 * h - y2, 2 * h - y1].map(function (y) { return [[0, y], [W, y]]; });
+  if (c && !klipp) streker.push([[W + s, h - c], [W - c, h - c], [W - c, h + c], [W + s, h + c]], [[-s, h - c], [c, h - c], [c, h + c], [-s, h + c]]);
+  var vr = vrengeMerke([W, y2 + 5], [W, h - c], b.vrengeaapning, s), rom = h - y2 - c;
+  if (rom < 40) varsler.push('Det er lite plass under snoren. Gjør posen høyere, eller flytt snoren opp.');
+  if (vr.l < 30) varsler.push('Det er ikke plass til vrengeåpningen. Gjør posen høyere.');
+  else if (vr.l < b.vrengeaapning - 0.01) varsler.push('Vrengeåpningen er kortet ned til ' + Math.round(vr.l) + ' mm, så den holder seg unna hjørnene.');
+  if (p.firkant > c + 0.5 && c) varsler.push('Firkantene er større enn det er plass til, og er gjort mindre.');
+  var del = lagDel(state, { id: 'hoveddel', navn: 'Forside og bakside i ett', ytter: 1, forAnt: 1, hjorner: hj, soemStreker: streker, vreng: vr, vrengTekst: 'Vrengeåpning, bare i fôret,', hakkBredde: W,
+    flater: [{ n: 'forside', r: [0, 0, W, h] }, { n: 'bakside', r: [0, h, W, 2 * h], snu: true }], brett: [[[0, h], [W, h]]],
+    symboler: [y1 + (p.kanal + 3) / 2, 2 * h - y1 - (p.kanal - 3) / 2].map(function (y) { return { type: 'tekst', p: [W / 2, y], tekst: 'Løpegang: ikke sy sidene her', midt: true }; })
+      .concat(detaljmerker(state, { x: 0, y: h + c, w: W, h: rom }, [[W, h + c + 15], [0, h + c + 15]], { x: 12, y: y2 + 6, w: W - 24, h: rom - 18 })), tekst: { x: 4, y: h + c + 4, w: W - 8, h: rom - 8 } });
+  return { deler: [del], par: [], varsler: varsler, dybde: c,
+    info: [['Ferdig mål', c ? [W - 2 * c, b.hoyde - c, 2 * c] : [W, b.hoyde]], [p.snorer === 2 ? 'Snor, to stykker på' : 'Snor, ett stykke på', [p.snorer === 2 ? W + 300 : 2 * W + 300]]] };
+}
+
+/* ---------- Base 6: bøylelommebok ---------- */
+/* Halve bøylen: fra midten ut til hjørnet, rundt og ned til hengselet. På mønsteret er beinet svingt
+   ut, så stoffet dekker hengselet og lommeboken kan åpnes. Kanten er like lang som før. */
+function boeyleMaal(s) {
+  var b = s.base, f = b.boeyle, r = Math.min(f.hjorne, f.bredde / 2 - 1, f.bein - 1), v = Math.asin(Math.min(0.8, f.ut / f.bein)), fi = Math.PI / 2 - v;
+  var L = f.bredde / 2 + f.bein - (2 - Math.PI / 2) * r, bein = f.bein + r * (2 * Math.tan(fi / 2) - fi) - r * (2 - Math.PI / 2);
+  var x = f.bredde / 2 + bein * Math.sin(v), y = bein * Math.cos(v), maks = 2 * (x + 0.45 * (b.hoyde - y) * Math.tan(v)), W = Math.min(b.bredde, maks), c = Math.max(W / 2, x);
+  var smal = W / 2 < x - 0.5, side = smal || v < 0.01 ? null : [W / 2, y + (W / 2 - x) / Math.tan(v)], rb = Math.min(f.bunn, W / 2, (b.hoyde - (side ? side[1] : y)) * (side ? 0.7 : 0.9));
+  var hoyre = [[f.bredde / 2, 0, r]];
+  if (!side || side[1] - y > 0.5) hoyre.push([x, y]);
+  if (side && W / 2 - x > 0.5) hoyre.push([side[0], side[1], Math.min(40, (side[1] - y) / 2 / Math.tan(v / 2), (b.hoyde - side[1]) * 0.25 / Math.tan(v / 2))]);
+  hoyre.push([W / 2, b.hoyde, rb]);
+  function flytt(p, f) { return [c + f * p[0], p[1]].concat(p.slice(2)); }
+  return { W: W, H: b.hoyde, c: c, x: x, y: y, L: L, r: r, rb: rb, smalere: W < b.bredde - 0.5, bredest: 2 * c,
+    hj: hoyre.map(function (p) { return flytt(p, 1); }).concat(hoyre.slice().reverse().map(function (p) { return flytt(p, -1); })) };
+}
+function byggBoeyle(state) {
+  var b = state.base, f = b.boeyle, m = boeyleMaal(state), varsler = [], om = lagOmriss(m.hj), s = b.soemrom;
+  /* kanten fra midten av bøylen til hengselet, målt på mønsteret */
+  var start = om.pkt.findIndex(function (p) { return p[0] > m.c && p[1] < 0.01; }), kant = [[m.c, 0]];
+  for (var i = start; i < om.pkt.length && om.pkt[i][1] <= m.y + 0.01; i++) kant.push(om.pkt[i]);
+  if (lengde(kant[kant.length - 1], [m.c + m.x, m.y]) > 0.01) kant.push([m.c + m.x, m.y]);
+  var vr = vrengeMerke([m.c - f.bredde / 2 + m.r, 0], [m.c + f.bredde / 2 - m.r, 0], b.vrengeaapning, s), rom = { x: m.c - m.W / 2 + 6, y: m.y, w: m.W - 12, h: m.H - m.y - m.rb * 0.3 };
+  if (m.smalere) varsler.push('Lommeboken er gjort smalere, ' + maalTekst(state, [m.W]) + ', så siden går jevnt ut fra hengselet. Gjør lommeboken høyere, eller øk plassen ved hengselet.');
+  if (m.H - m.y < 40) varsler.push('Det er lite plass under bøylen. Gjør lommeboken høyere.');
+  if (vr.l < 30) varsler.push('Bøylen er for smal til vrengeåpningen. Vend gjennom siden av fôret i stedet.');
+  var deler = [lagDel(state, { id: 'panel', navn: 'Forside og bakside', ytter: 2, forAnt: 2, hjorner: m.hj, hakkBredde: m.W, vreng: vr, vrengTekst: 'Vrengeåpning, dekkes av bøylen,', flater: [{ n: 'forside bakside', r: [m.c - m.W / 2, 0, m.c + m.W / 2, m.H] }],
+    soemStreker: [1, -1].map(function (t) { return [[m.c + t * m.x, m.y], [m.c + t * (m.x - 8), m.y]]; }),
+    symboler: [{ type: 'tekst', p: [m.c, m.y + 2], tekst: 'Hengsel: sidesømmen starter ved strekene', midt: true }].concat(detaljmerker(state, rom, [[m.c + m.x, m.y + 12], [m.c - m.x, m.y + 12]], { x: rom.x + 6, y: rom.y + 8, w: rom.w - 12, h: rom.h - 20 })),
+    tekst: { x: rom.x, y: m.y + 8, w: rom.w, h: rom.h - 14 } })];
+  return { deler: deler, par: [{ navn: 'Stoffet mot bøylen', a: linjeLengde(kant), b: m.L }], varsler: varsler,
+    info: [['Ferdig mål', [m.bredest, m.H]], ['Bøyle, bredde og bein', [f.bredde, f.bein]], ['Kant som skal inn i bøylen, på hver side', [2 * m.L]]] };
+}
+
 function bygg(state) {
-  var ut = { klaff: byggKlaff, konvolutt: byggKonvolutt, glidelaas: byggGlidelaas, kort: byggKort }[state.base.type](state);
+  var ut = { klaff: byggKlaff, konvolutt: byggKonvolutt, glidelaas: laasRundt(state) ? byggRundt : byggGlidelaas, kort: byggKort, snorepose: byggSnorepose, boeyle: byggBoeyle }[state.base.type](state);
   leggTilDetaljer(state, ut);
   leggTilMotiv(state, ut);
   ut.par.forEach(function (p) {
@@ -1571,6 +1684,21 @@ function syrekkefolge(state) {
     ut.push('Legg ytterstoff og fôr rett mot rett. Sy rundt på sømlinjen, og la vrengeåpningen på bunnklaffen stå.', 'Klipp spissene som merket' + (b.konvolutt.overlapp || b.konvolutt.forlengelse ? ', og klipp inn i hjørnene ved midtstykket' : '') + '. Vend og press.', 'Stikk rundt hele kanten. Det lukker vrengeåpningen.');
     if (kn) ut.push(luk === 'knapp' ? 'Lag knapphullet i toppklaffen, og sy knappen på bunnklaffen.' : 'Sett lukkingen i toppklaffen og bunnklaffen.');
     ut.push('Brett inn sidene, og så bunnklaffen.', b.konvolutt.overlapp ? 'Sy bunnklaffens to kanter fast til sidene, 2–3 mm fra kanten. Pass på at du ikke syr i baksiden.' : 'Sy bunnklaffens to kanter til sidene for hånd, kant mot kant.');
+  } else if (b.type === 'snorepose') {
+    var po = b.snorepose, ned = maalTekst(state, [po.topp]), bort = maalTekst(state, [po.topp + po.kanal]);
+    ut.push('Brett ytterstoffet rett mot rett langs brettelinjen. Sy sidene, men la det være åpent mellom de to strekene øverst på hver side. Der skal snoren inn.', 'Sy fôret på samme måte, uten åpninger øverst, men la vrengeåpningen i siden stå.');
+    if (po.bunn === 'firkant') ut.push('Brett hvert hjørne i bunnen så sidesømmen ligger midt på bunnen. Sy tvers over, både i ytterstoffet og i fôret.');
+    ut.push('Legg posene i hverandre, rett mot rett. Sy rundt hele overkanten.', 'Vend gjennom åpningen i fôret, og sy den igjen. Press overkanten.', 'Sy to sømmer rundt posen gjennom begge lagene, ' + ned + ' og ' + bort + ' fra overkanten. Snoren går mellom dem.',
+      po.snorer === 2 ? 'Tre den ene snoren hele veien rundt fra høyre side, og den andre fra venstre side. Knyt endene sammen på hver side.' : 'Tre snoren hele veien rundt fra den ene siden, og knyt endene sammen.');
+  } else if (b.type === 'boeyle') {
+    ut.push('Legg de to ytterstoffene rett mot rett. Sy fra hengselet på den ene siden, ned og rundt bunnen, til hengselet på den andre. Sy fôret på samme måte.', 'Klipp hakk i buene. Vend ytterstoffet, og legg det ned i fôret, rett mot rett.', 'Sy overkantene sammen fra hengsel til hengsel, først på den ene siden og så på den andre. La vrengeåpningen øverst på den ene siden stå.',
+      'Vend gjennom åpningen, og press. Sy igjen åpningen tett ved kanten.', 'Prøv bøylen uten lim først. Merk midten på bøylen og på stoffet.', 'Ha tekstillim i sporet på bøylen. Skyv stoffet inn fra midten og ut mot hengslene, og la det tørke. Har bøylen hull, syr du den fast for hånd i stedet.');
+  } else if (laasRundt(state)) {
+    var tr = b.glidelaas.plass === 'tre';
+    ut.push('Merk midten på glidelåsen' + (tr ? ' og midt på overkanten, på begge sider.' : ' og midt i hver bue.'), 'Åpne glidelåsen helt. Legg den rett mot rett langs kanten på ytterstoffet, fra strek til strek. Klipp små hakk i låsens bånd der den svinger, 6 mm dype og 1 cm fra hverandre, og ikke inn i tennene.', 'Sy den ene siden av låsen' + (hand ? ' for hånd' : ' med glidelåsfot') + '. Brett endene av båndet inn i sømrommet ved strekene. Sy den andre siden på samme måte, og sjekk at låsen går igjen før du går videre.',
+      'Press sømrommet bort fra glidelåsen.' + (tr ? '' : ' Legg ytterstoffet rett mot rett, med låsen halvveis åpen. Sy bunnen, også over enden av låsen, og vend.'));
+    if (state.details.for.paa) ut.push((tr ? 'Brett sømrommet på fôret mot vrangen, og press.' : 'Sy bunnen på fôret, og brett sømrommet langs resten av kanten mot vrangen.') + ' Legg fôret vrang mot vrang inni lommeboken, og sy det til glidelåsens bånd for hånd med små, skjulte sting.');
+    if (tr) ut.push('Sy de korte åpningene mellom strekene og bretten sammen for hånd, på begge sider.');
   } else {
     var g = b.glidelaas, f = state.details.for.paa;
     if (g.endestykker) ut.push('Klipp glidelåsen til. Brett hvert endestykke dobbelt, legg bretten 5 mm inn over enden av låsen, og sy langs bretten.');
@@ -1657,6 +1785,19 @@ function syveiledning(state) {
 }
 
 /* ---------- Den ferdige lommeboken, sett forfra ---------- */
+/* Den øverste delen av omrisset, ned til y, flyttet d mm inn */
+function boeyleKant(pkt, y, d) {
+  var p = d ? ramme0(pkt, d) : pkt, i0 = 0;
+  p = p.concat(p); /* finn det sammenhengende stykket over y */
+  function paa(a, b) { return pluss(a, minus(b, a), (y - a[1]) / (b[1] - a[1])); }
+  while (i0 < p.length && p[i0][1] <= y) i0++;
+  while (i0 < p.length && p[i0][1] > y) i0++;
+  if (!i0 || i0 >= p.length) return [];
+  var ut = [paa(p[i0 - 1], p[i0])];
+  for (; i0 < p.length && p[i0][1] <= y; i0++) ut.push(p[i0]);
+  if (i0 < p.length) ut.push(paa(p[i0 - 1], p[i0]));
+  return ut;
+}
 function ferdigFigur(state) {
   var b = state.base, B = b.bredde, H = b.hoyde, hel = [], stiplet = [], ramme = [[0, 0], [B, 0], [B, H], [0, H]];
   if (b.type === 'kort') {
@@ -1675,6 +1816,17 @@ function ferdigFigur(state) {
   } else if (b.type === 'konvolutt') {
     var e = b.konvolutt.forlengelse, o = b.konvolutt.overlapp;
     return { b: B, h: H, flater: [ramme, [[0, H], [B / 2, H / 2 - o], [B, H]], [[0, 0], [B, 0], [B / 2, H / 2 + e]]], hel: hel, stiplet: stiplet };
+  } else if (b.type === 'snorepose') {
+    var sp = b.snorepose, dy = poseDybde(state) ? Math.min(sp.firkant, 0.4 * Math.min(B, H)) : 0, my = sp.topp + sp.kanal / 2, hs = H - dy;
+    return { b: B, h: hs, flater: [[[0, 0], [B, 0], [B - dy, hs], [dy, hs]]], hel: [[[0, sp.topp], [B, sp.topp]], [[0, sp.topp + sp.kanal], [B, sp.topp + sp.kanal]]], stiplet: [[[0, my], [B, my]]] };
+  } else if (b.type === 'boeyle') {
+    var bm = boeyleMaal(state), bo = lagOmriss(bm.hj).pkt;
+    return { b: 2 * bm.c, h: H, flater: [bo], hel: [boeyleKant(bo, bm.y, 0), boeyleKant(bo, bm.y, 5)], stiplet: [] };
+  } else if (laasRundt(state)) {
+    var rm = rundtMaal(state), rR = rm.r + rm.v / 2;
+    var inn = function (d) { var r = rR - d; return lagOmriss(rm.tre ? [[d, H], [d, d, r], [B - d, d, r], [B - d, H]] : [[0, H], [0, d], [B - d, d, r], [B - d, H]]).pkt.filter(function (p) { return rm.tre ? p[1] < H - 0.01 : p[0] > 0.01 || p[1] < H - 0.01; }); };
+    var ytre = inn(0), kl = function (d) { var l = inn(d); return rm.tre ? [[d, H - LAAS_STOPP]].concat(l, [[B - d, H - LAAS_STOPP]]) : l; };
+    return { b: B, h: H, flater: [rm.tre ? [[0, H]].concat(ytre, [[B, H]]) : [[0, H]].concat(ytre)], hel: [kl(rm.v / 2)], stiplet: [kl(rm.v / 4)] };
   } else {
     var g = b.glidelaas, gm = glidelaasMaal(state), c = bunnFirkant(state) ? gm.kropp.nede : 0;
     if (gm.form === 'tetraeder') return { b: B, h: H, flater: [[[0, H], [B / 2, 0], [B, H]]], hel: [[[B / 2, 0], [B / 2, H]]], stiplet: [] };
@@ -1715,7 +1867,7 @@ function halvplan(pkt, n, c) {
 /* aapen går fra 0 (lukket) til 1 (helt åpen). Gir flater { p, n (ut fra retten), farge } og linjer
    { p, n, farge }, der n mangler på linjer som synes fra begge sider. */
 function figur3D(state, aapen) {
-  var m = bygg(state), b = state.base, B = b.bredde, H = b.hoyde, lukket = 1 - aapen, PI = Math.PI, flater = [], linjer = [], kanAapnes = b.type !== 'glidelaas';
+  var m = bygg(state), b = state.base, B = b.bredde, H = b.hoyde, lukket = 1 - aapen, PI = Math.PI, flater = [], linjer = [], kanAapnes = ['klaff', 'konvolutt', 'kort'].indexOf(b.type) >= 0;
   function normal(R) { return kryss3(R.U, R.V); }
   function legg(R, pkt, farge) {
     if (pkt.length < 3) return;
@@ -1783,7 +1935,8 @@ function figur3D(state, aapen) {
       for (var j = 0; j < kt.spor; j++) { var yl = H - hi + tp + j * KORT.trinn, l = { p: [[x, yl], [x + B - 5, yl]].map(function (q) { return iRom(inn, q); }), n: [-n[0], -n[1], -n[2]], farge: 'kant' }; linjer.push(l); }
     });
   } else {
-    var g = glidelaasMaal(state), f = ferdigFigur(state), fig = f.flater[0], W = f.b, dybde = bunnFirkant(state) ? g.kropp.nede : 0;
+    var laas = b.type === 'glidelaas', rundt = laasRundt(state), f = ferdigFigur(state), fig = f.flater[0], W = f.b, boeyle = b.type === 'boeyle';
+    var g = rundt ? rundtMaal(state) : laas ? glidelaasMaal(state) : { form: 'flat', midt: false, v: 0, fra: 0 }, dybde = m.dybde || (bunnFirkant(state) ? g.kropp.nede : 0), glid = laas ? b.glidelaas : {};
     var rom = function (p, ut) {
       var n = kryss3(sum3(p[1], p[0], -1), sum3(p[2], p[0], -1)), l = Math.sqrt(prikk3(n, n)) * (prikk3(n, ut) < 0 ? -1 : 1);
       flater.push({ p: p, n: [n[0] / l, n[1] / l, n[2] / l], farge: 'ytter' }); linjer.push({ p: p.concat([p[0]]), farge: 'kant' });
@@ -1803,16 +1956,21 @@ function figur3D(state, aapen) {
       } else fig.forEach(function (p, i) { var r = fig[(i + 1) % fig.length]; if (lengde(p, r) > 0.05) flater.push({ p: [[p[0], p[1], z], [r[0], r[1], z], [r[0], r[1], -z], [p[0], p[1], -z]], n: utover(enhetsvektor(minus(r, p))).concat([0]), farge: 'ytter' }); });
       f.hel.forEach(function (l) { strek(foran, l, 'laas'); }); f.stiplet.forEach(function (l) { strek(foran, l, 'laas'); });
       if (!g.midt) f.hel.concat(f.stiplet).forEach(function (l) { strek(bakre, l.map(function (p) { return [-p[0], p[1]]; }), 'laas'); });
-      var topp = g.midt ? 0 : g.v / 2;
+      if (b.type === 'snorepose') { /* endene på snorene henger ut på sidene */
+        var ys = b.snorepose.topp + b.snorepose.kanal / 2;
+        [0, W].slice(2 - b.snorepose.snorer).forEach(function (x) { var t = x ? 1 : -1; linjer.push({ p: kurve(function (q) { return [x + t * 22 * Math.sin(Math.PI * q), ys + 12 * Math.sin(Math.PI * q) + 10 * Math.sin(2 * Math.PI * q), 3 * Math.cos(Math.PI * q)]; }, 20), farge: 'laas' }); });
+      }
+      var topp = g.midt ? 0 : g.v / 2, ox = g.ox || 0;
       m.deler.forEach(function (d) {
         if (!d.ytter) return;
         var fl = d.flater.map(function (x) { return { n: x.n, snu: x.snu, r: [x.r[0] + d.start[0], x.r[1] + d.start[1], x.r[2] + d.start[0], x.r[3] + d.start[1]] }; });
-        if (g.ettStykke && d.id === 'hoveddel') fl.push({ n: ['forside'], r: [0, g.nedre + H, g.W, g.nedre + 2 * H] });
+        if (glid.ettStykke && g.ettStykke && d.id === 'hoveddel') fl.push({ n: ['forside'], r: [0, g.nedre + H, g.W, g.nedre + 2 * H] });
         fl.forEach(function (x) {
           x.n.forEach(function (n) {
             var foer = n === 'forside', pkt = foer ? fig : speil, x0 = d.id === 'bakside' || d.id.indexOf('forside') === 0 ? g.fra : x.r[0];
             var y0 = d.id === 'bakside' || d.id.indexOf('forside') === 0 ? 0 : x.r[1];
             pynt(foer ? foran : bakre, Object.assign({}, d, { symboler: [] }), pkt, function (p) {
+              if (rundt) return [foer ? p[0] - x.r[0] + ox : x.snu ? -(p[0] + ox) : p[0] - x.r[2], (x.snu ? x.r[3] - p[1] : p[1]) + topp];
               var px = p[0] - x0, py = x.snu ? x.r[3] - p[1] : p[1] - y0;
               return [foer ? px : x.snu ? -px : px - W, py + topp];
             }, x.r[1], x.r[3]);
@@ -3031,6 +3189,8 @@ function genererDXF(tegning, innst) {
 var FAGORDBOK = [
 ["Typer"],
 ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbörse / Portemonnaie", "Wallet / pouch"],
+["Snorepose", "Snørepose", "Snörpåse", "Zugbeutel", "Drawstring pouch"],
+["Bøylelommebok", "Bøjlepung", "Bygelbörs", "Bügelbörse", "Frame purse / kiss-lock purse"],
 ["Myntlommebok", "Møntpung", "Myntbörs / portmonnä", "Münzbörse / Münztäschchen", "Coin purse"],
 ["Tetraederveske / trekantveske", "Tetraeder-pung", "Tetraederbörs / trekantsväska", "Tetraeder-Täschchen / Pyramidentasche", "Pyramid pouch / tetrahedron pouch"],
 ["Liten poseveske", "Pose-pung", "Dragskoväska / påse", "Beuteltäschchen / Kordelzugbeutel", "Drawstring pouch"],
@@ -3077,6 +3237,8 @@ var FAGORDBOK = [
 ["Papirmodell / prøve", "Papirmodel / prototype", "Pappersmodell / prototyp", "Papiermodell / Prototyp", "Paper mockup / prototype"],
 ["Lukking"],
 ["Uten lukking", "Uden lukning", "Utan knäppning", "Ohne Verschluss", "No closure / open top"],
+["Bøyle", "Bøjle", "Bygel", "Taschenbügel", "Purse frame"],
+["Løpegang", "Løbegang", "Löpgång", "Tunnelzug", "Casing / drawstring channel"],
 ["Glidelås", "Lynlås", "Dragkedja / blixtlås", "Reißverschluss", "Zipper"],
 ["Skjult glidelås", "Skjult lynlås", "Dold dragkedja", "Nahtverdeckter Reißverschluss", "Hidden / invisible zipper"],
 ["Dobbel glidelås", "Dobbelt lynlås", "Dubbel dragkedja", "Doppelreißverschluss", "Double zipper"],
@@ -3228,12 +3390,12 @@ var FAGORDBOK = [
   function byttNivaa(nivaa) {
     state.nivaa = nivaa;
     if (nivaa === 'nybegynner' && trengerErfaren(state)) {
-      skjult = { dybde: state.base.dybde, form: state.base.glidelaas.form, plass: state.base.glidelaas.plass, forskyv: state.base.glidelaas.forskyv, skraa: state.base.glidelaas.skraa };
-      state.base.dybde = 0;
+      skjult = { dybde: state.base.dybde, form: state.base.glidelaas.form, plass: state.base.glidelaas.plass, forskyv: state.base.glidelaas.forskyv, skraa: state.base.glidelaas.skraa, type: state.base.type, bunn: state.base.snorepose.bunn };
+      state.base.dybde = 0; state.base.snorepose.bunn = 'flat'; if (state.base.type === 'boeyle') state.base.type = 'klaff';
       state.base.glidelaas.plass = 'midt'; state.base.glidelaas.forskyv = state.base.glidelaas.skraa = 0; state.base.glidelaas.form = glidelaasForm(state);
       melding(t('Nybegynner viser bare flate lommebøker. Velg Erfaren for å få tilbake det du hadde.'));
     } else if (nivaa === 'erfaren' && skjult) {
-      state.base.dybde = skjult.dybde; state.base.glidelaas.form = skjult.form; state.base.glidelaas.plass = skjult.plass; state.base.glidelaas.forskyv = skjult.forskyv; state.base.glidelaas.skraa = skjult.skraa; skjult = null;
+      state.base.dybde = skjult.dybde; state.base.glidelaas.form = skjult.form; state.base.glidelaas.plass = skjult.plass; state.base.glidelaas.forskyv = skjult.forskyv; state.base.glidelaas.skraa = skjult.skraa; state.base.type = skjult.type; state.base.snorepose.bunn = skjult.bunn; skjult = null;
     }
     vis.tilpasset = true; tegnAlt();
   }
@@ -3247,7 +3409,7 @@ var FAGORDBOK = [
     document.body.className = state.nivaa;
     $('nivaa').value = state.nivaa; $('enhet').value = state.enhet;
     if (document.activeElement !== $('navn')) $('navn').value = state.designNavn;
-    document.querySelectorAll('#baser button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.base === state.base.type)); });
+    document.querySelectorAll('#baser button').forEach(function (b) { b.hidden = b.dataset.base === 'boeyle' && state.nivaa !== 'erfaren'; b.setAttribute('aria-pressed', String(b.dataset.base === state.base.type)); });
   }
 
   /* ---------- Tegning ---------- */

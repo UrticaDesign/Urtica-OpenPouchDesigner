@@ -89,6 +89,7 @@ test('dalbrett og fjellbrett: kortlommene og trekkspillsidene veksler', () => {
 test('tilfeldig design: riktig base og nivå, og aldri varsler', () => {
   let n = 7; const tall = () => (n = (n * 16807) % 2147483647) / 2147483647;
   for (const nivaa of ['nybegynner', 'erfaren']) for (const type of Object.keys(k.BASENAVN)) {
+    if (nivaa === 'nybegynner' && type === 'boeyle') continue; /* bøylelommebok finnes bare i Erfaren */
     const ulike = new Set();
     for (let i = 0; i < 60; i++) {
       const s = k.tilfeldigDesign(med(['base.type', type], ['nivaa', nivaa]), tall), m = k.bygg(s);
