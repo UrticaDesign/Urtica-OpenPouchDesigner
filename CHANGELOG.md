@@ -1,5 +1,12 @@
 # Endringer
 
+## v0.19.0 (2026-12-27)
+
+- Ny modell i Erfaren: syskrin til trådrulle. En stripe går rundt rullen og fortsetter som klaff, og to runde endestykker lukker sidene. Klaffen har plass til et nåleblad på innsiden.
+- Du skriver inn diameteren og lengden på rullen, og velger åpning, overlapp, avrunding og lukking (trykknapp eller løkke rundt en knapp).
+- «Mål en gjenstand» foreslår det runde etuiet når gjenstanden er rund.
+- Gamle syskrin med firkantede sider åpnes som før.
+
 ## v0.18.0 (2026-12-27)
 
 - Lommetypene vises som små figurer med en kort forklaring, og brettet lomme står først. Der brettede lommer ikke går, sier appen hvorfor.

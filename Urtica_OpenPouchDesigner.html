@@ -247,10 +247,10 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
   <div id="panel">
     <button type="button" class="bolk" id="fane1" aria-expanded="false" aria-controls="side1">1 Base</button>
     <div class="side" id="side1" role="region" aria-labelledby="fane1" hidden>
-      <section><h2>Velg base</h2><div id="baser" class="kort"></div><p class="hint">Her er de flate modellene. Dybde, firkantede hjørner, glidelås i kanten, bøylelommebok, boks og komebukuro finner du når du velger nivået Erfaren.</p></section>
+      <section><h2>Velg base</h2><div id="baser" class="kort"></div><p class="hint">Her er de flate modellene. Dybde, firkantede hjørner, glidelås i kanten, bøylelommebok, boks, komebukuro og syskrin finner du når du velger nivået Erfaren.</p></section>
       <section class="maaling"><details><summary>Mål en gjenstand, og få et etui som passer</summary><div id="gr-ting"></div><p class="alltid" id="tingrad">Velg et etui. Målene fylles inn, og du kan endre dem etterpå.</p><div id="etuier"></div></details></section>
       <section class="felt"><h2>Maler</h2><div id="maler" class="malliste"></div><details id="andre"><summary><span>Andre maler</span> (<span id="andretall"></span>)</summary><div id="andremaler"></div></details><button type="button" class="knapp" id="tilfeldig">Tilfeldig design på denne basen</button></section>
-      <section data-uten="rull omslag"><h2>Mål</h2><div id="gr-maal"></div></section>
+      <section data-uten="rull omslag skrin"><h2>Mål</h2><div id="gr-maal"></div></section>
       <section><h2>Form</h2><div id="gr-form"></div></section>
       <section id="innholddel"><h2>Tingene i rullen</h2><div id="gr-innhold"></div></section>
       <section><h2>Sømrom og hakk</h2><div id="gr-soem"></div></section>
@@ -259,10 +259,10 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
     <button type="button" class="bolk" id="fane2" aria-expanded="false" aria-controls="side2">2 Detaljer</button>
     <div class="side" id="side2" role="region" aria-labelledby="fane2" hidden>
       <section id="gr-detalj"></section>
-      <section data-uten="kort rull omslag boks kome"><h2>Lommer på innsiden, i fôret</h2><div id="gr-lomme"></div></section>
-      <section data-uten="kort rull omslag boks kome"><h2>Lommer på utsiden, i ytterstoffet</h2><div id="gr-utelomme"></div></section>
+      <section data-uten="kort rull omslag boks kome skrin"><h2>Lommer på innsiden, i fôret</h2><div id="gr-lomme"></div></section>
+      <section data-uten="kort rull omslag boks kome skrin"><h2>Lommer på utsiden, i ytterstoffet</h2><div id="gr-utelomme"></div></section>
       <section id="veggdel"><h2>Skillevegger</h2><div id="gr-vegg"></div></section>
-      <section data-uten="kort rull omslag boks kome"><h2>Stropp</h2><div id="gr-stropp"></div></section>
+      <section data-uten="kort rull omslag boks kome skrin"><h2>Stropp</h2><div id="gr-stropp"></div></section>
       <section><h2>Sashiko</h2><div id="gr-sashiko"></div></section>
       <section><h2>Pyntesøm og broderi</h2><div id="gr-pynt"></div></section>
       <section><h2>Quilting og dekor</h2><div id="gr-dekor"></div></section>
@@ -398,7 +398,7 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.18.0';
+var UOPD_VERSJON = 'v0.19.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -446,8 +446,8 @@ function ordrekke(s) {
 var EGENNAVN = 'cm|mm|Janome MC550E|Brother|Bernina|Husqvarna Viking|Pfaff|SQ14b|RE20b|SQ20b|RE36b|RE28b|RE10b|Medium|Large Oval|Midi|Maxi|Jumbo|Standard|Splendid Square|Quilter’s|Crown|Royal|Imperial|Majestic|120 Square|Grand|Elite|Deluxe|Supreme|Sashiko|sashiko|redwork|beanstitch|ith|Urtica design|Urtica Design|Cricut|Treasurie|Gathered|Seamwork|Sew4Home|Guthrie & Ghani|FaveQuilts|EduTechWiki|KDE|pyembroidery|Ink/Stitch|Redwork|Wilcom|Embroidery Library|Janome|Quiltingboard'.split('|');
 function settSpraak(kode) { SPRAAK = SPRAAKNAVN[kode] ? kode : 'nb'; }
 
-var BASENAVN = { klaff: 'Brettet lommebok med klaff', konvolutt: 'Konvolutt-lommebok', glidelaas: 'Lommebok med glidelås', kort: 'Brettet kortlommebok', snorepose: 'Snorepose', rull: 'Rulleetui', omslag: 'Etui til pass og lommetørklær', boeyle: 'Bøylelommebok', boks: 'Boks med glidelås', kome: 'Komebukuro' };
-var ERFARENBASER = ['boeyle', 'boks', 'kome']; /* baser med dybde */
+var BASENAVN = { klaff: 'Brettet lommebok med klaff', konvolutt: 'Konvolutt-lommebok', glidelaas: 'Lommebok med glidelås', kort: 'Brettet kortlommebok', snorepose: 'Snorepose', rull: 'Rulleetui', omslag: 'Etui til pass og lommetørklær', boeyle: 'Bøylelommebok', boks: 'Boks med glidelås', kome: 'Komebukuro', skrin: 'Syskrin til trådrulle' };
+var ERFARENBASER = ['boeyle', 'boks', 'kome', 'skrin']; /* baser med dybde */
 var LUKKENAVN = { ingen: 'Uten lukking', trykknapp: 'Trykknapp', knapp: 'Knapp og knapphull', borrelaas: 'Borrelås', snor: 'Snor eller bånd rundt', knyte: 'Knytebånd', strikkloekke: 'Strikkløkke rundt en knapp', strikk: 'Bredt strikk rundt hele', innstikk: 'Klaffen stikkes inn i en stropp', pinneknapp: 'Avlang knapp med snorløkke (pinneknapp)', hekter: 'Hekter', magnet: 'Magnetlås', magnetskjult: 'Skjult magnet', spenne: 'Stropp med spenne', dring: 'Stropp med to D-ringer', vridelaas: 'Vridelås', snoering: 'Snøring', kohaze: 'Kohaze, japanske hekter' };
 /* Klar: så langt må midten av lukkingen være fra kanten av klaffen. Magnetlås er 19 mm i diameter (Prym) og trenger 6 mm fri kant (Sew4Home),
    vridelås 38 × 26 mm (Korps). Bort: så langt nedenfor klaffen motstykket sitter, våre egne forslag. */
@@ -483,6 +483,7 @@ function standardState() {
       snorepose: { loep: 'under', toppAuto: true, topp: 25, kanal: 20, snorer: 2, bunn: 'flat', firkant: 25 },
       boks: { dybde: 60, hempe: true },
       kome: { hemper: 4, snorer: 1 },
+      skrin: { diameter: 30, lengde: 65, rom: 5, aapning: 30, over: 26, radius: 15, lukking: 'trykknapp', naaleblad: true },
       omslag: { slag: 'bok', bredde: 88, hoyde: 125, tykk: 6, flik: 55, strikk: false, pbredde: 110, phoyde: 55, ptykk: 25, overlapp: 5 },
       boeyle: { bredde: 85, bein: 40, hjorne: 10, ut: 15, bunn: 30 },
       rull: { slag: 'verktoy', hold: 'lommer', baand: 'vevd', hempe: 15, hempeavstand: 25, lommeAuto: true, lommehoyde: 100, skraa: false, klaffAuto: true, klaff: 80, naaleblad: false, naalepute: false, bredde: 110, lengde: 400, antall: 4, hlomme: 55,
@@ -515,7 +516,7 @@ function standardState() {
 
 /* Alle feltene brukeren kan endre. Listen styrer både skjemaet og
    kontrollen av designfiler som åpnes. type: mm | valg | ja | tekst */
-function ikkeRull(s) { return s.base.type !== 'rull' && s.base.type !== 'omslag'; }
+function ikkeRull(s) { return ['rull', 'omslag', 'skrin'].indexOf(s.base.type) < 0; }
 function erBok(s) { return s.base.type === 'omslag' && s.base.omslag.slag === 'bok'; }
 function erPakke(s) { return s.base.type === 'omslag' && s.base.omslag.slag === 'lommetoerkle'; }
 function erVerktoy(s) { return s.base.type === 'rull' && s.base.rull.slag === 'verktoy'; }
@@ -773,7 +774,7 @@ function krympProsent(s) {
 /* Målet lagene grovklippes i før quilting, rundet opp til nærmeste 5 mm */
 function grovMaal(s, w, h) { return [w, h].map(function (v) { return Math.ceil((v * (1 + krympProsent(s) / 100) + s.details.dekor.monn) / 5 - 1e-6) * 5; }); }
 /* disse basene har sine egne lommer, og verken stropp eller hank */
-function ikkeKort(s) { return ['kort', 'rull', 'omslag', 'boks', 'kome'].indexOf(s.base.type) < 0; }
+function ikkeKort(s) { return ['kort', 'rull', 'omslag', 'boks', 'kome', 'skrin'].indexOf(s.base.type) < 0; }
 /* Lommene. details.lomme, lomme2 og lomme3 sitter på fôret, utelomme, utelomme2 og utelomme3 på ytterstoffet, og vegglomme på skilleveggene.
    På hvert stoff har hver flate høyst én slags lomme, så det er en plass til hver flate. */
 var LOMMEPLASSER = { lomme: ['lomme', 'lomme2', 'lomme3'], utelomme: ['utelomme', 'utelomme2', 'utelomme3'] }, FLATELOMMER = LOMMEPLASSER.lomme.concat(LOMMEPLASSER.utelomme);
@@ -934,6 +935,14 @@ var FELT = [
   { gr: 'form', sti: 'base.boks.hempe', navn: 'Hempe i hver ende', type: 'ja', vis: erBase('boks'), hint: 'Hold i hempene når du åpner og lukker glidelåsen.' },
   { gr: 'form', sti: 'base.kome.hemper', navn: 'Antall hemper', type: 'valg', tall: true, valg: { 4: '4, midt på hver side', 8: '8, midt på og i hvert hjørne' }, vis: erBase('kome') },
   { gr: 'form', sti: 'base.kome.snorer', navn: 'Antall snorer', type: 'valg', tall: true, valg: { 1: 'Én, dras fra den ene siden', 2: 'To, dras fra hver sin side' }, vis: erBase('kome') },
+  { gr: 'form', sti: 'base.skrin.diameter', navn: 'Diameter på trådrullen', type: 'mm', min: 15, maks: 100, vis: erBase('skrin'), hint: 'Mål tvers over enden, der rullen er bredest.' },
+  { gr: 'form', sti: 'base.skrin.lengde', navn: 'Lengde på trådrullen', type: 'mm', min: 20, maks: 200, vis: erBase('skrin') },
+  { gr: 'form', sti: 'base.skrin.rom', navn: 'Ekstra plass rundt rullen', type: 'mm', min: 2, maks: 25, vis: erBase('skrin'), hint: 'Tykt stoff og mellomlegg trenger mer plass.' },
+  { gr: 'form', sti: 'base.skrin.aapning', navn: 'Hvor stor åpningen er', type: 'tall', min: 20, maks: 45, vis: erBase('skrin'), hint: 'I prosent av veien rundt. Klaffen dekker åpningen.' },
+  { gr: 'form', sti: 'base.skrin.over', navn: 'Klaffen går forbi åpningen med', type: 'mm', min: 24, maks: 100, dynMaks: function (s) { return Math.floor(skrinMaal(s).arc - 15); }, vis: erBase('skrin') },
+  { gr: 'form', sti: 'base.skrin.radius', navn: 'Avrunding på klaffen', type: 'mm', min: 0, maks: 100, dynMaks: function (s) { return Math.floor(skrinMaal(s).B / 2); }, vis: erBase('skrin') },
+  { gr: 'form', sti: 'base.skrin.lukking', navn: 'Lukking', type: 'valg', valg: { trykknapp: 'Trykknapp', loekke: 'Løkke rundt en knapp' }, vis: erBase('skrin') },
+  { gr: 'form', sti: 'base.skrin.naaleblad', navn: 'Nåleblad av ullfilt', type: 'ja', vis: erBase('skrin') },
   { gr: 'form', sti: 'base.omslag.slag', navn: 'Hva skal etuiet til?', type: 'valg', valg: { bok: 'Pass eller notatbok', lommetoerkle: 'Papirlommetørklær' }, vis: erBase('omslag') },
   { gr: 'form', sti: 'base.omslag.bredde', navn: 'Bredde på boken, lukket', type: 'mm', min: 50, maks: 250, vis: erBok, hint: 'Et pass er 8,8 cm bredt og 12,5 cm høyt når det er lukket.' },
   { gr: 'form', sti: 'base.omslag.hoyde', navn: 'Høyde på boken', type: 'mm', min: 60, maks: 330, vis: erBok },
@@ -1262,7 +1271,7 @@ var MALER = {
   haandledd: { navn: 'Glidelåslommebok med håndrem', base: { type: 'glidelaas', bredde: 180, hoyde: 110, glidelaas: { endestykker: true } }, details: { fester: { plass: 'hoyre' }, stropp: { type: 'haandhekte' }, lomme: { type: 'kortlommer' } } },
   rundtre: { navn: 'Lommebok med glidelås rundt tre sider', base: { type: 'glidelaas', bredde: 200, hoyde: 110, glidelaas: { plass: 'tre' } } },
   rundto: { navn: 'Etui med glidelås rundt to sider', base: { type: 'glidelaas', bredde: 180, hoyde: 130, glidelaas: { plass: 'to' } } },
-  syskrin: { navn: 'Lite syskrin til en trådrulle', base: { type: 'klaff', bredde: 70, hoyde: 45, dybde: 40, klaff: { hoyde: 35, radiusV: 12, radiusH: 12, vinger: 'paasatt' } } },
+  syskrin: { navn: 'Lite syskrin til en trådrulle', base: { type: 'skrin' } },
   blyantrull: { navn: 'Rulleetui til blyanter', base: { type: 'rull', rull: { t1: ting(12, 190, 7) } } },
   pinnerull: { navn: 'Rulleetui til strikkepinner', base: { type: 'rull', rull: { klaffAuto: true, t1: ting(2, 350, 3), t2: ting(2, 350, 4), t3: ting(2, 350, 5), t4: ting(2, 350, 6), t5: ting(2, 350, 8) } } },
   heklerull: { navn: 'Rulleetui til heklenåler', base: { type: 'rull', rull: { hold: 'begge', t1: ting(3, 150, 3), t2: ting(4, 150, 5), t3: ting(2, 150, 8), t4: ting(1, 150, 12) } } },
@@ -1311,6 +1320,7 @@ var TILFELDIG = {
   boeyle: ['boeyle.ut', 'boeyle.bunn'],
   boks: ['boks.hempe'],
   kome: ['kome.hemper', 'kome.snorer'],
+  skrin: ['skrin.aapning', 'skrin.radius', 'skrin.lukking', 'skrin.naaleblad'],
   omslag: ['omslag.slag', 'omslag.strikk'],
   rull: ['rull.hold', 'rull.baand', 'rull.skraa', 'rull.naaleblad']
 };
@@ -1505,7 +1515,7 @@ function lagDel(state, o) {
   if (o.vreng && o.vreng.streker.length) symboler.push({ type: 'tekst', p: pluss(o.vreng.midt, o.vreng.inn, 5), tekst: (o.vrengTekst || 'Vrengeåpning') + ' ' + Math.round(o.vreng.l) + ' mm', midt: Math.abs(o.vreng.inn[1]) > 0.9, venstre: o.vreng.inn[0] < -0.1 });
   return {
     id: o.id, navn: o.navn, start: [x0, y0], klippAntall: 1, klippTekst: klippTekst(state, o.ytter, o.forAnt, o.enkel),
-    klippTillegg: (o.halvt ? 'Klipp halvparten speilvendt. ' : o.speil && o.ytter && o.forAnt ? 'Klipp fôret speilvendt. ' : '') + (o.ytter && !o.enkel && sashikoGrov(state) ? 'Grovklipp til sashiko: ' + maalTekst(state, [ramme(poly).w + SASHIKOMONN, ramme(poly).h + SASHIKOMONN]) : o.ytter && !o.enkel && quiltesDel(state) ? 'Grovklipp til quilting: ' + maalTekst(state, grovMaal(state, ramme(poly).w, ramme(poly).h)) : o.ytter && !o.enkel && !quiltes(state) && st.type !== 'ingen' && st.soemrom === 'uten' ? (erMellomlegg(state) ? 'Mellomlegg' : 'Stabilisator') + ': klipp langs sømlinjen' : ''),
+    klippTillegg: ((o.halvt ? 'Klipp halvparten speilvendt. ' : o.speil && o.ytter && o.forAnt ? 'Klipp fôret speilvendt. ' : '') + (o.ytter && !o.enkel && sashikoGrov(state) ? 'Grovklipp til sashiko: ' + maalTekst(state, [ramme(poly).w + SASHIKOMONN, ramme(poly).h + SASHIKOMONN]) : o.ytter && !o.enkel && quiltesDel(state) ? 'Grovklipp til quilting: ' + maalTekst(state, grovMaal(state, ramme(poly).w, ramme(poly).h)) : o.ytter && !o.enkel && !quiltes(state) && st.type !== 'ingen' && st.soemrom === 'uten' ? (erMellomlegg(state) ? 'Mellomlegg' : 'Stabilisator') + ': klipp langs sømlinjen' : '')).trim(),
     grov: o.ytter && !o.enkel && quiltesDel(state) ? grovMaal(state, ramme(poly).w, ramme(poly).h) : o.ytter && !o.enkel && sashikoGrov(state) ? [ramme(poly).w + SASHIKOMONN, ramme(poly).h + SASHIKOMONN] : null,
     b: ramme(poly), poly: poly, soemPoly: soem, soem: ramme(soem), 
     merkelapper: (o.soemStreker || []).concat(o.vreng && o.vreng.streker.length ? [o.vreng.streker.flat()] : []).map(fls).map(ramme), /* felter teksten og kontrollruten går utenom */
@@ -3138,6 +3148,39 @@ function komeSteg(state) {
 /* ---------- Base 10: etui til pass, bok eller papirlommetørklær ---------- */
 /* Boken trenger litt luft. Omslaget stikkes 3 mm fra kanten, og det går av høyden. Våre egne forslag. */
 var OMSLAG = { luft: 5, stikk: 3 };
+/* Syskrin til én trådrulle: en stripe rundt rullen, der den ene enden er klaff, og to runde endestykker.
+   arc er den delen av stripen som sys til endestykkene, gap er åpningen og K er klaffen. Regnes ut fra pi × diameteren. */
+function skrinMaal(state) {
+  var q = state.base.skrin, D = q.diameter + q.rom, U = Math.PI * D, gap = U * q.aapning / 100, arc = U - gap, over = Math.max(24, Math.min(q.over, arc - 15)), B = q.lengde + q.rom;
+  return { D: D, U: U, gap: gap, arc: arc, over: over, K: gap + over, B: B, T: U + over, r: Math.min(q.radius, B / 2, gap + over - 5) };
+}
+function byggSkrin(state) {
+  var m = skrinMaal(state), q = state.base.skrin, s = state.base.soemrom, B = m.B, K = m.K, T = m.T, R = m.D / 2, varsler = [], sym = [], info = [['Ferdig mål', [B, m.D, m.D]]];
+  var h = Math.PI * q.aapning / 100, vr = vrengeMerke([B, K], [B, T], state.base.vrengeaapning, s), blad = K - 4 - (q.lukking === 'loekke' ? 8 : 24);
+  function rund(fra, til) { var ut = [], n = 40; for (var i = 0; i <= n; i++) { var v = fra + (til - fra) * i / n; ut.push([R + R * Math.cos(v), R + R * Math.sin(v)]); } return ut; }
+  var ring = rund(0.5 * Math.PI - (Math.PI - h), 0.5 * Math.PI + (Math.PI - h)), vrE = vrengeLangs(ring, Math.min(state.base.vrengeaapning, 0.4 * m.U), s);
+  sym.push({ type: 'kryss', p: [0, K], tekst: '' }, { type: 'kryss', p: [B, K], tekst: 'Endestykkene begynner her' });
+  if (q.lukking === 'trykknapp') sym.push({ type: 'knapp', p: [B / 2, 12], tekst: 'Trykknapp' }, { type: 'knapp', p: [B / 2, T - m.over + 12], tekst: 'Trykknapp, motstykke' });
+  else sym.push({ type: 'kryss', p: [B / 2, 0], tekst: 'Løkke' }, { type: 'knapp', p: [B / 2, T - m.over - 8], tekst: 'Knapp' });
+  if (q.naaleblad) {
+    if (blad < 12) varsler.push('Det er ikke plass til nålebladet på klaffen. Gjør åpningen større, eller la klaffen gå lenger forbi åpningen.');
+    else { sym.push({ type: 'omriss', rull: true, p: [B / 2, K - 4 - blad / 2], w: B - 14, h: blad, tekst: 'Nåleblad, på fôret' }); info.push(['Nåleblad av ullfilt, 1 stk', [B - 14, blad]]); }
+  }
+  if (m.D < 30) varsler.push('Endestykkene er små og vanskelige å vende. Velg mer plass rundt rullen, eller sy dem for hånd.');
+  if (vr.l < state.base.vrengeaapning - 0.01) varsler.push('Vrengeåpningen er kortet ned til ' + Math.round(vr.l) + ' mm, så den holder seg unna hjørnene.');
+  var deler = [
+    lagDel(state, { id: 'hoveddel', navn: 'Stripe med klaff', ytter: 1, forAnt: 1, hjorner: [[0, 0, m.r], [B, 0, m.r], [B, T], [0, T]], vreng: vr, hakkBredde: B, symboler: sym, flater: [{ n: 'forside bakside', r: [0, K, B, T] }], tekst: { x: 4, y: K + 6, w: B - 8, h: Math.max(10, m.arc - m.over - 12) } }),
+    lagDel(state, { id: 'ende', navn: 'Endestykke', ytter: 2, forAnt: 2, hjorner: [[0, 0, R], [m.D, 0, R], [m.D, m.D, R], [0, m.D, R]], vreng: vrE, hakkBredde: m.D, symboler: [{ type: 'kryss', p: ring[0], tekst: '' }, { type: 'kryss', p: ring[ring.length - 1], tekst: '' }, { type: 'tekst', midt: true, p: [R, 4], tekst: 'Åpning' }], tekst: { x: R * 0.4, y: R * 0.5, w: R * 1.2, h: R } })];
+  if (q.lukking === 'loekke') deler.push(remse(state, 'loekke', 'Løkke til knapp', 1, 6, 60));
+  return { deler: deler, par: [{ navn: 'Stripen mot endestykket', a: T - K, b: linjeLengde(ring) }], varsler: varsler, info: info };
+}
+function skrinSteg(state) {
+  var q = state.base.skrin, l = q.lukking === 'loekke';
+  return (q.naaleblad ? ['Sy nålebladet på fôret ved merket.'] : []).concat(l ? ['Lag løkken til knappen. Brett remsen på midten av langsiden, og åpne den igjen. Brett langsidene inn til midten, og brett remsen sammen. Sy den åpne siden, 2–3 mm fra kanten.', 'Fest løkken midt på klaffens kant. Den skal ligge inn mot midten, mellom lagene.'] : [],
+    ['Legg ytterstoff og fôr rett mot rett. Sy rundt på sømlinjen, og la vrengeåpningen stå. Gjør det samme med de to endestykkene.', 'Klipp hjørner og hakk som merket. Vend gjennom åpningen, og press. Sy igjen åpningene for hånd.',
+      l ? 'Sy knappen på ved merket.' : 'Sett i trykknappen, den ene delen på klaffen og den andre ved merket i den andre enden.',
+      'Sy den ene langsiden av stripen til kanten av et endestykke for hånd, med små sting over kanten. Begynn ved merket der klaffen starter, og gå rundt til det andre merket. Endestykket er åpent mellom merkene.', 'Sy det andre endestykket til den andre langsiden på samme måte.', 'Legg trådrullen i, og lukk klaffen over åpningen.']);
+}
 function omslagMaal(state) {
   var o = state.base.omslag;
   if (o.slag === 'bok') return { bok: true, B: o.bredde + OMSLAG.luft, H: o.hoyde + OMSLAG.luft + 2 * OMSLAG.stikk, r: o.tykk + 2, f: Math.min(o.flik, o.bredde - 8) };
@@ -3178,12 +3221,13 @@ function etuiForslag(state) {
   function opp(v) { return Math.ceil(v / 5) * 5; }
   function legg(navn, base, details) {
     if (base.type !== 'rull' && (base.bredde > 400 || base.hoyde > 350 || base.dybde > 150)) return;
-    if (base.type !== 'rull' && base.type !== 'omslag') { base.bredde = Math.max(40, base.bredde); base.hoyde = Math.max(40, base.hoyde); }
+    if (['rull', 'omslag', 'skrin'].indexOf(base.type) < 0) { base.bredde = Math.max(40, base.bredde); base.hoyde = Math.max(40, base.hoyde); }
     var s = standardState(); s.nivaa = state.nivaa; flett(s.base, base);
     if (state.nivaa !== 'erfaren' && trengerErfaren(s)) return;
-    ut.push({ navn: navn, base: base, maal: base.type === 'rull' || base.type === 'omslag' ? null : base.type === 'boks' ? [base.bredde, base.hoyde, base.boks.dybde] : [base.bredde, base.hoyde].concat(base.dybde ? [base.dybde] : []) });
+    ut.push({ navn: navn, base: base, maal: ['rull', 'omslag', 'skrin'].indexOf(base.type) >= 0 ? null : base.type === 'boks' ? [base.bredde, base.hoyde, base.boks.dybde] : [base.bredde, base.hoyde].concat(base.dybde ? [base.dybde] : []) });
   }
   function klaff(h) { return { hoyde: Math.max(30, opp(h * 0.6)), radiusV: Math.min(20, opp(h * 0.25)), radiusH: Math.min(20, opp(h * 0.25)) }; }
+  if (rund && T >= 15 && T <= 100 && L <= 200) legg('Rundt etui med klaff', { type: 'skrin', skrin: { diameter: T, lengde: L, rom: Math.max(4, Math.round(mer / 2)), naaleblad: L <= 100 } });
   if (T >= 8) {
     var D = opp(T + mer / 2), B = opp(x + mer), H = opp(y + mer), c = opp((T + mer) / 2);
     legg('Med klaff og sider', { type: 'klaff', bredde: B, hoyde: H, dybde: D, klaff: Object.assign(klaff(H), { vinger: 'paasatt' }) });
@@ -3247,7 +3291,7 @@ function byggBoeyle(state) {
 }
 
 function bygg(state) {
-  var ut = { klaff: byggKlaff, konvolutt: byggKonvolutt, glidelaas: laasRundt(state) ? byggRundt : byggGlidelaas, kort: byggKort, snorepose: byggSnorepose, boeyle: byggBoeyle, rull: byggRull, boks: byggBoks, kome: byggKome, omslag: byggOmslag }[state.base.type](state);
+  var ut = { klaff: byggKlaff, konvolutt: byggKonvolutt, glidelaas: laasRundt(state) ? byggRundt : byggGlidelaas, kort: byggKort, snorepose: byggSnorepose, boeyle: byggBoeyle, rull: byggRull, boks: byggBoks, kome: byggKome, omslag: byggOmslag, skrin: byggSkrin }[state.base.type](state);
   leggTilDetaljer(state, ut);
   leggTilMotiv(state, ut);
   if (harSashiko(state)) {
@@ -3405,6 +3449,7 @@ function hovedsteg(state) {
   else if (b.type === 'boks') ut = ut.concat(boksSteg(state, hand));
   else if (b.type === 'kome') ut = ut.concat(komeSteg(state));
   else if (b.type === 'omslag') ut = ut.concat(omslagSteg(state));
+  else if (b.type === 'skrin') ut = ut.concat(skrinSteg(state));
   else if (b.type === 'snorepose') {
     var po = b.snorepose, pl = poseLoep(state), ned = maalTekst(state, [pl.y1]), bort = maalTekst(state, [pl.y2]), egen = po.loep === 'kanal';
     ut.push('Brett ytterstoffet rett mot rett langs brettelinjen. ' + (egen ? 'Sy sidene.' : 'Sy sidene, men la det være åpent ved merkene for løpegangen på hver side. Der skal snoren inn.'), egen ? 'Sy fôret på samme måte, men la vrengeåpningen i siden stå.' : 'Sy fôret på samme måte, uten åpninger til snoren, men la vrengeåpningen i siden stå.');
@@ -4162,6 +4207,11 @@ function ferdigFigur(state, apen) {
     (b.kome.hemper === 8 ? [0.06, 0.5, 0.94] : [0.5]).forEach(function (x) { topp.push([[B * x - lk / 2, lk * 1.4], [B * x - lk / 3, 0], [B * x + lk / 3, 0], [B * x + lk / 2, lk * 1.4]]); });
     return { b: B, h: H + lk * 1.4, flater: [[[0, lk * 1.4], [B, lk * 1.4], [B, H + lk * 1.4], [0, H + lk * 1.4]]], hel: topp, stiplet: [[[0, lk * 0.7], [B, lk * 0.7]]] };
   }
+  if (b.type === 'skrin') {
+    var sk = skrinMaal(state), rx = sk.D * 0.2, oval = [], y3 = sk.D * 0.62, r3 = Math.min(sk.r, y3 * 0.8, sk.B / 2);
+    for (var v3 = 0; v3 < 32; v3++) oval.push([sk.B + rx * Math.cos(v3 * Math.PI / 16), sk.D / 2 + sk.D / 2 * Math.sin(v3 * Math.PI / 16)]);
+    return { b: sk.B + rx, h: sk.D, flater: [[[0, 0], [sk.B, 0], [sk.B, sk.D], [0, sk.D]], lagOmriss([[0, sk.D - y3, r3], [sk.B, sk.D - y3, r3], [sk.B, sk.D], [0, sk.D]]).pkt, oval], hel: [], stiplet: [] };
+  }
   if (b.type === 'omslag') {
     var om3 = omslagMaal(state);
     if (!om3.bok) return { b: om3.B, h: om3.H, flater: [[[0, 0], [om3.B, 0], [om3.B, om3.H], [0, om3.H]]], hel: [[[0, om3.H / 2], [om3.B, om3.H / 2]]], stiplet: [] };
@@ -4357,6 +4407,21 @@ function figur3D(state, aapen) {
     });
     legg({ O: [0, H, dz], U: [1, 0, 0], V: [0, 0, -1] }, rekt(B, dz));
     if (bk) { var lokk = { O: [0, 0, 0], U: [1, 0, 0], V: [0, 0, 1] }; legg(lokk, rekt(B, dz)); [-bx.v / 2, bx.v / 2].forEach(function (y) { strek(lokk, [[0, dz / 2 + y], [B, dz / 2 + y]], 'laas'); }); }
+  } else if (b.type === 'skrin') {
+    var sr = skrinMaal(state), Rs = sr.D / 2, h0 = -PI * b.skrin.aapning / 100 + 0.25, form = lagOmriss([[0, 0, sr.r], [sr.B, 0, sr.r], [sr.B, sr.T], [0, sr.T]]).pkt;
+    var baand = function (P, f, ya, yb) { /* et bånd av stripen, der V peker mot den sydde enden */
+      var R = { O: P, U: [1, 0, 0], V: [0, Math.cos(f), Math.sin(f)] }, a = breddeVed(form, ya + 0.01), c = breddeVed(form, yb - 0.01), pk = [[a[0], 0], [a[1], 0], [c[1], yb - ya], [c[0], yb - ya]];
+      flater.push({ p: pk.map(function (q) { return iRom(R, q); }), n: normal(R), farge: 'ytter' });
+      [[pk[0], pk[3]], [pk[1], pk[2]]].concat(ya < 0.01 ? [[pk[0], pk[1]]] : [], yb > sr.T - 0.01 ? [[pk[3], pk[2]]] : []).forEach(function (l) { linjer.push({ p: l.map(function (q) { return iRom(R, q); }), farge: 'kant' }); });
+      pynt(R, del, pk, function (p) { return [p[0], p[1] - ya]; });
+    };
+    var N1 = 24, st1 = sr.arc / N1, d1 = 2 * Math.asin(st1 / 2 / Rs), P1 = [0, Rs - Rs * Math.sin(h0), Rs * Math.cos(h0)], f1 = h0 - d1 / 2;
+    for (var i1 = 0; i1 < N1; i1++) { baand(P1, f1, sr.K + i1 * st1, sr.K + (i1 + 1) * st1); P1 = [0, P1[1] + st1 * Math.cos(f1), P1[2] + st1 * Math.sin(f1)]; f1 -= d1; }
+    var N2 = 20, st2 = sr.K / N2, d2 = st2 / (Rs + 1.5) * lukket, P2 = [0, Rs - (Rs + 1) * Math.sin(h0), (Rs + 1) * Math.cos(h0)], f2 = h0 - 2.1 * aapen + d2 / 2;
+    for (var i2 = 0; i2 < N2; i2++) { P2 = [0, P2[1] - st2 * Math.cos(f2), P2[2] - st2 * Math.sin(f2)]; baand(P2, f2, sr.K - (i2 + 1) * st2, sr.K - i2 * st2); f2 += d2; }
+    var skive = []; for (var i3 = 0; i3 < 40; i3++) skive.push([Rs * Math.cos(i3 * PI / 20), Rs * Math.sin(i3 * PI / 20)]);
+    legg({ O: [sr.B, Rs, 0], U: [0, 0, -1], V: [0, 1, 0] }, skive); legg({ O: [0, Rs, 0], U: [0, 0, 1], V: [0, 1, 0] }, skive);
+    kanAapnes = true;
   } else if (b.type === 'omslag') {
     var os = omslagMaal(state), oB = os.B, oH = os.H, rekt2 = function (x0, y0, x1, y1) { return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; }, bakre2 = { O: [oB, 0, 0], U: [-1, 0, 0], V: [0, 1, 0] };
     if (os.bok) {
@@ -7242,7 +7307,7 @@ ORDLISTER = {
 "Noen av tingene er for tykke til hempene i gardinbåndet.": "Nogle af tingene er for tykke til løkkerne i gardinbåndet.",
 "Nåleblad": "Nåleblad",
 "Nåleblad av ullfilt": "Nåleblad af uldfilt",
-"Nåleblad av ullfilt, # stk": "Nåleblad af uldfilt, # stk.",
+"Nåleblad av ullfilt, # stk": "Nåleblad af uldfilt, # stk",
 "Nåleblad, på fôret": "Nåleblad, på foret",
 "Nålepute": "Nålepude",
 "Nålepute, # stoffstykker": "Nålepude, # stofstykker",
@@ -7666,7 +7731,42 @@ ORDLISTER = {
 "Sy tvers over ved bunnen av sidelommene, gjennom alle lagene i folden.": "Sy på tværs ved bunden af sidelommerne, gennem alle lag i folden.",
 "Sy langs åpningen på sidelommene, # mm fra bretten, og tvers over ved bunnen.": "Sy langs åbningen på sidelommerne, # mm fra folden, og på tværs ved bunden.",
 "Grå firkant ved siden av delene, eller inne i en del når arket er fullt.": "Grå firkant ved siden af delene, eller inde i en del når arket er fuldt.",
-"Kontrollruten fikk ikke plass på arkene med mønster, og står på siste side.": "Kontrolruden fik ikke plads på arkene med mønster og står på sidste side."
+"Kontrollruten fikk ikke plass på arkene med mønster, og står på siste side.": "Kontrolruden fik ikke plads på arkene med mønster og står på sidste side.",
+"Syskrin til trådrulle": "Syskrin til trådrulle",
+"Diameter på trådrullen": "Diameter på trådrullen",
+"Mål tvers over enden, der rullen er bredest.": "Mål på tværs af enden, hvor rullen er bredest.",
+"Lengde på trådrullen": "Længde på trådrullen",
+"Ekstra plass rundt rullen": "Ekstra plads omkring rullen",
+"Tykt stoff og mellomlegg trenger mer plass.": "Tykt stof og mellemlæg kræver mere plads.",
+"Hvor stor åpningen er": "Hvor stor åbningen er",
+"I prosent av veien rundt.": "I procent af vejen rundt.",
+"Klaffen dekker åpningen.": "Klappen dækker åbningen.",
+"Klaffen går forbi åpningen med": "Klappen går forbi åbningen med",
+"Avrunding på klaffen": "Afrunding på klappen",
+"Stripe med klaff": "Strimmel med klap",
+"Endestykkene begynner her": "Endestykkerne begynder her",
+"Det er ikke plass til nålebladet på klaffen.": "Der er ikke plads til nålebladet på klappen.",
+"Gjør åpningen større, eller la klaffen gå lenger forbi åpningen.": "Gør åbningen større, eller lad klappen gå længere forbi åbningen.",
+"Endestykkene er små og vanskelige å vende.": "Endestykkerne er små og svære at vende.",
+"Velg mer plass rundt rullen, eller sy dem for hånd.": "Vælg mere plads omkring rullen, eller sy dem i hånden.",
+"Sy nålebladet på fôret ved merket.": "Sy nålebladet på foret ved mærket.",
+"Fest løkken midt på klaffens kant.": "Fastgør løkken midt på klappens kant.",
+"Gjør det samme med de to endestykkene.": "Gør det samme med de to endestykker.",
+"Sy igjen åpningene for hånd.": "Sy åbningerne til i hånden.",
+"Sy knappen på ved merket.": "Sy knappen på ved mærket.",
+"Sett i trykknappen, den ene delen på klaffen og den andre ved merket i den andre enden.": "Sæt trykknappen i, den ene del på klappen og den anden ved mærket i den anden ende.",
+"Sy den ene langsiden av stripen til kanten av et endestykke for hånd, med små sting over kanten.": "Sy den ene langside af strimlen til kanten af et endestykke i hånden, med små sting over kanten.",
+"Begynn ved merket der klaffen starter, og gå rundt til det andre merket.": "Begynd ved mærket hvor klappen starter, og gå rundt til det andet mærke.",
+"Endestykket er åpent mellom merkene.": "Endestykket er åbent mellem mærkerne.",
+"Sy det andre endestykket til den andre langsiden på samme måte.": "Sy det andet endestykke til den anden langside på samme måde.",
+"Legg trådrullen i, og lukk klaffen over åpningen.": "Læg trådrullen i, og luk klappen over åbningen.",
+"Rundt etui med klaff": "Rundt etui med klap",
+"Dybde, firkantede hjørner, glidelås i kanten, bøylelommebok, boks, komebukuro og syskrin finner du når du velger nivået Erfaren.": "Dybde, firkantede hjørner, lynlås i kanten, bøjlepung, boks, komebukuro og syskrin finder du, når du vælger niveauet Erfaren.",
+"Det er ikke plass til både to stropper og en håndrem i sidene.": "Der er ikke plads til både to stropper og en håndledsrem i siderne.",
+"Bit A# til stripe med klaff": "Stykke A# til strimmel med klap",
+"Bit A# til side, ytterstoff": "Stykke A# til side, yderstof",
+"Bit B# til stripe med klaff": "Stykke B# til strimmel med klap",
+"Bit B# til side, ytterstoff": "Stykke B# til side, yderstof"
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -9592,7 +9692,42 @@ ORDLISTER = {
 "Sy tvers over ved bunnen av sidelommene, gjennom alle lagene i folden.": "Sy tvärs över vid sidofickornas botten, genom alla lager i vecket.",
 "Sy langs åpningen på sidelommene, # mm fra bretten, og tvers over ved bunnen.": "Sy längs öppningen på sidofickorna, # mm från vecket, och tvärs över vid botten.",
 "Grå firkant ved siden av delene, eller inne i en del når arket er fullt.": "Grå fyrkant bredvid delarna, eller inne i en del när arket är fullt.",
-"Kontrollruten fikk ikke plass på arkene med mønster, og står på siste side.": "Kontrollrutan fick inte plats på arken med mönster och står på sista sidan."
+"Kontrollruten fikk ikke plass på arkene med mønster, og står på siste side.": "Kontrollrutan fick inte plats på arken med mönster och står på sista sidan.",
+"Syskrin til trådrulle": "Syskrin för trådrulle",
+"Diameter på trådrullen": "Trådrullens diameter",
+"Mål tvers over enden, der rullen er bredest.": "Mät tvärs över änden, där rullen är bredast.",
+"Lengde på trådrullen": "Trådrullens längd",
+"Ekstra plass rundt rullen": "Extra utrymme runt rullen",
+"Tykt stoff og mellomlegg trenger mer plass.": "Tjockt tyg och mellanlägg kräver mer plats.",
+"Hvor stor åpningen er": "Hur stor öppningen är",
+"I prosent av veien rundt.": "I procent av vägen runt.",
+"Klaffen dekker åpningen.": "Klaffen täcker öppningen.",
+"Klaffen går forbi åpningen med": "Klaffen går förbi öppningen med",
+"Avrunding på klaffen": "Avrundning på klaffen",
+"Stripe med klaff": "Remsa med klaff",
+"Endestykkene begynner her": "Ändstyckena börjar här",
+"Det er ikke plass til nålebladet på klaffen.": "Nålbladet får inte plats på klaffen.",
+"Gjør åpningen større, eller la klaffen gå lenger forbi åpningen.": "Gör öppningen större, eller låt klaffen gå längre förbi öppningen.",
+"Endestykkene er små og vanskelige å vende.": "Ändstyckena är små och svåra att vända.",
+"Velg mer plass rundt rullen, eller sy dem for hånd.": "Välj mer utrymme runt rullen, eller sy dem för hand.",
+"Sy nålebladet på fôret ved merket.": "Sy fast nålbladet på fodret vid märket.",
+"Fest løkken midt på klaffens kant.": "Fäst öglan mitt på klaffens kant.",
+"Gjør det samme med de to endestykkene.": "Gör likadant med de två ändstyckena.",
+"Sy igjen åpningene for hånd.": "Sy igen öppningarna för hand.",
+"Sy knappen på ved merket.": "Sy fast knappen vid märket.",
+"Sett i trykknappen, den ene delen på klaffen og den andre ved merket i den andre enden.": "Sätt i tryckknappen, den ena delen på klaffen och den andra vid märket i andra änden.",
+"Sy den ene langsiden av stripen til kanten av et endestykke for hånd, med små sting over kanten.": "Sy remsans ena långsida till kanten av ett ändstycke för hand, med små stygn över kanten.",
+"Begynn ved merket der klaffen starter, og gå rundt til det andre merket.": "Börja vid märket där klaffen börjar och gå runt till det andra märket.",
+"Endestykket er åpent mellom merkene.": "Ändstycket är öppet mellan märkena.",
+"Sy det andre endestykket til den andre langsiden på samme måte.": "Sy det andra ändstycket till den andra långsidan på samma sätt.",
+"Legg trådrullen i, og lukk klaffen over åpningen.": "Lägg i trådrullen och stäng klaffen över öppningen.",
+"Rundt etui med klaff": "Runt etui med klaff",
+"Dybde, firkantede hjørner, glidelås i kanten, bøylelommebok, boks, komebukuro og syskrin finner du når du velger nivået Erfaren.": "Djup, fyrkantiga hörn, dragkedja i kanten, bygelbörs, box, komebukuro och syskrin hittar du när du väljer nivån Erfaren.",
+"Det er ikke plass til både to stropper og en håndrem i sidene.": "Det finns inte plats för både två öglor och en handledsrem i sidorna.",
+"Bit A# til stripe med klaff": "Bit A# till remsa med klaff",
+"Bit A# til side, ytterstoff": "Bit A# till sida, yttertyg",
+"Bit B# til stripe med klaff": "Bit B# till remsa med klaff",
+"Bit B# til side, ytterstoff": "Bit B# till sida, yttertyg"
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -11094,7 +11229,7 @@ ORDLISTER = {
 "Noen av tingene er for tykke til hempene i gardinbåndet.": "Einige Gegenstände sind zu dick für die Schlaufen im Gardinenband.",
 "Nåleblad": "Nadelblatt",
 "Nåleblad av ullfilt": "Nadelblatt aus Wollfilz",
-"Nåleblad av ullfilt, # stk": "Nadelblatt aus Wollfilz, # Stück",
+"Nåleblad av ullfilt, # stk": "Nadelblatt aus Wollfilz, # Stk.",
 "Nåleblad, på fôret": "Nadelblatt, auf dem Futter",
 "Nålepute": "Nadelkissen",
 "Nålepute, # stoffstykker": "Nadelkissen, # Stoffstücke",
@@ -11518,7 +11653,42 @@ ORDLISTER = {
 "Sy tvers over ved bunnen av sidelommene, gjennom alle lagene i folden.": "Nähe quer am Boden der Seitentaschen, durch alle Lagen der Falte.",
 "Sy langs åpningen på sidelommene, # mm fra bretten, og tvers over ved bunnen.": "Nähe an der Öffnung der Seitentaschen entlang, # mm von der Falte, und quer am Boden.",
 "Grå firkant ved siden av delene, eller inne i en del når arket er fullt.": "Graues Quadrat neben den Teilen oder in einem Teil, wenn das Blatt voll ist.",
-"Kontrollruten fikk ikke plass på arkene med mønster, og står på siste side.": "Das Kontrollkästchen passte nicht auf die Blätter mit Schnittmuster und steht auf der letzten Seite."
+"Kontrollruten fikk ikke plass på arkene med mønster, og står på siste side.": "Das Kontrollkästchen passte nicht auf die Blätter mit Schnittmuster und steht auf der letzten Seite.",
+"Syskrin til trådrulle": "Nähetui für eine Garnrolle",
+"Diameter på trådrullen": "Durchmesser der Garnrolle",
+"Mål tvers over enden, der rullen er bredest.": "Miss quer über das Ende, wo die Rolle am breitesten ist.",
+"Lengde på trådrullen": "Länge der Garnrolle",
+"Ekstra plass rundt rullen": "Zusätzlicher Platz um die Rolle",
+"Tykt stoff og mellomlegg trenger mer plass.": "Dicker Stoff und Einlage brauchen mehr Platz.",
+"Hvor stor åpningen er": "Wie groß die Öffnung ist",
+"I prosent av veien rundt.": "In Prozent des Umfangs.",
+"Klaffen dekker åpningen.": "Die Klappe bedeckt die Öffnung.",
+"Klaffen går forbi åpningen med": "Die Klappe reicht über die Öffnung hinaus um",
+"Avrunding på klaffen": "Rundung der Klappe",
+"Stripe med klaff": "Streifen mit Klappe",
+"Endestykkene begynner her": "Die Endstücke beginnen hier",
+"Det er ikke plass til nålebladet på klaffen.": "Auf der Klappe ist kein Platz für das Nadelblatt.",
+"Gjør åpningen større, eller la klaffen gå lenger forbi åpningen.": "Vergrößere die Öffnung oder lass die Klappe weiter über die Öffnung reichen.",
+"Endestykkene er små og vanskelige å vende.": "Die Endstücke sind klein und schwer zu wenden.",
+"Velg mer plass rundt rullen, eller sy dem for hånd.": "Wähle mehr Platz um die Rolle oder nähe sie von Hand.",
+"Sy nålebladet på fôret ved merket.": "Nähe das Nadelblatt an der Markierung auf das Futter.",
+"Fest løkken midt på klaffens kant.": "Befestige die Schlaufe mittig an der Kante der Klappe.",
+"Gjør det samme med de to endestykkene.": "Mach dasselbe mit den beiden Endstücken.",
+"Sy igjen åpningene for hånd.": "Nähe die Öffnungen von Hand zu.",
+"Sy knappen på ved merket.": "Nähe den Knopf an der Markierung an.",
+"Sett i trykknappen, den ene delen på klaffen og den andre ved merket i den andre enden.": "Bringe den Druckknopf an, ein Teil an der Klappe und das andere an der Markierung am anderen Ende.",
+"Sy den ene langsiden av stripen til kanten av et endestykke for hånd, med små sting over kanten.": "Nähe eine Längsseite des Streifens von Hand mit kleinen Überwendlichstichen an den Rand eines Endstücks.",
+"Begynn ved merket der klaffen starter, og gå rundt til det andre merket.": "Beginne an der Markierung, wo die Klappe anfängt, und nähe rundherum bis zur anderen Markierung.",
+"Endestykket er åpent mellom merkene.": "Zwischen den Markierungen bleibt das Endstück offen.",
+"Sy det andre endestykket til den andre langsiden på samme måte.": "Nähe das andere Endstück genauso an die andere Längsseite.",
+"Legg trådrullen i, og lukk klaffen over åpningen.": "Lege die Garnrolle hinein und schließe die Klappe über der Öffnung.",
+"Rundt etui med klaff": "Rundes Etui mit Klappe",
+"Dybde, firkantede hjørner, glidelås i kanten, bøylelommebok, boks, komebukuro og syskrin finner du når du velger nivået Erfaren.": "Tiefe, abgenähte Ecken, Reißverschluss an der Kante, Bügelbörse, Box, Komebukuro und Nähetui findest du im Niveau Erfahren.",
+"Det er ikke plass til både to stropper og en håndrem i sidene.": "In den Seiten ist kein Platz für zwei Schlaufen und eine Handschlaufe.",
+"Bit A# til stripe med klaff": "Stück A# für Streifen mit Klappe",
+"Bit A# til side, ytterstoff": "Stück A# für Seite, Außenstoff",
+"Bit B# til stripe med klaff": "Stück B# für Streifen mit Klappe",
+"Bit B# til side, ytterstoff": "Stück B# für Seite, Außenstoff"
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -13020,7 +13190,7 @@ ORDLISTER = {
 "Noen av tingene er for tykke til hempene i gardinbåndet.": "Some of the items are too thick for the loops in the curtain tape.",
 "Nåleblad": "Needle page",
 "Nåleblad av ullfilt": "Wool felt needle page",
-"Nåleblad av ullfilt, # stk": "Wool felt needle page, # pcs",
+"Nåleblad av ullfilt, # stk": "Needle page of wool felt, # pc",
 "Nåleblad, på fôret": "Needle page, on the lining",
 "Nålepute": "Pincushion",
 "Nålepute, # stoffstykker": "Pincushion, # fabric pieces",
@@ -13444,7 +13614,42 @@ ORDLISTER = {
 "Sy tvers over ved bunnen av sidelommene, gjennom alle lagene i folden.": "Sew across the bottom of the side pockets, through all layers of the fold.",
 "Sy langs åpningen på sidelommene, # mm fra bretten, og tvers over ved bunnen.": "Sew along the opening of the side pockets, # mm from the fold, and across the bottom.",
 "Grå firkant ved siden av delene, eller inne i en del når arket er fullt.": "Gray square beside the pieces, or inside a piece when the sheet is full.",
-"Kontrollruten fikk ikke plass på arkene med mønster, og står på siste side.": "The calibration square did not fit on the pattern sheets and is on the last page."
+"Kontrollruten fikk ikke plass på arkene med mønster, og står på siste side.": "The calibration square did not fit on the pattern sheets and is on the last page.",
+"Syskrin til trådrulle": "Sewing case for a thread spool",
+"Diameter på trådrullen": "Diameter of the spool",
+"Mål tvers over enden, der rullen er bredest.": "Measure across the end, where the spool is widest.",
+"Lengde på trådrullen": "Length of the spool",
+"Ekstra plass rundt rullen": "Extra room around the spool",
+"Tykt stoff og mellomlegg trenger mer plass.": "Thick fabric and padding need more room.",
+"Hvor stor åpningen er": "How large the opening is",
+"I prosent av veien rundt.": "As a percentage of the way around.",
+"Klaffen dekker åpningen.": "The flap covers the opening.",
+"Klaffen går forbi åpningen med": "The flap extends past the opening by",
+"Avrunding på klaffen": "Rounding on the flap",
+"Stripe med klaff": "Strip with flap",
+"Endestykkene begynner her": "End pieces start here",
+"Det er ikke plass til nålebladet på klaffen.": "The needle page does not fit on the flap.",
+"Gjør åpningen større, eller la klaffen gå lenger forbi åpningen.": "Make the opening larger, or let the flap extend further past the opening.",
+"Endestykkene er små og vanskelige å vende.": "The end pieces are small and hard to turn.",
+"Velg mer plass rundt rullen, eller sy dem for hånd.": "Choose more room around the spool, or sew them by hand.",
+"Sy nålebladet på fôret ved merket.": "Sew the needle page to the lining at the mark.",
+"Fest løkken midt på klaffens kant.": "Attach the loop at the middle of the flap edge.",
+"Gjør det samme med de to endestykkene.": "Do the same with the two end pieces.",
+"Sy igjen åpningene for hånd.": "Sew the openings closed by hand.",
+"Sy knappen på ved merket.": "Sew the button on at the mark.",
+"Sett i trykknappen, den ene delen på klaffen og den andre ved merket i den andre enden.": "Attach the snap, one half on the flap and the other at the mark at the other end.",
+"Sy den ene langsiden av stripen til kanten av et endestykke for hånd, med små sting over kanten.": "Sew one long side of the strip to the edge of an end piece by hand, with small stitches over the edge.",
+"Begynn ved merket der klaffen starter, og gå rundt til det andre merket.": "Start at the mark where the flap begins, and go around to the other mark.",
+"Endestykket er åpent mellom merkene.": "The end piece is left open between the marks.",
+"Sy det andre endestykket til den andre langsiden på samme måte.": "Sew the other end piece to the other long side in the same way.",
+"Legg trådrullen i, og lukk klaffen over åpningen.": "Put the spool in, and close the flap over the opening.",
+"Rundt etui med klaff": "Round case with flap",
+"Dybde, firkantede hjørner, glidelås i kanten, bøylelommebok, boks, komebukuro og syskrin finner du når du velger nivået Erfaren.": "Depth, boxed corners, edge zippers, the frame purse, the box, komebukuro and sewing case appear when you choose the Experienced level.",
+"Det er ikke plass til både to stropper og en håndrem i sidene.": "There is not enough room in the sides for both two loops and a wrist strap.",
+"Bit A# til stripe med klaff": "Piece A# for strip with flap",
+"Bit A# til side, ytterstoff": "Piece A# for side, outer fabric",
+"Bit B# til stripe med klaff": "Piece B# for strip with flap",
+"Bit B# til side, ytterstoff": "Piece B# for side, outer fabric"
 }
 };
 /* KJERNE SLUTT */

@@ -69,7 +69,7 @@ test('mål en gjenstand: etuiet har plass til gjenstanden', () => {
 test('mål en gjenstand: Nybegynner får bare flate etuier, og en trådrulle får syskrin i Erfaren', () => {
   const s = k.lag(['ui.ting.form', 'rund'], ['ui.ting.lengde', 55], ['ui.ting.diameter', 30]);
   assert.ok(k.etuiForslag(s).every((f) => !k.trengerErfaren(k.brukForslag(s, f))));
-  s.nivaa = 'erfaren'; const f = k.etuiForslag(s)[0]; assert.equal(f.navn, 'Med klaff og sider'); assert.deepEqual([...f.maal], [65, 40, 35]);
+  s.nivaa = 'erfaren'; const [r, f] = k.etuiForslag(s); assert.equal(r.navn, 'Rundt etui med klaff'); assert.equal(k.skrinMaal(k.brukForslag(s, r)).D, 35); assert.equal(f.navn, 'Med klaff og sider'); assert.deepEqual([...f.maal], [65, 40, 35]);
 });
 
 test('boks med glidelås: endene, firkantene og målene passer sammen', () => {
@@ -172,4 +172,21 @@ test('snorepose: løpegangen følger høyden, kan ligge øverst eller i eget sto
   const d = m.deler.find((x) => x.id === 'kanal'); assert.deepEqual([Math.round(d.b.w), Math.round(d.b.h), d.antall.ytter, d.antall.for], [150, 60, 2, 0]);
   assert.equal(m.deler[0].loepStreker.length, 0);
   assert.equal(k.rensState({ base: { type: 'snorepose', snorepose: { topp: 35 } }, details: {} }).base.snorepose.toppAuto, false);
+});
+
+test('syskrin til trådrulle: stripen er like lang som kanten den sys til, og lukkingen møter motstykket', () => {
+  for (const d of [20, 30, 60, 100]) for (const aapning of [20, 30, 45]) for (const over of [24, 40]) for (const lukking of ['trykknapp', 'loekke']) {
+    const s = k.lag(['nivaa', 'erfaren'], ['base.type', 'skrin'], ['base.skrin.diameter', d], ['base.skrin.aapning', aapning], ['base.skrin.over', over], ['base.skrin.lukking', lukking]), q = k.skrinMaal(s), m = k.bygg(s), hva = [d, aapning, over].join(), h = m.deler[0], e = m.deler[1];
+    /* rundt endestykket: den sydde delen og åpningen er hele omkretsen */
+    nær(q.arc + q.gap, Math.PI * (d + 5), hva); assert.ok(Math.abs(m.par[0].a - m.par[0].b) < 0.3, hva + ' søm');
+    nær(h.soem.h, q.arc + q.gap + q.over, hva); nær(e.soem.w, d + 5, hva); assert.equal(e.antall.ytter, 2);
+    if (lukking === 'trykknapp') {
+      const [a, b] = h.symboler.filter((x) => x.type === 'knapp').map((x) => x.p[1] - h.soem.y);
+      /* fra klaffens tupp til knappen er like langt som fra stedet tuppen når på stripen */
+      nær(a, b - (q.T - q.over), hva);
+      assert.ok(q.T - b >= 11, 'motstykket er klar av kanten');
+    }
+    assert.ok(!m.varsler.some((v) => /like lange/.test(v)));
+  }
+  assert.equal(k.trengerErfaren(k.brukMal(k.standardState(), 'syskrin')), true);
 });

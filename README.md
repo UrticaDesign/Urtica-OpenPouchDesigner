@@ -12,6 +12,7 @@ Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker ut
 
 ## Baser
 
+- **Syskrin til trådrulle:** en stripe med klaff og to runde endestykker, med plass til nåleblad.
 - **Brettet lommebok med klaff:** rett, avrundet, spiss eller skrå klaff, eller uten klaff. Den skrå klaffen har seks former, og kan formes ved å dra i punkter på mønsteret. Brettede lommer kan ligge på baksiden, forsiden, klaffen og sidene. Kan få dybde.
 - **Konvolutt-lommebok:** alle fire hjørner brettes mot midten.
 - **Lommebok med glidelås:** glidelåsen sitter midt på, forskjøvet, på skrå eller i overkanten. Sidene, bunnen og hjørnene formes hver for seg. I Erfaren kan den også gå rundt to eller tre sider.

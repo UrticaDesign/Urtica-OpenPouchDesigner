@@ -100,7 +100,7 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [ ] «Hent tegning»: SVG fra Urtica OpenPlot som broderi, med forenkling, ruting og redigering for hånd
 - [x] Brettede lommer: figurer og egen mal, valg for hver flate for seg, og på sidene fra 5 cm dybde (grensen er eget forslag). De går ikke på konvolutten, der hjørnene brettes over hverandre
 - [ ] Brettede lommer på baksiden av glidelåslommeboken
-- [ ] Syskrin til trådrulle med runde endestykker og nåleblad i klaffen
+- [x] Syskrin til trådrulle med runde endestykker og nåleblad i klaffen. Omkretsen er pi × diameteren. Ekstra plass (5 mm), åpningen (30 %) og overlappen (26 mm) er egne forslag
 - [ ] Modellene gruppert i Base: lommebøker, poser, etuier og ruller, bokser og figurer
 - [ ] Fra tavlen, først: to klaffer som krysser hverandre, halvmåne med glidelås, rund myntlommebok med smal klaff, liten boks med klaff, nålebok, stoffender på glidelåsen, nøkkelring, håndleddsrem og kantbånd
 - [ ] Fra tavlen, etter snoreposene: mandelform uten glidelås, etui av et parallellogram, trekkspill av én strimmel, skål som knappes sammen, mini uten søm, etui av trekant eller bukselomme, halvkule med glidelås, pennebånd og etui til perm, stoffboks med klaff, tannbørsteetui, lommeorganiser, toalettmappe, håndleddslomme, lommebok av baklomme, glidelås i spiral, overkant som slås ned, lomme med klart vindu, glidelås rundt hjørnet, blonder og merkelapper
