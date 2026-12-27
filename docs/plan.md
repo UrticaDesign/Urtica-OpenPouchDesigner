@@ -104,6 +104,7 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Syskrin til trådrulle med runde endestykker og nåleblad i klaffen. Omkretsen er pi × diameteren. Ekstra plass (5 mm), åpningen (30 %) og overlappen (26 mm) er egne forslag
 - [x] Modellene gruppert i Base: lommebøker, poser, etuier og bokser, sy og reparere, japanske modeller. Figurer kommer
 - [x] Nålebok (målene er eget forslag, byggemåten følger https://5outof4.com/sewing-needle-book/) og azuma-bukuro (1:3, https://kokka-fabric.com/en/recipe/azuma-bukuro-japanese-traditional-cloth-bag/ og https://sewverycrafty.com/how-to-make-a-japanese-bento-bag/)
+- [x] Shingen-bukuro (https://clover.co.jp/wp-content/uploads/2023/06/2023yukata_shingen.pdf), sukiyabukuro (21 × 15 × 3 cm, https://shop.tatsumura.co.jp/en/products/1342-soka-green), tabako-ire (83 × 133 mm, https://collections.vam.ac.uk/item/O69933) og hakoseko (83 × 165 × 32 mm, https://collections.lacma.org/node/219728; sydd forenkling, egen konstruksjon)
 - [ ] Japanske modeller, bare i Erfaren: sukiyabukuro, shingen-bukuro, tabako-ire og hakoseko. Konstruksjonen må kildesjekkes først
 - [x] Løpegang på snoreposen: bredde og antall kanaler i eget stoff, og bånd som kanal (også Nybegynner). Mellomrommet på 2 cm, minst 8 mm, er eget forslag
 - [x] Flere løpeganger (Erfaren): hemper, maljer eller knapphull, buet kanal, kanal på innsiden, blonde eller hullbånd, trådhemper. Hempebredden på 8 mm, avstanden på 3 cm og buen på 2 cm er egne forslag

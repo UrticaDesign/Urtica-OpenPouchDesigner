@@ -18,7 +18,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 
 ## Oppbygning
 
-- Mellom `/* KJERNE START */` og `/* KJERNE SLUTT */`: `FELT` (alle innstillinger, grenser og når de vises), én funksjon per base (`byggKlaff`, `byggKonvolutt`, `byggGlidelaas`, `byggRundt` for glidelås rundt kanten, `byggKort`, `byggSnorepose`, `byggBoeyle`, `byggRull`, `byggBoks`, `byggKome`, `byggOmslag`, `byggSkrin`, `byggAzuma`), `leggTilDetaljer` (lommer, stropp), `lagDel` (omriss, klippelinje, hakk) og eksporten fra OpenBagDesigner v0.6.38. Ingen DOM her.
+- Mellom `/* KJERNE START */` og `/* KJERNE SLUTT */`: `FELT` (alle innstillinger, grenser og når de vises), én funksjon per base (`byggKlaff`, `byggKonvolutt`, `byggGlidelaas`, `byggRundt` for glidelås rundt kanten, `byggKort`, `byggSnorepose`, `byggBoeyle`, `byggRull`, `byggBoks`, `byggKome`, `byggOmslag`, `byggSkrin`, `byggAzuma`, `byggHakoseko`), `leggTilDetaljer` (lommer, stropp), `lagDel` (omriss, klippelinje, hakk) og eksporten fra OpenBagDesigner v0.6.38. Ingen DOM her.
 - Etter kjernen: `FAGORDBOK` og skjermbildet. `docs/fagordbok.md` har samme ord, så endre begge.
 - Omriss går med klokken, y peker ned. `lagOmriss` tar hjørner `[x, y, radius]`.
 - En ny innstilling: legg den i `standardState()` og `FELT`. Skjema, lagring og kontroll av designfiler følger da med.
@@ -45,7 +45,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Tetthet: `broderiTetthet` teller stikk innen 0,5 mm, `broderiVurdering` gir grad og grunner, og `broderiForslag` prøver endringer uten å røre målene på lommeboken. Rammene står i `RAMMELISTE`.
 - ITH: `ithLag` gir sømmene i rekkefølge med `beskjed` og `stopp`, `sluttsoem` er sømlinjen uten vrengeåpningen, og `ithSteg` er teksten brukeren følger. Alt må få plass i én ramme (`ithRamme`), ellers settes `ithFeil`.
 - Lukkinger: `lukketype` gir lukkingen som brukes (basen kan avvise valget), `LUKKE` sier hva som passer hvor, `lukkemerker` setter merkene på klaffen og forsiden, `lukkedeler` strimler og beslag, `lukkeSteg` teksten.
-- Boks: `boksMaal` (to like stykker, lengde + høyde ganger dybde + høyde minus halve den synlige låsen, og firkanter på halve høyden). Komebukuro: `byggKome`. Pass, bok og lommetørklær: `omslagMaal`, med slag `bok` eller `lommetoerkle`. Baser med dybde står i `ERFARENBASER`.
+- Boks: `boksMaal` (to like stykker, lengde + høyde ganger dybde + høyde minus halve den synlige låsen, og firkanter på halve høyden). Komebukuro: `byggKome`, og `byggKomeRund` når bunnen er rund (shingen-bukuro). Hakoseko: `hakosekoMaal`, en stripe der pappen skyves inn fra den åpne enden. Pass, bok og lommetørklær: `omslagMaal`, med slag `bok` eller `lommetoerkle`. Baser med dybde står i `ERFARENBASER`.
 - Rulleetui: `rullMaal` regner kanaler, lommehøyde, klaff og bånd av `base.rull.t1` til `t6`. Fôret ses fra den andre siden, så alt er speilvendt på hoveddelen.
 - Mål en gjenstand: `state.ui.ting`, `etuiForslag` og `brukForslag`. I flate etuier legges tykkelsen til bredde og høyde.
 - Lommer på flere flater: `LOMMEPLASSER` har tre plasser på hvert stoff (`lomme`, `lomme2`, `lomme3` og `utelomme`, `utelomme2`, `utelomme3`), og `lommeflate` sørger for at to ikke havner på samme flate. `brettListe` samler foldene fra alle plassene på et stoff, `sideMedLomme` er brettet lomme på siden, og `lommefigurer` tegner dem under «Ferdig».

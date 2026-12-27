@@ -1,5 +1,12 @@
 # Endringer
 
+## v0.27.0 (2026-12-27)
+
+- Fire nye japanske modeller under Erfaren: shingen-bukuro, sukiyabukuro, tabako-ire og hakoseko.
+- Shingen-bukuro har rund bunn, 6 eller 8 hemper og to snorer. Rund bunn er et valg på komebukuro, og det finnes en mal i barnestørrelse.
+- Hakoseko er en ny base: tre plater av papp i et sydd omslag, og et bånd rundt. Den er en egen forenkling, uten speil og lommer.
+- Sukiyabukuro og tabako-ire bygger på den brettede lommeboken med klaff.
+
 ## v0.26.0 (2026-12-27)
 
 - Sashiko går som standard 4 mm forbi sømlinjen, så det ikke blir en tom stripe langs kanten. «Stopp før sømmen» er et valg, med egen avstand. Sashiko for hånd sys nå før sammensying som standard.
