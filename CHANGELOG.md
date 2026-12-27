@@ -1,5 +1,21 @@
 # Endringer
 
+## v0.40.0 (2026-12-27)
+
+- To nye modeller under Poser i Erfaren: pose med 4, 6 eller 8 kiler, og pose av en rynket sirkel.
+
+## v0.39.0 (2026-12-27)
+
+- Ny modell under Poser i Erfaren: pose av ett kryss. Bunnen og de fire sidene er ett stykke, og snoren går i hemper eller i en løpegang.
+- Komebukuro kan også ha løpegang i stedet for hemper, og klippes i ett kryss.
+- Snorepose: buet sidestykke som går hele veien rundt, med valgfri bredde (Erfaren).
+
+## v0.38.0 (2026-12-27)
+
+- Snorepose: tre nye bunner i Erfaren, runde hjørner, spiss og rund bunnplate. Forsiden og baksiden er da hver sin del.
+- Snorepose: snoren kan komme ut gjennom to hull midt på i stedet for i sidene (Erfaren).
+- Snorepose: endene på snoren kan ha perle, dusk eller en kule av stoff (kulen i Erfaren).
+
 ## v0.37.0 (2026-12-27)
 
 - Matchende sett: det samme designet i opptil fem størrelser, under Eksport. Last ned én eller alle som PDF, eller åpne en størrelse og endre den videre.
