@@ -1,5 +1,14 @@
 # Endringer
 
+## v0.23.0 (2026-12-27)
+
+- Hent tegning: en SVG med streker, for eksempel fra Urtica OpenPlot, blir til motiv på lommeboken. Den kan broderes for hånd, sys i maskin (DST og JEF), tegnes av penplotteren, eller skjæres ut når formene er lukket.
+- Flytt, skaler og drei motivet rett i designvinduet. Speilvending og nøyaktige tall ligger i Detaljer.
+- Rediger strekene: slett, slå sammen, del, snu, velg startpunkt, rekkefølge og stingtype. Lag kan slås av, og linjene kan forenkles.
+- Appen foreslår rekkefølgen, og spør før den bytter ut noe du har endret selv.
+- Bare streker leses fra filen. Script, lenker, bilder og innebygd HTML blir ikke med.
+- Motivet holder nå navnet på delen unna.
+
 ## v0.22.0 (2026-12-27)
 
 - Simuler broderiet: se det bli sydd sting for sting i samme rekkefølge som i DST- og JEF-filen. Spill av, pause, fart, ett sting om gangen, og hopp til neste stopp.
