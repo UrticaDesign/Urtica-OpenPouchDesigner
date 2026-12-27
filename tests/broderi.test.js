@@ -24,6 +24,10 @@ function lesJEF(b) {
   }
   return { ut, farger, slutt, x, y, traader: i32(24), ramme: i32(32) };
 }
+const avstand = (p, l) => Math.min(...l.slice(1).map((b, i) => {
+  const a = l[i], x = b[0] - a[0], y = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y || 1)));
+  return Math.hypot(p[0] - a[0] - t * x, p[1] - a[1] - t * y);
+}));
 const json = (x) => JSON.stringify(x);
 
 test('broderi: DST og JEF har de samme stingene, slutter i midten av rammen og holder seg innenfor den', () => {
@@ -46,7 +50,7 @@ test('broderi: stingene ligger på linjene i mønsteret, også når rammen er dr
       const linjer = r.lag.flatMap((l) => l.linjer), d = lesDST(k.lagDST(k.broderiOrdre(s, r), 'x'));
       d.ut.filter((_, i) => i % 7 === 0).forEach(([x, y]) => {
         const v = r.snudd ? [-y / 10, x / 10] : [x / 10, y / 10], p = [r.p[0] + v[0], r.p[1] + v[1]];
-        assert.ok(Math.min(...linjer.map((l) => k.avstandTilOmriss(p, l.concat(l.slice(1, -1).reverse())))) < 0.35);
+        assert.ok(Math.min(...linjer.map((l) => avstand(p, l))) < 0.1);
       });
     });
   }
