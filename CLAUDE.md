@@ -52,7 +52,8 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Brettede lommer: `brettListe` gir foldene, `brettVei` veien langs stoffet, `brettUt` omrisset og `brettedeDeler` ytterstoff og fôr hver for seg. Fôret tegnes da fra retten, speilvendt mot ytterstoffet.
 - Skillevegger: `sideMaal` er trekkspillsiden, `veggdeler` veggene.
 - `utskriftRaad` er rådet om 100 % og kontrollruten. Det vises i Eksport, i boksen før nedlasting, på første side i PDF-en og i syveiledningen.
-- Base er åpen ved oppstart på alle skjermer.
+- Base er åpen ved oppstart på alle skjermer. `huskOkt` og `hentOkt` (sessionStorage) gir panel, rulling og angreliste tilbake etter en ny lasting.
+- Bruk `minstAv` og `storstAv`, aldri `Math.min.apply`: lange lister stopper appen, først i Safari.
 - Mobil (under 760 px): mønsteret øverst og Base, Detaljer og Eksport under hverandre. `plasserKnapper` flytter PDF-knappen ut av menyen, og klassen `redigerer` på `html` holder forhåndsvisningen synlig. App-ikonene ligger som data-URI i hodet, fra Urtica OpenPlot.
 - 3D (bare Erfaren): `figur3D` i kjernen bretter mønsteret til flater og linjer i rommet, `tegn3D` i appen tegner dem med dybdebuffer.
 - Venstre og høyre i skjemaet gjelder den ferdige lommeboken sett forfra. Klaffen er speilvendt på mønsteret.

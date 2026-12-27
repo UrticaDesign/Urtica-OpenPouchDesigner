@@ -33,3 +33,9 @@ test('tidspunkt: hånd etter vending, symaskin og broderimaskin på flatt ytters
   const ith = k.lag(['details.ith.paa', true], ['details.metode.dekor', 'broderi'], ['details.sashiko.motiv', 'asanoha']), lag = k.bygg(ith).rammer[0].lag.map((l) => l.type);
   assert.ok(lag.indexOf('feste') < lag.indexOf('sashiko') && lag.indexOf('sashiko') < lag.indexOf('slutt'));
 });
+test('De største designene med tett sashiko lages uten feil, også med broderimaskin', () => {
+  const s = k.lag(['nivaa', 'erfaren'], ['base.type', 'azuma'], ['details.sashiko.motiv', 'seigaiha'], ['details.sashiko.stoerrelse', 15], ['details.metode.dekor', 'broderi']);
+  for (const f of k.FELT) if (/^base\.azuma\./.test(f.sti) && f.maks) k.settSti(s, f.sti, f.maks);
+  assert.ok(k.bygg(s).deler[0].sashiko.reduce((n, l) => n + l.length, 0) > 5000);
+  const lang = Array.from({ length: 300000 }, (_, i) => i); assert.deepEqual([k.minstAv(lang), k.storstAv(lang)], [0, 299999]);
+});

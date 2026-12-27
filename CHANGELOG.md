@@ -1,5 +1,12 @@
 # Endringer
 
+## v0.25.1 (2026-12-27)
+
+- Lastes siden på nytt, står alt som før: åpent panel, rulling og angreliste. Base er fortsatt åpen når appen startes.
+- Skjemaet hopper ikke lenger når et valg legger til eller fjerner felter over det.
+- Store design med tett sashiko i broderimaskin kunne stoppe med en feil. Det er rettet.
+- Navn og merker har fått en lys kant, så de kan leses oppå sashiko, quilting og broderi. Arknavnet ligger ikke lenger over kontrollruten.
+
 ## v0.25.0 (2026-12-27)
 
 - Del design: en lenke som åpner nøyaktig samme design, med mål, valg, navn og versjon. Alt ligger i selve lenken, og ingenting lagres på nett.
