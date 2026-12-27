@@ -25,6 +25,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Glidelåsbasen: `lagKropp` former fire kanter hver for seg, og `glidelaasMaal` gir målene som mønster, figur og tekst deler.
 - Sashiko: `SASHIKO` har motivene, og hver del melder `flater` (forside, bakside, klaff) med `snu` når de står på hodet på mønsteret. `details.metode` er symetoden.
 - Hver symetode har egen sashiko: `haandSting` (mellomrom der linjer krysser), `maskinLoep` (få, sammenhengende løp) og `broderiLoep`. `sashikoEtter` sier om den sys gjennom alle lag etter vending, og `sashikoSteg` gir teksten.
+- Sashikoens utstrekning: `sashikoForbi` gir hvor langt den går forbi sømlinjen (0 når den må stoppe før), og `holdSashikoUnna` klipper den rundt knapper, hull og glidelås. Sashikoarket: `sashikoDeler`, `sashikoTegning` (`kunSting` i `byggTegning`) og `sashikoPlan`.
 - `details.fester` er stroppene på lommeboken (og ringen i dem), `details.stropp` er hank eller rem. `stroppSteg` gir teksten.
 - Verktøyene i mønstervinduet ligger i `state.ui` (rutenett, `vislag`, `linjestyrke`, `stil`, `linjemaal`) og teller ikke som endring av designet.
 - Avdelingene i Base står i `AVDELINGER`. En modell er en base (`type`) eller en mal (`mal`), og kan stå flere steder.

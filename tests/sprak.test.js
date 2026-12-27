@@ -27,6 +27,7 @@ test('språk: ingen norsk tekst står igjen i skjema, syveiledning, mønster og 
       const m = k.bygg(s), g = k.byggTegning(s, m.deler, { papir: { w: 190, h: 277 }, kontrollrute: true });
       m.varsler.forEach((v) => k.t(v)); m.info.forEach((v) => k.t(v[0]));
       k.genererPDF(g, { flislagt: true, format: 'A4', oversiktskart: true, raad: k.utskriftRaad(s), sy: k.syveiledning(s) });
+      for (const speil of [false, true]) k.genererPDF(k.sashikoTegning(s, { papir: k.arkFlate('A4'), format: 'A4', speil }), { flislagt: true, format: 'A4', sy: k.sashikoPlan(s, speil) });
     }
     const mangler = Object.keys(k.MANGLER);
     k.settSpraak('nb');

@@ -1,5 +1,13 @@
 # Endringer
 
+## v0.26.0 (2026-12-27)
+
+- Sashiko går som standard 4 mm forbi sømlinjen, så det ikke blir en tom stripe langs kanten. «Stopp før sømmen» er et valg, med egen avstand. Sashiko for hånd sys nå før sammensying som standard.
+- Sashikoen holder seg unna knapper, trykknapper, hull og glidelås. Det kan slås av.
+- Nytt under Eksport: Sashikoark til håndsøm, som PDF med syplan og som SVG. Det kan speilvendes til strykepenn, og SVG-en kan ha bare stingene, til penplotter.
+- Lagrede design og delte lenker med sashiko ser ut som før.
+- Kontrollruten kostet et eget ark på noen lommebøker med sashiko. Det er rettet.
+
 ## v0.25.1 (2026-12-27)
 
 - Lastes siden på nytt, står alt som før: åpent panel, rulling og angreliste. Base er fortsatt åpen når appen startes.
