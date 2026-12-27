@@ -1,5 +1,12 @@
 # Endringer
 
+## v0.32.0 (2026-12-27)
+
+- Ny modell: lommebok med kryssende klaffer. To skrå klaffer går over hverandre på midten, og hver har sin egen trykknapp eller knapp.
+- Ny modell: rund myntlommebok med smal klaff. Den kan ha stropp med ring i siden.
+- Ny mal: liten boks med klaff, 8,5 × 6 × 3 cm.
+- Alle tre ligger i Erfaren, under Lommebøker, og de nye modellene kan åpnes i 3D.
+
 ## v0.31.0 (2026-12-27)
 
 - 93 nye broderimotiver i elleve grupper, blant annet planter, dyr, sy og håndarbeid, hav, folkekunst og japanske motiver, og alfabetet fra A til Å med Ä, Ö og Ü, vanlig og med blad.

@@ -2,7 +2,7 @@
 
 Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker uten nett, uten konto og uten eksterne biblioteker.
 
-**Versjon v0.31.0, testversjon.** Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.
+**Versjon v0.32.0, testversjon.** Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.
 
 ## Kom i gang
 
@@ -20,6 +20,8 @@ Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker ut
 - **Bøylelommebok:** tilpasset målene på bøylen din.
 - **Boks med glidelås:** til pennal, toalettsaker eller sysaker, med fri lengde, høyde og dybde (Erfaren).
 - **Komebukuro og shingen-bukuro:** japanske poser med firkantet eller rund bunn, hemper og snor (Erfaren).
+- **Kryssende klaffer:** flat lommebok med to skrå klaffer, hver med sin lukking (Erfaren).
+- **Rund myntlommebok:** sirkel med smal klaff, og stropp med ring om du vil (Erfaren).
 - **Hakoseko:** papirlommebok med papp i tre felt og et bånd rundt (Erfaren). Sukiyabukuro og tabako-ire er maler på lommeboken med klaff.
 - **Etui til pass, notatbok og papirlommetørklær:** etter målene på boken eller pakken.
 - **Rulleetui:** til verktøy, strikkepinner, blyanter, pensler, heklenåler og sysaker (hussif), med lommer, bånd eller begge deler.

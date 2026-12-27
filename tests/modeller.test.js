@@ -285,3 +285,32 @@ test('hakoseko: innsiden får plass bak forsiden, og båndet når rundt', () => 
   assert.equal(m.deler.length, 2);
   assert.equal(m.varsler.length, 0);
 });
+test('kryssende klaffer: lukkingen på klaffen treffer motstykket på forsiden, og den andre klaffen dekker det ikke', () => {
+  for (const [B, H] of [[100, 80], [125, 85], [180, 120], [250, 160]]) for (const over of [20, 60, 100]) for (const lukking of ['trykknapp', 'knapp']) {
+    const s = k.lag(['nivaa', 'erfaren'], ['base.type', 'kryss'], ['base.bredde', B], ['base.hoyde', H], ['base.kryss.overlapp', Math.min(over, B - 40)], ['base.kryss.lukking', lukking]), q = k.kryssMaal(s), m = k.bygg(s), hva = [B, H, over, lukking].join();
+    const [x, y] = [q.luft + q.lukk[0], q.lukk[1] - q.vend], h = m.deler.find((d) => d.id === 'hoveddel');
+    assert.ok(k.avstandTilOmriss(q.lukk, q.om) >= 12, hva);
+    /* forsiden er snudd på hodet på mønsteret: (x, y) sett forfra er (B - x, 2H - y) */
+    const paa = h.symboler.filter((z) => z.type === 'knapp').map((z) => [z.p[0] + h.start[0], z.p[1] + h.start[1]]);
+    const tekst = (l) => l.map((p) => p.map((v) => v.toFixed(3)).join()).join(' ');
+    assert.equal(tekst(paa), tekst([[B - x, 2 * H - y], [x, 2 * H - y]]), hva);
+    assert.equal(m.varsler.some((v) => /over hverandre/.test(v)), k.innenforPoly(q.hoyre, x, y) || k.avstandTilOmriss([x, y], q.hoyre) < 8, hva);
+    const klaff = m.deler.find((d) => d.id === 'klaff'); assert.match(klaff.klippTillegg, /speilvendt/); assert.equal(klaff.antall.ytter, 2);
+  }
+});
+test('rund myntlommebok: buene er like lange, og klaffens lukking treffer forsiden når klaffen brettes ned', () => {
+  for (const D of [70, 90, 110, 160, 250]) for (const c of [10, 18]) {
+    const s = k.lag(['nivaa', 'erfaren'], ['base.type', 'rund'], ['base.rund.diameter', D], ['base.rund.utsnitt', c]), q = k.rundMaal(s), m = k.bygg(s), [bak, foran] = m.deler, hva = [D, c].join();
+    assert.deepEqual([...m.varsler], [], hva); assert.ok(Math.abs(m.par[0].a - m.par[0].b) < 0.5, hva);
+    assert.ok(Math.abs(bak.soem.w - D) < 0.1 && Math.abs(foran.soem.h - (D - c)) < 0.1, hva);
+    const p = bak.symboler.find((z) => z.type === 'knapp'), f = foran.symboler.find((z) => z.type === 'knapp');
+    const over = q.yb - (p.p[1] + bak.start[1]); /* fra bretten til trykknappen på klaffen */
+    assert.ok(Math.abs(f.p[1] + foran.start[1] - (q.yb + over - q.vend)) < 1e-6, hva);
+  }
+  const s = k.brukMal(Object.assign(k.standardState(), { nivaa: 'erfaren' }), 'rundring'), m = k.bygg(s);
+  assert.ok(m.deler.some((d) => d.id === 'fane')); assert.ok(k.syrekkefolge(s).some((x) => /Tre stroppen rundt/.test(x)));
+});
+test('små lommebøker: nye maler starter uten varsler, og hanken kan ikke velges', () => {
+  for (const id of ['kryss', 'kryssbred', 'rundmynt', 'rundring', 'miniboks']) { const s = k.brukMal(Object.assign(k.standardState(), { nivaa: 'erfaren' }), id); assert.deepEqual([...k.bygg(s).varsler], [], id); assert.ok(k.trengerErfaren(s), id); }
+  for (const type of ['kryss', 'rund']) { const s = k.lag(['nivaa', 'erfaren'], ['base.type', type], ['details.stropp.type', 'hank']); assert.ok(!k.harStropp(s)); assert.ok(!k.syrekkefolge(s).some((x) => /anken/.test(x))); }
+});
