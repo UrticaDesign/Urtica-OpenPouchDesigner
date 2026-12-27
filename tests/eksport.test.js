@@ -22,16 +22,29 @@ for (const type of typer) for (const format of ['A4', 'A3', 'A2', null]) test(`$
   assert.ok(!/NaN|undefined/.test(pdf));
   /* hver adresse i xref peker på riktig objekt */
   pdf.split('xref\n')[1].split('\n').filter((l) => / n $/.test(l)).forEach((l, i) => assert.ok(pdf.startsWith(`${i + 1} 0 obj`, Number(l.slice(0, 10)))));
-  if (format) assert.equal(pdf.match(/\/Type \/Page /g).length, g.fliser.length + 2);
+  if (format) assert.equal(pdf.match(/\/Type \/Page /g).length, g.fliser.length + 1 + (g.kontroll ? 0 : 1));
   const dxf = k.genererDXF(g, {});
   assert.ok(!/NaN|undefined/.test(dxf) && /AC1009/.test(dxf) && /EOF$/.test(dxf));
 });
-test('kontrollruten er 50 × 50 mm og ligger på et ark som skrives ut', () => {
-  for (const id of Object.keys(k.MALER)) {
-    const g = tegn(k.brukMal(k.standardState(), id), 'A4'), q = g.kontroll;
+test('kontrollruten ligger inne på en mønsterdel, uten å røre noe annet', () => {
+  for (const id of Object.keys(k.MALER)) for (const format of ['A4', 'A3']) {
+    const g = tegn(k.brukMal(k.standardState(), id), format), q = g.kontroll, hva = `${id} ${format}`;
     assert.equal(q.s, 50);
-    assert.ok(g.fliser.some((f) => q.x >= f.x && q.y >= f.y && q.x + 50 <= f.x + f.w && q.y + 50 <= f.y + f.h), id);
+    assert.ok(g.fliser.some((f) => q.x >= f.x && q.y >= f.y && q.x + 50 <= f.x + f.w && q.y + 50 <= f.y + f.h), hva);
+    assert.ok(g.deler.some((d) => [[0, 0], [50, 0], [50, 50], [0, 50]].every(([x, y]) => k.innenforPoly(d.soemPoly, q.x + x - d.pos.x, q.y + y - d.pos.y - g.tittelHoyde))), hva);
+    for (const lag of ['layer-cut', 'layer-seam', 'layer-fold', 'layer-notches', 'layer-decoration']) for (const l of g.lagLinjer[lag])
+      l.p.forEach((a, i) => { const b = l.p[(i + 1) % l.p.length]; if (l.lukket || i < l.p.length - 1) assert.ok(!k.klippSegment(a[0], a[1], b[0], b[1], q.x, q.y, 50, 50), hva + ' ' + lag); });
+    g.tekster.filter((t) => t.lag !== 'layer-control').map(k.tekstRute).forEach((r) => assert.ok(r.x >= q.x + 50 || r.x + r.w <= q.x || r.y >= q.y + 50 || r.y + r.h <= q.y, hva + ' tekst'));
   }
+});
+test('kontrollruten får eget ark bare når den ikke har plass', () => {
+  const sider = (g) => k.genererPDF(g, { flislagt: true, format: 'A4' }).match(/\/Type \/Page /g).length - g.fliser.length;
+  assert.equal(sider(tegn(k.standardState(), 'A4')), 1); /* bare oversiktskartet */
+  const g = tegn(k.standardState(), 'A4');
+  g.kontroll = null;
+  assert.equal(sider(g), 2);
+  const av = k.byggTegning(k.standardState(), k.bygg(k.standardState()).deler, { papir: k.arkFlate('A4'), kontrollrute: false });
+  assert.equal(sider(av), 1);
 });
 test('lagret design gir samme mønster når det åpnes', () => {
   for (const id of Object.keys(k.MALER)) {

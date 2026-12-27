@@ -1,5 +1,10 @@
 # Endringer
 
+## v0.2.1 (2026-12-27), testversjon
+
+- Kontrollruten står med grå strek inne i en mønsterdel, uten å røre linjer, merker eller tekst
+- PDF-en har ikke lenger et eget kalibreringsark. Det kommer bare hvis ruten ikke får plass i mønsteret
+
 ## v0.2.0 (2026-12-27), testversjon
 
 - Ny base: brettet kortlommebok
