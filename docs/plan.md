@@ -40,6 +40,8 @@ På sikt skal lommeboken kunne sys helt eller delvis i broderirammen (in-the-hoo
 
 - Hver søm og hvert motiv skal kunne merkes med metode: hånd, symaskin eller broderimaskin.
 - Motiver lagres som linjer i rekkefølge, ikke bare som bilde, så de kan bli sting.
+- Brukeren kan bytte mellom de tre metodene for hver sying, og syveiledningen følger valget.
+- Stingene lagres uavhengig av filformat. DST og JEF kommer først, og så de andre mest brukte. PES, EXP og VP3 er et forslag som må sjekkes med kilder.
 - Designfilen får plass til rammestørrelse, og til rekkefølgen plasseringssøm, festesøm og sluttsøm.
 
 ## Steg
