@@ -12,8 +12,8 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 
 ## Oppbygning
 
-- Mellom `/* KJERNE START */` og `/* KJERNE SLUTT */`: `FELT` (alle innstillinger, grenser og når de vises), én funksjon per base (`byggKlaff`, `byggKonvolutt`, `byggGlidelaas`), `lagDel` (omriss, klippelinje, hakk) og eksporten fra OpenBagDesigner v0.6.38. Ingen DOM her.
-- Etter kjernen: skjermbildet.
+- Mellom `/* KJERNE START */` og `/* KJERNE SLUTT */`: `FELT` (alle innstillinger, grenser og når de vises), én funksjon per base (`byggKlaff`, `byggKonvolutt`, `byggGlidelaas`, `byggKort`), `leggTilDetaljer` (lomme, stropp), `lagDel` (omriss, klippelinje, hakk) og eksporten fra OpenBagDesigner v0.6.38. Ingen DOM her.
+- Etter kjernen: `FAGORDBOK` og skjermbildet. `docs/fagordbok.md` har samme ord, så endre begge.
 - Omriss går med klokken, y peker ned. `lagOmriss` tar hjørner `[x, y, radius]`.
 - En ny innstilling: legg den i `standardState()` og `FELT`. Skjema, lagring og kontroll av designfiler følger da med.
 - En base melder kanter som sys sammen i `par`. Er de mer enn 0,5 mm ulike, får brukeren et varsel.

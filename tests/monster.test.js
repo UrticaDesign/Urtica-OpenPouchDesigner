@@ -89,6 +89,55 @@ test('klippelinjen ligger alltid utenfor sømlinjen med riktig sømrom', () => {
   }
   assert.ok(n > 3000);
 });
+test('kortremsen brettes til riktig høyde, og hver kortlomme er 50 mm dyp', () => {
+  for (let n = 1; n <= 4; n++) for (const h of [90, 120]) {
+    const r = k.kortremse(n, h);
+    let y = 0; const steder = r.lengder.map((l, i) => (y += i % 2 ? -l : l));
+    nær(steder.at(-1), h, 'ferdig høyde');
+    for (let i = 0; i < n; i++) nær(steder[2 * i] - steder[2 * i + 1], 50, 'dybde');
+    nær(r.sum, r.lengder.reduce((a, b) => a + b, 0), 'lengde');
+  }
+});
+test('kortlommebok 105 × 95 med 3 lommer og seddelrom', () => {
+  const m = k.bygg(k.brukMal(k.standardState(), 'kortlommebok')), [ut, inn, kort] = m.deler;
+  nær(ut.b.w, 230, 'ytter, bredde'); nær(ut.b.h, 115, 'ytter, høyde');
+  nær(inn.b.h, 190, 'innerdel, høyde'); nær(kort.b.w, 120, 'kortdel, bredde');
+  /* 61 + 3 × 50 + 2 × 62 + 50, pluss sømrom */
+  nær(kort.b.h, 61 + 150 + 124 + 50 + 20, 'kortdel, lengde');
+});
+test('stropp brettes i fire, og lange remser klippes uten mønster', () => {
+  const s = lås(['details.stropp.type', 'haandledd'], ['details.stropp.bredde', 20]), d = k.bygg(s).deler;
+  const st = d.find((x) => x.id === 'stropp');
+  nær(st.b.w, 80, 'bredde'); nær(st.b.h, 380, 'lengde');
+  assert.equal(d.find((x) => x.id === 'fane').klippTekst, 'Klipp 1x ytterstoff');
+  s.details.stropp.type = 'skulder'; s.details.stropp.lengde = 1200;
+  const m = k.bygg(s);
+  assert.ok(!m.deler.some((x) => x.id === 'stropp'));
+  assert.deepEqual([...m.info.at(-1)[1]], [80, 1220]);
+});
+test('endestykker gjør glidelåsen 10 mm kortere enn bredden', () => {
+  const m = k.bygg(lås(['base.glidelaas.endestykker', true])), e = m.deler.find((d) => d.id === 'endestykke');
+  assert.equal(m.info[1][1][0], 190); nær(e.b.w, 32, 'bredde'); nær(e.b.h, 40, 'lengde');
+});
+test('vattelinjene holder avstanden og ligger innenfor sømmen', () => {
+  for (const type of Object.keys(k.BASENAVN)) for (const linjer of ['ruter', 'skraa', 'loddrett', 'vannrett']) {
+    const d = k.bygg(k.lag(['base.type', type], ['details.dekor.linjer', linjer])).deler[0];
+    assert.ok(d.vattelinjer.length > 1, type + linjer);
+    d.vattelinjer.forEach(([a, b]) => assert.ok(k.innenforPoly(d.soemPoly, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2), type + linjer));
+  }
+});
+test('lomme og dekorfelt ligger innenfor sømmen, ellers kommer det et varsel', () => {
+  let ok = 0, varslet = 0;
+  for (const type of ['klaff', 'konvolutt', 'glidelaas']) for (const [b, h] of [[60, 60], [120, 90], [240, 200]]) for (const l of ['innerlomme', 'kortlommer']) for (const form of ['flat', 'rundet', 'innsydd']) {
+    const m = k.bygg(k.lag(['base.type', type], ['base.bredde', b], ['base.hoyde', h], ['base.dybde', 40], ['base.glidelaas.form', form], ['details.lomme.type', l], ['details.dekor.felt', 'r100']));
+    if (m.varsler.length) { varslet++; continue; }
+    ok++;
+    const d = m.deler[0], o = d.symboler.filter((q) => q.type === 'omriss');
+    assert.equal(o.length, 2);
+    o.forEach((q) => assert.ok(k.innenforPoly(d.soemPoly, q.p[0] - q.w / 2 + 1, q.p[1] + q.h / 2 - 1)));
+  }
+  assert.ok(ok >= 12 && varslet >= 6, `${ok} uten varsel, ${varslet} med`);
+});
 test('malene gir ingen varsler', () => {
   for (const id of Object.keys(k.MALER)) assert.deepEqual([...k.bygg(k.brukMal(k.standardState(), id)).varsler].filter((v) => !/Glidelås er vanskelig/.test(v)), [], id);
 });

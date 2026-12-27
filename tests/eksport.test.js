@@ -7,7 +7,12 @@ test('appen er én fil uten nettkall og uten eval', () => {
   const adresser = [...k.html.matchAll(/https?:\/\/[^"' )]+/g)].map((m) => m[0]).filter((a) => !/w3\.org|inkscape\.org/.test(a));
   assert.deepEqual(adresser, []);
 });
-test('norsk tekst bruker aldri det forbudte ordet', () => assert.doesNotMatch(k.html, /\bpung/i));
+test('norsk tekst bruker aldri det forbudte ordet', () => {
+  /* i fagordboken er ordet riktig dansk, så der sjekkes bare den norske kolonnen */
+  const [foer, resten] = k.html.split('var FAGORDBOK = '), slutt = resten.indexOf('\n];');
+  assert.doesNotMatch(foer + resten.slice(slutt), /\bpung/i);
+  JSON.parse(resten.slice(0, slutt + 2)).forEach((o) => { assert.ok(o.length === 1 || o.length === 5); assert.doesNotMatch(o[0], /pung/i); });
+});
 for (const type of typer) for (const format of ['A4', 'A3', 'A2', null]) test(`${type} på ${format || 'hel side'}: SVG, PDF og DXF`, () => {
   const s = k.lag(['base.type', type], ['designNavn', 'Rød <b> & (blå)']), g = tegn(s, format);
   const svg = k.genererSVGFraTegning(g, {});

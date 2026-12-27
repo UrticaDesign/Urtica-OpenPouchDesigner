@@ -2,7 +2,7 @@
 
 Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker uten nett, uten konto og uten eksterne biblioteker.
 
-**Versjon v0.1.0, testversjon.** Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.
+**Versjon v0.2.0, testversjon.** Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.
 
 ## Kom i gang
 
@@ -14,9 +14,10 @@ Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker ut
 
 - **Brettet lommebok med klaff:** rett, avrundet, spiss eller skrå klaff, eller uten klaff. Kan få dybde.
 - **Konvolutt-lommebok:** alle fire hjørner brettes mot midten.
-- **Lommebok med glidelås:** flat, runde hjørner, innsydde hjørner eller tetraeder.
+- **Lommebok med glidelås:** flat, runde hjørner, innsydde hjørner eller tetraeder. Kan få endestykker.
+- **Brettet kortlommebok:** én til fire kortlommer på hver side, med eller uten seddelrom.
 
-Vrengeåpning, hakk på runde kanter, klipping av hjørner, lukking, fôr og stabilisator er med. Stropper, lommer, trekkspillsider og dekor kommer senere, se [planen](docs/plan.md).
+Alle baser får vrengeåpning, hakk på runde kanter, klipping av hjørner og stabilisator. Du kan også legge til lukking, innerlomme, kortlommer, stropp, vattelinjer og et felt til dekor. 3D-visning og flere språk kommer senere, se [planen](docs/plan.md). Faguttrykk på fem språk står i [fagordboken](docs/fagordbok.md).
 
 ## Tester
 

@@ -1,5 +1,14 @@
 # Endringer
 
+## v0.2.0 (2026-12-27), testversjon
+
+- Ny base: brettet kortlommebok
+- Innerlomme og kortlommer, håndleddsreim, hank og skulderrem
+- Trekkspillsider på basen med klaff, og endestykker på glidelåsen
+- Vattelinjer og felt til dekor for hånd, symaskin og broderiramme
+- Fagordbok på fem språk, med søk
+- To nye maler
+
 ## v0.1.0 (2026-12-27), testversjon
 
 - Tre baser: brettet lommebok med klaff, konvolutt og glidelås
