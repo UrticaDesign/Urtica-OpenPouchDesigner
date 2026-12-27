@@ -129,14 +129,15 @@ test('kortlommebok 105 × 95 med 3 lommer og seddelrom', () => {
   nær(kort.b.h, 61 + 150 + 124 + 50 + 20, 'kortdel, lengde');
 });
 test('stropp brettes i fire, og lange remser klippes uten mønster', () => {
-  const s = lås(['details.stropp.type', 'haandledd'], ['details.stropp.bredde', 20]), d = k.bygg(s).deler;
+  const s = lås(['details.stropp.type', 'haandsoem'], ['details.fester.plass', 'begge'], ['details.stropp.bredde', 20]), d = k.bygg(s).deler;
   const st = d.find((x) => x.id === 'stropp');
   nær(st.b.w, 80, 'bredde'); nær(st.b.h, 380, 'lengde');
-  assert.equal(d.find((x) => x.id === 'fane').klippTekst, 'Klipp 1x ytterstoff');
+  assert.equal(d.find((x) => x.id === 'fane').klippTekst, 'Klipp 2x ytterstoff');
   s.details.stropp.type = 'skulder'; s.details.stropp.lengde = 1200;
   const m = k.bygg(s);
   assert.ok(!m.deler.some((x) => x.id === 'stropp'));
-  assert.deepEqual([...m.info.at(-1)[1]], [80, 1220]);
+  assert.deepEqual([...m.remse.maal], [80, 1300]);
+  assert.equal(m.remse.navn, 'Skulderrem');
 });
 test('endestykker gjør glidelåsen 10 mm kortere enn bredden', () => {
   const m = k.bygg(lås(['base.glidelaas.endestykker', true])), e = m.deler.find((d) => d.id === 'endestykke');

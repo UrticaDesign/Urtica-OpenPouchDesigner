@@ -51,13 +51,11 @@ Motivene er linjer i syrekkefølge og tegnes av `sashikoLinjer`. De holder avsta
 
 ## Klart for broderimaskin (ITH)
 
-På sikt skal lommeboken kunne sys helt eller delvis i broderirammen (in-the-hoop), sammen med håndsøm og symaskin. Selve eksporten er ikke bygget. Dette tar vi hensyn til nå:
+Den flate lommeboken med klaff kan sys i broderirammen. Rekkefølgen er plasseringssøm, mellomlegg, ytterstoff, festesøm, dekor, fôr med retten ned og sluttsøm med vrengeåpning. Sidene sys etterpå, for hånd eller med symaskin.
 
-- Hver søm og hvert motiv skal kunne merkes med metode: hånd, symaskin eller broderimaskin.
-- Motiver lagres som linjer i rekkefølge, ikke bare som bilde, så de kan bli sting.
-- Brukeren kan bytte mellom de tre metodene for hver sying, og syveiledningen følger valget.
-- Stingene lagres uavhengig av filformat. DST og JEF kommer først, og så de andre mest brukte. PES, EXP og VP3 er et forslag som må sjekkes med kilder.
-- Designfilen får plass til rammestørrelse, og til rekkefølgen plasseringssøm, festesøm og sluttsøm.
+Kilder til rekkefølgen: https://www.janome.com/wp-content/uploads/2025/03/ithappliquepouch.pdf og https://emblibrary.com/blogs/projects/zipper-pouches-in-the-hoop. At festesømmen ligger 3 mm og sømmen rundt mellomlegget 1 mm utenfor sømlinjen, er eget forslag. Er sømrommet smalere enn 5 mm, blir avstandene mindre.
+
+Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og trygg avstand til tennene.
 
 ## Steg
 
@@ -80,11 +78,18 @@ På sikt skal lommeboken kunne sys helt eller delvis i broderirammen (in-the-hoo
 - [x] Mellomlegg og quilting hver for seg, med krympemonn, og felt til dekor
 - [x] Sashiko tilpasset delens form: asanoha, seigaiha, shippo og kikko
 - [x] Symetode for hver sying: hånd, symaskin eller broderimaskin
-- [ ] ITH, sying i broderirammen
+- [x] Broderifiler i DST og JEF. Kilder: https://edutechwiki.unige.ch/en/Embroidery_format_DST, https://community.kde.org/Projects/Liberty/File_Formats/Janome_Embroidery_Format, https://github.com/EmbroidePy/pyembroidery (MIT) og, for stinglengde, https://docs.wilcom.com/embroiderystudio/28/en/OnlineHelp/Digitizing/stitches/stitches-4.htm. Ikke prøvd i en maskin
+- [x] Stingvalg etter Ink/Stitch: https://inkstitch.org/docs/stitches/running-stitch/ og https://inkstitch.org/docs/stroke-tools/ (standardtallene er lest i kildekoden på github.com/inkstitch/inkstitch)
+- [x] Broderirammer fra produsentene. Kilder: https://www.thesewingstudio.co.uk/cdn/shop/files/janome-MC550e-specification.pdf, https://echidnasewing.com.au/article/machines/brother-machines-maximum-embroidery-field, https://bernina.com/hoops, https://www.singer.com/collections/husqvarnaviking-embroidery-hoops, https://www.singer.com/collections/pfaff-embroidery-hoops
+- [x] Tetthetssjekk etter tetthetskartet i Ink/Stitch (rødt ved 6 stikk innen 0,5 mm, gult ved 3): https://github.com/inkstitch/inkstitch/blob/main/lib/extensions/density_map.py. Grensene for tynt og kraftig stoff, og for når et design er broderiklart, er egne forslag
+- [ ] Flere broderiformater: PES (Brother og Baby Lock), VP3 (Husqvarna Viking og Pfaff) og EXP (Bernina), etter https://mygirlfriendsquiltshoppe.com/blogs/tips-tricks/embroidery-file-formats-by-machine-brand
+- [x] ITH for den flate lommeboken med klaff. Ikke prøvd i en maskin
+- [ ] ITH med glidelås
 - [x] Dekormotiver: pyntesøm rundt kanten, enkle broderimotiver
 - [x] Friere skrå klaff: lengde på hver side, lengste punkt og buet underkant
 - [x] Stoffliste: minste stoffstykke til hver mønsterdel
-- [ ] Dele en mønsterdel i flere stoffbiter (venter på svar fra brukeren)
-- [ ] Flere språk
+- [x] Dele en mønsterdel i flere stoffbiter. ¼ tomme (6 mm) sømrom i lappeteknikk: https://www.favequilts.com/Beginner-Basics/What-Seam-Allowance-is-Used-in-Quilting
+- [x] Flere språk: dansk, svensk, tysk og engelsk. Bør leses av en som syr på språket
+- [ ] Lommer etter Urticas beskrivelse: brettede, passpolerte, påsatte med valgfri form, glidelåslommer og løse skillevegger
 - [x] Ny base: brettet kortlommebok
 - [x] Flere baser: snorepose og bøylelommebok (bøylen i Erfaren)

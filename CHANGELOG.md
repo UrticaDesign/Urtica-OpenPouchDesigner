@@ -1,5 +1,60 @@
 # Endringer
 
+## v0.13.0 (2026-12-27)
+
+- Fire nye språk: dansk, svensk, tysk og engelsk, også på mønster, syveiledning og broderifiler. Fagordene er kontrollert mot kilder, resten bør leses av en som syr på språket.
+- D-ringer sitter i en egen stropp på lommeboken, på én eller begge sider. Hank og rem er egne deler, og remmen har hekte eller sys i sømmen.
+- Verktøy i mønstervinduet: tynt og tykt rutenett med tall, vis og skjul, tilpass til én del, mål på linjene, linjetykkelse og linjeformat, målebånd, angre og gjør om. Alt har en standard.
+- Sashiko følger symetoden: for hånd med mellomrom der linjer krysser og sydd etter vending, på symaskin i få, sammenhengende løp på flatt stoff, og i broderimaskin som før.
+- Navn, versjon og dato står på mønsteret, i syveiledningen, i broderilisten og i alle filnavn. Versjonen øker av seg selv når designet endres etter en nedlasting.
+- Klaff, bakside og forside har navn på mønsteret, målene følger valgt enhet, og kontrollruten har mer luft.
+- Base er åpen ved oppstart på nettbrett og større skjermer, og toppen er én rad på nettbrett.
+- Lange syveiledninger deles på flere sider i PDF-en.
+
+## v0.12.0 (2026-12-27), testversjon
+
+- ITH: den flate lommeboken med klaff kan sys i broderirammen. Maskinen syr plasseringssøm, festesøm, dekor og sluttsøm med vrengeåpning, og stopper når du skal legge på mellomlegg, ytterstoff og fôr
+- Hver ITH-søm kan slås av og på, og sluttsømmen kan sys med beanstitch, to ganger eller én gang
+- Stegene i rammen står i appen, i syveiledningen og i filen som følger broderifilen
+- Appen sier fra når lommeboken ikke får plass i rammen
+
+## v0.11.0 (2026-12-27), testversjon
+
+- Broderirammer fra Janome, Brother, Bernina, Husqvarna Viking og Pfaff, med Janome MC550E, DST og én tråd som standard. Appen velger den minste rammen som passer
+- Tetthetssjekk: stikk som ligger for tett, blir gule og røde i forhåndsvisningen. Grensen følger stoffet
+- Vurdering av designet: broderiklart, bør justeres eller ikke broderiklart, med grunnen
+- Forslag til forbedringer med før og etter. Du bruker, avviser eller angrer dem, og målene på lommeboken endres aldri
+- Broderimaskinen kan sy hakk, brett, lukking, klippelinje og passmerker. Festing, trådklipp og fargestopp kan slås av og på
+- Redwork åpner kryss der mange linjer møtes, og festestingene ligger inn på linjen, så nålen ikke treffer samme hull mange ganger
+- Mobil: Base, Detaljer og Eksport ligger under hverandre, mønsteret er fortsatt synlig, og «Last ned PDF» er en mindre knapp øverst
+- Rådet om å skrive ut i 100 % og måle kontrollruten vises før nedlasting, ved printervalget, på første side i PDF-en og i syveiledningen
+
+## v0.10.0 (2026-12-27), testversjon
+
+- Still på stingene før du laster ned broderifilene: forsting, beanstitch eller redwork, stinglengde, gjentakelser og avvik i buer, hver for seg for sashiko, pyntesøm, motiv og quilting
+- Redwork er standard for sashiko. Hele flaten sys i ett, nesten uten trådklipp
+- Forhåndsvisning av stingene i rammen, med antall sting, trådklipp og trådfarger
+
+## v0.9.1 (2026-12-27), testversjon
+
+- Mobil: én smal rad øverst, enhet, nivå og hjelp i en meny, og nedlasting fast nederst
+- Mobil: mønsteret er synlig mens du endrer mål og detaljer, og skygge nederst viser at du kan rulle
+- Lavere kort for basene, og nytt ikon for snorepose
+- App-ikonet fra Urtica OpenPlot i nettleserfanen og på Hjem-skjermen
+
+## v0.9.0 (2026-12-27), testversjon
+
+- Broderifiler i DST og JEF for sashiko, pyntesøm, broderimotiv og quilting, samlet i en ZIP-fil
+- Er motivet større enn rammen, deles det på flere plasseringer. Nummererte kryss på mønsteret viser hvor rammen skal stå
+- Pyntesømmen kan også sys i broderimaskin, og det er to nye rammer: 126 × 110 og 140 × 200 mm
+- Syveiledningen sier når du skal brodere, og at delene klippes etterpå
+
+## v0.8.0 (2026-12-27), testversjon
+
+- Del ytterstoffet i biter til små stoffrester: velg antall biter, eller skriv hvor store stoffrestene er
+- Sømrom mellom bitene (6 mm som standard), eget mønster til hver bit, og bitene står i stofflisten og syveiledningen
+- Skjøtene vises på mønsteret og i 3D
+
 ## v0.7.0 (2026-12-27), testversjon
 
 - Glidelås rundt to eller tre sider (Erfaren)

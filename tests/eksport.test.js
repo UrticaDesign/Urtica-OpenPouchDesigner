@@ -3,15 +3,17 @@ const typer = Object.keys(k.BASENAVN);
 const tegn = (s, format) => k.byggTegning(s, k.bygg(s).deler, { papir: k.arkFlate(format) });
 
 test('appen er én fil uten nettkall og uten eval', () => {
-  assert.doesNotMatch(k.html, /<script[^>]+src=|<link|@import|fetch\(|XMLHttpRequest|WebSocket|sendBeacon|\beval\(|new Function|\.innerHTML/);
+  assert.doesNotMatch(k.html, /<script[^>]+src=|<link(?! rel="(?:icon|apple-touch-icon)"[^>]* href="data:image\/png;base64,)|@import|fetch\(|XMLHttpRequest|WebSocket|sendBeacon|\beval\(|new Function|\.innerHTML/);
   const adresser = [...k.html.matchAll(/https?:\/\/[^"' )]+/g)].map((m) => m[0]).filter((a) => !/w3\.org|inkscape\.org/.test(a) && !k.html.includes(`<a href="${a}"`));
   assert.deepEqual(adresser, []);
 });
 test('norsk tekst bruker aldri det forbudte ordet', () => {
-  /* i fagordboken er ordet riktig dansk, så der sjekkes bare den norske kolonnen */
-  const [foer, resten] = k.html.split('var FAGORDBOK = '), slutt = resten.indexOf('\n];');
+  /* i fagordboken og de danske oversettelsene er ordet riktig dansk, så der sjekkes bare den norske kolonnen */
+  const [foerOrd, etterOrd] = k.html.split('\nORDLISTER = {'), alt = foerOrd + etterOrd.slice(etterOrd.indexOf('\n};')), [foer, resten] = alt.split('var FAGORDBOK = '), slutt = resten.indexOf(']]') + 1;
   assert.doesNotMatch(foer + resten.slice(slutt), /\bpung/i);
-  JSON.parse(resten.slice(0, slutt + 2)).forEach((o) => { assert.ok(o.length === 1 || o.length === 5); assert.doesNotMatch(o[0], /pung/i); });
+  assert.ok(alt.length < k.html.length - 1e5);
+  for (const l of Object.values(k.ORDLISTER)) for (const n of Object.keys(l)) assert.doesNotMatch(n, /\bpung/i);
+  JSON.parse(resten.slice(0, slutt + 1)).forEach((o) => { assert.ok(o.length === 1 || o.length === 5); assert.doesNotMatch(o[0], /pung/i); });
 });
 for (const type of typer) for (const format of ['A4', 'A3', 'A2', null]) test(`${type} på ${format || 'hel side'}: SVG, PDF og DXF`, () => {
   const s = k.lag(['base.type', type], ['designNavn', 'Rød <b> & (blå)']), g = tegn(s, format);

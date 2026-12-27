@@ -2,7 +2,7 @@
 
 Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker uten nett, uten konto og uten eksterne biblioteker.
 
-**Versjon v0.7.0, testversjon.** Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.
+**Versjon v0.13.0, testversjon.** Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.
 
 ## Kom i gang
 
@@ -21,7 +21,7 @@ Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker ut
 
 Nivået Nybegynner viser de flate lommebøkene. Dybde, og glidelås som ikke sitter midt på, finner du under Erfaren.
 
-Alle baser får vrengeåpning, hakk på runde kanter, klipping av hjørner og stabilisator. Du kan også legge til lukking, innerlomme, kortlommer, stropp, sashiko, pyntesøm, broderimotiver, quilting og et felt til dekor. 3D-visning og flere språk kommer senere, se [planen](docs/plan.md). Faguttrykk på fem språk står i [fagordboken](docs/fagordbok.md).
+Alle baser får vrengeåpning, hakk på runde kanter, klipping av hjørner og stabilisator. Du kan også legge til lukking, innerlomme, kortlommer, stropp, sashiko, pyntesøm, broderimotiver, quilting og et felt til dekor. Appen finnes på norsk, dansk, svensk, tysk og engelsk. Hva som gjenstår, står i [planen](docs/plan.md). Faguttrykk på fem språk står i [fagordboken](docs/fagordbok.md).
 
 ## Tester
 

@@ -34,10 +34,12 @@ Listen ligger også i appen, med søk.
 | Lomme / innerlomme | Lomme / inderlomme | Ficka / innerficka | Tasche / Innentasche | Pocket / interior pocket |
 | Kortlomme / kortspor | Kortslidse | Kortfack | Kartenfach / Steckfach | Card slot |
 | Trekkspillside | Harmonikaside | Dragspelsveck / bälg | Ziehharmonikafalte / Fächerfalte | Accordion gusset |
-| Hank / stropp | Hank / strop | Rem / ögla | Schlaufe / Henkel / Riemen | Strap / handle / loop |
+| Stropp (kort løkke på lommeboken) | Strop | Ögla | Schlaufe | Loop / tab |
+| Hank | Hank | Handtag | Henkel | Handle |
 | Bærehank | Bærehank | Bärhandtag | Tragegriff | Grab handle |
-| Håndleddsreim | Håndledsrem | Handledsrem | Handschlaufe | Wrist strap |
-| D-ring-fane / feste | D-ring fane | D-ringsfäste / flik | D-Ring-Lasche | D-ring tab |
+| Håndrem | Håndledsrem | Handledsrem | Handschlaufe | Wrist strap |
+| Hekte / karabinkrok | Karabinhage | Karbinhake | Karabinerhaken | Swivel clasp |
+| D-ring (sitter i stroppen) | D-ring | D-ring | D-Ring | D-ring |
 | Endestykke til glidelås | Lynlås-endestykke | Dragkedjeände / flik | Reißverschluss-Endstück | Zipper end tab |
 
 ## Mål og merker
@@ -49,7 +51,7 @@ Listen ligger også i appen, med søk.
 | Høyde | Højde | Höjd | Höhe | Height |
 | Sømrom | Sømrum | Sömsmån | Nahtzugabe | Seam allowance |
 | Vrengeåpning | Vendehul | Vändöppning | Wendeöffnung | Turning gap / turning opening |
-| Hakk / kontrollmerke | Hak / kontrolhak | Jack / kontrollmärke | Knips / Passzeichen | Notch |
+| Hakk / kontrollmerke | Hak / kontrolhak | Hack / kontrollmärke | Knips / Passzeichen | Notch |
 | Brettelinje | Foldelinje | Viklinje | Faltlinie / Bruchlinie | Fold line |
 | Dalbrett (brettet går inn) | Dalfold | Dalveck | Talfalte | Valley fold |
 | Fjellbrett (brettet stikker ut mot deg) | Bjergfold | Bergveck | Bergfalte | Mountain fold |
@@ -75,7 +77,7 @@ Listen ligger også i appen, med søk.
 | Glidelåshode / glider | Lynlås-skyder | Dragkedjelöpare | Reißverschluss-Schieber | Zipper pull / slider |
 | Knapp | Knap | Knapp | Knopf | Button |
 | Knapphull | Knaphul | Knapphål | Knopfloch | Buttonhole |
-| Båndløkke | Båndstrop | Bandögla | Schlaufenknopfloch | Loop buttonhole |
+| Båndløkke | Båndstrop | Bandögla | Schlaufenknopfloch | Button loop |
 | Trykknapp | Trykknap | Tryckknapp | Druckknopf | Snap button / press stud |
 | Plasttrykknapp (KAM-snap) | Plast-trykknap (KAM-snap) | Plasttryckknapp (KAM-snap) | Kunststoff-Druckknopf (KAM Snap) | Plastic snap (KAM snap) |
 | Metalltrykknapp | Metal-trykknap | Metalltryckknapp | Metall-Druckknopf | Metal snap |
@@ -88,26 +90,32 @@ Listen ligger også i appen, med søk.
 | Norsk | Dansk | Svensk | Tysk | Engelsk |
 |---|---|---|---|---|
 | Håndsøm | Håndsøm | Handsömnad | Handnaht / Handnähen | Hand stitching / hand sewing |
+| Forsting (for hånd, nåla opp og ned) | Forsting | Förstygn | Vorstich | Running stitch (hand) |
 | Stingmarkering / prikklinje | Stingmarkering / priklinje | Stygnmarkering / pricklinje | Stichmarkierung | Stitch marking / pricking line |
 | Salmakersting | Sadelmagersting | Sadelmakarstygn | Sattlerstich | Saddle stitch |
 | Skjulte sting / stigesting | Skjult sting / madrassting | Dolda stygn / madrasstygn | Matratzenstich / Leiterstich | Ladder stitch / blind stitch |
 | Vanlig symaskin | Almindelig symaskine | Vanlig symaskin | Haushaltsnähmaschine | Regular sewing machine |
-| Stikning / pyntesøm | Topstikning / pyntesøm | Stickning / prydnadssöm | Absteppen / Ziernaht | Topstitching |
+| Rettsøm (vanlig symaskin) | Lige sting | Raksöm | Geradstich | Straight stitch |
+| Stikning / pyntesøm | Topstikning / pyntesøm | Kantstickning / prydnadssöm | Absteppen / Ziernaht | Topstitching |
 | Sikksakk / overlock | Zigzag / overlock | Sicksack / overlock | Zickzack / Overlock | Zigzag / overlock / serger |
-| Festesøm / forsterkning | Forstærkningssøm | Fästsöm / förstärkning | Verriegelungsnaht / Rückstich | Backstitch / reinforcement |
+| Forsterkningssøm | Forstærkningssøm | Förstärkningssöm | Verriegeln | Backstitch / reinforcement |
 | Broderisymaskin | Broderisymaskine | Broderimaskin | Stickmaschine | Embroidery machine |
-| Broderiramme | Broderiramme | Broderiram | Stickrahmen | Embroidery hoop |
+| Broderiramme | Broderiramme | Broderram | Stickrahmen | Embroidery hoop |
+| Forsting (broderifil) | Forsting | Förstygn | Geradstich | Running stitch |
+| Beanstitch (flere lag tråd) | Flerdobbelt sting (bean stitch) | Flerdubbelt stygn (bean stitch) | Mehrfachgeradstich | Bean stitch |
+| Tetthet | Tæthed | Täthet | Dichte | Density |
+| Springsting | Hopsting | Hoppstygn | Sprungstich | Jump stitch |
 | I ramme (ITH) | In-the-hoop (ITH) | I ram (ITH) | In-the-Hoop (ITH) | In-the-hoop (ITH) |
 | Plasseringssøm | Placeringssøm | Placeringssöm | Platzierungsstich | Placement stitch |
 | Festesøm (broderi) | Fastgørelsessøm | Fästsöm | Heftstich / Fixierstich | Tack-down stitch |
 | Applikasjonslinje | Applikationslinje | Applikationslinje | Applikationslinie | Appliqué line |
-| Satengsøm | Satinsøm | Satängsöm | Satinstich | Satin stitch |
+| Satengsøm | Satinsting | Plattsöm | Satinstich | Satin stitch |
 
 ## Utskrift
 
 | Norsk | Dansk | Svensk | Tysk | Engelsk |
 |---|---|---|---|---|
-| Flislagt utskrift (A4/A3) | Fliselagt udskrift (A4/A3) | Kaklad utskrift (A4/A3) | Gekachelter Druck (A4/A3) | Tiled print (A4/A3) |
+| Utskrift på flere ark (A4/A3) | Udskrift på flere ark (A4/A3) | Utskrift på flera ark (A4/A3) | Druck auf mehreren Blättern (A4/A3) | Tiled print (A4/A3) |
 | Hel side / projektorfil | Hel side / projektorfil | Helsida / projektorfil | Großformat / Beamerdatei | Full-size / projector file |
 | Penplotter | Penplotter | Pennplotter | Stiftplotter | Pen plotter |
 | Vinylkutter | Vinylcutter | Skärplotter | Schneideplotter | Vinyl cutter |
