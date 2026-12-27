@@ -1,5 +1,12 @@
 # Endringer
 
+## v0.9.0 (2026-12-27), testversjon
+
+- Broderifiler i DST og JEF for sashiko, pyntesøm, broderimotiv og quilting, samlet i en ZIP-fil
+- Er motivet større enn rammen, deles det på flere plasseringer. Nummererte kryss på mønsteret viser hvor rammen skal stå
+- Pyntesømmen kan også sys i broderimaskin, og det er to nye rammer: 126 × 110 og 140 × 200 mm
+- Syveiledningen sier når du skal brodere, og at delene klippes etterpå
+
 ## v0.8.0 (2026-12-27), testversjon
 
 - Del ytterstoffet i biter til små stoffrester: velg antall biter, eller skriv hvor store stoffrestene er
