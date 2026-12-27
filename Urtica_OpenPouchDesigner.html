@@ -258,7 +258,8 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
 .malgruppe b{display:block;font-size:.8rem;color:var(--myk);margin-bottom:4px}
 #varsler .knapp{justify-self:start;margin-top:2px}
 .ledetekst{margin:0 0 6px;font-size:.88rem}
-.kort.former{grid-template-columns:repeat(3,1fr)}
+.kort.former{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kort.former span{overflow-wrap:anywhere;hyphens:auto}
 #punkter button{position:absolute;left:-22px;top:-22px;width:44px;height:44px;padding:0;border:0;background:none;touch-action:none;cursor:grab;color:var(--blaa)}
 #punkter i{position:absolute;left:14px;top:14px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--blaa);box-shadow:0 1px 3px rgba(0,0,0,.35)}
 #punkter .drar i{background:var(--blaa)}
@@ -301,6 +302,12 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
 .verktoy .gruppe select{border:0;border-left:1px solid var(--linje);border-radius:0 7px 7px 0}
 .gruppe:not(:has(>:not([hidden]))){display:none}
 .boks .avdeling:last-child{padding-bottom:0}
+.rekke{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.rekke button{aspect-ratio:1;min-height:0;padding:0;border:1px solid var(--blaa-mid);border-radius:5px;background:#fff}
+.rekke button[aria-pressed=true]{background:var(--blaa)}
+
+.kort.former .undertittel { grid-column: 1 / -1; margin: 6px 0 0; font-size: 13px; color: var(--myk); }
+.raadlinje:empty { display: none; }
 </style>
 </head>
 <body class="nybegynner">
@@ -475,6 +482,8 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
   <h3>Kilder</h3>
   <p>Marg på vinylkutter: <a href="https://help.cricut.com/hc/en-us/articles/360009504333" target="_blank" rel="noopener">Cricut</a> oppgir at de kan skjære 11,5 × 11,5 inch på en matte på 12 × 12 inch, altså 6,35 mm marg rundt.</p>
   <p>Sashiko: at sting skal treffe hjørnene, at kryss holdes åpne, forholdet 3 : 2 og navnene på motivene er fra <a href="https://blog.treasurie.com/sashiko-embroidery/" target="_blank" rel="noopener">Treasurie</a> og <a href="https://www.gathered.how/sewing-and-quilting/quilting/5-top-tips-for-sashiko-stitching" target="_blank" rel="noopener">Gathered</a>. At shippo sys som bølgelinjer, er fra <a href="https://www.seamwork.com/articles/sashiko" target="_blank" rel="noopener">Seamwork</a>. Stinglengden på 5 mm er vårt eget forslag.</p>
+  <p>Sashikomønstre: navn og oppbygging er fra <a href="https://archive.bridgesmathart.org/2006/bridges2006-211.pdf" target="_blank" rel="noopener">Setsu Pickett, Bridges 2006</a>, <a href="https://madegooddesigns.com/tools/sashiko-patterns/" target="_blank" rel="noopener">Made Good Designs</a>, <a href="https://en.wikipedia.org/wiki/Sashiko" target="_blank" rel="noopener">Wikipedia</a> og <a href="https://www.nippon.com/en/japan-data/h00478/traditional-japanese-patterns.html" target="_blank" rel="noopener">Nippon.com</a>. At hitomezashi sys med de vannrette radene først, er fra <a href="https://itoma.ca/blogs/itoma-journal/july-free-pattern-kaki-no-hana-persimmon-flower-sashiko-coaster" target="_blank" rel="noopener">Itoma</a>. Målene på mønstrene, rekkene i kaki no hana og de ferdige linjemønstrene er våre egne forslag.</p>
+  <p>Pyntesømmer: navn på stingene er fra <a href="https://snl.no/knapphullsting" target="_blank" rel="noopener">Store norske leksikon</a>, <a href="https://naob.no/ordbok/heksesting" target="_blank" rel="noopener">Det Norske Akademis ordbok</a>, <a href="https://broderihaandbogen.dk/kategori/grundsting" target="_blank" rel="noopener">Broderihåndbogen</a>, <a href="https://brodera.nu/stygn/" target="_blank" rel="noopener">Brodera</a>, <a href="https://stickkabinett.de/stickstiche-uebersicht/" target="_blank" rel="noopener">Stickkabinett</a> og <a href="https://www.inkstitch.org/docs/stitches/e-stitch" target="_blank" rel="noopener">Ink/Stitch</a>. Tegningene, breddene og lengdene er våre egne forslag.</p>
   <p>Tidspunktet for sashiko for hånd, etter vending og før sidene sys, er Urticas egen beskrivelse. At sashiko i broderimaskin sys før delen klippes ut, er fra <a href="https://emblibrary.com/blogs/projects/sashiko-embroidery" target="_blank" rel="noopener">Embroidery Library</a>. Løpene og stinglengden for symaskin er våre egne forslag.</p>
   <p>Glidelås rundt hjørner: hakkene i båndet, 6 mm dype og 1 cm fra hverandre, er fra <a href="https://sew4home.com/how-to-insert-a-full-circle-zipper/" target="_blank" rel="noopener">Sew4Home</a>. Avrundingen på 2,5 cm og at låsen stopper 1 cm fra bretten, er våre egne forslag.</p>
   <p>Snorepose: løpegangen på 2 cm er fra <a href="https://blog.treasurie.com/how-to-make-drawstring-bags/" target="_blank" rel="noopener">Treasurie</a>. Snoren går rundt hele posen, pluss 30 cm til å knyte. At bare ytterstoffet er åpent i sidene, og at løpegangen sys med to sømmer gjennom begge lagene, er fra <a href="https://www.incolororder.com/2011/10/lined-drawstring-bag-tutorial.html" target="_blank" rel="noopener">In Color Order</a>. Kanten over snoren er vårt eget forslag.</p>
@@ -547,7 +556,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.28.0';
+var UOPD_VERSJON = 'v0.30.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -648,8 +657,10 @@ function standardState() {
       fester: { plass: 'ingen', ring: 'dring', bredde: 15, ut: 12, fra: 10, forsoem: 5, begge: false },
       stropp: { type: 'ingen', bredde: 15, lengde: 360 },
       dekor: { linjer: 'ingen', avstand: 25, naar: 'del', krympAuto: true, krymp: 3, monn: 25, felt: 'ingen' },
-      sashiko: { motiv: 'ingen', flate: 'alt', stoerrelse: 30, tilpass: true, kant: 'forbi', forbi: 4, rundt: true, marg: 5, ramme: true, visSting: true, sting: 5, naarHaand: 'foer', naarMaskin: 'foer', maskinsting: 3.5, visStart: true },
-      pynt: { type: 'ingen', flate: 'alt', avstand: 4, bredde: 3 },
+      sashiko: { motiv: 'ingen', flate: 'alt', stoerrelse: 30, tilpass: true, drei: 0, flyttX: 0, flyttY: 0, traad: 1,
+        linjer: { retning: 0, avstand: 10, gruppe: 1, tett: 4, form: 'boelge', hoyde: 12, lengde: 40, speil: false, fordeling: 'jevn', froe: 1, kryss: 1, vinkel: 90, forskyv: false },
+        hito: { rute: 6, rader: '011011011011', kolonner: '011011011011' }, kant: 'forbi', forbi: 4, rundt: true, marg: 5, ramme: true, visSting: true, sting: 5, naarHaand: 'foer', naarMaskin: 'foer', maskinsting: 3.5, visStart: true },
+      pynt: { type: 'ingen', flate: 'alt', avstand: 4, bredde: 3, strekk: 100, tett: 0.5, snu: false, foelge: 'ingen', motiv: 'hjerte' },
       motiv: { type: 'ingen', flate: 'klaff', stoerrelse: 40, side: 0, opp: 0, snu: 0, speil: false },
       tegning: { navn: '', forenkle: 0.2, korte: 1, egen: false, lag: [], strek: [] },
       metode: { sammen: 'maskin', quilting: 'maskin', dekor: 'haand', pynt: 'maskin', motiv: 'haand', rammemerke: 'janome', broderamme: 'auto', rammeB: 140, rammeH: 200, hopp: 3 },
@@ -1042,6 +1053,86 @@ function festeSider(s) {
 }
 function harFeste(s) { return festeSider(s).length > 0; }
 function festeY(s) { return s.details.fester.fra + s.details.fester.bredde / 2; }
+/* Ferdige utgaver er snarveier til de samme innstillingene, så brukeren kan endre videre på dem */
+var LINJEVALG = { rette: 'Rette', doble: 'Doble', ruter: 'Koshi, ruter', regn: 'Regn', boelger: 'Bølger', fjell: 'Fjell', ujevne: 'Ujevne', buer: 'Buer', stjerne: 'Tre retninger' };
+var LINJEGRUNN = { retning: 0, avstand: 12, gruppe: 1, tett: 4, form: 'rett', hoyde: 12, lengde: 40, speil: false, fordeling: 'jevn', kryss: 1, vinkel: 90, forskyv: false };
+var LINJEFERDIG = { rette: {}, doble: { gruppe: 2, avstand: 14 }, ruter: { kryss: 2, avstand: 14 }, regn: { retning: 60, avstand: 8, forskyv: true }, boelger: { form: 'boelge', avstand: 10 }, fjell: { form: 'sikksakk', avstand: 10, hoyde: 16 }, ujevne: { fordeling: 'tilfeldig' }, buer: { form: 'bue', avstand: 14, lengde: 30 }, stjerne: { kryss: 3, avstand: 18 } };
+Object.keys(LINJEFERDIG).forEach(function (n) { LINJEFERDIG[n] = Object.assign({}, LINJEGRUNN, LINJEFERDIG[n]); });
+var HITOVALG = { kaki: 'Kaki no hana, persimonblomst', trapper: 'Trapper', kryss: 'Kryss og ruter', ruter: 'Små ruter', diamant: 'Trappediamanter', kantet: 'Store diamanter' };
+var HITOFERDIG = { kaki: '011011011011', trapper: '010101010101', kryss: '001100110011', ruter: '000000000000', diamant: '010010110110', kantet: '010110101101' };
+Object.keys(HITOFERDIG).forEach(function (n) { HITOFERDIG[n] = { rader: HITOFERDIG[n], kolonner: HITOFERDIG[n] }; });
+var MOTIVNAVN = { nesle: 'Nesleblad', blomst: 'Blomst', hjerte: 'Hjerte', rose: 'Åttebladrose', kvist: 'Kvist' };
+/* Pyntesømmene langs kanten. Mønsteret er tråder av [x, v]: x går fra 0 til R i bredder, og v fra 0 innerst til 1 ytterst.
+   b er bredden mønsteret begynner med, og min den minste som er tydelig i broderimaskin. maskin: kan også sys med vanlig symaskin.
+   Navnene på stingene har kilder i docs/plan.md. Tegningene, breddene og lengdene er våre egne. */
+var PYNTLUFT = 2; /* mm mellom mønsteret og linjene langs det */
+var PYNTGRUPPER = { sting: 'Sting', bord: 'Border', figur: 'Figurer' };
+function pyntSinus(fase, h) { return kurve(function (t) { return [2.5 * t, 0.5 + h / 2 * Math.sin(2 * Math.PI * (t + fase))]; }, 16); }
+function pyntBue(cx, r, fra, til, n) { return kurve(function (t) { var v = Math.PI * (fra + (til - fra) * t); return [cx + r * Math.cos(v), r * Math.sin(v)]; }, n || 12); }
+function pyntBlad(a, b, bukt) { return blad(a, b, bukt).filter(function (p, i) { return i % 2 === 0; }); }
+var PYNT = {
+  rett: { navn: 'Enkel søm', gr: 'sting', maskin: true },
+  dobbel: { navn: 'Dobbel søm', gr: 'sting', b: 3, maskin: true },
+  tre: { navn: 'Tre rader', gr: 'sting', b: 6, maskin: true },
+  kraftig: { navn: 'Kraftig søm (beanstitch)', gr: 'sting' },
+  sikksakk: { navn: 'Sikksakk', gr: 'sting', b: 3, maskin: true },
+  sateng: { navn: 'Satengsøm', gr: 'sting', b: 3, sateng: true, maskin: true, R: 1 },
+  knapphull: { navn: 'Knapphullsting (E-sting)', gr: 'sting', b: 4, R: 1, snu: true, maskin: true, lag: function () { return [[[0, 1], [0.5, 1], [0.5, 0], [0.5, 1], [1, 1]]]; } },
+  heks: { navn: 'Heksesting', gr: 'sting', b: 5, R: 1.4, lag: function () { return [[[0, 0], [1, 1], [0.7, 1], [1.7, 0], [1.4, 0]]]; } },
+  kors: { navn: 'Korssting', gr: 'sting', b: 4, R: 2, lag: function () { return [[[0, 0], [1, 1], [2, 0]], [[0, 1], [1, 0], [2, 1]]]; } },
+  fjaer: { navn: 'Fjær', gr: 'sting', b: 6, R: 1.1, lag: function () { return [[[0, 0.38], [0.55, 0.62], [0.2, 1], [0.55, 0.62], [1.1, 0.38], [0.75, 0], [1.1, 0.38]]]; } },
+  boelge: { navn: 'Bølger', gr: 'bord', b: 3, maskin: true },
+  tunger: { navn: 'Tunger', gr: 'bord', b: 6, R: 2, snu: true, maskin: true, lag: function () { return [[[0, 0]].concat(pyntBue(1, 1, 1, 0), [[2, 0]])]; } },
+  tungerdobbel: { navn: 'Doble tunger', gr: 'bord', b: 8, R: 2, snu: true, lag: function () { return [pyntBue(1, 1, 1, 0), [[0, 0]].concat(pyntBue(1, 0.6, 1, 0), [[2, 0]])]; } },
+  trekanter: { navn: 'Trekanter', gr: 'bord', b: 6, R: 1.2, snu: true, maskin: true, lag: function () { return [[[0, 0], [0.6, 1], [1.2, 0]], [[0, 0], [1.2, 0]]]; } },
+  tinder: { navn: 'Tinder', gr: 'bord', b: 5, R: 1.6, maskin: true, lag: function () { return [[[0, 0], [0.4, 0], [0.4, 1], [1.2, 1], [1.2, 0], [1.6, 0]]]; } },
+  gresk: { navn: 'Gresk bord', gr: 'bord', b: 9, min: 7, R: 1.35, snu: true, lag: function () { return [[[0, 0], [0, 1], [1, 1], [1, 0.33], [0.5, 0.33], [0.5, 0.67], [0.5, 0.33], [1, 0.33], [1, 0], [1.35, 0]]]; } },
+  loekker: { navn: 'Løkker', gr: 'bord', b: 8, min: 8, R: 1.1, snu: true, lag: function () { return [kurve(function (t) { return [1.1 * t + 0.42 * Math.sin(2 * Math.PI * t), 0.5 - 0.5 * Math.cos(2 * Math.PI * t)]; }, 20)]; } },
+  snor: { navn: 'Tvinnet snor', gr: 'bord', b: 4, R: 2.5, lag: function () { return [pyntSinus(0, 1), pyntSinus(0.5, 1)]; } },
+  flette: { navn: 'Flette', gr: 'bord', b: 6, R: 2.5, lag: function () { return [pyntSinus(0, 1), pyntSinus(1 / 3, 1), pyntSinus(2 / 3, 1)]; } },
+  boelgebord: { navn: 'Seigaiha, bølger', gr: 'bord', b: 12, min: 9, R: 2, snu: true, lag: function () { return [pyntBue(1, 1, 1, 0).concat(pyntBue(1, 0.68, 0, 1), pyntBue(1, 0.36, 1, 0, 8), [[2, 0]])]; } },
+  hampbord: { navn: 'Asanoha, hampblad', gr: 'bord', b: 14, min: 12, R: 1.155, lag: function () { var s = 1.155; return [[[0, 0], [s / 2, 1], [s, 0]], [[0, 0], [s / 2, 1 / 3], [s / 2, 1], [s / 2, 1 / 3], [s, 0]], [[0, 2 / 3], [s / 2, 1], [s, 2 / 3], [s, 0], [s, 2 / 3]]]; } },
+  perler: { navn: 'Prikker på linje', gr: 'figur', b: 4, R: 2, figur: true, lag: function () { return [[[0, 0.5]].concat(kurve(function (t) { return [1 - 0.5 * Math.cos(2 * Math.PI * t), 0.5 + 0.5 * Math.sin(2 * Math.PI * t)]; }, 20), kurve(function (t) { return [1 - 0.5 * Math.cos(Math.PI * t), 0.5 - 0.5 * Math.sin(Math.PI * t)]; }, 10), [[2, 0.5]])]; } },
+  ruter: { navn: 'Ruter', gr: 'figur', b: 5, R: 1.6, figur: true, lag: function () { return [[[0, 0.5], [0.3, 0.5], [0.8, 1], [1.3, 0.5], [0.8, 0], [0.3, 0.5], [0.8, 0], [1.3, 0.5], [1.6, 0.5]]]; } },
+  hjerter: { navn: 'Hjerter', gr: 'figur', b: 9, min: 6, R: 1.7, figur: true, snu: true, lag: function () { return [[[0, 0]].concat(kurve(function (t) { var v = Math.PI * (1 + 2 * t); return [0.85 + 0.03 * 16 * Math.pow(Math.sin(v), 3), (13 * Math.cos(v) - 5 * Math.cos(2 * v) - 2 * Math.cos(3 * v) - Math.cos(4 * v) + 17) / 29]; }, 32), [[1.7, 0]])]; } },
+  stjerner: { navn: 'Stjerner', gr: 'figur', b: 9, min: 7, R: 1.7, figur: true, snu: true, lag: function () {
+    var p = [0, 1, 2, 3, 4].map(function (i) { var v = Math.PI * (0.5 + i * 0.4); return [0.85 + 0.553 * Math.cos(v), (Math.sin(v) + 0.809) * 0.553]; });
+    return [[[0, 0], p[2], p[0], p[3], p[1], p[4], p[2], p[3], [1.7, 0]]];
+  } },
+  blomster: { navn: 'Blomster', gr: 'figur', b: 12, min: 10, R: 1.4, figur: true, lag: function () {
+    var ut = [[0, 0.5]], n = 6, r = 0.13;
+    function paa(v, q) { return [0.7 + q * Math.cos(v), 0.5 + q * Math.sin(v)]; }
+    for (var i = 0; i < n; i++) { var v = Math.PI * (1 - 2 * i / n); ut = ut.concat(pyntBlad(paa(v, r), paa(v, 0.5), 0.3)); if (i === n - 1) break; ut.push(paa(v - Math.PI / n, r)); }
+    ut.push(paa(-Math.PI, r)); for (i = 1; i <= n / 2; i++) ut.push(paa(Math.PI * (1 + 2 * i / n), r));
+    ut.push([1.4, 0.5]); return [ut];
+  } },
+  ranke: { navn: 'Ranke med blader', gr: 'figur', b: 10, min: 7, R: 2.6, lag: function () {
+    function s(t) { return [2.6 * t, 0.5 + 0.22 * Math.sin(2 * Math.PI * t)]; }
+    var ut = []; for (var i = 0; i <= 16; i++) { ut.push(s(i / 16)); if (i === 2) ut = ut.concat(pyntBlad(s(2 / 16), [0.95, 0.02], 0.22)); if (i === 10) ut = ut.concat(pyntBlad(s(10 / 16), [2.25, 0.98], 0.22)); }
+    return [ut];
+  } },
+  kvistbord: { navn: 'Kvist med bladpar', gr: 'figur', b: 9, min: 7, R: 0.95, lag: function () { return [[[0, 0.5], [0.15, 0.5]].concat(pyntBlad([0.15, 0.5], [0.8, 0.98], 0.18), pyntBlad([0.15, 0.5], [0.8, 0.02], 0.18), [[0.95, 0.5]])]; } },
+  motiv: { navn: 'Broderimotiv på rad', gr: 'figur', b: 18 }
+};
+var PYNTVALG = { ingen: 'Ingen' }; Object.keys(PYNT).forEach(function (n) { PYNTVALG[n] = PYNT[n].navn; });
+/* Symaskinen kan bare følge enkle linjer. For hånd kan alt følges. */
+function pyntPaaMaskin(s) { var m = PYNT[s.details.pynt.type]; return !m || !!m.maskin; }
+function velgPynt(s) {
+  var d = s.details.pynt, m = PYNT[d.type];
+  if (!m) return;
+  if (m.b) d.bredde = m.b;
+  d.strekk = 100; d.snu = false;
+  if (!m.maskin && s.details.metode.pynt === 'maskin') s.details.metode.pynt = 'broderi';
+}
+/* et lite stykke av kanten, med et hjørne */
+function pyntIkon(n) {
+  var f = { b: 84, h: 60, flater: [[[0, 0], [84, 0], [84, 60], [0, 60]]], hel: [], stiplet: [], tynn: true };
+  if (n === 'ingen') return f;
+  var s = standardState(), p = s.details.pynt, m = PYNT[n]; p.type = n; velgPynt(s);
+  p.bredde = n === 'dobbel' ? 6 : n === 'tre' ? 12 : m.b ? 15 : 3; p.avstand = 6; p.tett = 3;
+  f.hel = pyntLinjer(s, [[0, 0], [160, 0], [160, 160], [0, 160]], []).flatMap(function (l) { return klippLinje(l.map(function (q) { return [q[0] + 0, q[1]]; }), function (x, y) { return x < 84 && y < 60; }, 1); });
+  return f;
+}
 var FELT = [
   { gr: 'maal', sti: 'base.bredde', navn: 'Bredde', type: 'mm', min: 40, maks: 400, vis: ikkeRull, hint: 'Bredden når alt er sydd.' },
   { gr: 'maal', sti: 'base.hoyde', navn: 'Høyde, lukket', type: 'mm', min: 40, maks: 350, vis: ikkeRull, hint: 'Høyden når den er lukket.' },
@@ -1257,10 +1348,34 @@ var FELT = [
   { gr: 'dekor', sti: 'details.dekor.krympAuto', navn: 'Regn ut krympingen for meg', type: 'ja', vis: quiltesDel, hint: '1,5 % når det er minst 3,8 cm mellom sømmene, og 3 % når de er tettere. Halvparten til for tykt vatt er vårt eget anslag. Kildene står under Om og hjelp.' },
   { gr: 'dekor', sti: 'details.dekor.krymp', navn: 'Krymping', type: 'tall', min: 0, maks: 15, vis: function (s) { return quiltesDel(s) && !s.details.dekor.krympAuto; } },
   { gr: 'dekor', sti: 'details.dekor.monn', navn: 'Ekstra å klippe av', type: 'mm', min: 0, maks: 80, vis: quiltesDel, hint: 'Legges til samlet i bredden og i høyden. Quiltere anbefaler 2,5 til 5 cm.' },
-  { gr: 'sashiko', sti: 'details.sashiko.motiv', navn: 'Sashiko på ytterstoffet', type: 'valg', valg: { ingen: 'Ingen', asanoha: 'Asanoha, hampblad', seigaiha: 'Seigaiha, bølger', shippo: 'Shippo, syv skatter', kikko: 'Kikko, skilpaddeskall' } },
+  { gr: 'sashiko', sti: 'details.sashiko.motiv', navn: 'Sashiko på ytterstoffet', type: 'valg', valg: { ingen: 'Ingen', linjer: 'Linjer', hitomezashi: 'Hitomezashi', asanoha: 'Asanoha, hampblad', seigaiha: 'Seigaiha, bølger', shippo: 'Shippo, syv skatter', kikko: 'Kikko, skilpaddeskall', fundo: 'Fundo, lodd', tatewaku: 'Tatewaku, damp', amime: 'Amime, fiskegarn', uroko: 'Uroko, skjell', yamagata: 'Yamagata, fjell', hishi: 'Hishi, ruter', masu: 'Masu, målebeger', kagome: 'Kagome, flettverk', yabane: 'Yabane, pilfjær' },
+    bilde: function (n) { return sashikoIkon({ motiv: n }); } },
+  { gr: 'sashiko', sti: 'sashikovalg.linjer', navn: 'Begynn med', type: 'figur', valg: LINJEVALG, vis: erLinjer, les: function (s) { return finnFerdig(s.details.sashiko.linjer, LINJEFERDIG); }, skriv: function (s, n) { brukFerdig(s.details.sashiko.linjer, LINJEFERDIG[n]); }, bilde: function (n) { return sashikoIkon({ motiv: 'linjer', linjer: LINJEFERDIG[n] }); } },
+  { gr: 'sashiko', sti: 'details.sashiko.linjer.form', navn: 'Formen på linjene', type: 'valg', valg: { rett: 'Rett', boelge: 'Bølge', sikksakk: 'Sikksakk', bue: 'Buer' }, avansert: true, vis: erLinjer },
+  { gr: 'sashiko', sti: 'details.sashiko.linjer.hoyde', navn: 'Høyde på bølgen', type: 'mm', min: 2, maks: 60, vis: function (s) { return erLinjer(s) && s.details.sashiko.linjer.form !== 'rett'; } },
+  { gr: 'sashiko', sti: 'details.sashiko.linjer.lengde', navn: 'Lengde på bølgen', type: 'mm', min: 10, maks: 200, vis: function (s) { return erLinjer(s) && s.details.sashiko.linjer.form !== 'rett'; } },
+  { gr: 'sashiko', sti: 'details.sashiko.linjer.speil', navn: 'Speilvend annenhver linje', type: 'ja', avansert: true, vis: function (s) { return erLinjer(s) && s.details.sashiko.linjer.form !== 'rett'; } },
+  { gr: 'sashiko', sti: 'details.sashiko.linjer.retning', navn: 'Retning', type: 'tall', enhet: '°', trinn: 1, min: 0, maks: 175, hurtig: [0, 45, 90, 135], vis: erLinjer, hint: '0° er vannrett.' },
+  { gr: 'sashiko', sti: 'details.sashiko.linjer.avstand', navn: 'Avstand mellom linjene', type: 'mm', min: 4, maks: 80, vis: erLinjer },
+  { gr: 'sashiko', sti: 'details.sashiko.linjer.fordeling', navn: 'Avstanden er', type: 'valg', valg: { jevn: 'Jevn', oekende: 'Økende', tilfeldig: 'Tilfeldig' }, avansert: true, vis: erLinjer },
+  { gr: 'sashiko', sti: 'sashikovalg.froe', navn: 'Ny tilfeldig fordeling', type: 'handling', avansert: true, vis: function (s) { return erLinjer(s) && s.details.sashiko.linjer.fordeling === 'tilfeldig'; }, skriv: function (s) { var l = s.details.sashiko.linjer; l.froe = l.froe % 9999 + 1; } },
+  { gr: 'sashiko', sti: 'details.sashiko.linjer.froe', navn: 'Tilfeldig fordeling', type: 'tall', min: 1, maks: 9999, vis: function () { return false; } },
+  { gr: 'sashiko', sti: 'details.sashiko.linjer.gruppe', navn: 'Linjer i hver gruppe', type: 'valg', tall: true, valg: { 1: '1', 2: '2', 3: '3', 4: '4', 5: '5' }, avansert: true, vis: erLinjer },
+  { gr: 'sashiko', sti: 'details.sashiko.linjer.tett', navn: 'Avstand inne i gruppen', type: 'mm', min: 2, maks: 20, avansert: true, vis: function (s) { return erLinjer(s) && s.details.sashiko.linjer.gruppe > 1; } },
+  { gr: 'sashiko', sti: 'details.sashiko.linjer.kryss', navn: 'Linjer på kryss', type: 'valg', tall: true, valg: { 1: 'Nei, én retning', 2: 'To retninger', 3: 'Tre retninger' }, avansert: true, vis: erLinjer },
+  { gr: 'sashiko', sti: 'details.sashiko.linjer.vinkel', navn: 'Vinkel mellom retningene', type: 'tall', enhet: '°', trinn: 1, min: 15, maks: 165, avansert: true, vis: function (s) { return erLinjer(s) && s.details.sashiko.linjer.kryss === 2; } },
+  { gr: 'sashiko', sti: 'details.sashiko.linjer.forskyv', navn: 'Forskyv stingene fra linje til linje', type: 'ja', avansert: true, vis: function (s) { return erLinjer(s) && s.details.sashiko.linjer.kryss === 1 && s.details.metode.dekor === 'haand' && s.details.sashiko.visSting; } },
+  { gr: 'sashiko', sti: 'sashikovalg.hito', navn: 'Begynn med', type: 'figur', valg: HITOVALG, vis: erHito, les: function (s) { return finnFerdig(s.details.sashiko.hito, HITOFERDIG); }, skriv: function (s, n) { brukFerdig(s.details.sashiko.hito, HITOFERDIG[n]); }, bilde: function (n) { return sashikoIkon({ motiv: 'hitomezashi', hito: Object.assign({ rute: 6 }, HITOFERDIG[n]) }); } },
+  { gr: 'sashiko', sti: 'details.sashiko.hito.rute', navn: 'Lengde på hvert sting', type: 'mm', min: 4, maks: 15, vis: erHito, hint: 'Hvert sting er én rute i et rutenett. Med maskin blir stingene til sammenhengende trappelinjer.' },
+  { gr: 'sashiko', sti: 'details.sashiko.hito.rader', navn: 'Rader som begynner med et sting', type: 'rekke', vis: erHito, hint: 'Hver knapp er en rad, ovenfra og ned. Mønsteret gjentas etter tolv rader.' },
+  { gr: 'sashiko', sti: 'details.sashiko.hito.kolonner', navn: 'Kolonner som begynner med et sting', type: 'rekke', vis: erHito, hint: 'Hver knapp er en kolonne, fra venstre mot høyre.' },
+  { gr: 'sashiko', sti: 'sashikovalg.kast', navn: 'Nytt tilfeldig mønster', type: 'handling', vis: erHito, skriv: function (s) { ['rader', 'kolonner'].forEach(function (k) { var r = ''; while (r.length < 12) r += Math.random() < 0.5 ? '0' : '1'; s.details.sashiko.hito[k] = r; }); } },
   { gr: 'sashiko', sti: 'details.sashiko.flate', navn: 'Hvor', type: 'valg', valg: { alt: 'Hele ytterstoffet', bakside: 'Baksiden', forside: 'Forsiden', klaff: 'Klaffen' }, skjulValg: utenKlaff, vis: harSashiko },
-  { gr: 'sashiko', sti: 'details.sashiko.stoerrelse', navn: 'Størrelse på motivet', type: 'mm', min: 15, maks: 80, vis: harSashiko },
-  { gr: 'sashiko', sti: 'details.sashiko.tilpass', navn: 'Tilpass til bredden, så motivet går opp', type: 'ja', vis: harSashiko },
+  { gr: 'sashiko', sti: 'details.sashiko.stoerrelse', navn: 'Størrelse på motivet', type: 'mm', min: 15, maks: 80, vis: harRapport },
+  { gr: 'sashiko', sti: 'details.sashiko.tilpass', navn: 'Tilpass til bredden, så motivet går opp', type: 'ja', vis: harRapport },
+  { gr: 'sashiko', sti: 'details.sashiko.drei', navn: 'Drei mønsteret', type: 'tall', enhet: '°', trinn: 1, min: 0, maks: 175, avansert: true, vis: harRapport },
+  { gr: 'sashiko', sti: 'details.sashiko.flyttX', navn: 'Flytt mønsteret mot høyre', type: 'mm', min: -40, maks: 40, avansert: true, vis: harSashiko },
+  { gr: 'sashiko', sti: 'details.sashiko.flyttY', navn: 'Flytt mønsteret oppover', type: 'mm', min: -40, maks: 40, avansert: true, vis: harSashiko },
   { gr: 'sashiko', sti: 'details.sashiko.kant', navn: 'Ut mot kanten', type: 'valg', valg: { forbi: 'Litt forbi sømlinjen', stopp: 'Stopp før sømmen' }, vis: function (s) { return harSashiko(s) && kanForbi(s); }, hint: 'Går mønsteret litt forbi, blir det ingen tom stripe langs kanten, og sømmen låser trådendene.' },
   { gr: 'sashiko', sti: 'details.sashiko.forbi', navn: 'Så langt forbi sømlinjen', type: 'mm', min: 2, maks: 8, avansert: true, vis: function (s) { return harSashiko(s) && sashikoForbi(s) > 0; }, hint: 'Mønsteret stopper alltid minst 2 mm før klippelinjen. Vårt eget forslag er 4 mm.' },
   { gr: 'sashiko', sti: 'details.sashiko.marg', navn: 'Avstand til sømlinjen', type: 'mm', min: 3, maks: 40, vis: function (s) { return harSashiko(s) && !sashikoForbi(s); } },
@@ -1271,14 +1386,20 @@ var FELT = [
   { gr: 'sashiko', sti: 'details.sashiko.naarMaskin', navn: 'Når den sys', type: 'valg', valg: SASHIKONAAR, vis: function (s) { return harSashiko(s) && s.details.metode.dekor === 'maskin' && kanSashikoEtter(s); }, hint: 'Før sammensying ligger stoffet flatt, og trådendene skjules under fôret.' },
   { gr: 'sashiko', sti: 'details.sashiko.maskinsting', navn: 'Stinglengde på symaskinen', type: 'mm', min: 2, maks: 6, avansert: true, vis: function (s) { return harSashiko(s) && s.details.metode.dekor === 'maskin'; }, hint: '3,5 mm er vårt eget forslag. Prøv på en stoffrest.' },
   { gr: 'sashiko', sti: 'details.sashiko.visStart', navn: 'Merk hvor hvert løp starter', type: 'ja', vis: function (s) { return harSashiko(s) && s.details.metode.dekor === 'maskin'; }, hint: 'Et løp er en linje du syr uten å klippe tråden.' },
-  { gr: 'sashiko', sti: 'details.sashiko.visSting', navn: 'Tegn hvert sting', type: 'ja', vis: function (s) { return harSashiko(s) && s.details.metode.dekor === 'haand'; } },
-  { gr: 'sashiko', sti: 'details.sashiko.sting', navn: 'Lengde på stingene', type: 'mm', min: 2, maks: 10, avansert: true, vis: function (s) { return harSashiko(s) && s.details.metode.dekor === 'haand' && s.details.sashiko.visSting; }, hint: 'Stinget på retten er 3 : 2 mot mellomrommet. 5 mm er vårt eget forslag.' },
+  { gr: 'sashiko', sti: 'details.sashiko.visSting', navn: 'Tegn hvert sting', type: 'ja', vis: function (s) { return harSashiko(s) && !erHito(s) && s.details.metode.dekor === 'haand'; } },
+  { gr: 'sashiko', sti: 'details.sashiko.traad', navn: 'Tråd', type: 'valg', tall: true, valg: { 1: 'Enkel', 2: 'Dobbel' }, avansert: true, vis: function (s) { return harSashiko(s) && s.details.metode.dekor === 'haand'; } },
+  { gr: 'sashiko', sti: 'details.sashiko.sting', navn: 'Lengde på stingene', type: 'mm', min: 2, maks: 10, avansert: true, vis: function (s) { return harSashiko(s) && !erHito(s) && s.details.metode.dekor === 'haand' && s.details.sashiko.visSting; }, hint: 'Stinget på retten er 3 : 2 mot mellomrommet. 5 mm er vårt eget forslag.' },
 
-  { gr: 'pynt', sti: 'details.pynt.type', navn: 'Pyntesøm rundt kanten', type: 'valg', valg: { ingen: 'Ingen', rett: 'Enkel søm', dobbel: 'Dobbel søm', sikksakk: 'Sikksakk', boelge: 'Bølger' } },
+  { gr: 'pynt', sti: 'details.pynt.type', navn: 'Pyntesøm langs kanten', type: 'valg', valg: PYNTVALG, gruppe: function (n) { return PYNT[n] ? PYNTGRUPPER[PYNT[n].gr] : ''; }, bilde: pyntIkon, etter: velgPynt },
+  { gr: 'pynt', sti: 'details.pynt.motiv', navn: 'Motiv som gjentas', type: 'valg', valg: Object.assign({}, MOTIVNAVN, { tegning: 'Egen tegning (SVG)' }), skjulValg: function (s) { return s.details.tegning.strek.length ? [] : ['tegning']; }, vis: function (s) { return s.details.pynt.type === 'motiv'; }, hint: 'Du kan også hente en egen tegning øverst i boksen.' },
   { gr: 'pynt', sti: 'details.pynt.flate', navn: 'Pyntesøm hvor', type: 'valg', valg: { alt: 'Rundt hele ytterstoffet', klaff: 'Rundt klaffen', forside: 'Rundt forsiden', bakside: 'Rundt baksiden' }, skjulValg: utenKlaff, vis: harPynt },
   { gr: 'pynt', sti: 'details.pynt.avstand', navn: 'Avstand fra kanten', type: 'mm', min: 2, maks: 30, vis: harPynt, hint: 'Måles fra sømlinjen, som blir kanten når alt er sydd.' },
-  { gr: 'pynt', sti: 'details.pynt.bredde', navn: 'Bredde på pyntesømmen', type: 'mm', min: 2, maks: 10, vis: function (s) { return harPynt(s) && s.details.pynt.type !== 'rett'; } },
-  { gr: 'pynt', sti: 'details.motiv.type', navn: 'Broderimotiv', type: 'valg', valg: { ingen: 'Ingen', nesle: 'Nesleblad', blomst: 'Blomst', hjerte: 'Hjerte', rose: 'Åttebladrose', kvist: 'Kvist', tegning: 'Egen tegning (SVG)' } },
+  { gr: 'pynt', sti: 'details.pynt.bredde', navn: 'Bredde på pyntesømmen', type: 'mm', min: 2, maks: 25, vis: function (s) { return harPynt(s) && pyntBredde(s) > 0; }, varsel: function (s) { var m = PYNT[s.details.pynt.type], min = m && m.min; return min && s.details.metode.pynt === 'broderi' && s.details.pynt.bredde < min ? 'Dette mønsteret blir tydeligst fra ' + maalTekst(s, [min]) + ' bredde.' : ''; } },
+  { gr: 'pynt', sti: 'details.pynt.strekk', navn: 'Lengde på mønsteret', type: 'tall', enhet: '%', trinn: 5, min: 60, maks: 300, vis: function (s) { return harPynt(s) && !pyntRett(s) && s.details.pynt.type !== 'sateng'; }, hint: 'Et høyere tall gir færre gjentakelser. Lengden tilpasses, så mønsteret går opp mellom hjørnene.' },
+  { gr: 'pynt', sti: 'details.pynt.tett', navn: 'Avstand mellom stingene', type: 'tall', enhet: 'mm', trinn: 0.1, min: 0.3, maks: 3, vis: function (s) { return s.details.pynt.type === 'sateng'; }, hint: 'Et lavt tall gir en tett kant.' },
+  { gr: 'pynt', sti: 'details.pynt.snu', navn: 'Snu mønsteret innover', type: 'ja', vis: function (s) { var m = PYNT[s.details.pynt.type]; return harPynt(s) && !!(m && m.snu); } },
+  { gr: 'pynt', sti: 'details.pynt.foelge', navn: 'Linjer langs mønsteret', type: 'valg', valg: { ingen: 'Ingen', inni: 'Én på innsiden', begge: 'Én på hver side' }, vis: function (s) { return harPynt(s) && !pyntRett(s); } },
+  { gr: 'pynt', sti: 'details.motiv.type', navn: 'Broderimotiv', type: 'valg', valg: Object.assign({ ingen: 'Ingen' }, MOTIVNAVN, { tegning: 'Egen tegning (SVG)' }) },
   { gr: 'pynt', sti: 'details.motiv.flate', navn: 'Broderimotiv hvor', type: 'valg', valg: { klaff: 'På klaffen', forside: 'På forsiden', bakside: 'På baksiden' }, skjulValg: utenKlaff, vis: harMotiv, hint: 'Motivet flyttes unna lukking og kanter hvis det trengs.' },
   { gr: 'pynt', sti: 'details.motiv.stoerrelse', navn: 'Høyde på broderimotivet', type: 'mm', min: 15, maks: 180, vis: harMotiv },
   { gr: 'pynt', sti: 'details.motiv.snu', navn: 'Drei motivet', type: 'tall', enhet: '°', min: -180, maks: 180, trinn: 1, vis: harMotiv },
@@ -1296,7 +1417,7 @@ var FELT = [
   { gr: 'biter', sti: 'details.biter.soemrom', navn: 'Sømrom mellom bitene', type: 'mm', min: 5, maks: 15, vis: harBiter, hint: '6 mm er vanlig i lappeteknikk. Kilden står under Om og hjelp.' },
   { gr: 'biter', sti: 'details.biter.moenster', navn: 'Tegn mønster til hver bit', type: 'ja', vis: harBiter },
 
-  { gr: 'metode', sti: 'details.metode.pynt', navn: 'Pyntesømmen sys', type: 'valg', valg: METODE, vis: harPynt },
+  { gr: 'metode', sti: 'details.metode.pynt', navn: 'Pyntesømmen sys', type: 'valg', valg: METODE, skjulValg: function (s) { return pyntPaaMaskin(s) ? [] : ['maskin']; }, vis: harPynt },
   { gr: 'metode', sti: 'details.metode.motiv', navn: 'Broderimotivet sys', type: 'valg', valg: METODE, vis: harMotiv },
   { gr: 'metode', sti: 'details.metode.quilting', navn: 'Quilting sys', type: 'valg', valg: METODE, vis: quiltes },
   { gr: 'metode', sti: 'details.metode.sammen', navn: 'Delene sys sammen', type: 'valg', valg: { haand: METODE.haand, maskin: METODE.maskin }, hint: 'Sammensying i broderimaskin (ITH) slår du på under Eksport.' },
@@ -1370,7 +1491,7 @@ Object.keys(LINJENAVN).forEach(function (n) { FELT.push({ gr: 'vindustil', sti: 
 [['soem', 'Sømlinje'], ['hakk', 'Hakk'], ['brett', 'Brettelinjer'], ['dekor', 'Lukking, lommer og dekor'], ['broderi', 'Sashiko, pyntesøm og broderi'], ['tekst', 'Tekst'], ['maal', 'Mål rundt delene'], ['ark', 'Sidedeling'], ['punkter', 'Punkter å dra i']].forEach(function (l) { FELT.push({ gr: 'vindulag', sti: 'ui.vislag.' + l[0], navn: l[1], type: 'ja' }); });
 function rullTing(s) { return [1, 2, 3, 4, 5, 6].map(function (n) { return Object.assign({ nr: n }, s.base.rull['t' + n]); }).filter(function (x) { return Math.round(x.antall) > 0; }); }
 /* Det som ikke vises i Nybegynner. Verdien som alt er valgt, vises likevel, så den ikke forsvinner stille. */
-var ERFARENVALG = { 'base.klaff.form': ['skraa'], 'base.rull.slag': ['hussif'], 'base.rull.hold': ['baand', 'begge'], 'base.omslag.slag': ['bok'], 'base.snorepose.bunn': ['firkant'], 'base.snorepose.loep': ['topp', 'kanal', 'hemper', 'hull', 'bue', 'inni', 'hullbaand', 'traad'],
+var ERFARENVALG = { 'details.pynt.type': Object.keys(PYNT).filter(function (n) { return ['rett', 'dobbel', 'sikksakk', 'boelge', 'kors', 'tunger', 'motiv'].indexOf(n) < 0; }), 'details.sashiko.motiv': ['hitomezashi', 'fundo', 'tatewaku', 'amime', 'uroko', 'yamagata', 'hishi', 'masu', 'kagome', 'yabane'], 'base.klaff.form': ['skraa'], 'base.rull.slag': ['hussif'], 'base.rull.hold': ['baand', 'begge'], 'base.omslag.slag': ['bok'], 'base.snorepose.bunn': ['firkant'], 'base.snorepose.loep': ['topp', 'kanal', 'hemper', 'hull', 'bue', 'inni', 'hullbaand', 'traad'],
   'details.lomme.type': ['kortlommer', 'passpolert'], 'details.utelomme.type': ['kortlommer', 'passpolert'], 'details.lomme.antall': ['2', '3'], 'details.utelomme.antall': ['2', '3'], 'details.lomme.lukking': ['glidelaas'], 'details.utelomme.lukking': ['glidelaas'] };
 FELT.forEach(function (f) {
   if (!eier(ERFARENVALG, f.sti)) return;
@@ -1462,6 +1583,7 @@ function rensState(inn) {
     if (v === undefined || v === null) return;
     if (f.type === 'mm' || f.type === 'tall') { if (typeof v === 'number' && isFinite(v)) settSti(ut, f.sti, Math.max(f.min, Math.min(f.maks, v))); }
     else if (f.type === 'ja') { if (typeof v === 'boolean') settSti(ut, f.sti, v); }
+    else if (f.type === 'rekke') { if (/^[01]{12}$/.test(v)) settSti(ut, f.sti, v); }
     else if (f.type === 'tekst') { if (typeof v === 'string') settSti(ut, f.sti, v.slice(0, 60)); }
     else if ((typeof v === 'string' || typeof v === 'number') && eier(f.valg, String(v))) settSti(ut, f.sti, f.tall ? Number(v) : String(v));
   });
@@ -1853,7 +1975,7 @@ function lagDel(state, o) {
     grov: o.ytter && !o.enkel && quiltesDel(state) ? grovMaal(state, ramme(poly).w, ramme(poly).h) : o.ytter && !o.enkel && sashikoGrov(state) ? [ramme(poly).w + SASHIKOMONN, ramme(poly).h + SASHIKOMONN] : null,
     b: ramme(poly), poly: poly, soemPoly: soem, soem: ramme(soem), 
     merkelapper: (o.soemStreker || []).concat(o.vreng && o.vreng.streker.length ? [o.vreng.streker.flat()] : []).map(fls).map(ramme), /* felter teksten og kontrollruten går utenom */
-    loepStreker: (o.loepStreker || []).map(fls), omriss: om, brettStreker: (o.brett || []).filter(function (l) { return !l.dal; }).map(fls), dalStreker: (o.brett || []).filter(function (l) { return l.dal; }).map(fls), soemStreker: (o.soemStreker || []).map(fls), hakk: hakk.map(fls), vattelinjer: o.ytter && !o.enkel ? vattelinjer(state, soem) : [], sashiko: o.ytter && !o.enkel && harSashiko(state) ? sashikoLinjer(state, om.pkt, o.flater, klipp).map(fls) : [],
+    loepStreker: (o.loepStreker || []).map(fls), omriss: om, brettStreker: (o.brett || []).filter(function (l) { return !l.dal; }).map(fls), dalStreker: (o.brett || []).filter(function (l) { return l.dal; }).map(fls), soemStreker: (o.soemStreker || []).map(fls), hakk: hakk.map(fls), vattelinjer: o.ytter && !o.enkel ? vattelinjer(state, soem) : [], sashiko: o.ytter && !o.enkel && harSashiko(state) ? sashikoLinjer(state, om.pkt, o.flater, klipp).map(function (l) { return somLinje(l, fls(l)); }) : [],
     pynt: o.ytter && !o.enkel && harPynt(state) ? pyntLinjer(state, om.pkt, o.flater).map(fls) : [], motiv: [], ytter: o.ytter && !o.enkel, antall: { ytter: o.ytter || 0, for: o.forAnt || 0, lag: o.ytter && !o.enkel && st.type !== 'ingen' ? o.ytter : 0 },
     flater: (o.flater || []).map(function (f) { return { n: f.n.split(' '), snu: f.snu, speil: f.speil, r: [f.r[0] - x0, f.r[1] - y0, f.r[2] - x0, f.r[3] - y0] }; }),
     folder: (o.folder || []).map(function (r) { return [r[0] - x0, r[1] - y0, r[2] - x0, r[3] - y0]; }),
@@ -1885,6 +2007,54 @@ function vattelinjer(state, soem) {
 }
 
 /* ---------- Sashiko ---------- */
+function erLinjer(s) { return s.details.sashiko.motiv === 'linjer'; }
+function erHito(s) { return s.details.sashiko.motiv === 'hitomezashi'; }
+function harRapport(s) { return harSashiko(s) && !erLinjer(s) && !erHito(s); }
+function finnFerdig(o, liste) { return Object.keys(liste).filter(function (n) { return Object.keys(liste[n]).every(function (k) { return o[k] === liste[n][k]; }); })[0] || ''; }
+function brukFerdig(o, ny) { Object.keys(ny).forEach(function (k) { o[k] = ny[k]; }); }
+/* Et fast «tilfeldig» tall mellom 0 og 1 for linje nr i, så mønsteret blir likt hver gang designet åpnes */
+function fastTilfeldig(froe, i) { var v = Math.imul(froe * 374761393 + i * 668265263, 1274126177); v = Math.imul(v ^ (v >>> 15), 2246822519); return ((v ^ (v >>> 13)) >>> 0) / 4294967296; }
+/* Frie linjer. Hver retning er for seg, og linjene legges fra midten og utover. */
+function frieLinjer(o, bx, by) {
+  var ut = [], tett = o.tett || 0, steg = o.avstand + (o.gruppe - 1) * tett;
+  (o.kryss === 3 ? [0, 60, 120] : o.kryss === 2 ? [0, o.vinkel] : [0]).forEach(function (ekstra, nr) {
+    var v = -(o.retning + ekstra) * Math.PI / 180, c = Math.cos(v), s = Math.sin(v), h = o.form === 'rett' ? 0 : o.hoyde;
+    var S = Math.abs(bx * c) + Math.abs(by * s) + h, T = Math.abs(bx * s) + Math.abs(by * c) + h + steg, midt = [], t, i;
+    if (o.fordeling === 'oekende') for (t = -T; t <= T; t += steg * (0.4 + 1.2 * (t + T) / (2 * T))) midt.push(t);
+    else if (o.fordeling === 'tilfeldig') [1, -1].forEach(function (f) { for (t = f > 0 ? 0 : -steg * (0.4 + 1.2 * fastTilfeldig(o.froe + nr, 0)), i = 1; Math.abs(t) <= T; i++) { midt.push(t); t += f * steg * (0.4 + 1.2 * fastTilfeldig(o.froe + nr, f * i)); } });
+    else for (i = -Math.ceil(T / steg); i <= Math.ceil(T / steg); i++) midt.push(i * steg);
+    midt.sort(function (a, b) { return a - b; }).forEach(function (m, a) {
+      for (var g = 0; g < o.gruppe; g++) {
+        var y = m + (g - (o.gruppe - 1) / 2) * tett, f = o.speil && a % 2 ? -1 : 1, l = [], q, x;
+        if (o.form === 'rett') l = [[-S, y], [S, y]];
+        else {
+          var d = o.form === 'sikksakk' ? o.lengde / 2 : o.lengde / 16, n = Math.ceil(S / o.lengde) * o.lengde / d;
+          for (q = -n; q <= n; q++) { x = q * d; l.push([x, y + f * h * (o.form === 'sikksakk' ? (q % 2 ? -0.5 : 0.5) : o.form === 'bue' ? 0.5 - Math.abs(Math.sin(Math.PI * x / o.lengde)) : 0.5 * Math.sin(2 * Math.PI * x / o.lengde))]); }
+        }
+        l = l.map(function (p) { return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; });
+        l.forsk = ut.length % 2; ut.push(l);
+      }
+    });
+  });
+  return ut;
+}
+/* Hitomezashi: rette rader der hvert sting er én rute, og raden begynner med et sting eller et mellomrom */
+function hitoSting(o, bx, by) {
+  var r = o.rute, nx = Math.ceil(bx / r) + 1, ny = Math.ceil(by / r) + 1, ut = [], i, j;
+  function paa(rekke, n) { return Number(rekke[((n % 12) + 12) % 12]); }
+  for (j = -ny; j <= ny; j++) for (i = -nx; i <= nx; i++) if (!((i + paa(o.rader, j)) % 2)) ut.push([[i * r, j * r], [(i + 1) * r, j * r]]);
+  for (i = -nx; i <= nx; i++) for (j = -ny; j <= ny; j++) if (!((j + paa(o.kolonner, i)) % 2)) ut.push([[i * r, j * r], [i * r, (j + 1) * r]]);
+  return ut;
+}
+/* Et lite bilde av mønsteret, til knappene */
+function sashikoIkon(d) {
+  var b = 84, h = 60, r = [[0, 0], [b, 0], [b, h], [0, h]], f = { b: b, h: h, flater: [r], hel: [], stiplet: [], tynn: true };
+  if (d.motiv === 'ingen') return f;
+  f.hel = SASHIKO[d.motiv].lag(28, b / 2, h / 2, d).flatMap(function (l) { return klippLinje(l.map(function (p) { return [p[0] + b / 2, p[1] + h / 2]; }), function (x, y) { return x >= 0 && x <= b && y >= 0 && y <= h; }, 1); });
+  if (d.linjer && d.linjer.forskyv) f.hel = f.hel.flatMap(function (l) { return forskutteSting(l, 5); });
+  return f;
+}
+function buePunkt(x, y, r, fra, til) { return kurve(function (t) { var v = (fra + (til - fra) * t) * Math.PI / 180; return [x + r * Math.cos(v), y + r * Math.sin(v)]; }, Math.max(6, Math.ceil(r / 1.5))); }
 /* Hvert motiv er linjer i den rekkefølgen de sys, rundt origo. Samme linjer brukes
    for håndsøm, symaskin og broderimaskin. c er bredden på én rapport. */
 var SASHIKO = {
@@ -1942,6 +2112,51 @@ var SASHIKO = {
     for (j = -ny; j <= ny; j++) { var l = []; for (i = -nx; i <= nx; i++) l.push([i * c / 2, j * 1.5 * s + ((i + j) % 2 ? s / 4 : -s / 4)]); ut.push(l); }
     for (i = -nx; i <= nx; i++) for (j = -ny; j <= ny; j++) if ((i + j) % 2) ut.push([[i * c / 2, j * 1.5 * s + s / 4], [i * c / 2, (j + 1) * 1.5 * s - s / 4]]);
     return ut;
+  } },
+  linjer: { navn: 'Linjer', lag: function (c, bx, by, d) { return frieLinjer(d.linjer || LINJEFERDIG.boelger, bx, by); } },
+  hitomezashi: { navn: 'Hitomezashi', lag: function (c, bx, by, d) { return hitoSting(d.hito || Object.assign({ rute: 6 }, HITOFERDIG.kaki), bx, by); } },
+  /* lodd: sirklene fra shippo, men bare halvparten av buene */
+  fundo: { navn: 'Fundo, lodd', lag: function (c, bx, by) {
+    var r = c / 2, ut = [], nx = Math.ceil(bx / c) + 1, ny = Math.ceil(by / c) + 1;
+    for (var j = -ny; j <= ny; j++) for (var i = -nx; i <= nx; i++) {
+      ut.push(buePunkt(i * c, j * c, r, -90, 0), buePunkt(i * c, j * c, r, 90, 180), buePunkt(i * c + r, j * c + r, r, 180, 270), buePunkt(i * c + r, j * c + r, r, 0, 90));
+    }
+    return ut;
+  } },
+  /* damp: loddrette bølger som går fra og mot hverandre */
+  tatewaku: { navn: 'Tatewaku, damp', lag: function (c, bx, by) { return frieLinjer({ retning: 90, avstand: c / 2, gruppe: 1, form: 'boelge', hoyde: c * 0.32, lengde: c * 1.5, speil: true, fordeling: 'jevn', kryss: 1 }, bx, by); } },
+  /* fiskegarn: vannrette bølger som møtes */
+  amime: { navn: 'Amime, fiskegarn', lag: function (c, bx, by) { return frieLinjer({ retning: 0, avstand: c / 2, gruppe: 1, form: 'boelge', hoyde: c * 0.52, lengde: c, speil: true, fordeling: 'jevn', kryss: 1 }, bx, by); } },
+  /* skjell: trekanter */
+  uroko: { navn: 'Uroko, skjell', lag: function (c, bx, by) { return frieLinjer({ retning: 0, avstand: c * Math.sqrt(3) / 2, gruppe: 1, form: 'rett', fordeling: 'jevn', kryss: 3 }, bx, by); } },
+  yamagata: { navn: 'Yamagata, fjell', retning: true, lag: function (c, bx, by) { return frieLinjer({ retning: 0, avstand: c / 3, gruppe: 1, form: 'sikksakk', hoyde: c / 2, lengde: c, fordeling: 'jevn', kryss: 1 }, bx, by); } },
+  /* ruter med en mindre rute inni */
+  hishi: { navn: 'Hishi, ruter', lag: function (c, bx, by) {
+    var h = c * 0.6, ut = frieLinjer({ retning: Math.atan(0.6) * 180 / Math.PI, avstand: c * Math.sin(Math.atan(0.6)), gruppe: 1, form: 'rett', fordeling: 'jevn', kryss: 2, vinkel: 180 - 2 * Math.atan(0.6) * 180 / Math.PI }, bx, by), nx = Math.ceil(bx / c) + 1, ny = Math.ceil(by / (h / 2)) + 1;
+    for (var j = -ny; j <= ny; j++) for (var i = -nx; i <= nx; i++) { var x = (i + (j % 2 ? 0 : 0.5)) * c, y = j * h / 2; ut.push([[x - c / 4, y], [x, y - h / 4], [x + c / 4, y], [x, y + h / 4], [x - c / 4, y]]); }
+    return ut;
+  } },
+  /* målebeger av tre: firkanter i hverandre */
+  masu: { navn: 'Masu, målebeger', lag: function (c, bx, by) {
+    var ut = frieLinjer({ retning: 0, avstand: c, gruppe: 1, form: 'rett', fordeling: 'jevn', kryss: 2, vinkel: 90 }, bx, by), nx = Math.ceil(bx / c) + 1, ny = Math.ceil(by / c) + 1;
+    for (var j = -ny; j <= ny; j++) for (var i = -nx; i <= nx; i++) [1 / 3, 1 / 6].forEach(function (f) { var x = (i + 0.5) * c, y = (j + 0.5) * c, a = f * c; ut.push([[x - a, y - a], [x + a, y - a], [x + a, y + a], [x - a, y + a], [x - a, y - a]]); });
+    return ut;
+  } },
+  /* flettverk: tre retninger som aldri møtes i samme punkt */
+  kagome: { navn: 'Kagome, flettverk', lag: function (c, bx, by) {
+    var h = c * Math.sqrt(3) / 2, w3 = Math.sqrt(3), ut = [], ny = Math.ceil(by / h) + 1, nx = Math.ceil((bx + by) / c) + 2, y = ny * h, i;
+    for (i = -ny; i <= ny; i++) ut.push([[-bx - c, (i + 0.5) * h], [bx + c, (i + 0.5) * h]]);
+    [1, -1].forEach(function (f) { for (i = -nx; i <= nx; i++) ut.push([[(i + 0.5) * c - f * y / w3, -y], [(i + 0.5) * c + f * y / w3, y]]); });
+    return ut;
+  } },
+  /* pilfjær: loddrette linjer med skrå streker som skifter retning */
+  yabane: { navn: 'Yabane, pilfjær', retning: true, lag: function (c, bx, by) {
+    var w = c / 2, ut = [], nx = Math.ceil(bx / w) + 1, ny = Math.ceil(by / w) + 2;
+    for (var i = -nx; i <= nx; i++) {
+      ut.push([[i * w, -ny * w], [i * w, ny * w]]);
+      for (var j = -ny; j <= ny; j++) ut.push([[i * w, j * w + (i % 2 ? w / 2 : 0)], [(i + 1) * w, j * w + (i % 2 ? 0 : w / 2)]]);
+    }
+    return ut;
   } }
 };
 function flateEller(s, flate, ellers) { return utenKlaff(s).indexOf(flate) >= 0 ? ellers : flate; }
@@ -1990,11 +2205,11 @@ function holdSashikoUnna(state, deler) {
         if (best) fri.push(function (a, b) { return Math.abs(kryss(best.e, [a - best.p[0], b - best.p[1]])) < F.laas; });
       }
     });
-    if (fri.length) d.sashiko = d.sashiko.flatMap(function (l) { return klippLinje(l, function (x, y) { return !fri.some(function (f) { return f(x, y); }); }); });
+    if (fri.length) d.sashiko = d.sashiko.flatMap(function (l) { return klippLinje(l, function (x, y) { return !fri.some(function (f) { return f(x, y); }); }, erHito(state) ? 1.5 : 4).map(function (q) { return somLinje(l, q); }); });
   });
 }
 /* En ny utgave av linjen l som beholder stingene brukeren har valgt */
-function somLinje(l, ny) { ['sting', 'nr', 'fast'].forEach(function (k) { if (l[k] !== undefined) ny[k] = l[k]; }); return ny; }
+function somLinje(l, ny) { ['sting', 'nr', 'fast', 'forsk', 'hel'].forEach(function (k) { if (l[k] !== undefined) ny[k] = l[k]; }); return ny; }
 /* Det minste mangekantede omrisset rundt punktene (Andrew, 1979) */
 function skall(p) {
   p = p.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
@@ -2002,7 +2217,7 @@ function skall(p) {
   return p.length < 3 ? p : halv(p).concat(halv(p.reverse()));
 }
 /* Bitene av linjen der test(x, y) er sann */
-function klippLinje(l, test) {
+function klippLinje(l, test, minst) {
   var ut = [], bit = null;
   function grense(a, b) { for (var i = 0; i < 8; i++) { var m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; if (test(m[0], m[1])) a = m; else b = m; } return a; }
   var forrige = l[0], inne = test(forrige[0], forrige[1]);
@@ -2018,7 +2233,7 @@ function klippLinje(l, test) {
     }
   }
   if (bit) ut.push(bit);
-  return ut.filter(function (q) { return q.length > 1 && linjeLengde(q) > 4; });
+  return ut.filter(function (q) { return q.length > 1 && linjeLengde(q) > (minst || 4); });
 }
 /* Sashiko på en mønsterdel, tilpasset formen. flater er feltene på delen:
    { n: navn, r: [x0, y0, x1, y1], snu: står på hodet på mønsteret } */
@@ -2050,7 +2265,8 @@ function lagSashikoLinjer(state, pkt, flater, klipp) {
   felt.forEach(function (f) {
     var r = f.r, k = f.klipp, m = f.marg, w = r[2] - r[0] - 2 * marg, c = d.tilpass ? w / Math.max(1, Math.round(w / d.stoerrelse)) : d.stoerrelse;
     if (w < 10 || c < 5) return;
-    var cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2, bx = Math.max(cx - k[0], k[2] - cx), by = Math.max(cy - k[1], k[3] - cy), t = f.snu ? -1 : 1;
+    var cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2, bx = Math.max(cx - k[0], k[2] - cx), by = Math.max(cy - k[1], k[3] - cy), t = f.snu ? -1 : 1, v = harRapport(state) ? -d.drei * Math.PI / 180 : 0, cv = Math.cos(v), sv = Math.sin(v);
+    if (v || d.flyttX || d.flyttY) { bx += Math.abs(d.flyttX); by += Math.abs(d.flyttY); if (v) bx = by = Math.hypot(bx, by); }
     function test(x, y) { return x >= k[0] + m && x <= k[2] - m && y >= k[1] + m && y <= k[3] - m && (forbi ? innenforEller(pkt, x, y, forbi) && innenfor(klipp, x, y, 1) : innenfor(pkt, x, y, marg)); }
     if (d.ramme && !forbi) {
       var kant = ramme0(pkt, marg);
@@ -2059,8 +2275,9 @@ function lagSashikoLinjer(state, pkt, flater, klipp) {
         klippLinje(l, function (x, y) { return x >= k[0] + m - 0.01 && x <= k[2] - m + 0.01 && y >= k[1] + m - 0.01 && y <= k[3] - m + 0.01 && innenfor(pkt, x, y, marg + 0.05); }).forEach(function (q) { ut.push(q); });
       });
     }
-    motiv.lag(c, bx, by).forEach(function (l) {
-      klippLinje(l.map(function (p) { return [cx + t * p[0], cy + t * p[1]]; }), test).forEach(function (q) { ut.push(q); });
+    motiv.lag(c, bx, by, d).forEach(function (l) {
+      var p = l.map(function (p) { return [cx + t * (p[0] * cv - p[1] * sv + d.flyttX), cy + t * (p[0] * sv + p[1] * cv - d.flyttY)]; });
+      klippLinje(p, test, d.motiv === 'hitomezashi' ? 1.5 : 4).forEach(function (q) { if (l.forsk) q.forsk = 1; ut.push(q); });
     });
   });
   return ut;
@@ -2082,6 +2299,12 @@ function stingLangs(l, sting) {
   return ut.filter(function (q) { return q.length > 1; });
 }
 
+/* Sting på faste plasser langs linjen, en halv lengde forskjøvet på annenhver linje */
+function forskutteSting(l, sting) {
+  var P = sting * 5 / 3, L = linjeLengde(l), u = enhetsvektor(minus(l[l.length - 1], l[0])), fase = prikk(l[0], u) + (l.forsk ? P / 2 : 0), ut = [];
+  for (var a = -(((fase % P) + P) % P); a < L; a += P) { var fra = Math.max(0, a), til = Math.min(L, a + sting); if (til - fra > sting * 0.4) ut.push(linjeBit(l, fra, til)); }
+  return ut;
+}
 /* Hvor en kant peker ut fra noden */
 function utFra(g, k, n) { var p = g.kanter[k].p, q = g.kanter[k].a === n ? p : p.slice().reverse(); return enhetsvektor(minus(linjeBit(q, 0, 2).slice(-1)[0], q[0])); }
 /* For hånd: et sting slutter i hvert hjørne, men der linjer møtes eller krysser, blir det et mellomrom i midten */
@@ -2132,16 +2355,29 @@ function sashikoSoem(state, linjer) {
   /* mønsteret bygges flere ganger for hver endring, så det siste svaret tas vare på */
   var sum = 0, n = 0, navn;
   linjer.forEach(function (l) { l.forEach(function (p) { n++; sum = (sum * 31 + p[0] * 7919 + p[1] * 104729) % 1e9; }); });
-  navn = [me, d.visSting, d.sting, linjer.length, n, sum].join();
+  var forskyv = erLinjer(state) && d.linjer.forskyv && d.linjer.kryss === 1;
+  navn = [me, d.motiv === 'hitomezashi', forskyv, d.visSting, d.sting, linjer.length, n, sum].join();
+  if (me === 'haand' && erHito(state)) return linjer; /* hvert sting er tegnet for seg */
   if (SOEMLAGER[navn]) return SOEMLAGER[navn];
   if (++SOEMANTALL > 20) { SOEMLAGER = {}; SOEMANTALL = 1; }
-  return SOEMLAGER[navn] = me === 'haand' && d.visSting ? haandSting(linjer, d.sting) : me === 'maskin' ? maskinLoep(linjer) : linjer;
+  return SOEMLAGER[navn] = me === 'haand' && d.visSting && forskyv ? linjer.flatMap(function (l) { return forskutteSting(l, d.sting); }) : me === 'haand' && d.visSting ? haandSting(linjer, d.sting) : me === 'maskin' ? maskinLoep(linjer) : linjer;
 }
 var SASHIKOREKKE = {
   asanoha: 'Begynn med de lange vannrette linjene. Ta så de skrå linjene, så sikksakklinjene, og de korte loddrette til slutt.',
   seigaiha: 'Sy én rad om gangen, og den ytterste buen først i hver bølge.',
   shippo: 'Følg bølgelinjene fra kant til kant. Ikke sy hver sirkel for seg.',
-  kikko: 'Begynn med sikksakklinjene på tvers. Ta de korte loddrette til slutt, og før tråden mellom dem på baksiden.'
+  kikko: 'Begynn med sikksakklinjene på tvers. Ta de korte loddrette til slutt, og før tråden mellom dem på baksiden.',
+  linjer: 'Sy én linje om gangen, og alle linjene i samme retning før du tar den neste.',
+  hitomezashi: 'Sy alle de vannrette radene først. Snu stoffet, og sy de loddrette. Stikk i de samme hullene der stingene møtes.',
+  fundo: 'Følg bølgelinjene på skrå fra kant til kant. Ikke sy hvert lodd for seg.',
+  tatewaku: 'Sy én bølgelinje om gangen, fra kant til kant.',
+  amime: 'Sy én bølgelinje om gangen, fra kant til kant.',
+  uroko: 'Begynn med de vannrette linjene. Ta så de skrå linjene, én retning om gangen.',
+  yamagata: 'Sy én sikksakklinje om gangen, fra kant til kant.',
+  hishi: 'Sy de lange skrå linjene først, én retning om gangen. Ta de små rutene til slutt.',
+  masu: 'Sy rutenettet først. Ta så de små firkantene, og før tråden mellom dem på baksiden.',
+  kagome: 'Begynn med de vannrette linjene. Ta så de skrå linjene, én retning om gangen.',
+  yabane: 'Begynn med de loddrette linjene. Ta så de skrå strekene, én kolonne om gangen.'
 };
 function sashikoSteg(state) {
   var me = state.details.metode.dekor, d = state.details.sashiko, etter = sashikoEtter(state), grov = sashikoGrov(state), ut = [];
@@ -2150,7 +2386,7 @@ function sashikoSteg(state) {
   if (me === 'haand') {
     ut.push('Sy sashiko for hånd med forsting' + (etter ? ', gjennom både ytterstoff og fôr. Skjul knutene mellom lagene.' : ', bare gjennom ytterstoffet' + (erMellomlegg(state) ? ' og mellomlegget' : '') + '.') + ' ' + SASHIKOREKKE[d.motiv]);
     if (sashikoForbi(state)) ut.push('Sy helt ut til enden av linjene, litt forbi sømlinjen. Sømmen låser trådendene når delene sys sammen.');
-    ut.push('La et sting slutte i hvert hjørne. Der linjer krysser, skal det være et mellomrom i midten, så stingene ikke møtes. La tråden ligge løst når du snur.');
+    if (!erHito(state)) ut.push('La et sting slutte i hvert hjørne. Der linjer krysser, skal det være et mellomrom i midten, så stingene ikke møtes. La tråden ligge løst når du snur.');
   } else {
     var n = bygg(state).deler.reduce(function (a, x) { return a + (x.sashikoSoem || []).length * x.antall.ytter; }, 0);
     ut.push('Sy sashikolinjene med symaskin og rettsøm, ' + String(d.maskinsting).replace('.', ',') + ' mm lange sting' + (etter ? ', gjennom alle lag' : '') + '. Linjene er lagt i ' + n + ' løp' + (d.visStart ? ', og hvert løp begynner ved en sirkel' : '') + '. La nåla stå nede når du snur stoffet.');
@@ -2248,12 +2484,15 @@ function delIBiter(state, ut) {
 }
 
 /* ---------- Pyntesøm og broderimotiver ---------- */
-function pyntRett(s) { return s.details.pynt.type === 'rett' || s.details.pynt.type === 'dobbel'; }
+function pyntRett(s) { return ['rett', 'dobbel', 'tre', 'kraftig'].indexOf(s.details.pynt.type) >= 0; }
 /* Plassen pyntesømmen tar fra sømlinjen og innover, med 2 mm luft */
-function pyntPlass(s) { var p = s.details.pynt; return harPynt(s) ? p.avstand + (p.type === 'rett' ? 0 : p.bredde) + 2 : 0; }
+function pyntPlass(s) { var p = s.details.pynt; return harPynt(s) ? p.avstand + pyntBredde(s) + (pyntFoelge(s) ? PYNTLUFT * (p.foelge === 'begge' ? 2 : 1) : 0) + 2 : 0; }
+/* Bredden på selve mønsteret. Én linje har ingen bredde. */
+function pyntBredde(s) { var t = s.details.pynt.type; return t === 'rett' || t === 'kraftig' ? 0 : s.details.pynt.bredde; }
+function pyntFoelge(s) { return harPynt(s) && !pyntRett(s) && s.details.pynt.foelge !== 'ingen'; }
 /* Sikksakk eller bølger langs en linje, med hele rapporter mellom hvert hjørne */
-function moensterLangs(l, type, bredde) {
-  var ut = [], start = 0, L = l.length - 1, steg = type === 'boelge' ? 12 : 4, rapport = bredde * (type === 'boelge' ? 2.5 : 1.5);
+function moensterLangs(l, type, bredde, strekk) {
+  var ut = [], start = 0, L = l.length - 1, steg = type === 'boelge' ? 12 : 4, rapport = bredde * (type === 'boelge' ? 2.5 : 1.5) * strekk;
   for (var i = 1; i <= L; i++) {
     if (i < L && prikk(enhetsvektor(minus(l[i], l[i - 1])), enhetsvektor(minus(l[i + 1], l[i]))) > 0.9) continue;
     var bit = l.slice(start, i + 1), T = linjeLengde(bit), n = Math.max(1, Math.round(T / rapport)) * steg, k = 1, gaatt = 0;
@@ -2268,18 +2507,112 @@ function moensterLangs(l, type, bredde) {
   }
   return ut;
 }
+/* Pyntesømmer med hele rapporter mellom hjørnene. l er midten av pyntesømmen, w bredden og n = navnet i PYNT.
+   Trådene i mønsteret begynner og slutter i samme høyde, så hver tråd blir ett løp rundt hele kanten. */
+function pyntLangs(l, m, w, valg) {
+  var bit = [], start = 0, L = l.length - 1, ring = lengde(l[0], l[L]) < 0.01, i;
+  function retn(a, b) { return enhetsvektor(minus(b, a)); }
+  function sving(a, b, c) { return Math.atan2(kryss(retn(a, b), retn(b, c)), prikk(retn(a, b), retn(b, c))); }
+  if (ring) { /* begynn i et hjørne når det finnes et */
+    var best = 0, hvor = 0;
+    for (i = 0; i < L; i++) { var v = Math.abs(sving(l[(i + L - 1) % L], l[i], l[i + 1])); if (v > best + 1e-6) { best = v; hvor = i; } }
+    if (best > 0.45) { l = l.slice(hvor, L).concat(l.slice(0, hvor + 1)); }
+  }
+  for (i = 1; i <= L; i++) { if (i === L || Math.abs(sving(l[i - 1], l[i], l[i + 1])) > 0.45) { bit.push(l.slice(start, i + 1)); start = i; } }
+  /* svingen i enden av hver bit. 0 der linjen er åpen eller fortsetter i en bue. */
+  var ende = bit.map(function (b, k) {
+    if (k === bit.length - 1 && !ring) return 0;
+    var n = bit[(k + 1) % bit.length], s = sving(b[b.length - 2], b[b.length - 1], n[1]); return Math.abs(s) > 0.45 ? s : 0;
+  });
+  function inn(s) { return Math.min(w * 1.2, w / 2 * Math.abs(Math.tan(Math.max(-2, Math.min(2, s)) / 2))); }
+  function gjaering(b, s, off) { var n = utover(retn(b[b.length - 2], b[b.length - 1])), c = Math.cos(s / 2), h = [n[0] * Math.cos(s / 2) - n[1] * Math.sin(s / 2), n[0] * Math.sin(s / 2) + n[1] * Math.cos(s / 2)]; return pluss(b[b.length - 1], h, off / Math.max(0.5, c)); }
+  /* et punkt s mm langs biten og av mm ut fra den, med jevn retning i buene */
+  function paa(b) {
+    var N = b.length, sum = [0], e = [], n = [], k;
+    for (k = 1; k < N; k++) { sum.push(sum[k - 1] + lengde(b[k], b[k - 1])); e.push(utover(retn(b[k - 1], b[k]))); }
+    for (k = 0; k < N; k++) n.push(k && k < N - 1 ? enhetsvektor(pluss(e[k - 1], e[k])) : e[k ? N - 2 : 0]);
+    if (ring && bit.length === 1 && !ende[0]) n[0] = n[N - 1] = enhetsvektor(pluss(e[0], e[N - 2]));
+    return { T: sum[N - 1], punkt: function (s, av) {
+      var a = 0, c = N - 2; while (a < c) { var q = (a + c) >> 1; if (sum[q + 1] < s) a = q + 1; else c = q; }
+      var t = (s - sum[a]) / (sum[a + 1] - sum[a]), u = Math.max(0, Math.min(1, t));
+      return pluss(pluss(b[a], minus(b[a + 1], b[a]), t), enhetsvektor(pluss([n[a][0] * (1 - u), n[a][1] * (1 - u)], n[a + 1], u)), av);
+    }, normal: function (s) { var p = this.punkt(s, 0); return minus(this.punkt(s, 1), p); } };
+  }
+  var veier = bit.map(paa), plass = bit.map(function (b, k) { return [inn(k || ring ? ende[(k + bit.length - 1) % bit.length] : 0), inn(ende[k])]; }), R = m.R * w * valg.strekk;
+  function antall(k) { var T = veier[k].T - plass[k][0] - plass[k][1]; return Math.max(T > 0.7 * R ? 1 : 0, Math.round(T / R)); }
+  if (m.sateng) {
+    /* to skinner, der den indre blir kortere i hjørnene og den ytre lengre, så søylen er tett hele veien */
+    var sat = [];
+    veier.forEach(function (v, k) {
+      var n = Math.max(1, Math.round(v.T / (valg.tett / 2))), Z = Math.min(2 * w, v.T / 2), f = ende[k], g = k || ring ? ende[(k + bit.length - 1) % bit.length] : 0;
+      function flytt(s, ut, p, sv) { var d = w / 2 * Math.tan(Math.max(-2, Math.min(2, sv)) / 2) * (ut ? -1 : 1); return s >= Z ? s : d + s * (Z - d) / Z; }
+      for (var j = k ? 1 : 0; j <= n; j++) {
+        var s = v.T * j / n, ut = sat.length % 2 === 0;
+        s = s < Z ? flytt(s, ut, 0, g) : v.T - s < Z ? v.T - flytt(v.T - s, ut, 1, f) : s;
+        sat.push(v.punkt(s, ut ? w / 2 : -w / 2));
+      }
+    });
+    if (ring) sat.push(sat[0]);
+    sat.hel = true; return [sat];
+  }
+  if (m.motiv) return veier.flatMap(function (v, k) {
+    var ut = [], n = antall(k), a = plass[k][0], T = v.T - a - plass[k][1];
+    for (var j = 0; j < n; j++) {
+      var s = a + T * (j + 0.5) / n, p = v.punkt(s, 0), o = v.normal(s), f = valg.snu ? -1 : 1;
+      m.motiv.forEach(function (q) { ut.push(somLinje(q, q.map(function (r) { return pluss(pluss(p, [-o[1], o[0]], f * r[0]), o, -f * r[1]); }))); });
+    }
+    return ut;
+  });
+  return m.lag().map(function (enhet) {
+    function av(v) { return (valg.snu ? 0.5 - v : v - 0.5) * w; }
+    var ut = [];
+    veier.forEach(function (v, k) {
+      var n = antall(k), a = plass[k][0], T = v.T - a - plass[k][1], C = T / Math.max(1, n);
+      if (!k && !(ring && ende[bit.length - 1])) ut.push(v.punkt(0, av(enhet[0][1])));
+      for (var j = 0; j < n; j++) enhet.forEach(function (p, nr) {
+        /* figurene strekkes ikke, bare linjen mellom dem */
+        var x = !m.figur || !nr || nr === enhet.length - 1 ? p[0] / m.R * C : C / 2 + (p[0] - m.R / 2) * w;
+        ut.push(v.punkt(a + C * j + x, av(p[1])));
+      });
+      if (ende[k]) ut.push(gjaering(bit[k], ende[k], av(enhet[0][1]))); else if (k === bit.length - 1) ut.push(v.punkt(v.T, av(enhet[0][1])));
+    });
+    if (ring) ut.push(ut[0]);
+    ut = ut.filter(function (p, i) { return !i || lengde(p, ut[i - 1]) > 0.02; });
+    return ut;
+  });
+}
+function pyntMotiv(state) {
+  var d = state.details.pynt, m;
+  if (d.motiv === 'tegning') {
+    if (!state.details.tegning.strek.length) return null;
+    var s = Object.assign({}, state, { details: Object.assign({}, state.details, { motiv: Object.assign({}, state.details.motiv, { type: 'tegning', stoerrelse: d.bredde, snu: 0, speil: false }) }) });
+    m = motivForm(s);
+  } else m = motivLinjer(d.motiv, d.bredde);
+  return m.linjer.length ? { R: m.w / d.bredde * 1.25, motiv: m.linjer } : null;
+}
 function pyntLinjer(state, pkt, flater) {
-  var d = state.details.pynt, flate = flateEller(state, d.flate, 'alt'), ut = [];
+  var d = state.details.pynt, flate = flateEller(state, d.flate, 'alt'), ut = [], w = pyntBredde(state), linjer = [], a0 = d.avstand;
   var felt = flate === 'alt' ? [null] : (flater || []).filter(function (f) { return f.n.split(' ').indexOf(flate) >= 0; }).map(function (f) { return f.r; });
-  (d.type === 'rett' ? [d.avstand] : d.type === 'dobbel' ? [d.avstand, d.avstand + d.bredde] : [d.avstand + d.bredde / 2]).forEach(function (a) {
-    var kant = ramme0(pkt, a);
+  var m = d.type === 'motiv' ? pyntMotiv(state) : PYNT[d.type];
+  if (!m) return ut;
+  if (pyntFoelge(state)) { if (d.foelge === 'begge') { linjer.push([a0]); a0 += PYNTLUFT; } linjer.push([a0 + w + PYNTLUFT]); }
+  linjer = (d.type === 'rett' || d.type === 'kraftig' ? [[a0, d.type]] : d.type === 'dobbel' ? [[a0], [a0 + w]] : d.type === 'tre' ? [[a0], [a0 + w / 2], [a0 + w]] : [[a0 + w / 2, 'moenster']]).concat(linjer);
+  linjer.forEach(function (x) {
+    var kant = ramme0(pkt, x[0]);
     if (kant === pkt) return;
     kant = kant.concat([kant[0]]);
     felt.forEach(function (r) {
       var biter = !r ? [kant] : klippLinje(kant, function (x, y) { return x >= r[0] - 0.01 && x <= r[2] + 0.01 && y >= r[1] - 0.01 && y <= r[3] + 0.01; });
       /* starter omrisset midt i feltet, hører første og siste bit sammen */
       if (biter.length > 1 && lengde(biter[0][0], biter[biter.length - 1].slice(-1)[0]) < 0.01) biter[0] = biter.pop().concat(biter[0].slice(1));
-      biter.forEach(function (l) { l = l.filter(function (p, i) { return !i || lengde(p, l[i - 1]) > 0.005; }); ut.push(pyntRett(state) ? l : moensterLangs(l, d.type, d.bredde)); });
+      biter.forEach(function (l) {
+        l = l.filter(function (p, i) { return !i || lengde(p, l[i - 1]) > 0.005; });
+        if (l.length < 2) return;
+        if (x[1] === 'kraftig') { l.sting = 'bean'; l.fast = true; }
+        if (x[1] !== 'moenster') ut.push(l);
+        else if (d.type === 'sikksakk' || d.type === 'boelge') ut.push(moensterLangs(l, d.type, w, d.strekk / 100));
+        else pyntLangs(l, m, w, { strekk: d.strekk / 100, tett: d.tett, snu: d.snu }).forEach(function (q) { if (q.length > 1) { q.fast = true; ut.push(q); } });
+      });
     });
   });
   return ut;
@@ -4152,7 +4485,7 @@ function hovedsteg(state) {
     ut.push('Overfør broderimotivet til retten av ytterstoffet.' + (bygg(state).deler.some(function (d) { return d.motivFlere; }) ? ' Det skal bare være på den ene av de like delene.' : ''),
       mo === 'haand' ? 'Broder motivet for hånd, for eksempel med attersting langs linjene.' : mo === 'maskin' ? 'Sy motivet med symaskin og rettsøm langs linjene. Senk nåla når du snur stoffet.' : '');
   }
-  if (harPynt(state) && bro.indexOf('pynt') < 0) ut.push('Sy pyntesømmen på ytterstoffet ' + (state.details.metode.pynt === 'haand' ? 'for hånd' : 'med symaskin') + '.' + (flateEller(state, state.details.pynt.flate, 'alt') === 'klaff' ? ' Du kan også vente til lommeboken er vendt og presset. Da holder sømmen klaffen flat, og den synes på fôret.' : ''));
+  if (harPynt(state) && bro.indexOf('pynt') < 0) ut.push('Sy pyntesømmen på ytterstoffet ' + (state.details.metode.pynt === 'haand' ? 'for hånd' : 'med symaskin') + '.' + (state.details.metode.pynt === 'maskin' && state.details.pynt.type === 'sateng' ? ' Still inn sikksakk, ' + maalTekst(state, [state.details.pynt.bredde]) + ' bred og med korte sting.' : '') + (flateEller(state, state.details.pynt.flate, 'alt') === 'klaff' ? ' Du kan også vente til lommeboken er vendt og presset. Da holder sømmen klaffen flat, og den synes på fôret.' : ''));
   if (dk.felt !== 'ingen') ut.push('Lag dekoren i feltet på ytterstoffet før du syr delene sammen.');
   if (hand) ut.push('Sammensyingen gjøres for hånd: sy med attersting, 2–3 mm lange, der det står «sy».');
   if (ikkeKort(state)) {
@@ -4329,16 +4662,17 @@ var TRAADTILLEGG = 1.3;
 function sashikoPlan(state, speil) {
   var s = sashikoArkState(state), d = s.details.sashiko, sum = 0;
   var deler = sashikoDeler(s, false).map(function (x) {
-    var m = redworkGraf(x.sashiko).kanter.reduce(function (n, e) { return n + linjeLengde(e.p); }, 0) * TRAADTILLEGG * x.antall.ytter / 1000, sting = x.sashikoSoem.length * x.antall.ytter; sum += m;
+    var m = redworkGraf(x.sashiko).kanter.reduce(function (n, e) { return n + linjeLengde(e.p); }, 0) * (erHito(s) ? 2 : 1) * d.traad * TRAADTILLEGG * x.antall.ytter / 1000, sting = x.sashikoSoem.length * x.antall.ytter; sum += m;
     return t(x.navn) + ': ' + t('omtrent ' + sting + ' sting og ' + Math.ceil(m) + ' m tråd');
   });
   var steg = speil ? ['Arket er speilvendt. Tegn over linjene på papiret med en strykepenn. Legg den tegnede siden mot retten av ytterstoffet, og press med varmt strykejern uten å gni. Løft jernet når du flytter det.']
     : ['Skriv ut på et vannløselig ark, og fest det på retten av ytterstoffet. Du syr gjennom arket, og vasker det bort til slutt. På lyst stoff kan du i stedet tegne av mot et vindu eller lysbord, med en penn som kan vaskes ut.'];
+  var hito = erHito(s);
   steg.push('Prøv metoden på en stoffrest først.', 'Brett stoffet i to begge veier for å finne midten av hver side. Der skal de korte strekene utenfor sømlinjen ligge.', SASHIKOREKKE[d.motiv] + ' Sy fra kant til kant, og snu arbeidet for hver rad.',
-    'Stinget på retten skal være litt lengre enn mellomrommet, omtrent 3 : 2. Strekene på arket har riktig lengde.', 'La et sting slutte i hvert hjørne. Der linjer krysser, skal det være et mellomrom i midten, så stingene ikke møtes.',
+    hito ? 'Stingene og mellomrommene er like lange. Strekene på arket har riktig lengde.' : 'Stinget på retten skal være litt lengre enn mellomrommet, omtrent 3 : 2. Strekene på arket har riktig lengde.', hito ? 'Bruk det samme hullet der to sting møtes.' : 'La et sting slutte i hvert hjørne. Der linjer krysser, skal det være et mellomrom i midten, så stingene ikke møtes.',
     'La tråden ligge i en liten løkke på vrangen hver gang du snur, så stoffet ikke rynker seg. Glatt ut stoffet etter hver rad.');
   steg.push(sashikoForbi(s) ? 'Sy helt ut til enden av linjene, litt forbi sømlinjen. Sømmen låser trådendene når delene sys sammen.' : 'Fest trådendene på vrangen.');
-  return { tittel: t('Syplan til sashiko') + ': ' + designTittel(state), maal: t(FELT.filter(function (f) { return f.sti === 'details.sashiko.motiv'; })[0].valg[d.motiv]) + ', ' + t('sting på') + ' ' + maalTekst(state, [d.sting]) + '. ' + t('Tråd i alt, omtrent:') + ' ' + Math.ceil(sum) + ' m', delerTittel: 'Sting og tråd', deler: deler, steg: steg };
+  return { tittel: t('Syplan til sashiko') + ': ' + designTittel(state), maal: t(FELT.filter(function (f) { return f.sti === 'details.sashiko.motiv'; })[0].valg[d.motiv]) + ', ' + t('sting på') + ' ' + maalTekst(state, [erHito(s) ? d.hito.rute : d.sting]) + '. ' + t('Tråd i alt, omtrent:') + ' ' + Math.ceil(sum) + ' m', delerTittel: 'Sting og tråd', deler: deler, steg: steg };
 }
 /* Teksten som følger med mønsteret */
 
@@ -4626,9 +4960,24 @@ function redworkLoep(linjer, valg, fra) {
   }
 }
 /* Ett løp er stikkene maskinen syr uten å hoppe. Begrepene er fra Ink/Stitch: running stitch, bean stitch og redwork. */
+/* Satengsøm: hvert punkt er et stikk, og sting over 7 mm deles. Under ligger en forsting midt i søylen, sydd fram og tilbake. */
+var SATENG_MAKS = 7;
+function broderiHele(l) {
+  var midt = [], ut = [], gaatt = 0;
+  for (var i = 1; i < l.length; i++) { var m = pluss(l[i - 1], minus(l[i], l[i - 1]), 0.5); if (!midt.length || lengde(m, midt[midt.length - 1]) >= 2) midt.push(m); }
+  if (midt.length > 1 && lengde(midt[0], midt[midt.length - 1]) < 3) ut = midt.concat([midt[0]]); /* rundt hele kanten er én runde nok */
+  else ut = midt.concat(midt.slice().reverse().slice(1));
+  l.forEach(function (p, i) {
+    var n = i ? Math.ceil(lengde(p, l[i - 1]) / SATENG_MAKS - 1e-6) : 1;
+    for (var k = 1; k < n; k++) ut.push(pluss(l[i - 1], minus(p, l[i - 1]), k / n));
+    ut.push(p);
+  });
+  return ut;
+}
 function broderiLoep(linjer, valg, fra) {
   if (valg.type === 'redwork') return redworkLoep(linjer, valg, fra);
-  return (valg.fast ? iRekkefolge(linjer) : broderiRekkefolge(linjer, fra)).map(function (l) {
+  return (valg.fast || valg.type === 'hel' ? iRekkefolge(linjer) : broderiRekkefolge(linjer, fra)).map(function (l) {
+    if (valg.type === 'hel') return broderiHele(l);
     var s = broderiStikk(l, valg.lengde, valg.toleranse), ut;
     if (valg.minste) s = s.filter(function (p, i) { return !i || i === s.length - 1 || lengde(p, s[i - 1]) >= valg.minste; });
     if (valg.type === 'bean') s = beanSting(s, Math.max(1, valg.bean));
@@ -4651,10 +5000,10 @@ function stinggrupper(state, lag) {
   var fast = stingFor(state, lag.type), ut = [];
   lag.linjer.forEach(function (l) {
     var s = l.sting || fast.type, g = ut[ut.length - 1];
-    if (!g || g.s !== s || g.fast !== !!l.fast) ut.push(g = { s: s, fast: !!l.fast, l: [] });
+    if (!g || g.s !== s || g.fast !== !!l.fast || g.hel !== !!l.hel) ut.push(g = { s: s, fast: !!l.fast, hel: !!l.hel, l: [] });
     g.l.push(l);
   });
-  return ut.map(function (g) { return [g.l, g.fast ? Object.assign({}, fast, { type: g.s, fast: true, minste: MINSTE_STING, bean: fast.bean || 1 }) : fast]; });
+  return ut.map(function (g) { return [g.l, g.hel ? { type: 'hel', gjenta: 1 } : g.fast ? Object.assign({}, fast, { type: g.s, fast: true, minste: MINSTE_STING, bean: fast.bean || 1 }) : fast]; });
 }
 /* Linjene i en rekkefølge som gir korte hopp. Linjer som møtes, sys i ett. */
 function broderiRekkefolge(linjer, fra) {
@@ -4766,7 +5115,7 @@ function broderiForslag(state) {
     legg(sti + 'lengde', [2.5, 3, 3.5].filter(function (v) { return v > b.lengde; }));
   });
   if (grense > 1) {
-    [['sashiko', 'details.sashiko.stoerrelse'], ['motiv', 'details.motiv.stoerrelse'], ['vattelinjer', 'details.dekor.avstand'], ['pynt', 'details.pynt.bredde']].forEach(function (x) {
+    [['sashiko', erLinjer(state) ? 'details.sashiko.linjer.avstand' : erHito(state) ? 'details.sashiko.hito.rute' : 'details.sashiko.stoerrelse'], ['motiv', 'details.motiv.stoerrelse'], ['vattelinjer', 'details.dekor.avstand'], ['pynt', 'details.pynt.bredde']].forEach(function (x) {
       if (broderes(state).indexOf(x[0]) < 0) return;
       var v = hentSti(state, x[1]), maks = felt(x[1]).maks;
       legg(x[1], [1.15, 1.25, 1.4, 1.6].filter(function (k) { return k <= grense; }).map(function (k) { return Math.min(maks, Math.round(v * k)); }).filter(function (q) { return q > v; }));
@@ -9179,7 +9528,137 @@ ORDLISTER = {
 "Last ned mønsteret": "Download mønsteret",
 "Papir og innhold": "Papir og indhold",
 "Broderi og håndsøm": "Broderi og håndsyning",
-"Del og lagre": "Del og gem"
+"Del og lagre": "Del og gem",
+"Hitomezashi": "Hitomezashi",
+"Fundo, lodd": "Fundo, lodder",
+"Tatewaku, damp": "Tatewaku, damp",
+"Amime, fiskegarn": "Amime, fiskenet",
+"Uroko, skjell": "Uroko, skæl",
+"Yamagata, fjell": "Yamagata, bjerge",
+"Hishi, ruter": "Hishi, ruder",
+"Masu, målebeger": "Masu, målebægre",
+"Kagome, flettverk": "Kagome, fletværk",
+"Yabane, pilfjær": "Yabane, pilefjer",
+"Begynn med": "Begynd med",
+"Doble": "Dobbelte",
+"Koshi, ruter": "Koshi, tern",
+"Regn": "Regn",
+"Fjell": "Bjerge",
+"Ujevne": "Ujævne",
+"Buer": "Buer",
+"Tre retninger": "Tre retninger",
+"Formen på linjene": "Formen på linjerne",
+"Høyde på bølgen": "Højde på bølgen",
+"Lengde på bølgen": "Længde på bølgen",
+"Speilvend annenhver linje": "Spejlvend hver anden linje",
+"Retning": "Retning",
+"#° er vannrett.": "#° er vandret.",
+"Avstanden er": "Afstanden er",
+"Jevn": "Jævn",
+"Økende": "Stigende",
+"Ny tilfeldig fordeling": "Ny tilfældig fordeling",
+"Tilfeldig fordeling": "Tilfældig fordeling",
+"Linjer i hver gruppe": "Linjer i hver gruppe",
+"Avstand inne i gruppen": "Afstand inde i gruppen",
+"Linjer på kryss": "Linjer på kryds",
+"Nei, én retning": "Nej, én retning",
+"To retninger": "To retninger",
+"Vinkel mellom retningene": "Vinkel mellem retningerne",
+"Forskyv stingene fra linje til linje": "Forskyd stingene fra linje til linje",
+"Kaki no hana, persimonblomst": "Kaki no hana, kakiblomst",
+"Trapper": "Trapper",
+"Kryss og ruter": "Kryds og ruder",
+"Små ruter": "Små ruder",
+"Trappediamanter": "Trappediamanter",
+"Store diamanter": "Store diamanter",
+"Lengde på hvert sting": "Længde på hvert sting",
+"Hvert sting er én rute i et rutenett.": "Hvert sting er én rude i et gitter.",
+"Med maskin blir stingene til sammenhengende trappelinjer.": "Med maskine bliver stingene til sammenhængende trappelinjer.",
+"Rader som begynner med et sting": "Rækker, der begynder med et sting",
+"Hver knapp er en rad, ovenfra og ned.": "Hver knap er en række, oppefra og ned.",
+"Mønsteret gjentas etter tolv rader.": "Mønsteret gentages efter tolv rækker.",
+"Kolonner som begynner med et sting": "Kolonner, der begynder med et sting",
+"Hver knapp er en kolonne, fra venstre mot høyre.": "Hver knap er en kolonne, fra venstre mod højre.",
+"Nytt tilfeldig mønster": "Nyt tilfældigt mønster",
+"Drei mønsteret": "Drej mønsteret",
+"Flytt mønsteret mot høyre": "Flyt mønsteret mod højre",
+"Flytt mønsteret oppover": "Flyt mønsteret opad",
+"Tråd": "Tråd",
+"Enkel": "Enkelt",
+"Dobbel": "Dobbelt",
+"Sy én linje om gangen, og alle linjene i samme retning før du tar den neste.": "Sy én linje ad gangen, og alle linjer i samme retning, før du tager den næste.",
+"Sy alle de vannrette radene først.": "Sy alle de vandrette rækker først.",
+"Snu stoffet, og sy de loddrette.": "Vend stoffet, og sy de lodrette.",
+"Stikk i de samme hullene der stingene møtes.": "Stik i de samme huller, hvor stingene mødes.",
+"Stingene og mellomrommene er like lange.": "Stingene og mellemrummene er lige lange.",
+"Bruk det samme hullet der to sting møtes.": "Brug det samme hul, hvor to sting mødes.",
+"Følg bølgelinjene på skrå fra kant til kant.": "Følg bølgelinjerne på skrå fra kant til kant.",
+"Ikke sy hvert lodd for seg.": "Sy ikke hvert lod for sig.",
+"Sy én bølgelinje om gangen, fra kant til kant.": "Sy én bølgelinje ad gangen, fra kant til kant.",
+"Begynn med de vannrette linjene.": "Begynd med de vandrette linjer.",
+"Ta så de skrå linjene, én retning om gangen.": "Tag så de skrå linjer, én retning ad gangen.",
+"Sy én sikksakklinje om gangen, fra kant til kant.": "Sy én zigzaglinje ad gangen, fra kant til kant.",
+"Sy de lange skrå linjene først, én retning om gangen.": "Sy de lange skrå linjer først, én retning ad gangen.",
+"Ta de små rutene til slutt.": "Tag de små ruder til sidst.",
+"Sy rutenettet først.": "Sy gitteret først.",
+"Ta så de små firkantene, og før tråden mellom dem på baksiden.": "Tag så de små firkanter, og før tråden mellem dem på bagsiden.",
+"Begynn med de loddrette linjene.": "Begynd med de lodrette linjer.",
+"Ta så de skrå strekene, én kolonne om gangen.": "Tag så de skrå streger, én kolonne ad gangen.",
+"Sashikomønstre: navn og oppbygging er fra": "Sashikomønstre: navne og opbygning er fra",
+"Setsu Pickett, Bridges #": "Setsu Pickett, Bridges #",
+"Made Good Designs": "Made Good Designs",
+"Wikipedia": "Wikipedia",
+"Nippon.com": "Nippon.com",
+"At hitomezashi sys med de vannrette radene først, er fra": "At hitomezashi sys med de vandrette rækker først, er fra",
+"Itoma": "Itoma",
+"Målene på mønstrene, rekkene i kaki no hana og de ferdige linjemønstrene er våre egne forslag.": "Målene på mønstrene, rækkerne i kaki no hana og de færdige linjemønstre er vores egne forslag.",
+"Pyntesøm langs kanten": "Pyntesøm langs kanten",
+"Border": "Borter",
+"Figurer": "Figurer",
+"Tre rader": "Tre rækker",
+"Kraftig søm (beanstitch)": "Kraftig søm (beanstitch)",
+"Satengsøm": "Satinsting",
+"Knapphullsting (E-sting)": "Tungesting (E-sting)",
+"Heksesting": "Heksesting",
+"Korssting": "Korssting",
+"Fjær": "Fjer",
+"Tunger": "Tunger",
+"Doble tunger": "Dobbelte tunger",
+"Trekanter": "Trekanter",
+"Tinder": "Tinder",
+"Gresk bord": "Græsk bort",
+"Løkker": "Løkker",
+"Tvinnet snor": "Snoet snor",
+"Flette": "Fletning",
+"Prikker på linje": "Prikker på linje",
+"Hjerter": "Hjerter",
+"Stjerner": "Stjerner",
+"Blomster": "Blomster",
+"Ranke med blader": "Ranke med blade",
+"Kvist med bladpar": "Kvist med bladpar",
+"Broderimotiv på rad": "Broderimotiv på række",
+"Motiv som gjentas": "Motiv, der gentages",
+"Du kan også hente en egen tegning øverst i boksen.": "Du kan også hente din egen tegning øverst i boksen.",
+"Dette mønsteret blir tydeligst fra # cm bredde.": "Dette mønster bliver tydeligst fra # cm bredde.",
+"Dette mønsteret blir tydeligst fra # mm bredde.": "Dette mønster bliver tydeligst fra # mm bredde.",
+"Lengde på mønsteret": "Længde på mønsteret",
+"Et høyere tall gir færre gjentakelser.": "Et højere tal giver færre gentagelser.",
+"Lengden tilpasses, så mønsteret går opp mellom hjørnene.": "Længden tilpasses, så mønsteret går op mellem hjørnerne.",
+"Avstand mellom stingene": "Afstand mellem stingene",
+"Et lavt tall gir en tett kant.": "Et lavt tal giver en tæt kant.",
+"Snu mønsteret innover": "Vend mønsteret indad",
+"Linjer langs mønsteret": "Linjer langs mønsteret",
+"Én på innsiden": "Én på indersiden",
+"Én på hver side": "Én på hver side",
+"Still inn sikksakk, # cm bred og med korte sting.": "Indstil zigzag, # cm bred og med korte sting.",
+"Still inn sikksakk, # mm bred og med korte sting.": "Indstil zigzag, # mm bred og med korte sting.",
+"Pyntesømmer: navn på stingene er fra": "Pyntesømme: navnene på stingene er fra",
+"Broderihåndbogen": "Broderihåndbogen",
+"Brodera": "Brodera",
+"Stickkabinett": "Stickkabinett",
+"Tegningene, breddene og lengdene er våre egne forslag.": "Tegningerne, bredderne og længderne er vores egne forslag.",
+"Det Norske Akademis ordbok": "Det Norske Akademis ordbok",
+"Ruter": "Ruder"
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -11530,7 +12009,137 @@ ORDLISTER = {
 "Last ned mønsteret": "Ladda ner mönstret",
 "Papir og innhold": "Papper och innehåll",
 "Broderi og håndsøm": "Broderi och handsömnad",
-"Del og lagre": "Dela och spara"
+"Del og lagre": "Dela och spara",
+"Hitomezashi": "Hitomezashi",
+"Fundo, lodd": "Fundo, vikter",
+"Tatewaku, damp": "Tatewaku, ånga",
+"Amime, fiskegarn": "Amime, fisknät",
+"Uroko, skjell": "Uroko, fjäll",
+"Yamagata, fjell": "Yamagata, berg",
+"Hishi, ruter": "Hishi, romber",
+"Masu, målebeger": "Masu, måttlådor",
+"Kagome, flettverk": "Kagome, flätverk",
+"Yabane, pilfjær": "Yabane, pilfjädrar",
+"Begynn med": "Börja med",
+"Doble": "Dubbla",
+"Koshi, ruter": "Koshi, rutor",
+"Regn": "Regn",
+"Fjell": "Berg",
+"Ujevne": "Ojämna",
+"Buer": "Bågar",
+"Tre retninger": "Tre riktningar",
+"Formen på linjene": "Formen på linjerna",
+"Høyde på bølgen": "Höjd på vågen",
+"Lengde på bølgen": "Längd på vågen",
+"Speilvend annenhver linje": "Spegelvänd varannan linje",
+"Retning": "Riktning",
+"#° er vannrett.": "#° är vågrätt.",
+"Avstanden er": "Avståndet är",
+"Jevn": "Jämnt",
+"Økende": "Ökande",
+"Ny tilfeldig fordeling": "Ny slumpmässig fördelning",
+"Tilfeldig fordeling": "Slumpmässig fördelning",
+"Linjer i hver gruppe": "Linjer i varje grupp",
+"Avstand inne i gruppen": "Avstånd inom gruppen",
+"Linjer på kryss": "Linjer i kors",
+"Nei, én retning": "Nej, en riktning",
+"To retninger": "Två riktningar",
+"Vinkel mellom retningene": "Vinkel mellan riktningarna",
+"Forskyv stingene fra linje til linje": "Förskjut stygnen från linje till linje",
+"Kaki no hana, persimonblomst": "Kaki no hana, persimonblomma",
+"Trapper": "Trappor",
+"Kryss og ruter": "Kors och rutor",
+"Små ruter": "Små rutor",
+"Trappediamanter": "Trappdiamanter",
+"Store diamanter": "Stora diamanter",
+"Lengde på hvert sting": "Längd på varje stygn",
+"Hvert sting er én rute i et rutenett.": "Varje stygn är en ruta i ett rutnät.",
+"Med maskin blir stingene til sammenhengende trappelinjer.": "Med maskin blir stygnen sammanhängande trapplinjer.",
+"Rader som begynner med et sting": "Rader som börjar med ett stygn",
+"Hver knapp er en rad, ovenfra og ned.": "Varje knapp är en rad, uppifrån och ner.",
+"Mønsteret gjentas etter tolv rader.": "Mönstret upprepas efter tolv rader.",
+"Kolonner som begynner med et sting": "Kolumner som börjar med ett stygn",
+"Hver knapp er en kolonne, fra venstre mot høyre.": "Varje knapp är en kolumn, från vänster till höger.",
+"Nytt tilfeldig mønster": "Nytt slumpmässigt mönster",
+"Drei mønsteret": "Vrid mönstret",
+"Flytt mønsteret mot høyre": "Flytta mönstret åt höger",
+"Flytt mønsteret oppover": "Flytta mönstret uppåt",
+"Tråd": "Tråd",
+"Enkel": "Enkel",
+"Dobbel": "Dubbel",
+"Sy én linje om gangen, og alle linjene i samme retning før du tar den neste.": "Sy en linje i taget, och alla linjer i samma riktning innan du tar nästa.",
+"Sy alle de vannrette radene først.": "Sy alla vågräta rader först.",
+"Snu stoffet, og sy de loddrette.": "Vrid tyget och sy de lodräta.",
+"Stikk i de samme hullene der stingene møtes.": "Stick i samma hål där stygnen möts.",
+"Stingene og mellomrommene er like lange.": "Stygnen och mellanrummen är lika långa.",
+"Bruk det samme hullet der to sting møtes.": "Använd samma hål där två stygn möts.",
+"Følg bølgelinjene på skrå fra kant til kant.": "Följ våglinjerna på snedden från kant till kant.",
+"Ikke sy hvert lodd for seg.": "Sy inte varje vikt för sig.",
+"Sy én bølgelinje om gangen, fra kant til kant.": "Sy en våglinje i taget, från kant till kant.",
+"Begynn med de vannrette linjene.": "Börja med de vågräta linjerna.",
+"Ta så de skrå linjene, én retning om gangen.": "Ta sedan de sneda linjerna, en riktning i taget.",
+"Sy én sikksakklinje om gangen, fra kant til kant.": "Sy en sicksacklinje i taget, från kant till kant.",
+"Sy de lange skrå linjene først, én retning om gangen.": "Sy de långa sneda linjerna först, en riktning i taget.",
+"Ta de små rutene til slutt.": "Ta de små romberna sist.",
+"Sy rutenettet først.": "Sy rutnätet först.",
+"Ta så de små firkantene, og før tråden mellom dem på baksiden.": "Ta sedan de små fyrkanterna och för tråden mellan dem på baksidan.",
+"Begynn med de loddrette linjene.": "Börja med de lodräta linjerna.",
+"Ta så de skrå strekene, én kolonne om gangen.": "Ta sedan de sneda strecken, en kolumn i taget.",
+"Sashikomønstre: navn og oppbygging er fra": "Sashikomönster: namn och uppbyggnad kommer från",
+"Setsu Pickett, Bridges #": "Setsu Pickett, Bridges #",
+"Made Good Designs": "Made Good Designs",
+"Wikipedia": "Wikipedia",
+"Nippon.com": "Nippon.com",
+"At hitomezashi sys med de vannrette radene først, er fra": "Att hitomezashi sys med de vågräta raderna först kommer från",
+"Itoma": "Itoma",
+"Målene på mønstrene, rekkene i kaki no hana og de ferdige linjemønstrene er våre egne forslag.": "Måtten på mönstren, raderna i kaki no hana och de färdiga linjemönstren är våra egna förslag.",
+"Pyntesøm langs kanten": "Prydnadssöm längs kanten",
+"Border": "Bårder",
+"Figurer": "Figurer",
+"Tre rader": "Tre rader",
+"Kraftig søm (beanstitch)": "Kraftig söm (beanstitch)",
+"Satengsøm": "Satinsöm",
+"Knapphullsting (E-sting)": "Langettstygn (E-stygn)",
+"Heksesting": "Kråkspark",
+"Korssting": "Korsstygn",
+"Fjær": "Fjädrar",
+"Tunger": "Uddar",
+"Doble tunger": "Dubbla uddar",
+"Trekanter": "Trianglar",
+"Tinder": "Tinnar",
+"Gresk bord": "Grekisk bård",
+"Løkker": "Öglor",
+"Tvinnet snor": "Tvinnat snöre",
+"Flette": "Fläta",
+"Prikker på linje": "Prickar på linje",
+"Hjerter": "Hjärtan",
+"Stjerner": "Stjärnor",
+"Blomster": "Blommor",
+"Ranke med blader": "Ranka med blad",
+"Kvist med bladpar": "Kvist med bladpar",
+"Broderimotiv på rad": "Broderimotiv på rad",
+"Motiv som gjentas": "Motiv som upprepas",
+"Du kan også hente en egen tegning øverst i boksen.": "Du kan också hämta en egen teckning överst i rutan.",
+"Dette mønsteret blir tydeligst fra # cm bredde.": "Mönstret blir tydligast från # cm bredd.",
+"Dette mønsteret blir tydeligst fra # mm bredde.": "Mönstret blir tydligast från # mm bredd.",
+"Lengde på mønsteret": "Längd på mönstret",
+"Et høyere tall gir færre gjentakelser.": "Ett högre tal ger färre upprepningar.",
+"Lengden tilpasses, så mønsteret går opp mellom hjørnene.": "Längden anpassas så att mönstret går jämnt upp mellan hörnen.",
+"Avstand mellom stingene": "Avstånd mellan stygnen",
+"Et lavt tall gir en tett kant.": "Ett lågt tal ger en tät kant.",
+"Snu mønsteret innover": "Vänd mönstret inåt",
+"Linjer langs mønsteret": "Linjer längs mönstret",
+"Én på innsiden": "En på insidan",
+"Én på hver side": "En på varje sida",
+"Still inn sikksakk, # cm bred og med korte sting.": "Ställ in sicksack, # cm bred och med korta stygn.",
+"Still inn sikksakk, # mm bred og med korte sting.": "Ställ in sicksack, # mm bred och med korta stygn.",
+"Pyntesømmer: navn på stingene er fra": "Prydnadssömmar: stygnens namn kommer från",
+"Broderihåndbogen": "Broderihåndbogen",
+"Brodera": "Brodera",
+"Stickkabinett": "Stickkabinett",
+"Tegningene, breddene og lengdene er våre egne forslag.": "Teckningarna, bredderna och längderna är våra egna förslag.",
+"Det Norske Akademis ordbok": "Det Norske Akademis ordbok",
+"Ruter": "Romber"
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -13609,7 +14218,7 @@ ORDLISTER = {
 "Vis tetthet": "Dichte zeigen",
 "Stingene er de samme som i broderifilene.": "Die Stiche sind dieselben wie in den Stickdateien.",
 "Stiplet linje er hopp, kryss er trådklipp, gult er tett, og rødt er for tett.": "Gestrichelte Linie ist Sprung, Kreuz ist Fadenschnitt, Gelb ist dicht, und Rot ist zu dicht.",
-"Sting": "Stich",
+"Sting": "Stiche",
 "av": "von",
 "Nå:": "Jetzt:",
 "ferdig": "fertig",
@@ -13881,7 +14490,137 @@ ORDLISTER = {
 "Last ned mønsteret": "Schnitt herunterladen",
 "Papir og innhold": "Papier und Inhalt",
 "Broderi og håndsøm": "Stickerei und Handnähen",
-"Del og lagre": "Teilen und speichern"
+"Del og lagre": "Teilen und speichern",
+"Hitomezashi": "Hitomezashi",
+"Fundo, lodd": "Fundo, Gewichte",
+"Tatewaku, damp": "Tatewaku, Dampf",
+"Amime, fiskegarn": "Amime, Fischernetz",
+"Uroko, skjell": "Uroko, Schuppen",
+"Yamagata, fjell": "Yamagata, Berge",
+"Hishi, ruter": "Hishi, Rauten",
+"Masu, målebeger": "Masu, Messkästchen",
+"Kagome, flettverk": "Kagome, Flechtwerk",
+"Yabane, pilfjær": "Yabane, Pfeilfedern",
+"Begynn med": "Beginnen mit",
+"Doble": "Doppelte",
+"Koshi, ruter": "Koshi, Karos",
+"Regn": "Regen",
+"Fjell": "Berge",
+"Ujevne": "Ungleichmäßige",
+"Buer": "Bögen",
+"Tre retninger": "Drei Richtungen",
+"Formen på linjene": "Form der Linien",
+"Høyde på bølgen": "Höhe der Welle",
+"Lengde på bølgen": "Länge der Welle",
+"Speilvend annenhver linje": "Jede zweite Linie spiegeln",
+"Retning": "Richtung",
+"#° er vannrett.": "#° ist waagerecht.",
+"Avstanden er": "Der Abstand ist",
+"Jevn": "Gleichmäßig",
+"Økende": "Zunehmend",
+"Ny tilfeldig fordeling": "Neue zufällige Verteilung",
+"Tilfeldig fordeling": "Zufällige Verteilung",
+"Linjer i hver gruppe": "Linien in jeder Gruppe",
+"Avstand inne i gruppen": "Abstand in der Gruppe",
+"Linjer på kryss": "Sich kreuzende Linien",
+"Nei, én retning": "Nein, eine Richtung",
+"To retninger": "Zwei Richtungen",
+"Vinkel mellom retningene": "Winkel zwischen den Richtungen",
+"Forskyv stingene fra linje til linje": "Stiche von Linie zu Linie versetzen",
+"Kaki no hana, persimonblomst": "Kaki no hana, Kakiblüte",
+"Trapper": "Treppen",
+"Kryss og ruter": "Kreuze und Quadrate",
+"Små ruter": "Kleine Quadrate",
+"Trappediamanter": "Treppenrauten",
+"Store diamanter": "Große Rauten",
+"Lengde på hvert sting": "Länge jedes Stichs",
+"Hvert sting er én rute i et rutenett.": "Jeder Stich ist ein Kästchen in einem Raster.",
+"Med maskin blir stingene til sammenhengende trappelinjer.": "Mit der Maschine werden die Stiche zu durchgehenden Treppenlinien.",
+"Rader som begynner med et sting": "Reihen, die mit einem Stich beginnen",
+"Hver knapp er en rad, ovenfra og ned.": "Jede Taste ist eine Reihe, von oben nach unten.",
+"Mønsteret gjentas etter tolv rader.": "Das Muster wiederholt sich nach zwölf Reihen.",
+"Kolonner som begynner med et sting": "Spalten, die mit einem Stich beginnen",
+"Hver knapp er en kolonne, fra venstre mot høyre.": "Jede Taste ist eine Spalte, von links nach rechts.",
+"Nytt tilfeldig mønster": "Neues Zufallsmuster",
+"Drei mønsteret": "Muster drehen",
+"Flytt mønsteret mot høyre": "Muster nach rechts verschieben",
+"Flytt mønsteret oppover": "Muster nach oben verschieben",
+"Tråd": "Faden",
+"Enkel": "Einfach",
+"Dobbel": "Doppelt",
+"Sy én linje om gangen, og alle linjene i samme retning før du tar den neste.": "Eine Linie nach der anderen nähen, und alle Linien einer Richtung vor der nächsten.",
+"Sy alle de vannrette radene først.": "Zuerst alle waagerechten Reihen nähen.",
+"Snu stoffet, og sy de loddrette.": "Den Stoff drehen und die senkrechten nähen.",
+"Stikk i de samme hullene der stingene møtes.": "Dort, wo sich die Stiche treffen, in dieselben Löcher stechen.",
+"Stingene og mellomrommene er like lange.": "Stiche und Zwischenräume sind gleich lang.",
+"Bruk det samme hullet der to sting møtes.": "Dasselbe Loch verwenden, wo sich zwei Stiche treffen.",
+"Følg bølgelinjene på skrå fra kant til kant.": "Den Wellenlinien schräg von Kante zu Kante folgen.",
+"Ikke sy hvert lodd for seg.": "Nicht jedes Gewicht einzeln nähen.",
+"Sy én bølgelinje om gangen, fra kant til kant.": "Eine Wellenlinie nach der anderen nähen, von Kante zu Kante.",
+"Begynn med de vannrette linjene.": "Mit den waagerechten Linien beginnen.",
+"Ta så de skrå linjene, én retning om gangen.": "Dann die schrägen Linien nähen, eine Richtung nach der anderen.",
+"Sy én sikksakklinje om gangen, fra kant til kant.": "Eine Zickzacklinie nach der anderen nähen, von Kante zu Kante.",
+"Sy de lange skrå linjene først, én retning om gangen.": "Zuerst die langen schrägen Linien nähen, eine Richtung nach der anderen.",
+"Ta de små rutene til slutt.": "Die kleinen Rauten zum Schluss nähen.",
+"Sy rutenettet først.": "Zuerst das Raster nähen.",
+"Ta så de små firkantene, og før tråden mellom dem på baksiden.": "Dann die kleinen Quadrate nähen und den Faden dazwischen auf der Rückseite führen.",
+"Begynn med de loddrette linjene.": "Mit den senkrechten Linien beginnen.",
+"Ta så de skrå strekene, én kolonne om gangen.": "Dann die schrägen Striche nähen, eine Spalte nach der anderen.",
+"Sashikomønstre: navn og oppbygging er fra": "Sashiko-Muster: Namen und Aufbau stammen aus",
+"Setsu Pickett, Bridges #": "Setsu Pickett, Bridges #",
+"Made Good Designs": "Made Good Designs",
+"Wikipedia": "Wikipedia",
+"Nippon.com": "Nippon.com",
+"At hitomezashi sys med de vannrette radene først, er fra": "Dass bei Hitomezashi zuerst die waagerechten Reihen genäht werden, stammt von",
+"Itoma": "Itoma",
+"Målene på mønstrene, rekkene i kaki no hana og de ferdige linjemønstrene er våre egne forslag.": "Die Maße der Muster, die Reihen von Kaki no hana und die fertigen Linienmuster sind unsere eigenen Vorschläge.",
+"Pyntesøm langs kanten": "Ziernaht entlang der Kante",
+"Border": "Bordüren",
+"Figurer": "Figuren",
+"Tre rader": "Drei Reihen",
+"Kraftig søm (beanstitch)": "Kräftige Naht (Bean Stitch)",
+"Satengsøm": "Satinstich",
+"Knapphullsting (E-sting)": "Festonstich (E-Stich)",
+"Heksesting": "Hexenstich",
+"Korssting": "Kreuzstich",
+"Fjær": "Federn",
+"Tunger": "Bögenkante",
+"Doble tunger": "Doppelte Bögenkante",
+"Trekanter": "Dreiecke",
+"Tinder": "Zinnen",
+"Gresk bord": "Mäander",
+"Løkker": "Schlingen",
+"Tvinnet snor": "Gedrehte Kordel",
+"Flette": "Zopf",
+"Prikker på linje": "Punkte auf einer Linie",
+"Hjerter": "Herzen",
+"Stjerner": "Sterne",
+"Blomster": "Blumen",
+"Ranke med blader": "Ranke mit Blättern",
+"Kvist med bladpar": "Zweig mit Blattpaaren",
+"Broderimotiv på rad": "Stickmotiv in einer Reihe",
+"Motiv som gjentas": "Motiv, das wiederholt wird",
+"Du kan også hente en egen tegning øverst i boksen.": "Du kannst oben im Feld auch eine eigene Zeichnung laden.",
+"Dette mønsteret blir tydeligst fra # cm bredde.": "Dieses Muster wird ab # cm Breite am deutlichsten.",
+"Dette mønsteret blir tydeligst fra # mm bredde.": "Dieses Muster wird ab # mm Breite am deutlichsten.",
+"Lengde på mønsteret": "Länge des Musters",
+"Et høyere tall gir færre gjentakelser.": "Eine höhere Zahl ergibt weniger Wiederholungen.",
+"Lengden tilpasses, så mønsteret går opp mellom hjørnene.": "Die Länge wird angepasst, damit das Muster zwischen den Ecken aufgeht.",
+"Avstand mellom stingene": "Abstand zwischen den Stichen",
+"Et lavt tall gir en tett kant.": "Eine niedrige Zahl ergibt eine dichte Kante.",
+"Snu mønsteret innover": "Muster nach innen drehen",
+"Linjer langs mønsteret": "Linien entlang des Musters",
+"Én på innsiden": "Eine auf der Innenseite",
+"Én på hver side": "Eine auf jeder Seite",
+"Still inn sikksakk, # cm bred og med korte sting.": "Zickzack einstellen, # cm breit und mit kurzen Stichen.",
+"Still inn sikksakk, # mm bred og med korte sting.": "Zickzack einstellen, # mm breit und mit kurzen Stichen.",
+"Pyntesømmer: navn på stingene er fra": "Ziernähte: Die Namen der Stiche stammen aus",
+"Broderihåndbogen": "Broderihåndbogen",
+"Brodera": "Brodera",
+"Stickkabinett": "Stickkabinett",
+"Tegningene, breddene og lengdene er våre egne forslag.": "Die Zeichnungen, Breiten und Längen sind unsere eigenen Vorschläge.",
+"Det Norske Akademis ordbok": "Det Norske Akademis ordbok",
+"Ruter": "Rauten"
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -15960,7 +16699,7 @@ ORDLISTER = {
 "Vis tetthet": "Show density",
 "Stingene er de samme som i broderifilene.": "The stitches are the same as in the embroidery files.",
 "Stiplet linje er hopp, kryss er trådklipp, gult er tett, og rødt er for tett.": "A dashed line is a jump, a cross is a trim, yellow is dense, and red is too dense.",
-"Sting": "Stitch",
+"Sting": "Stitches",
 "av": "of",
 "Nå:": "Now:",
 "ferdig": "finished",
@@ -16232,7 +16971,137 @@ ORDLISTER = {
 "Last ned mønsteret": "Download the pattern",
 "Papir og innhold": "Paper and contents",
 "Broderi og håndsøm": "Embroidery and hand sewing",
-"Del og lagre": "Share and save"
+"Del og lagre": "Share and save",
+"Hitomezashi": "Hitomezashi",
+"Fundo, lodd": "Fundo, counterweights",
+"Tatewaku, damp": "Tatewaku, rising steam",
+"Amime, fiskegarn": "Amime, fishing net",
+"Uroko, skjell": "Uroko, scales",
+"Yamagata, fjell": "Yamagata, mountains",
+"Hishi, ruter": "Hishi, diamonds",
+"Masu, målebeger": "Masu, measuring boxes",
+"Kagome, flettverk": "Kagome, woven bamboo",
+"Yabane, pilfjær": "Yabane, arrow feathers",
+"Begynn med": "Start with",
+"Doble": "Double",
+"Koshi, ruter": "Koshi, checks",
+"Regn": "Rain",
+"Fjell": "Mountains",
+"Ujevne": "Uneven",
+"Buer": "Arcs",
+"Tre retninger": "Three directions",
+"Formen på linjene": "Shape of the lines",
+"Høyde på bølgen": "Height of the wave",
+"Lengde på bølgen": "Length of the wave",
+"Speilvend annenhver linje": "Mirror every other line",
+"Retning": "Direction",
+"#° er vannrett.": "#° is horizontal.",
+"Avstanden er": "The spacing is",
+"Jevn": "Even",
+"Økende": "Increasing",
+"Ny tilfeldig fordeling": "New random spacing",
+"Tilfeldig fordeling": "Random spacing",
+"Linjer i hver gruppe": "Lines in each group",
+"Avstand inne i gruppen": "Spacing inside the group",
+"Linjer på kryss": "Crossing lines",
+"Nei, én retning": "No, one direction",
+"To retninger": "Two directions",
+"Vinkel mellom retningene": "Angle between the directions",
+"Forskyv stingene fra linje til linje": "Offset the stitches from line to line",
+"Kaki no hana, persimonblomst": "Kaki no hana, persimmon flower",
+"Trapper": "Steps",
+"Kryss og ruter": "Crosses and squares",
+"Små ruter": "Small squares",
+"Trappediamanter": "Stepped diamonds",
+"Store diamanter": "Large diamonds",
+"Lengde på hvert sting": "Length of each stitch",
+"Hvert sting er én rute i et rutenett.": "Each stitch is one square in a grid.",
+"Med maskin blir stingene til sammenhengende trappelinjer.": "By machine, the stitches become continuous stepped lines.",
+"Rader som begynner med et sting": "Rows that start with a stitch",
+"Hver knapp er en rad, ovenfra og ned.": "Each button is a row, from top to bottom.",
+"Mønsteret gjentas etter tolv rader.": "The pattern repeats after twelve rows.",
+"Kolonner som begynner med et sting": "Columns that start with a stitch",
+"Hver knapp er en kolonne, fra venstre mot høyre.": "Each button is a column, from left to right.",
+"Nytt tilfeldig mønster": "New random pattern",
+"Drei mønsteret": "Rotate the pattern",
+"Flytt mønsteret mot høyre": "Move the pattern to the right",
+"Flytt mønsteret oppover": "Move the pattern up",
+"Tråd": "Thread",
+"Enkel": "Single",
+"Dobbel": "Double",
+"Sy én linje om gangen, og alle linjene i samme retning før du tar den neste.": "Sew one line at a time, and all lines in one direction before the next.",
+"Sy alle de vannrette radene først.": "Sew all the horizontal rows first.",
+"Snu stoffet, og sy de loddrette.": "Turn the fabric and sew the vertical ones.",
+"Stikk i de samme hullene der stingene møtes.": "Use the same holes where the stitches meet.",
+"Stingene og mellomrommene er like lange.": "The stitches and gaps are the same length.",
+"Bruk det samme hullet der to sting møtes.": "Use the same hole where two stitches meet.",
+"Følg bølgelinjene på skrå fra kant til kant.": "Follow the wavy lines diagonally from edge to edge.",
+"Ikke sy hvert lodd for seg.": "Do not sew each counterweight on its own.",
+"Sy én bølgelinje om gangen, fra kant til kant.": "Sew one wavy line at a time, from edge to edge.",
+"Begynn med de vannrette linjene.": "Start with the horizontal lines.",
+"Ta så de skrå linjene, én retning om gangen.": "Then sew the slanted lines, one direction at a time.",
+"Sy én sikksakklinje om gangen, fra kant til kant.": "Sew one zigzag line at a time, from edge to edge.",
+"Sy de lange skrå linjene først, én retning om gangen.": "Sew the long slanted lines first, one direction at a time.",
+"Ta de små rutene til slutt.": "Sew the small diamonds last.",
+"Sy rutenettet først.": "Sew the grid first.",
+"Ta så de små firkantene, og før tråden mellom dem på baksiden.": "Then sew the small squares, carrying the thread between them on the back.",
+"Begynn med de loddrette linjene.": "Start with the vertical lines.",
+"Ta så de skrå strekene, én kolonne om gangen.": "Then sew the slanted strokes, one column at a time.",
+"Sashikomønstre: navn og oppbygging er fra": "Sashiko patterns: names and construction are from",
+"Setsu Pickett, Bridges #": "Setsu Pickett, Bridges #",
+"Made Good Designs": "Made Good Designs",
+"Wikipedia": "Wikipedia",
+"Nippon.com": "Nippon.com",
+"At hitomezashi sys med de vannrette radene først, er fra": "That hitomezashi is sewn with the horizontal rows first is from",
+"Itoma": "Itoma",
+"Målene på mønstrene, rekkene i kaki no hana og de ferdige linjemønstrene er våre egne forslag.": "The measurements of the patterns, the rows in kaki no hana and the ready-made line patterns are our own suggestions.",
+"Pyntesøm langs kanten": "Decorative stitching along the edge",
+"Border": "Borders",
+"Figurer": "Figures",
+"Tre rader": "Three rows",
+"Kraftig søm (beanstitch)": "Bold line (bean stitch)",
+"Satengsøm": "Satin stitch",
+"Knapphullsting (E-sting)": "Blanket stitch (E-stitch)",
+"Heksesting": "Herringbone stitch",
+"Korssting": "Cross stitch",
+"Fjær": "Feathers",
+"Tunger": "Scallops",
+"Doble tunger": "Double scallops",
+"Trekanter": "Triangles",
+"Tinder": "Battlements",
+"Gresk bord": "Greek key",
+"Løkker": "Loops",
+"Tvinnet snor": "Twisted cord",
+"Flette": "Braid",
+"Prikker på linje": "Dots on a line",
+"Hjerter": "Hearts",
+"Stjerner": "Stars",
+"Blomster": "Flowers",
+"Ranke med blader": "Vine with leaves",
+"Kvist med bladpar": "Branch with pairs of leaves",
+"Broderimotiv på rad": "Embroidery motif in a row",
+"Motiv som gjentas": "Motif to repeat",
+"Du kan også hente en egen tegning øverst i boksen.": "You can also load your own drawing at the top of the box.",
+"Dette mønsteret blir tydeligst fra # cm bredde.": "This pattern is clearest from # cm wide.",
+"Dette mønsteret blir tydeligst fra # mm bredde.": "This pattern is clearest from # mm wide.",
+"Lengde på mønsteret": "Length of the pattern",
+"Et høyere tall gir færre gjentakelser.": "A higher number gives fewer repeats.",
+"Lengden tilpasses, så mønsteret går opp mellom hjørnene.": "The length is adjusted so the pattern fits evenly between the corners.",
+"Avstand mellom stingene": "Spacing between the stitches",
+"Et lavt tall gir en tett kant.": "A low number gives a dense edge.",
+"Snu mønsteret innover": "Turn the pattern inward",
+"Linjer langs mønsteret": "Lines along the pattern",
+"Én på innsiden": "One on the inside",
+"Én på hver side": "One on each side",
+"Still inn sikksakk, # cm bred og med korte sting.": "Set a zigzag, # cm wide with short stitches.",
+"Still inn sikksakk, # mm bred og med korte sting.": "Set a zigzag, # mm wide with short stitches.",
+"Pyntesømmer: navn på stingene er fra": "Decorative stitching: the stitch names are from",
+"Broderihåndbogen": "Broderihåndbogen",
+"Brodera": "Brodera",
+"Stickkabinett": "Stickkabinett",
+"Tegningene, breddene og lengdene er våre egne forslag.": "The drawings, widths and lengths are our own suggestions.",
+"Det Norske Akademis ordbok": "Det Norske Akademis ordbok",
+"Ruter": "Diamonds"
 }
 };
 /* KJERNE SLUTT */
@@ -16244,7 +17113,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
    Brukerens tekst settes med textContent, aldri som HTML.
    ============================================================ */
 (function () {
-  var LAGER = 'urtica-openpouchdesigner-design', VISES_IKKE = ['designNavn', 'enhet', 'nivaa', 'base.type', 'ui.utskrift', 'versjon.avtrykk', 'versjon.dato', 'base.klaff.skraaV', 'base.klaff.skraaH', 'base.klaff.skraaLavest'];
+  var LAGER = 'urtica-openpouchdesigner-design', VISES_IKKE = ['details.sashiko.linjer.froe', 'designNavn', 'enhet', 'nivaa', 'base.type', 'ui.utskrift', 'versjon.avtrykk', 'versjon.dato', 'base.klaff.skraaV', 'base.klaff.skraaH', 'base.klaff.skraaLavest'];
   var state = standardState(), felter = [], tegning = null, skjult = null, vis = { z: 1, x: 0, y: 0, tilpasset: true }, tidsur = 0;
   function $(id) { return document.getElementById(id); }
   function el(navn, attr, barn) {
@@ -16317,7 +17186,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
         enhet.textContent = f.enhet || (f.type === 'tall' ? '%' : state.enhet);
         dra.min = f.min; dra.max = maks; dra.step = f.trinn || (maks - f.min < 40 ? 0.5 : 1); dra.value = Math.min(v, maks);
         dra.setAttribute('aria-valuetext', visTall(f, Math.min(v, maks)) + ' ' + enhet.textContent);
-        hurtig.forEach(function (h) { h.b.textContent = maalTxt([h.v]); });
+        hurtig.forEach(function (h) { h.b.textContent = f.type === 'tall' ? h.v + (f.enhet || '%') : maalTxt([h.v]); });
         if (f.navnTo) label.textContent = t(state.base.klaff.symmetrisk ? f.navn : f.navnTo);
       };
     } else if (f.type === 'handling') {
@@ -16326,12 +17195,34 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       rot.append(gjoer); oppdater = function () {};
     } else if (f.type === 'figur') {
       var figurer = Object.keys(f.valg).map(function (n) {
-        var b = el('button', { type: 'button', 'data-form': n }, [figur(f.figur(n), 40), el('span', { tekst: t(f.valg[n]) })]);
+        var b = el('button', { type: 'button', 'data-form': n }, [f.bilde ? tegnFigur(f.bilde(n), 40) : figur(f.figur(n), 40), el('span', { tekst: t(f.valg[n]) })]);
         b.addEventListener('click', function () { endre(n); });
         return b;
       });
       rot.append(el('p', { class: 'ledetekst', tekst: t(f.navn) }), el('div', { class: 'kort former' }, figurer));
       oppdater = function () { figurer.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.form === lesFelt(f))); }); };
+    } else if (f.bilde) {
+      /* mange valg med bilde. De som ikke passer her, vises ikke. */
+      var deler = [], bilder = Object.keys(f.valg).map(function (n) {
+        var b = el('button', { type: 'button', 'data-bilde': n }, [tegnFigur(f.bilde(n), 40), el('span', { tekst: t(f.valg[n]) })]);
+        b.addEventListener('click', function () { endre(n); });
+        var g = f.gruppe ? f.gruppe(n) : '';
+        if (g && (!deler.length || deler[deler.length - 1].g !== g)) deler.push({ g: g, tittel: el('p', { class: 'undertittel', tekst: t(g) }), foer: b, b: [] });
+        if (g) deler[deler.length - 1].b.push(b);
+        return b;
+      }), rute = el('div', { class: 'kort former', role: 'group', 'aria-label': t(f.navn) }, bilder);
+      deler.forEach(function (d) { rute.insertBefore(d.tittel, d.foer); });
+      rot.append(el('p', { class: 'ledetekst', tekst: t(f.navn) }), rute);
+      oppdater = function () { var skjul = f.skjulValg ? f.skjulValg(state) : []; bilder.forEach(function (b) { b.hidden = skjul.indexOf(b.dataset.bilde) >= 0; b.setAttribute('aria-pressed', String(b.dataset.bilde === lesFelt(f))); }); deler.forEach(function (d) { d.tittel.hidden = d.b.every(function (b) { return b.hidden; }); }); };
+    } else if (f.type === 'rekke') {
+      /* tolv av- og på-knapper på rad */
+      var ruter = '0'.repeat(12).split('').map(function (x, i) {
+        var b = el('button', { type: 'button', 'aria-label': t(f.navn) + ': ' + (i + 1) });
+        b.addEventListener('click', function () { var v = lesFelt(f).split(''); v[i] = v[i] === '1' ? '0' : '1'; endre(v.join('')); });
+        return b;
+      });
+      rot.append(el('p', { class: 'ledetekst', tekst: t(f.navn) }), el('div', { class: 'rekke', role: 'group', 'aria-label': t(f.navn) }, ruter));
+      oppdater = function () { ruter.forEach(function (b, i) { b.setAttribute('aria-pressed', String(lesFelt(f)[i] === '0')); }); };
     } else if (f.kort) {
       /* lommetypene som små figurer med forklaring. Er valget tatt, vises bare det, til man vil bytte. */
       var fork = f.forklaring || LOMMEFORKLARING, aapen = false, liste = el('div', { class: 'lommekort', role: 'group', 'aria-label': t(f.navn) }), bytt = el('button', { type: 'button', class: 'knapp', id: id }), kort = Object.keys(f.valg).map(function (n) {
@@ -16373,6 +17264,10 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       };
     }
     if (f.hint) rot.append(el('p', { class: 'hint', tekst: t(f.hint) }));
+    if (f.varsel) {
+      var raad = el('p', { class: 'hint raadlinje' }), foerst = oppdater;
+      rot.append(raad); oppdater = function () { foerst(); raad.textContent = t(f.varsel(state)); };
+    }
     if (f.linje) label.append(svgFra('<svg xmlns="http://www.w3.org/2000/svg" class="proeve" viewBox="0 0 40 6" aria-hidden="true" fill="none" stroke-width="1.6"><path data-linje="' + f.linje + '" stroke="' + LAG.filter(function (l) { return l.id === LINJELAG[f.linje]; })[0].farge + '" d="M0 3h40"/></svg>'));
     $('gr-' + f.gr).append(rot);
     felter.push({ f: f, rot: rot, oppdater: oppdater });
@@ -16578,7 +17473,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   function tegnFigur(f, hoyde) {
     var m = Math.max(f.b, f.h) * 0.04;
     function sti(l, lukket, ekstra) { return '<path d="' + stiTilD(l, lukket) + '" ' + (ekstra || '') + '/>'; }
-    return svgFra('<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="' + [-m, -m, f.b + 2 * m, f.h + 2 * m].join(' ') + '" fill="#e8f2fb" stroke="#2563a8" stroke-linejoin="round" stroke-width="' + Math.max(f.b / 1.3, f.h) * 1.6 / hoyde + '">' +
+    return svgFra('<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="' + [-m, -m, f.b + 2 * m, f.h + 2 * m].join(' ') + '" fill="#e8f2fb" stroke="#2563a8" stroke-linejoin="round" stroke-width="' + Math.max(f.b / 1.3, f.h) * (f.tynn ? 0.9 : 1.6) / hoyde + '">' +
       f.flater.map(function (l) { return sti(l, true); }).join('') + f.hel.map(function (l) { return sti(l); }).join('') +
       f.stiplet.map(function (l) { return sti(l, false, 'stroke-dasharray="3,2"'); }).join('') + '</svg>');
   }

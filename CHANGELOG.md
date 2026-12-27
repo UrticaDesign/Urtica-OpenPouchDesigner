@@ -1,5 +1,21 @@
 # Endringer
 
+## v0.30.0 (2026-12-27)
+
+- 29 pyntesømmer langs kanten, vist som små bilder i tre grupper: Sting, Border og Figurer. Nye er blant annet satengsøm, knapphullsting, heksesting, korssting, tunger, gresk bord, flette, asanoha, seigaiha, hjerter, blomster og ranke med blader.
+- «Broderimotiv på rad» gjentar et av motivene eller din egen tegning langs kanten.
+- Mønsteret går opp mellom hjørnene og følger buer. Du kan endre bredde og lengde, snu mønsteret innover og legge en linje på innsiden eller på hver side.
+- I broderimaskin sys nesten alle i ett til tre løp rundt kanten. Satengsøm får et underlag, og sting over 7 mm deles.
+- Nybegynner har åtte valg.
+
+## v0.29.0 (2026-12-27)
+
+- «Linjer» er et nytt sashikomotiv som kan varieres mye: rette, bølger, sikksakk eller buer, i valgfri retning og avstand, i grupper, på kryss, med jevn, økende eller tilfeldig avstand. Åtte ferdige forslag å begynne med.
+- Hitomezashi, der hvert sting er én rute. Tolv rader og tolv kolonner kan slås av og på hver for seg, og det finnes seks ferdige forslag.
+- Ni nye faste mønstre: fundo, tatewaku, amime, uroko, yamagata, hishi, masu, kagome og yabane.
+- Alle mønstrene vises som små bilder. De kan dreies og flyttes, og du kan velge enkel eller dobbel tråd.
+- Nybegynner har de fire mønstrene fra før og «Linjer».
+
 ## v0.28.0 (2026-12-27)
 
 - Hvert verktøy i sidepanelet har sin egen avrundede boks med ikon og overskrift. Boksene kan åpnes og lukkes, og en lukket boks viser hva du har valgt.
