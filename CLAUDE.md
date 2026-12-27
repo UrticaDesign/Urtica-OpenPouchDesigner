@@ -61,6 +61,8 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Kantbånd: `harKantbaand`, og `kantState` gir `lagDel` sømrom 0. Merkelapp og nøkkelstropp: `leggTilMerker` finner sidekanten på baksiden selv, så en ny base trenger bare å stå i `kanMerkes`.
 - Lommer på flere flater: `LOMMEPLASSER` har tre plasser på hvert stoff (`lomme`, `lomme2`, `lomme3` og `utelomme`, `utelomme2`, `utelomme3`), og `lommeflate` sørger for at to ikke havner på samme flate. `brettListe` samler foldene fra alle plassene på et stoff, `sideMedLomme` er brettet lomme på siden, og `lommefigurer` tegner dem under «Ferdig».
 - Lommer: `details.lomme` (fôr), `details.utelomme` (ytterstoff) og `details.vegglomme` har samme innstillinger. `lommeMaal` gir målene, `leggTilLommer` merkene og delene, `lommeSteg` teksten. Bruk `lommetype`, `lommeflate` og `lommelukking`, ikke verdiene direkte, for ikke alt passer på alle baser.
+- Hemmelige lommer: `details.hemmelig`. `kanHemmelig` sier hva som passer på modellen, `hemtype` gir valget som brukes, `hemMaal` målene, `leggTilHemmelig` merkene og delene (kjøres etter merkelapp og stropper, og finner en ledig side), `hemmeligSteg` teksten, og `hemRaad` rådet under feltet. Nybegynner har bare `bak`.
+- Snorepose med skjult fold: `poseFold` er folden, `poseLommer` lommene rundt innsiden.
 - Brettede lommer: `brettListe` gir foldene, `brettVei` veien langs stoffet, `brettUt` omrisset og `brettedeDeler` ytterstoff og fôr hver for seg. Fôret tegnes da fra retten, speilvendt mot ytterstoffet.
 - Skillevegger: `sideMaal` er trekkspillsiden, `veggdeler` veggene.
 - `utskriftRaad` er rådet om 100 % og kontrollruten. Det vises i Eksport, i boksen før nedlasting, på første side i PDF-en og i syveiledningen.

@@ -1,5 +1,13 @@
 # Endringer
 
+## v0.36.0 (2026-12-27)
+
+- Hemmelige lommer, seks slag: bak en vanlig lomme (også i Nybegynner), åpning i sidesømmen, under klaffen, inne i klaffen, dobbel bunn og skjult glidelås i fôret. Bare de som lar seg sy på modellen, vises. Åpningen i sidesømmen holder seg unna vrengeåpningen, merkelappen og stroppene.
+- Appen sier fra når den hemmelige lommen ikke kan sys i broderirammen.
+- Snorepose med skjult fold i bunnen, også i Nybegynner. Den er flat når posen er tom.
+- Snorepose med lommer rundt hele innsiden (Erfaren).
+- Råd under feltene, som minste bredde på en pyntesøm, vises nå også i Erfaren.
+
 ## v0.35.0 (2026-12-27)
 
 - ITH: filene har teknisk fargeskift bare der du skal legge på noe eller gjøre noe for hånd. Skal maskinen bare sy videre, er det ikke noe fargeskift. Stoppene har nummer, og de er like i filene, syveiledningen og simuleringen.
