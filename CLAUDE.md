@@ -30,7 +30,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Avdelingene i Base står i `AVDELINGER`. En modell er en base (`type`) eller en mal (`mal`), og kan stå flere steder.
 - `samleArk` flytter arkene mot hverandre etter pakkingen, bare med hele ark.
 - Startmål: `BASEMAAL`. Bytt alltid modell med `byttBase`, så den ikke starter med varsler. `rettForslag` finner minste mål som passer.
-- Snorepose: `kanalMaal` plasserer kanaler og bånd. `poseLoep` gir løpegangen (`loep`: `under`, `baand`, `topp` eller `kanal`, se `LOEP`), tegnet i laget `layer-casing`. `poseFigur` er figuren.
+- Snorepose: `kanalMaal` plasserer kanaler og bånd. `poseLoep` gir løpegangen (`loep`: `under`, `baand`, `topp`, `kanal` og seks til, se `LOEP`), `snorpunkter` plassene til hemper og hull, og `posebue` buen, tegnet i laget `layer-casing`. `poseFigur` er figuren.
 - Navn: `autoNavn` følger basen eller malen (`navnFra`) til brukeren skriver et eget (`egetNavn`). `nyttDesign` kalles når modellen byttes.
 - Versjon og dato: `sjekkVersjon` øker nummeret når designet er endret etter en nedlasting, `merkVersjon` kalles ved nedlasting, og `filstamme` lager filnavnet. Skjermen sender inn dagens dato.
 - Pyntesøm og broderimotiver: `pyntLinjer` og `MOTIV`. `leggTilMotiv` kjøres etter at delene er laget, finner plass på flaten og fjerner sashiko og quilting under motivet.

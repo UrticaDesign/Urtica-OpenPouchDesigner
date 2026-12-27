@@ -241,3 +241,24 @@ test('løpegang: kanaler og bånd får alltid plass, med likt mellomrom hele vei
   const s = k.lag(['base.type', 'snorepose'], ['base.snorepose.loep', 'kanal']); assert.ok(k.trengerErfaren(s));
   s.base.snorepose.loep = 'baand'; assert.ok(!k.trengerErfaren(s));
 });
+
+test('Snorepose: hemper, hull, bue, kanal på innsiden, hullbånd og trådhemper', () => {
+  for (const loep of ['hemper', 'hull', 'bue', 'inni', 'hullbaand', 'traad']) for (const B of [90, 150, 280]) for (const bunn of ['flat', 'firkant']) {
+    const s = k.lag(['nivaa', 'erfaren'], ['base.type', 'snorepose'], ['base.bredde', B], ['base.hoyde', 200], ['base.snorepose.loep', loep], ['base.snorepose.bunn', bunn]), m = k.bygg(s), d = m.deler[0], hva = [loep, B, bunn].join();
+    assert.deepEqual([...m.varsler], [], hva);
+    d.symboler.forEach((y) => assert.ok(y.p.every(Number.isFinite), hva));
+    assert.ok(k.syrekkefolge(s).length > 5 && k.figur3D(s, 0).flater.length > 1, hva);
+    if (['hemper', 'hull', 'traad'].includes(loep)) {
+      const x = [...k.snorpunkter(s)], a = B / x.length;
+      x.slice(1).forEach((v, i) => assert.ok(Math.abs(v - x[i] - a) < 1e-9, hva)); /* likt også over sidesømmen */
+      assert.ok(Math.abs(2 * x[0] - a) < 1e-9);
+      if (loep === 'hull') assert.equal(x.length % 2, 0);
+      if (loep === 'hemper') assert.equal(m.deler[1].antall.ytter, 2 * x.length);
+    }
+    if (loep === 'inni') { assert.equal(m.deler[1].antall.for, 2); assert.equal(m.deler[1].antall.ytter, 0); }
+    /* i Nybegynner går den tilbake til vanlig løpegang */
+    assert.ok([...k.forNybegynner(s)].some((e) => e[0] === 'base.snorepose.loep' && e[1] === 'under'), hva);
+  }
+  const s = k.lag(['base.type', 'snorepose'], ['base.bredde', 160], ['base.hoyde', 200], ['base.snorepose.loep', 'bue'], ['base.snorepose.bue', 20]), y = k.bygg(s).deler[0].soemPoly.map((p) => p[1]);
+  assert.ok(Math.abs(Math.max(...y) - Math.min(...y) - 440) < 0.2); /* to ganger høyden og buen */
+});

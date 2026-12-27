@@ -1,5 +1,10 @@
 # Endringer
 
+## v0.24.0 (2026-12-27)
+
+- Snorepose, seks nye løpeganger i Erfaren: hemper i overkanten, maljer eller knapphull, buet løpegang, kanal på innsiden, hullbånd eller blonde, og trådhemper.
+- Avstanden mellom hemper og hull kan stilles inn, og blir lik hele veien rundt. Buen kan være 0,5 til 6 cm høy.
+
 ## v0.23.0 (2026-12-27)
 
 - Hent tegning: en SVG med streker, for eksempel fra Urtica OpenPlot, blir til motiv på lommeboken. Den kan broderes for hånd, sys i maskin (DST og JEF), tegnes av penplotteren, eller skjæres ut når formene er lukket.
