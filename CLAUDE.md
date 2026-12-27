@@ -21,6 +21,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Omriss går med klokken, y peker ned. `lagOmriss` tar hjørner `[x, y, radius]`.
 - En ny innstilling: legg den i `standardState()` og `FELT`. Skjema, lagring og kontroll av designfiler følger da med.
 - Glidelåsbasen: `lagKropp` former fire kanter hver for seg, og `glidelaasMaal` gir målene som mønster, figur og tekst deler.
+- Sashiko: `SASHIKO` har motivene, og hver del melder `flater` (forside, bakside, klaff) med `snu` når de står på hodet på mønsteret. `details.metode` er symetoden.
 - En base melder kanter som sys sammen i `par`. Er de mer enn 0,5 mm ulike, får brukeren et varsel.
 
 ## Tester

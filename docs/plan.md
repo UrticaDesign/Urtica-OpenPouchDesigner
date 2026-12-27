@@ -30,6 +30,15 @@ Quiltes delene etter at de er klippet, grovklippes de først: mål × (1 + krymp
 
 Tallene er erfaringer fra enkeltpersoner, ikke målinger, og er ikke prøvesydd her. Sy en prøvelapp med dine egne lag.
 
+## Sashiko
+
+Motivene er linjer i syrekkefølge og tegnes av `sashikoLinjer`. De holder avstand til sømlinjen, går opp i bredden og står riktig vei på den ferdige lommeboken.
+
+- [Treasurie](https://blog.treasurie.com/sashiko-embroidery/): sting på retten mot vrangen er 3 : 2, et sting begynner eller slutter i hvert hjørne, kryss holdes åpne. Også navnene på motivene.
+- [Gathered](https://www.gathered.how/sewing-and-quilting/quilting/5-top-tips-for-sashiko-stitching): hjørner, kryss og løs tråd på vrangen når du snur.
+- [Seamwork](https://www.seamwork.com/articles/sashiko): shippo sys som bølgelinjer, ikke som sirkler.
+- Eget forslag: 5 mm lange sting.
+
 ## Vinylkutter
 
 [Cricut](https://help.cricut.com/hc/en-us/articles/360009504333) oppgir største skjæreflate 11,5 × 11,5 inch på en matte på 12 × 12 inch. Det gir 6,35 mm marg rundt, og appen bruker 6,5 mm.
@@ -63,7 +72,8 @@ På sikt skal lommeboken kunne sys helt eller delvis i broderirammen (in-the-hoo
 - [ ] Kantglidelås rundt to eller tre sider (Erfaren)
 - [ ] 3D-visning
 - [x] Mellomlegg og quilting hver for seg, med krympemonn, og felt til dekor
-- [ ] Sashiko tilpasset delens form (først)
+- [x] Sashiko tilpasset delens form: asanoha, seigaiha, shippo og kikko
+- [x] Symetode for hver sying: hånd, symaskin eller broderimaskin
 - [ ] ITH, sying i broderirammen
 - [ ] Dekormotiver: pyntesøm rundt kanten, enkle broderimotiver
 - [ ] Flere språk

@@ -1,5 +1,12 @@
 # Endringer
 
+## v0.4.0 (2026-12-27), testversjon
+
+- Sashiko på ytterstoffet: asanoha, seigaiha, shippo og kikko, på hele stoffet, baksiden, forsiden eller klaffen
+- Motivet følger formen på delen, går opp i bredden og står riktig vei på den ferdige lommeboken
+- Hvert sting kan tegnes, med sting i hvert hjørne
+- Velg håndsøm, symaskin eller broderimaskin for sashiko og quilting, og håndsøm eller symaskin til sammensyingen. Syveiledningen følger valget
+
 ## v0.3.0 (2026-12-27), testversjon
 
 - Eksport til printer, projektor, penplotter og vinylkutter på 12 × 12 inch. Projektorfilen har valgfri linjetykkelse, lyse linjer på svart og rutenett på 5 × 5 cm

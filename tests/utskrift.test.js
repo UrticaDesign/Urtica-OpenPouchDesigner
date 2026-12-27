@@ -127,3 +127,35 @@ test('vinylkutter: 12 × 12 inch, margen holdes, og hele deler er én lukket lin
     assert.ok(hele > 0);
   }
 });
+const sash = (type, motiv, ...e) => med(['base.type', type], ['base.bredde', 180], ['base.hoyde', 140], ['details.sashiko.motiv', motiv], ...e);
+test('sashiko holder avstanden til sømlinjen, på alle baser og med alle motiver', () => {
+  for (const type of Object.keys(k.BASENAVN)) for (const motiv of Object.keys(k.SASHIKO)) for (const flate of ['alt', 'bakside', 'forside']) {
+    const m = k.bygg(sash(type, motiv, ['details.sashiko.flate', flate], ['base.glidelaas.form', 'rundet'])), hva = [type, motiv, flate].join();
+    assert.ok(m.deler.some((d) => d.sashiko.length > 3), hva);
+    for (const d of m.deler) d.sashiko.forEach((l) => l.filter((p, i) => i % 5 === 0).forEach((p) => {
+      assert.ok(k.innenforPoly(d.soemPoly, p[0], p[1]) && k.avstandTilOmriss(p, d.soemPoly) > 4.7, hva);
+    }));
+  }
+});
+test('sashiko går opp i bredden, og står riktig vei på klaffen', () => {
+  const d = k.bygg(sash('klaff', 'asanoha', ['details.sashiko.ramme', false], ['details.sashiko.stoerrelse', 33])).deler[0], x = d.sashiko.flat().map((p) => p[0]);
+  assert.ok(Math.abs(Math.min(...x) + Math.max(...x) - 2 * d.soem.x - d.soem.w) < 0.1);
+  /* bølgetoppene peker opp på baksiden og ned på klaffen */
+  for (const [flate, opp] of [['bakside', 1], ['klaff', -1], ['forside', -1]]) {
+    const b = k.bygg(sash('klaff', 'seigaiha', ['details.sashiko.ramme', false], ['details.sashiko.flate', flate], ['base.klaff.form', 'rett'])).deler[0].sashiko;
+    const topp = b.filter((l) => l.length > 9 && Math.abs(l[0][1] - l.at(-1)[1]) < 0.01).map((l) => Math.sign(l[0][1] - l[l.length >> 1][1]));
+    assert.ok(topp.length > 2 && topp.every((v) => v === opp), flate);
+  }
+});
+test('sting: et sting i hvert hjørne, og 3 : 2 mellom sting og mellomrom', () => {
+  const st = k.stingLangs([[0, 0], [100, 0], [100, 50]], 5);
+  assert.ok(st.some((l) => k.lengde(l.at(-1), [100, 0]) < 1e-6) && st.some((l) => k.lengde(l[0], [100, 0]) < 1e-6));
+  const a = k.linjeLengde(st[0]), m = k.lengde(st[0].at(-1), st[1][0]);
+  assert.ok(Math.abs(a / m - 1.5) < 1e-6 && Math.abs(a - 5) < 0.6);
+});
+test('syveiledningen følger symetoden', () => {
+  const steg = (dekor, sammen) => k.syrekkefolge(sash('klaff', 'shippo', ['details.metode.dekor', dekor], ['details.metode.sammen', sammen])).join(' ');
+  assert.match(steg('haand', 'maskin'), /forsting/);
+  assert.match(steg('maskin', 'haand'), /med symaskin og rettsøm.*attersting/);
+  assert.match(steg('broderi', 'maskin'), /broderirammen.*plasseringer/);
+});
