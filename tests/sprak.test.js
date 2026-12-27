@@ -37,6 +37,15 @@ test('språk: ingen norsk tekst står igjen i skjema, syveiledning, mønster og 
       k.genererPDF(g, { flislagt: true, format: 'A4', oversiktskart: true, raad: k.utskriftRaad(s), sy: k.syveiledning(s) });
       for (const speil of [false, true]) k.genererPDF(k.sashikoTegning(s, { papir: k.arkFlate('A4'), format: 'A4', speil }), { flislagt: true, format: 'A4', sy: k.sashikoPlan(s, speil) });
     }
+    /* alle malene, og alle lukkinger, løpeganger og ender på snoren */
+    const d = (...e) => k.lag(['nivaa', 'erfaren'], ...e), start = d(), valg = (sti) => Object.keys(k.FELT.find((f) => f.sti === sti).valg);
+    const ekstra = Object.keys(k.MALER).map((m) => k.brukMal(start, m)).concat(valg('details.lukning.type').map((v) => d(['details.lukning.type', v], ['details.lukning.antall', 2])),
+      valg('base.snorepose.loep').map((v, i) => d(['base.type', 'snorepose'], ['base.snorepose.loep', v], ['base.snorepose.vindu', i % 2 === 0], ['base.snorepose.snorer', 1 + i % 2])), valg('base.snorepose.ende').map((v) => d(['base.type', 'snorepose'], ['base.snorepose.ende', v])),
+      valg('base.kome.bunn').map((v) => d(['base.type', 'kome'], ['base.kome.bunn', v], ['base.bredde', 60], ['base.hoyde', 110])));
+    for (const s of ekstra) {
+      s.designNavn = 'X'; const m = k.bygg(s); m.varsler.forEach((v) => k.t(v)); m.info.forEach((v) => k.t(v[0]));
+      k.genererPDF(k.byggTegning(s, m.deler, { papir: { w: 190, h: 277 }, kontrollrute: true }), { flislagt: true, format: 'A4', sy: k.syveiledning(s) });
+    }
     const mangler = Object.keys(k.MANGLER);
     k.settSpraak('nb');
     assert.deepEqual(mangler, [], kode);

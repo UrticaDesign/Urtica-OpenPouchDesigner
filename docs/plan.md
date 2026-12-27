@@ -131,6 +131,7 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [ ] Fra tavlen, etter snoreposene: mandelform uten glidelås, etui av et parallellogram, trekkspill av én strimmel, skål som knappes sammen, mini uten søm, etui av trekant eller bukselomme, halvkule med glidelås, pennebånd og etui til perm, stoffboks med klaff, tannbørsteetui, lommeorganiser, toalettmappe, håndleddslomme, lommebok av baklomme, glidelås i spiral, overkant som slås ned, lomme med klart vindu, glidelås rundt hjørnet, blonder og merkelapper
 - [ ] Figurer fra tavlen: ugle, katt, fugl, fisk, blad, hjerte, tekopp og monster med glidelås som munn
 - [x] Snoreposer med figur
+- [x] Syeske med seks sider, heklet bunn, pose uten søm, rulletopp, nettingvindu, pinne som lukking og knapp som snorlås. Mål er egne, og ordene på de andre språkene er ikke kontrollert mot kilde
 - [x] «Overrask meg», applikasjon, forskjøvne biter i flere stoffer, sashiko over skjøtene, passpoal på skrå lomme og hempe til oppheng. Mål er egne
 - [ ] Rulletopp og fjærbøyle, sammen med snoreposene
 - [x] Hemmelige lommer, seks slag. Byggemåtene og målene er egne forslag

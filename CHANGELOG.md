@@ -1,5 +1,13 @@
 # Endringer
 
+## v0.44.0 (2026-12-27)
+
+- Syeske med seks stive sider som felles helt ut (Erfaren).
+- Pose med heklet bunn og topp av stoff. Appen regner ut omkretsen og antall masker (Erfaren).
+- Pose uten søm, i filt. Vinylkutteren klipper hullene også (Erfaren).
+- Rulletopp med klikkspenne og vindu av netting på snoreposen (Erfaren).
+- Pinne gjennom en løkke som lukking på klaffen, og knapp som lås på snoren (Erfaren).
+
 ## v0.43.0 (2026-12-27)
 
 - «Overrask meg» gir en tilfeldig modell som lar seg sy, på nivået du har valgt.

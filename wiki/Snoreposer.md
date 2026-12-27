@@ -36,6 +36,14 @@ Snoren kan komme ut i sidene eller gjennom hull midt på. Endene kan ha knute, p
 
 Posen kan ha en hempe til oppheng midt bak i overkanten.
 
+## Flere poser (Erfaren)
+
+- **Rulletopp:** overkanten rulles ned tre ganger og holdes av en klikkspenne. Posen trenger ingen snor.
+- **Vindu av netting:** velg bredde og høyde. Belegget rundt vinduet er med på mønsteret.
+- **Heklet bunn:** skriv hvor mange masker prøven din har på 10 cm, så får du omkretsen og antall masker i siste omgang.
+- **Uten søm:** én sirkel i ullfilt med hull langs kanten. Hullene er med i filen til vinylkutteren.
+- **Knapp som lås:** snoren går gjennom to hull i en knapp, og du skyver knappen inntil posen.
+
 De japanske posene, komebukuro og shingen-bukuro, står på siden [Boks, komebukuro og etuier](Boks-komebukuro-og-etuier).
 
 ## Kilder
