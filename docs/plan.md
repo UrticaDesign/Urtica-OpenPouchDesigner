@@ -30,6 +30,12 @@ Quiltes delene etter at de er klippet, grovklippes de først: mål × (1 + krymp
 
 Tallene er erfaringer fra enkeltpersoner, ikke målinger, og er ikke prøvesydd her. Sy en prøvelapp med dine egne lag.
 
+## Pyntesømmer langs kanten
+
+- Navn på stingene: knapphullsting ([SNL](https://snl.no/knapphullsting)), heksesting ([NAOB](https://naob.no/ordbok/heksesting)), dansk tungesting og heksesting ([Broderihåndbogen](https://broderihaandbogen.dk/kategori/grundsting)), svensk langettstygn og kråkspark ([Brodera](https://brodera.nu/stygn/)), tysk Festonstich og Hexenstich ([Stickkabinett](https://stickkabinett.de/stickstiche-uebersicht/)), E-sting ([Ink/Stitch](https://www.inkstitch.org/docs/stitches/e-stitch)).
+- Underlag midt i satengsømmen er som «center-walk» i [Ink/Stitch](https://inkstitch.org/docs/stitches/satin-column/).
+- Eget: tegningene, breddene, lengdene, avstanden 0,5 mm i satengsømmen og grensen på 7 mm for lange sting.
+
 ## Sashiko
 
 Motivene er linjer i syrekkefølge og tegnes av `sashikoLinjer`. De holder avstand til sømlinjen, går opp i bredden og står riktig vei på den ferdige lommeboken.

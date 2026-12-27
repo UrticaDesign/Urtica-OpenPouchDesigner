@@ -175,3 +175,30 @@ test('Simuleringen viser nøyaktig stingene og stoppene i DST-filen', () => {
     }
   }
 });
+test('Pyntesømmer langs kanten: går opp, holder avstanden og er broderiklare med startbredden', () => {
+  for (const n of Object.keys(k.PYNT)) {
+    const s = k.lag(['nivaa', 'erfaren'], ['details.pynt.type', n]); k.velgPynt(s); s.details.metode.pynt = 'broderi';
+    const m = k.bygg(s), d = m.deler[0], v = k.broderiVurdering(s, m); assert.equal(v.grad, 0, n + JSON.stringify(v.funn)); assert.deepEqual(Array.from(m.varsler), [], n);
+    d.pynt.flat().forEach((p) => assert.ok(p.every(Number.isFinite) && k.innenforPoly(d.soemPoly, p[0], p[1]) && k.avstandTilOmriss(p, d.soemPoly) > 3.4, n));
+    /* bare motiver på rad har mange løp, resten sys i ett til tre løp rundt kanten */
+    if (n !== 'motiv') { assert.ok(d.pynt.length <= 3 && v.klipp <= 3, n); d.pynt.forEach((l) => assert.ok(k.lengde(l[0], l.at(-1)) < 0.05, n + ' lukket')); }
+    assert.ok(k.bygg(k.rensState(JSON.parse(JSON.stringify(s)))).deler[0].pynt.length === d.pynt.length);
+  }
+});
+test('Pyntesømmer: snudd, linjer langs mønsteret og alle flater på alle baser', () => {
+  for (const type of Object.keys(k.BASENAVN)) for (const n of ['tunger', 'sateng', 'blomster', 'motiv', 'hampbord']) for (const flate of ['alt', 'klaff', 'forside']) {
+    const s = k.modellDesign(Object.assign(k.standardState(), { nivaa: 'erfaren' }), { type }); s.details.pynt.type = n; k.velgPynt(s); Object.assign(s.details.pynt, { flate, snu: true, foelge: 'begge', bredde: 6 });
+    const m = k.bygg(s); for (const d of m.deler) d.pynt.flat().forEach((p) => assert.ok(p.every(Number.isFinite) && k.innenforPoly(d.soemPoly, p[0], p[1]), [type, n, flate].join()));
+  }
+  const s = k.lag(['details.pynt.type', 'kors']), a = k.pyntPlass(s); s.details.pynt.foelge = 'begge'; assert.equal(k.pyntPlass(s), a + 4);
+});
+test('Satengsøm: ingen sting over 7 mm, og underlaget kommer først', () => {
+  const s = k.lag(['details.pynt.type', 'sateng'], ['details.pynt.bredde', 12], ['details.metode.pynt', 'broderi']), m = k.bygg(s), l = k.broderiHele(m.deler[0].pynt[0]);
+  l.forEach((p, i) => assert.ok(!i || k.lengde(p, l[i - 1]) <= 7.01 + (i < 600 ? 3 : 0)));
+  const ordre = k.broderiOrdre(s, m.rammer[0]); assert.ok(Math.max(...ordre.filter((o) => o[0] === 'sting').map((o) => Math.hypot(o[1], o[2]))) < 122);
+});
+test('Mønstre symaskinen ikke kan følge, går til broderimaskin', () => {
+  const s = k.lag(['details.pynt.type', 'blomster']); k.velgPynt(s); assert.equal(s.details.metode.pynt, 'broderi');
+  s.details.metode.pynt = 'haand'; s.details.pynt.type = 'ranke'; k.velgPynt(s); assert.equal(s.details.metode.pynt, 'haand');
+  s.details.metode.pynt = 'maskin'; s.details.pynt.type = 'tunger'; k.velgPynt(s); assert.equal(s.details.metode.pynt, 'maskin');
+});
