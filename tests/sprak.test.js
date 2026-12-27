@@ -25,6 +25,7 @@ test('språk: ingen norsk tekst står igjen i skjema, syveiledning, mønster og 
       let s = k.standardState(); s.base.type = Object.keys(k.BASENAVN)[i % Object.keys(k.BASENAVN).length]; s.nivaa = 'erfaren'; s = k.tilfeldigDesign(s, r);
       k.settSti(s, 'details.fester.plass', ['ingen', 'hoyre', 'begge'][i % 3]); k.settSti(s, 'details.stropp.type', ['ingen', 'haandsoem', 'haandhekte', 'skulder', 'hank'][i % 5]);
       k.settSti(s, 'details.sashiko.motiv', Object.keys(k.SASHIKO)[i % Object.keys(k.SASHIKO).length]); k.settSti(s, 'details.metode.dekor', ['haand', 'maskin', 'broderi'][(i >> 2) % 3]);
+      k.settSti(s, 'base.snorepose.bunn', ['rund', 'spiss', 'sirkel', 'fold'][(i >> 3) % 4]); k.settSti(s, 'base.snorepose.ut', i % 3 ? 'foran' : 'side'); k.settSti(s, 'base.snorepose.snorer', 1 + i % 2); k.settSti(s, 'base.snorepose.ende', ['knute', 'perle', 'dusk', 'kule'][(i >> 2) % 4]);
       k.settSti(s, 'details.hemmelig.type', ['ingen', 'bak', 'soem', 'klaff', 'klaffinn', 'bunn', 'glidelaas'][i % 7]); k.settSti(s, 'details.hemmelig.lukking', ['ingen', 'trykknapp', 'borrelaas'][i % 3]); k.t(k.hemRaad(s));
       s = k.rensState(s); s.designNavn = 'X';
       const m = k.bygg(s), g = k.byggTegning(s, m.deler, { papir: { w: 190, h: 277 }, kontrollrute: true });

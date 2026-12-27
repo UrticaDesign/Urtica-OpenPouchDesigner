@@ -1,5 +1,11 @@
 # Endringer
 
+## v0.38.0 (2026-12-27)
+
+- Snorepose: tre nye bunner i Erfaren, runde hjørner, spiss og rund bunnplate. Forsiden og baksiden er da hver sin del.
+- Snorepose: snoren kan komme ut gjennom to hull midt på i stedet for i sidene (Erfaren).
+- Snorepose: endene på snoren kan ha perle, dusk eller en kule av stoff (kulen i Erfaren).
+
 ## v0.37.0 (2026-12-27)
 
 - Matchende sett: det samme designet i opptil fem størrelser, under Eksport. Last ned én eller alle som PDF, eller åpne en størrelse og endre den videre.
