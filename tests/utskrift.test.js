@@ -227,3 +227,11 @@ test('rådet om 100 % og kontrollruten står på første side og i syveiledninge
     assert.deepEqual([...sider.map((p) => p.ops.includes('Skriv ut i 100 %, og m'))], [...sider.map((_, i) => i === 0)]);
   }
 });
+test('arkene: delene ligger samlet uten tomme ark imellom, og uten å overlappe', () => {
+  for (const mal of Object.keys(k.MALER)) for (const f of ['A4', 'A3']) {
+    const s = k.brukMal(k.standardState(), mal), g = k.byggTegning(s, k.bygg(s).deler, { papir: k.arkFlate(f), maalSjekk: true, kontrollrute: true });
+    const kol = Math.max(...g.fliser.map((x) => x.c)) + 1, rad = Math.max(...g.fliser.map((x) => x.r)) + 1;
+    assert.ok(kol * rad <= g.fliser.length + 2, mal + ' ' + f + ' ' + g.fliser.map((x) => x.merke).join(' '));
+    g.deler.forEach((a, i) => g.deler.forEach((b, j) => { if (i < j) assert.ok(a.pos.x >= b.pos.x + b.b.w || b.pos.x >= a.pos.x + a.b.w || a.pos.y >= b.pos.y + b.b.h || b.pos.y >= a.pos.y + a.b.h, mal + ' ' + f); }));
+  }
+});

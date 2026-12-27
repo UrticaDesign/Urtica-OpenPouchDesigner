@@ -1,5 +1,14 @@
 # Endringer
 
+## v0.19.1 (2026-12-27)
+
+- Delene ligger samlet i designvinduet. Arkene med mønster legges ved siden av hverandre uten tomme ark imellom, også i oversikten i PDF-en. Arktallet er det samme.
+- Vinduet zoomer inn til delene. «Alle arkene» ligger som eget valg.
+- Rutenettet er mye lysere og tynnere. Tykkelsen kan fortsatt velges.
+- Navn og ytre mål på delene vises større på små skjermer. Utskriften er uendret.
+- Kontrollruten finner oftere plass ved siden av delene.
+- Stofflisten har plass til hele teksten på nettbrett.
+
 ## v0.19.0 (2026-12-27)
 
 - Ny modell i Erfaren: syskrin til trådrulle. En stripe går rundt rullen og fortsetter som klaff, og to runde endestykker lukker sidene. Klaffen har plass til et nåleblad på innsiden.
