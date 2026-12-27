@@ -1,5 +1,10 @@
 # Endringer
 
+## v0.37.0 (2026-12-27)
+
+- Matchende sett: det samme designet i opptil fem størrelser, under Eksport. Last ned én eller alle som PDF, eller åpne en størrelse og endre den videre.
+- Pose med fjærbøyle (Erfaren): en metallbøyle i overkanten i stedet for snor. Posen blir like bred som bøylen er lang.
+
 ## v0.36.0 (2026-12-27)
 
 - Hemmelige lommer, seks slag: bak en vanlig lomme (også i Nybegynner), åpning i sidesømmen, under klaffen, inne i klaffen, dobbel bunn og skjult glidelås i fôret. Bare de som lar seg sy på modellen, vises. Åpningen i sidesømmen holder seg unna vrengeåpningen, merkelappen og stroppene.

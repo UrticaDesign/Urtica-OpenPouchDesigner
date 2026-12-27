@@ -134,6 +134,8 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [ ] Rulletopp og fjærbøyle, sammen med snoreposene
 - [x] Hemmelige lommer, seks slag. Byggemåtene og målene er egne forslag
 - [x] Snorepose med skjult bunnfold og lommer rundt innsiden. Kontroll: 13 × 14 cm med 6 cm fold gir 36 × 15 cm ytterstoff
+- [x] Matchende sett i opptil fem størrelser. Forskjellen på 25 % og hvilke mål som følger med, er egne forslag
+- [x] Pose med fjærbøyle. Posen er like bred som bøylen er lang, og kanalen er 6 mm (en kvart tomme) høyere enn metallet: [So Sew Easy](https://so-sew-easy.com/?p=10092)
 - [ ] Snorepose satt sammen av valg: bunn, kropp, topp og snor
 - [x] Ny base: brettet kortlommebok
 - [x] Flere baser: snorepose og bøylelommebok (bøylen i Erfaren)
