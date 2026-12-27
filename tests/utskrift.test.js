@@ -155,7 +155,7 @@ test('sting: et sting i hvert hjørne, og 3 : 2 mellom sting og mellomrom', () =
   assert.ok(Math.abs(a / m - 1.5) < 1e-6 && Math.abs(a - 5) < 0.6);
 });
 test('syveiledningen følger symetoden', () => {
-  const steg = (dekor, sammen) => k.syrekkefolge(sash('klaff', 'shippo', ['details.metode.dekor', dekor], ['details.metode.sammen', sammen])).join(' ');
+  const steg = (dekor, sammen) => k.syrekkefolge(sash('klaff', 'shippo', ['details.metode.dekor', dekor], ['details.metode.sammen', sammen], ['details.metode.broderamme', 'jRE10'])).join(' ');
   assert.match(steg('haand', 'maskin'), /forsting/);
   assert.match(steg('maskin', 'haand'), /med symaskin og rettsøm.*attersting/);
   assert.match(steg('broderi', 'maskin'), /broderirammen.*plasseringer/);
@@ -209,5 +209,17 @@ test('syveiledningen får plass på ett A4-ark', () => {
     const s = k.brukMal(k.standardState(), mal);
     for (const [sti, v] of [['details.sashiko.motiv', 'kikko'], ['details.pynt.type', 'rett'], ['details.motiv.type', 'hjerte'], ['details.dekor.linjer', 'ruter'], ['details.stivhet.type', 'vattering'], ['details.stropp.type', 'skulder'], ['details.lomme.type', 'kortlommer']]) k.settSti(s, sti, v);
     assert.ok(k.syBlokk(k.syveiledning(s), 180).h < 280, mal);
+  }
+});
+
+test('rådet om 100 % og kontrollruten står på første side og i syveiledningen, bare for printer', () => {
+  const s = k.standardState(), raad = 'Skriv ut i 100 %, og mål kontrollruten (5 × 5 cm) før du klipper.';
+  assert.equal(k.syveiledning(s).utskrift, raad);
+  assert.match(k.utskriftRaad(k.lag(['ui.kontrollrute', false])), /mållinjene/);
+  for (const ut of ['projektor', 'plotter', 'kutter']) assert.equal(k.utskriftRaad(k.lag(['ui.utskrift', ut])), '');
+  const g = k.byggTegning(s, k.bygg(s).deler, { papir: { w: 190, h: 277 }, kontrollrute: true });
+  for (const oversiktskart of [true, false]) {
+    const sider = k.byggPDFSider(g, { flislagt: true, format: 'A4', oversiktskart, raad });
+    assert.deepEqual([...sider.map((p) => p.ops.includes('Skriv ut i 100 %, og m'))], [...sider.map((_, i) => i === 0)]);
   }
 });

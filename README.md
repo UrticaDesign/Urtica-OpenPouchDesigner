@@ -2,7 +2,7 @@
 
 Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker uten nett, uten konto og uten eksterne biblioteker.
 
-**Versjon v0.10.0, testversjon.** Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.
+**Versjon v0.11.0, testversjon.** Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.
 
 ## Kom i gang
 

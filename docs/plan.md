@@ -82,6 +82,8 @@ På sikt skal lommeboken kunne sys helt eller delvis i broderirammen (in-the-hoo
 - [x] Symetode for hver sying: hånd, symaskin eller broderimaskin
 - [x] Broderifiler i DST og JEF. Kilder: https://edutechwiki.unige.ch/en/Embroidery_format_DST, https://community.kde.org/Projects/Liberty/File_Formats/Janome_Embroidery_Format, https://github.com/EmbroidePy/pyembroidery (MIT) og, for stinglengde, https://docs.wilcom.com/embroiderystudio/28/en/OnlineHelp/Digitizing/stitches/stitches-4.htm. Ikke prøvd i en maskin
 - [x] Stingvalg etter Ink/Stitch: https://inkstitch.org/docs/stitches/running-stitch/ og https://inkstitch.org/docs/stroke-tools/ (standardtallene er lest i kildekoden på github.com/inkstitch/inkstitch)
+- [x] Broderirammer fra produsentene. Kilder: https://www.thesewingstudio.co.uk/cdn/shop/files/janome-MC550e-specification.pdf, https://echidnasewing.com.au/article/machines/brother-machines-maximum-embroidery-field, https://bernina.com/hoops, https://www.singer.com/collections/husqvarnaviking-embroidery-hoops, https://www.singer.com/collections/pfaff-embroidery-hoops
+- [x] Tetthetssjekk etter tetthetskartet i Ink/Stitch (rødt ved 6 stikk innen 0,5 mm, gult ved 3): https://github.com/inkstitch/inkstitch/blob/main/lib/extensions/density_map.py. Grensene for tynt og kraftig stoff, og for når et design er broderiklart, er egne forslag
 - [ ] Flere broderiformater: PES (Brother og Baby Lock), VP3 (Husqvarna Viking og Pfaff) og EXP (Bernina), etter https://mygirlfriendsquiltshoppe.com/blogs/tips-tricks/embroidery-file-formats-by-machine-brand
 - [ ] ITH, sying i broderirammen
 - [x] Dekormotiver: pyntesøm rundt kanten, enkle broderimotiver

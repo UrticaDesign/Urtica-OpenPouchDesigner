@@ -89,6 +89,7 @@ dt{color:var(--myk)}
 dd{margin:0 0 4px}
 ol{margin:0;padding-left:20px;font-size:.83rem}
 dialog{border:1px solid var(--linje);border-radius:12px;max-width:600px;padding:20px 26px;color:var(--ink)}
+#raadBoks{max-width:380px}#raadBoks h2{margin-top:0}#raadBoks .rad{justify-content:flex-end;margin-top:16px}#raadBoks label{display:flex;gap:8px;align-items:center;font-size:.9rem}
 dialog::backdrop{background:rgba(20,30,40,.45)}
 dialog .fraskrivelse{background:var(--advarsel);border:1px solid var(--advarsel-kant);border-radius:6px;padding:10px 12px;font-size:.88rem}
 #ordBoks{max-width:920px;width:calc(100vw - 32px)}
@@ -103,6 +104,16 @@ tbody th{background:var(--blaa-lys)}
 @media (pointer:coarse){button,select,input[type=text]{min-height:42px}}
 
 #tilfeldig{margin-top:8px}
+#brofare{display:block;background:var(--advarsel);border:1px solid var(--advarsel-kant);border-radius:6px;padding:6px 10px;color:var(--ink);margin-bottom:10px}
+body.erfaren #brofare{display:block}
+[data-grad="0"]{color:#0b6650}[data-grad="1"]{color:#8a5a00}[data-grad="2"]{color:#b3231b}
+#brostatus{align-self:flex-start;background:#fff;border:1px solid currentColor;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:600}
+#vurder{border:1px solid var(--linje);border-radius:8px;padding:10px 12px;margin:0 0 12px}
+#vurder .rad{font-size:.85rem}#vurder label{font-size:.85rem}#gradtall{color:var(--myk)}
+#funn,#endringer{margin:6px 0 8px;padding-left:18px;font-size:.83rem}#funn:empty{display:none}
+#forslag{margin-top:10px}.foretter{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150px;border:1px solid var(--linje);border-radius:6px;background:#fff}
+#vurder .last{text-align:center}#foreslaa{margin-top:8px}#angre{margin-top:8px}
 #broforhand{margin:4px 0 10px}
 #broforhand .rad{font-size:.85rem}
 #broforhand .knapp{width:auto;padding:4px 14px}
@@ -133,31 +144,32 @@ tbody th{background:var(--blaa-lys)}
   .topp{display:none}
   .meny .topp{display:grid;gap:10px;position:absolute;right:8px;top:100%;background:#fff;border:1px solid var(--linje);border-radius:10px;padding:14px;box-shadow:0 8px 24px rgba(20,30,40,.18);min-width:230px}
   .topp label{justify-content:space-between}
-  #bunn{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:4;background:#fff;border-top:1px solid var(--linje);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
-  #arkinfo{margin:0}
-  #bunn .last{flex:none;margin-left:auto}
-  main{grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto auto auto minmax(0,auto);height:auto;min-height:0;padding-bottom:calc(60px + env(safe-area-inset-bottom))}
-  #panel,#visning{display:contents}
-  .bolk{grid-row:1;justify-content:center;gap:8px;padding:8px 4px;border-left:0;border-bottom:3px solid var(--linje);background:#fff}
-  .bolk[aria-expanded=true]{border-bottom-color:var(--blaa)}
-  main>:not(.bolk),.verktoy,#varsler,#lerret,#treboks,.side,#fakta{grid-column:1/-1}
-  .verktoy{grid-row:2;padding:8px 12px 0}
-  #varsler{grid-row:3;margin:8px 12px 0;max-height:22vh}
+  #pdf{flex:none;max-width:86px;padding:4px 8px;font-size:.78rem;line-height:1.2;text-align:center}
+  main{display:flex;flex-direction:column;height:auto;min-height:0}
+  /* mønsteret øverst, og Base, Detaljer og Eksport under hverandre */
+  #visning{display:contents}
+  .verktoy{padding:8px 12px 0}
+  #varsler{margin:8px 12px 0;max-height:22vh;flex:none}
   #varsler:empty{display:none}
-  #lerret,#treboks{grid-row:4;height:50vh;min-height:220px;margin:8px 12px}
-  #fakta{grid-row:5;margin:0 12px 12px;max-height:none;grid-template-columns:110px 1fr}
+  #brostatus{z-index:2;margin:16px 0 -48px 20px;min-height:32px;height:32px;flex:none}
+  #lerret,#treboks{flex:none;height:46vh;min-height:220px;margin:8px 12px}
+  #panel,#panel.aapen{order:1;width:auto;border:0;border-top:1px solid var(--linje);display:block}
+  .bolk{width:100%;min-height:46px}
+  #fakta{order:2;margin:12px;max-height:none;grid-template-columns:110px 1fr}
   #fakta>:nth-child(n+3){grid-column:1/-1}
-  .side{grid-row:5;padding:12px 14px 28px;min-height:0}
+  .side{padding:12px 14px 28px;overflow:visible;background:#fff;border-bottom:1px solid var(--linje)}
   .redigerer body{overflow:hidden}
-  .redigerer main{height:calc(100vh - var(--topp,54px));height:calc(100dvh - var(--topp,54px));grid-template-rows:auto auto auto auto minmax(0,1fr)}
+  .redigerer main{height:calc(100vh - var(--topp,54px));height:calc(100dvh - var(--topp,54px))}
   .redigerer :is(.verktoy,#fakta){display:none}
-  .redigerer :is(#lerret,#treboks){height:24vh;min-height:130px;margin:6px 12px}
+  .redigerer :is(#lerret,#treboks){height:26vh;min-height:130px;margin:6px 12px}
+  .redigerer #brostatus{margin-top:12px}
+  .redigerer #panel{flex:1;min-height:0;overflow-y:auto}
+  .redigerer .bolk[aria-expanded=true]{position:sticky;top:0;z-index:3}
   .redigerer .trefot .alltid{display:none}
   .kort{grid-template-columns:repeat(3,1fr);gap:6px}
   .kort button{padding:6px 2px;gap:3px;font-size:.74rem}
   .kort svg{height:32px;width:48px}
   #utskrift{grid-template-columns:repeat(4,1fr)}
-  #melding{bottom:84px}
 }
 @media (max-width:760px) and (pointer:coarse){input[type=text],select{font-size:16px}}
 </style>
@@ -173,7 +185,7 @@ tbody th{background:var(--blaa-lys)}
     <label>Nivå <select id="nivaa"><option value="nybegynner">Nybegynner</option><option value="erfaren">Erfaren</option></select></label>
     <button type="button" class="knapp" id="ordbok">Fagordbok</button>
     <button type="button" class="knapp" id="om">Om og hjelp</button>
-    <button type="button" class="last" id="pdf"></button>
+    <button type="button" class="knapp" id="pdf"></button>
   </div>
 </header>
 <main>
@@ -200,20 +212,26 @@ tbody th{background:var(--blaa-lys)}
     </div>
     <button type="button" class="bolk" id="fane3" aria-expanded="false" aria-controls="side3">3 Eksport</button>
     <div class="side" id="side3" role="region" aria-labelledby="fane3" hidden>
-      <section><h2>Hvor skal mønsteret ut?</h2><div id="utskrift" class="kort"></div></section>
+      <section><h2>Hvor skal mønsteret ut?</h2><div id="utskrift" class="kort"></div>
+        <p class="hint" data-ut-tips="skriver" id="raad"></p>
+        <p class="hint" data-ut-tips="projektor">Åpne PDF-en i fullskjerm. Still inn projektoren til rutene er 5 × 5 cm på bordet, og mål både på langs og på tvers.</p>
+        <p class="hint" data-ut-tips="kutter">Filene er i full størrelse, så ikke skaler dem når du åpner dem i programmet til kutteren. Deler som er større enn arket, blir delt på flere ark og må teipes sammen.</p>
+        <p class="hint" data-ut-tips="plotter">Filene er i full størrelse, så ikke skaler dem. Hopper programmet over teksten, gjør du den om til streker først. I Inkscape heter det «Objekt til bane».</p>
+      </section>
       <section id="gr-eksport"></section>
       <section class="nedlast">
         <button type="button" class="last" id="hoved"></button>
         <div id="arkliste"></div>
         <button type="button" class="knapp" id="syfil">Syveiledningen som PDF</button>
-        <p class="hint" data-ut-tips="skriver">Skriv ut i 100 %, og mål kontrollruten før du klipper. Den skal være 5 × 5 cm.</p>
-        <p class="hint" data-ut-tips="projektor">Åpne PDF-en i fullskjerm. Still inn projektoren til rutene er 5 × 5 cm på bordet, og mål både på langs og på tvers.</p>
-        <p class="hint" data-ut-tips="kutter">Filene er i full størrelse, så ikke skaler dem når du åpner dem i programmet til kutteren. Deler som er større enn arket, blir delt på flere ark og må teipes sammen.</p>
-        <p class="hint" data-ut-tips="plotter">Filene er i full størrelse, så ikke skaler dem. Hopper programmet over teksten, gjør du den om til streker først. I Inkscape heter det «Objekt til bane».</p>
       </section>
-      <section class="nedlast"><h2>Broderimaskin</h2><div id="gr-brovalg"></div><div id="gr-brosting"></div>
+      <section class="nedlast"><h2>Broderimaskin</h2><div id="gr-broramme"></div><div id="gr-brovalg"></div><p class="hint" id="brofare" hidden></p>
+        <div id="vurder" hidden><div class="rad"><b id="grad"></b><span id="gradtall"></span></div><ul id="funn"></ul><div id="gr-brovurder"></div>
+          <label for="balanse">Hvor mye kan forslagene endre?</label><input type="range" id="balanse" min="0" max="2" step="1"><p class="alltid" id="balansetekst"></p>
+          <button type="button" class="knapp" id="foreslaa">Foreslå forbedringer</button>
+          <div id="forslag" hidden><div class="foretter"><figure><div id="foerbilde"></div><figcaption id="foertekst"></figcaption></figure><figure><div id="etterbilde"></div><figcaption id="ettertekst"></figcaption></figure></div><ul id="endringer"></ul><div class="rad"><button type="button" class="last" id="brukforslag">Bruk forslaget</button><button type="button" class="knapp" id="avvis">Nei takk</button></div></div>
+          <button type="button" class="knapp" id="angre" hidden>Angre forslaget</button></div><div id="gr-brosting"></div>
         <div id="broforhand"><div class="rad"><button type="button" class="knapp" id="broforrige" aria-label="Forrige broderifil">‹</button><span id="brofil"></span><button type="button" class="knapp" id="broneste" aria-label="Neste broderifil">›</button></div>
-          <div id="brobilde" role="img" aria-label="Stingene i broderifilen"></div><p class="alltid"><b id="brotall"></b> Prikkene er nålestikk, og stiplet linje er hopp.</p></div>
+          <div id="brobilde" role="img" aria-label="Stingene i broderifilen"></div><p class="alltid"><b id="brotall"></b> Prikkene er nålestikk, og stiplet linje er hopp. Gult er tett, og rødt er for tett.</p></div>
         <div id="gr-broderi"></div>
         <button type="button" class="knapp" id="broderi">Last ned broderifilene (ZIP)</button>
         <p class="hint" id="brotips"></p>
@@ -238,6 +256,7 @@ tbody th{background:var(--blaa-lys)}
       <span id="arkinfo"></span>
     </div>
     <div id="varsler" role="status"></div>
+    <button type="button" id="brostatus" hidden></button>
     <div id="lerret" tabindex="0" role="img" aria-label="Mønsterarket. Zoom med pluss og minus."><div id="ark"></div></div>
     <div id="treboks" hidden>
       <canvas id="tretegning" tabindex="0" role="img" aria-label="Lommeboken i 3D. Snu den med piltastene."></canvas>
@@ -256,7 +275,6 @@ tbody th{background:var(--blaa-lys)}
     </div>
   </div>
 </main>
-<div id="bunn"></div>
 <dialog id="omBoks" aria-labelledby="omTittel">
   <h2 id="omTittel">Om Urtica OpenPouchDesigner</h2>
   <p>Velg en base, still inn målene og last ned mønsteret. Alt regnes ut på din egen maskin, og ingenting sendes over nettet.</p>
@@ -270,10 +288,17 @@ tbody th{background:var(--blaa-lys)}
   <p>Snorepose: løpegangen 2,5 cm fra overkanten, 2 cm høy, og snor på posens bredde pluss 30 cm er fra <a href="https://blog.treasurie.com/how-to-make-drawstring-bags/" target="_blank" rel="noopener">Treasurie</a>.</p>
   <p>Bøylelommebok: å svinge kanten ut ved hengselet, så stoffet dekker det, er fra <a href="https://guthrie-ghani.co.uk/blogs/blog/how-to-draft-your-own-pattern-to-make-a-metal-frame-purse" target="_blank" rel="noopener">Guthrie &amp; Ghani</a>. De bruker rundt 2,5 cm på en bøyle på 10 cm. Forslaget vårt på 1,5 cm er mindre, så prøv i et billig stoff først.</p>
   <p>Sømrom mellom stoffbiter: ¼ tomme, altså rundt 6 mm, er vanlig i lappeteknikk ifølge <a href="https://www.favequilts.com/Beginner-Basics/What-Seam-Allowance-is-Used-in-Quilting" target="_blank" rel="noopener">FaveQuilts</a>.</p>
-  <p>Broderifiler: DST og JEF er skrevet etter beskrivelsene hos <a href="https://edutechwiki.unige.ch/en/Embroidery_format_DST" target="_blank" rel="noopener">EduTechWiki</a> og <a href="https://community.kde.org/Projects/Liberty/File_Formats/Janome_Embroidery_Format" target="_blank" rel="noopener">KDE</a>, og etter <a href="https://github.com/EmbroidePy/pyembroidery" target="_blank" rel="noopener">pyembroidery</a>. Løpesting, beanstitch, redwork og standardtallene følger <a href="https://inkstitch.org/docs/stitches/running-stitch/" target="_blank" rel="noopener">Ink/Stitch</a> (se også <a href="https://inkstitch.org/docs/stroke-tools/" target="_blank" rel="noopener">Redwork</a>). Rådet om lengre sting som ligner håndsøm, kommer fra <a href="https://docs.wilcom.com/embroiderystudio/28/en/OnlineHelp/Digitizing/stitches/stitches-4.htm" target="_blank" rel="noopener">Wilcom</a>.</p>
+  <p>Broderifiler: DST og JEF er skrevet etter beskrivelsene hos <a href="https://edutechwiki.unige.ch/en/Embroidery_format_DST" target="_blank" rel="noopener">EduTechWiki</a> og <a href="https://community.kde.org/Projects/Liberty/File_Formats/Janome_Embroidery_Format" target="_blank" rel="noopener">KDE</a>, og etter <a href="https://github.com/EmbroidePy/pyembroidery" target="_blank" rel="noopener">pyembroidery</a>. Tetthetssjekken teller stikk innen 0,5 mm, som <a href="https://github.com/inkstitch/inkstitch/blob/main/templates/density_map.xml" target="_blank" rel="noopener">tetthetskartet i Ink/Stitch</a>. Grensene for tynt og kraftig stoff, og for når et design er broderiklart, er våre egne forslag. Løpesting, beanstitch, redwork og standardtallene følger <a href="https://inkstitch.org/docs/stitches/running-stitch/" target="_blank" rel="noopener">Ink/Stitch</a> (se også <a href="https://inkstitch.org/docs/stroke-tools/" target="_blank" rel="noopener">Redwork</a>). Rådet om lengre sting som ligner håndsøm, kommer fra <a href="https://docs.wilcom.com/embroiderystudio/28/en/OnlineHelp/Digitizing/stitches/stitches-4.htm" target="_blank" rel="noopener">Wilcom</a>.</p>
+  <p>Rammene er største broderifelt. Mål fra <a href="https://www.thesewingstudio.co.uk/cdn/shop/files/janome-MC550e-specification.pdf" target="_blank" rel="noopener">Janome MC550E</a>, <a href="https://echidnasewing.com.au/article/machines/brother-machines-maximum-embroidery-field" target="_blank" rel="noopener">Brother</a>, <a href="https://bernina.com/hoops" target="_blank" rel="noopener">Bernina</a>, <a href="https://www.singer.com/collections/husqvarnaviking-embroidery-hoops" target="_blank" rel="noopener">Husqvarna Viking</a> og <a href="https://www.singer.com/collections/pfaff-embroidery-hoops" target="_blank" rel="noopener">Pfaff</a>.</p>
   <p>Krymping ved quilting: <a href="https://forum.apqs.com/topic/40164-shrinkage-when-quilting-batiks/" target="_blank" rel="noopener">APQS-forumet</a> oppgir ca. 1,5 % med 3,8 cm mellom sømmene og ca. 3 % når de er tettere, for tynt bomullsvatt. Brukere i <a href="https://www.quiltingboard.com/main-f1/quiltling-purse-t189509.html?nojs=1" target="_blank" rel="noopener">Quiltingboard</a> klipper vesker 2,5 til 5 cm for stort. Halvparten til for tykt vatt er vårt eget anslag. Tallene er erfaringer, ikke målinger, så sy en prøvelapp først. Om quilting og lagene: <a href="https://snl.no/quilting" target="_blank" rel="noopener">Store norske leksikon</a>.</p>
   <p>Programmet er fri programvare (GPL-3.0). Mønstrene du lager, er CC0 og kan brukes fritt.</p>
   <button type="button" class="knapp" id="lukk">Lukk</button>
+</dialog>
+<dialog id="raadBoks" aria-labelledby="raadTittel">
+  <h2 id="raadTittel">Før du skriver ut</h2>
+  <p id="raadTekst"></p>
+  <label class="ja"><input type="checkbox" id="raadSkjul"> Ikke vis igjen</label>
+  <div class="rad"><button type="button" class="knapp" id="raadLukk">Avbryt</button><button type="button" class="last" id="raadLast">Last ned</button></div>
 </dialog>
 <dialog id="ordBoks" aria-labelledby="ordTittel">
   <h2 id="ordTittel">Fagordbok</h2>
@@ -292,7 +317,7 @@ tbody th{background:var(--blaa-lys)}
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.10.0';
+var UOPD_VERSJON = 'v0.11.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* Tekst i appen går gjennom t(). Norsk tekst er nøkkelen, så andre
@@ -303,7 +328,7 @@ function t(s) { return (ORDLISTER[SPRAAK] && ORDLISTER[SPRAAK][s]) || s; }
 var BASENAVN = { klaff: 'Brettet lommebok med klaff', konvolutt: 'Konvolutt-lommebok', glidelaas: 'Lommebok med glidelås', kort: 'Brettet kortlommebok', snorepose: 'Snorepose', boeyle: 'Bøylelommebok' };
 var LUKKENAVN = { ingen: 'Uten lukking', trykknapp: 'Trykknapp', knapp: 'Knapp og knapphull', borrelaas: 'Borrelås', snor: 'Snor eller bånd' };
 
-function brosting(type) { return { type: type, lengde: 2.5, toleranse: 0.2, bean: type === 'redwork' ? 0 : 1, gjenta: 1 }; }
+function brosting(type) { return { type: type, lengde: 2.5, toleranse: 0.2, bean: type === 'redwork' ? 0 : 1, gjenta: 1, aapne: 1.5 }; }
 function standardState() {
   return {
     app: APP_ID, schemaVersion: 1, nivaa: 'nybegynner', enhet: 'cm', designNavn: 'Min lommebok',
@@ -326,7 +351,8 @@ function standardState() {
       sashiko: { motiv: 'ingen', flate: 'alt', stoerrelse: 30, tilpass: true, marg: 5, ramme: true, visSting: true, sting: 5 },
       pynt: { type: 'ingen', flate: 'alt', avstand: 4, bredde: 3 },
       motiv: { type: 'ingen', flate: 'klaff', stoerrelse: 40, side: 0, opp: 0 },
-      metode: { sammen: 'maskin', quilting: 'maskin', dekor: 'haand', pynt: 'maskin', motiv: 'haand', broderamme: 'r130', hopp: 3 },
+      metode: { sammen: 'maskin', quilting: 'maskin', dekor: 'haand', pynt: 'maskin', motiv: 'haand', rammemerke: 'janome', broderamme: 'auto', rammeB: 140, rammeH: 200, hopp: 3 },
+      bro: { fest: true, klipp: true, farger: false, hakk: false, klippelinje: false, pass: false, stoff: 'vanlig', balanse: 1 },
       brosting: { vattelinjer: brosting('loep'), sashiko: brosting('redwork'), pynt: brosting('loep'), motiv: brosting('loep') },
       biter: { type: 'ingen', kolonner: 2, rader: 2, maksBredde: 120, maksHoyde: 120, soemrom: 6, moenster: true },
       hakk: { auto: true, avstand: 10, vev: 'tett', hjorner: true }
@@ -448,7 +474,20 @@ function broderes(s) {
 /* den slags søm brukeren stiller på nå */
 function broValgt(s) { var b = broderes(s); return b.indexOf(s.ui.brovalg) >= 0 ? s.ui.brovalg : b[0]; }
 var STINGTYPE = { loep: 'Løpesting (running stitch)', bean: 'Beanstitch, flere lag tråd', redwork: 'Redwork, hver linje to ganger' };
-function harBroderi(s) { return broderes(s).length > 0; }
+function harBroderi(s) { return broderes(s).length > 0 || harMerker(s); }
+/* Rammene er største broderifelt i mm, stående. Kilder: Janome MC550E, thesewingstudio.co.uk (spesifikasjon) og janome.com/machines/embroidery/memory-craft-550e;
+   Brother, support.brother.com og echidnasewing.com.au; Bernina, bernina.com; Husqvarna Viking og Pfaff, singer.com. ekstra: følger ikke med maskinen. */
+var RAMMELISTE = [
+  ['janome', 'jSQ14', 'SQ14b', 140, 140], ['janome', 'jRE20', 'RE20b', 140, 200], ['janome', 'jSQ20', 'SQ20b', 200, 200], ['janome', 'jRE36', 'RE36b', 200, 360], ['janome', 'jRE28', 'RE28b', 200, 280, true], ['janome', 'jRE10', 'RE10b', 40, 100, true],
+  ['brother', 'b100', '', 100, 100], ['brother', 'b180', '', 130, 180], ['brother', 'b200', '', 200, 200], ['brother', 'b260', '', 160, 260], ['brother', 'b300s', '', 180, 300], ['brother', 'b300', '', 200, 300], ['brother', 'b360', '', 200, 360], ['brother', 'b360s', '', 240, 360],
+  ['bernina', 'nM', 'Medium', 100, 130], ['bernina', 'nLO', 'Large Oval', 145, 255], ['bernina', 'nMidi', 'Midi', 165, 265], ['bernina', 'nMaxi', 'Maxi', 210, 400], ['bernina', 'nJumbo', 'Jumbo', 260, 400],
+  ['viking', 'v100', 'Standard', 100, 100], ['viking', 'v120', 'Splendid Square', 120, 120], ['viking', 'v180', '', 130, 180], ['viking', 'v240', '', 150, 240], ['viking', 'v200', 'Quilter’s', 200, 200], ['viking', 'v260', 'Crown', 200, 260], ['viking', 'v360', 'Royal', 200, 360], ['viking', 'v360i', 'Imperial', 260, 360], ['viking', 'v360m', 'Majestic', 350, 360],
+  ['pfaff', 'p120', '120 Square', 120, 120], ['pfaff', 'p240', 'Grand', 150, 240], ['pfaff', 'p200', 'Quilter’s', 200, 200], ['pfaff', 'p260', 'Elite', 200, 260], ['pfaff', 'p360', 'Deluxe', 200, 360], ['pfaff', 'p360s', 'Supreme', 260, 360]
+];
+var RAMMER = {}, RAMMENAVN = { auto: 'Den minste som passer' };
+RAMMELISTE.forEach(function (r) { RAMMER[r[1]] = [r[3], r[4]]; RAMMENAVN[r[1]] = (r[2] ? r[2] + ', ' : '') + r[3] + ' × ' + r[4] + ' mm' + (r[5] ? ' (tilleggsutstyr)' : ''); });
+function skjulRammer(s) { return RAMMELISTE.filter(function (r) { return r[0] !== s.details.metode.rammemerke; }).map(function (r) { return r[1]; }); }
+function harMerker(s) { return s.details.bro.hakk || s.details.bro.klippelinje; }
 var ETT_TIL_AATTE = { 1: '1', 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: '8' };
 function harBiter(s) { return s.details.biter.type !== 'ingen'; }
 function harPynt(s) { return s.details.pynt.type !== 'ingen'; }
@@ -591,7 +630,6 @@ var FELT = [
   { gr: 'metode', sti: 'details.metode.motiv', navn: 'Broderimotivet sys', type: 'valg', valg: METODE, vis: harMotiv },
   { gr: 'metode', sti: 'details.metode.quilting', navn: 'Quilting sys', type: 'valg', valg: METODE, vis: quiltes },
   { gr: 'metode', sti: 'details.metode.sammen', navn: 'Lommeboken sys sammen', type: 'valg', valg: { haand: METODE.haand, maskin: METODE.maskin }, hint: 'Sammensying i broderimaskin (ITH) kommer senere.' },
-  { gr: 'metode', sti: 'details.metode.broderamme', navn: 'Broderiramme', type: 'valg', valg: { r100: '100 × 100 mm', r126: '126 × 110 mm', r130: '130 × 180 mm', r140: '140 × 200 mm', r200: '200 × 200 mm' }, vis: harBroderi },
 
   { gr: 'dekor', sti: 'details.dekor.felt', navn: 'Felt til dekor', type: 'valg', valg: { ingen: 'Ingen', haand: 'For hånd eller symaskin', r100: 'Broderiramme 100 × 100 mm', r130: 'Broderiramme 130 × 180 mm' }, hint: 'Feltet holder dekoren unna sømmer og lukking.' },
 
@@ -607,7 +645,18 @@ var FELT = [
   { gr: 'eksport', sti: 'ui.snuDeler', navn: 'Snu deler når det sparer ark', type: 'ja', vis: function (s) { return !!valgtArk(s); } },
   { gr: 'eksport', sti: 'ui.kontrollrute', navn: 'Kontrollrute på 5 × 5 cm', type: 'ja', vis: medTekst, hint: 'Grå firkant inne i mønsteret. Mål den med linjal før du klipper.' },
   { gr: 'eksport', sti: 'ui.maalSjekk', navn: 'Mål rundt delene', type: 'ja', vis: medTekst },
-  { gr: 'brovalg', sti: 'ui.brovalg', navn: 'Still på stingene til', type: 'valg', valg: { sashiko: 'Sashiko', pynt: 'Pyntesøm', motiv: 'Broderimotiv', vattelinjer: 'Quilting' }, skjulValg: function (s) { var b = broderes(s); return ['sashiko', 'pynt', 'motiv', 'vattelinjer'].filter(function (n) { return b.indexOf(n) < 0; }); }, vis: harBroderi },
+  { gr: 'broramme', sti: 'details.bro.hakk', navn: 'Merk hakk, brett og lukking', type: 'ja', hint: 'Maskinen syr merkene fra mønsteret på ytterstoffet.' },
+  { gr: 'broramme', sti: 'details.bro.klippelinje', navn: 'Sy klippelinjen', type: 'ja' },
+  { gr: 'broramme', sti: 'details.metode.rammemerke', navn: 'Broderimaskin', type: 'valg', valg: { janome: 'Janome MC550E', brother: 'Brother', bernina: 'Bernina', viking: 'Husqvarna Viking', pfaff: 'Pfaff', egen: 'Annen, skriv rammens mål' }, vis: harBroderi, etter: function (s) { s.details.metode.broderamme = 'auto'; } },
+  { gr: 'broramme', sti: 'details.metode.broderamme', navn: 'Broderiramme', type: 'valg', valg: RAMMENAVN, skjulValg: skjulRammer, vis: function (s) { return harBroderi(s) && s.details.metode.rammemerke !== 'egen'; } },
+  { gr: 'broramme', sti: 'details.metode.rammeB', navn: 'Rammens broderifelt, bredde', type: 'mm', min: 40, maks: 500, vis: function (s) { return harBroderi(s) && s.details.metode.rammemerke === 'egen'; } },
+  { gr: 'broramme', sti: 'details.metode.rammeH', navn: 'Rammens broderifelt, høyde', type: 'mm', min: 40, maks: 500, vis: function (s) { return harBroderi(s) && s.details.metode.rammemerke === 'egen'; } },
+  { gr: 'brovalg', sti: 'details.bro.farger', navn: 'Stopp for trådbytte mellom hver slags søm', type: 'ja', vis: harBroderi, hint: 'Av: alt sys med én tråd, uten stopp.' },
+  { gr: 'brovalg', sti: 'details.bro.fest', navn: 'Fest tråden i start og slutt', type: 'ja', vis: harBroderi },
+  { gr: 'brovalg', sti: 'details.bro.klipp', navn: 'Klipp tråden ved lange hopp', type: 'ja', vis: harBroderi },
+  { gr: 'brovalg', sti: 'details.bro.pass', navn: 'Passmerker når rammen må flyttes', type: 'ja', vis: harBroderi, hint: 'Små kryss som sys i begge filene, så du kan se at rammen treffer. Sprett dem etterpå.' },
+  { gr: 'brovalg', sti: 'ui.brovalg', navn: 'Still på stingene til', type: 'valg', valg: { sashiko: 'Sashiko', pynt: 'Pyntesøm', motiv: 'Broderimotiv', vattelinjer: 'Quilting' }, skjulValg: function (s) { var b = broderes(s); return ['sashiko', 'pynt', 'motiv', 'vattelinjer'].filter(function (n) { return b.indexOf(n) < 0; }); }, vis: function (s) { return broderes(s).length > 0; } },
+  { gr: 'brovurder', sti: 'details.bro.stoff', navn: 'Ytterstoffet er', type: 'valg', valg: { tynt: 'Tynt', vanlig: 'Vanlig bomull', kraftig: 'Kraftig, som canvas eller denim' }, vis: harBroderi },
   { gr: 'broderi', sti: 'ui.broderiFormat', navn: 'Filformat', type: 'valg', valg: { dst: 'DST (Tajima, leses av mange maskiner)', jef: 'JEF (Janome og Elna)', begge: 'Begge' }, vis: harBroderi },
   { gr: 'topp', sti: 'ui.utskrift', navn: 'Hvor skal mønsteret ut?', type: 'valg', valg: UTSKRIFT },
   { gr: 'topp', sti: 'designNavn', navn: 'Navn på designet', type: 'tekst' },
@@ -624,9 +673,10 @@ var FELT = [
     { gr: 'brosting', sti: sti + 'lengde', navn: 'Stinglengde', type: 'tall', enhet: 'mm', trinn: 0.1, min: 1, maks: 6, vis: vis(), hint: '2,5 mm er vanlig. 4 mm ligner mer på håndsøm.' },
     { gr: 'brosting', sti: sti + 'bean', navn: 'Gjentakelser i beanstitch', type: 'valg', tall: true, valg: { 0: '0, enkle sting', 1: '1, tre lag tråd', 2: '2, fem lag tråd', 3: '3, sju lag tråd' }, skjulValg: function (s) { return s.details.brosting[n].type === 'bean' ? ['0'] : []; }, vis: vis(function (b) { return b.type !== 'loep'; }) },
     { gr: 'brosting', sti: sti + 'gjenta', navn: 'Ganger langs linjen', type: 'valg', tall: true, valg: { 1: '1', 2: '2, fram og tilbake', 3: '3', 4: '4', 5: '5' }, vis: vis(function (b) { return b.type !== 'redwork'; }) },
+    { gr: 'brosting', sti: sti + 'aapne', navn: 'Åpning der mange linjer møtes', type: 'tall', enhet: 'mm', trinn: 0.5, min: 0, maks: 2, vis: vis(function (b) { return b.type === 'redwork'; }), hint: 'Stingene stopper så langt fra krysset, så nålen ikke treffer samme sted mange ganger.' },
     { gr: 'brosting', sti: sti + 'toleranse', navn: 'Avvik i buer', type: 'tall', enhet: 'mm', trinn: 0.05, min: 0.05, maks: 1, avansert: true, vis: vis(), hint: 'Hvor langt stingene kan ligge fra linjen. Mindre avvik gir kortere sting i buene.' });
 });
-FELT.push({ gr: 'brosting', sti: 'details.metode.hopp', navn: 'Klipp tråden ved hopp over', type: 'tall', enhet: 'mm', trinn: 0.5, min: 0, maks: 20, avansert: true, vis: harBroderi, hint: 'Kortere hopp sys videre uten festesting.' });
+FELT.push({ gr: 'brosting', sti: 'details.metode.hopp', navn: 'Klipp tråden ved hopp over', type: 'tall', enhet: 'mm', trinn: 0.5, min: 0, maks: 20, avansert: true, vis: function (s) { return harBroderi(s) && (s.details.bro.fest || s.details.bro.klipp); }, hint: 'Kortere hopp sys videre uten festesting.' });
 /* Nybegynner viser bare flate lommebøker. Alt med dybde, og glidelås som ikke sitter midt på, hører til Erfaren. */
 function trengerErfaren(s) { return (s.base.type === 'glidelaas' && (!laasMidt(s) || s.base.glidelaas.forskyv > 0 || s.base.glidelaas.skraa > 0)) || s.base.type === 'boeyle' || poseDybde(s) || (s.base.type === 'klaff' && s.base.dybde > 0); }
 function hentSti(o, sti) { return sti.split('.').reduce(function (a, k) { return a === undefined || a === null ? undefined : a[k]; }, o); }
@@ -731,7 +781,7 @@ function tilfeldigDesign(state, tall) {
 
 /* ---------- Omriss ---------- */
 function minus(a, b) { return [a[0] - b[0], a[1] - b[1]]; }
-function pluss(a, b, f) { return [a[0] + b[0] * f, a[1] + b[1] * f]; }
+function pluss(a, b, f) { if (f === undefined) f = 1; return [a[0] + b[0] * f, a[1] + b[1] * f]; }
 function prikk(a, b) { return a[0] * b[0] + a[1] * b[1]; }
 function kryss(a, b) { return a[0] * b[1] - a[1] * b[0]; }
 function lengde(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
@@ -1240,7 +1290,7 @@ function leggTilMotiv(state, ut) {
   });
   if (!best.del.motiv.length) ut.varsler.push('Broderimotivet får ikke plass her. Gjør motivet mindre, eller velg en annen flate.');
   else if (state.details.metode.motiv === 'broderi') {
-    var ra = RAMMER[state.details.metode.broderamme];
+    var ra = storsteRamme(state);
     if (!((m.w <= ra[0] && m.h <= ra[1]) || (m.w <= ra[1] && m.h <= ra[0]))) ut.varsler.push('Broderimotivet er større enn broderirammen. Gjør motivet mindre, eller velg en større ramme.');
   }
 }
@@ -1804,7 +1854,7 @@ function bygg(state) {
 
 /* ---------- Syrekkefølge ---------- */
 function syrekkefolge(state) {
-  var bro = broderes(state).filter(function (n) { return n !== 'vattelinjer'; }), broderFoerst = bro.length > 0;
+  var bro = (state.details.bro.klippelinje ? ['klippelinje'] : []).concat(state.details.bro.hakk ? ['merker'] : [], broderes(state).filter(function (n) { return n !== 'vattelinjer'; })), broderFoerst = bro.length > 0;
   var hand = state.details.metode.sammen === 'haand';
   var b = state.base, st = state.details.stivhet.type, luk = state.details.lukning.type, ut = [], kn = luk === 'trykknapp' || luk === 'knapp' || luk === 'borrelaas';
   if (harBiter(state) && bygg(state).deler.some(function (d) { return d.delt; })) ut.push('Klipp bitene til ytterstoffet. Legg dem ut som på mønsteret: A er øverste rad, og 1 er lengst til venstre.',
@@ -1818,7 +1868,7 @@ function syrekkefolge(state) {
       (st === 'ingen' ? 'Quilt ytterstoffet' : 'Legg lagene oppå hverandre, og quilt dem sammen') + { haand: ' for hånd', maskin: ' med symaskin', broderi: ' i broderimaskin' }[state.details.metode.quilting] + ' fra midten og utover. Press lett.' + (state.details.metode.quilting === 'broderi' ? ' Overfør kryssene først. ' + rammeTekst(state, true) + ' Rekker ikke stoffet ut i rammen, fester du det på stabilisatoren i rammen.' : ''), broderFoerst ? 'Legg mønsteret på det quiltede stoffet, og tegn av klippelinjen.' : 'Legg mønsteret på det quiltede stoffet, og klipp langs klippelinjen.');
   }
   if (bro.length) ut.push('Vent med å klippe ut delene du skal brodere, for stoffet må fylle broderirammen. Overfør kryssene med nummer og pil til retten av ytterstoffet.',
-    'Legg stoffet i broderirammen med stabilisator, og broder ' + bro.map(function (n) { return { sashiko: 'sashikoen', pynt: 'pyntesømmen', motiv: 'motivet' }[n]; }).join(', ').replace(/, ([^,]*)$/, ' og $1') + '. ' + rammeTekst(state, false), 'Klipp delene langs klippelinjen.');
+    'Legg stoffet i broderirammen med stabilisator, og broder ' + bro.map(function (n) { return { klippelinje: 'klippelinjen', merker: 'hakk og merker', sashiko: 'sashikoen', pynt: 'pyntesømmen', motiv: 'motivet' }[n]; }).join(', ').replace(/, ([^,]*)$/, ' og $1') + '. ' + rammeTekst(state, false), 'Klipp delene langs klippelinjen.');
   if (harSashiko(state) && bro.indexOf('sashiko') < 0) {
     var me = state.details.metode.dekor;
     ut.push('Overfør sashikolinjene til retten av ytterstoffet.', me === 'haand' ? 'Sy sashiko for hånd med forsting. La et sting begynne eller slutte i hvert hjørne, la det være litt åpent der linjer krysser, og la tråden ligge løst på vrangen når du snur.'
@@ -1939,7 +1989,6 @@ function stoffliste(state, m) {
   return ut;
 }
 /* Teksten som følger med mønsteret */
-var RAMMER = { r100: [100, 100], r126: [126, 110], r130: [130, 180], r140: [140, 200], r200: [200, 200] };
 
 /* ---------- Broderifiler ---------- */
 /* Linjen klippet til en firkant [x0, y0, x1, y1] */
@@ -1957,41 +2006,80 @@ function klippTilRute(l, r) {
   }
   return ut.filter(function (q) { return linjeLengde(q) > 0.5; });
 }
+/* Rammene «Den minste som passer» velger mellom: de som følger med maskinen */
+function rammevalg(state) {
+  var m = state.details.metode;
+  if (m.rammemerke === 'egen') return [[m.rammeB, m.rammeH]];
+  if (RAMMER[m.broderamme]) return [RAMMER[m.broderamme]];
+  return RAMMELISTE.filter(function (r) { return r[0] === m.rammemerke && !r[5]; }).map(function (r) { return [r[3], r[4]]; });
+}
+function storsteRamme(state) { return rammevalg(state).reduce(function (a, b) { return b[0] * b[1] > a[0] * a[1] ? b : a; }); }
+/* færrest flyttinger av rammen, og så den minste rammen */
+function finnRamme(state, deler) {
+  var alle = rammevalg(state);
+  if (alle.length === 1) return alle[0];
+  return alle.map(function (r) { return { r: r, n: broderiPlan(state, deler, r, true) }; }).sort(function (a, b) { return a.n - b.n || a.r[0] * a.r[1] - b.r[0] * b.r[1]; })[0].r;
+}
+/* Hakk, korte streker der bretten møter kanten, og kryss der lukkingen skal sitte */
+function broderiMerker(del) {
+  var ut = del.hakk.slice();
+  del.brettStreker.concat(del.dalStreker).forEach(function (l) {
+    [[l[0], l[1]], [l[1], l[0]]].forEach(function (e) { var u = enhetsvektor(minus(e[0], e[1])); ut.push([e[0], pluss(e[0], u, 6)]); });
+  });
+  del.symboler.forEach(function (m) {
+    if (['tekst', 'omriss', 'felt'].indexOf(m.type) >= 0) return;
+    if (m.type === 'knapphull') ut.push([m.p, pluss(m.p, [0, 1], 16)]); else ut.push([pluss(m.p, [-3, 0]), pluss(m.p, [3, 0])], [pluss(m.p, [0, -3]), pluss(m.p, [0, 3])]);
+  });
+  return ut;
+}
 /* Hvor rammen skal stå. Midten av rammen er midten av det som sys der, så alle maskiner legger motivet likt.
    Quilting får egne filer, fordi stoffet krymper og må merkes på nytt etterpå. */
-function broderiPlan(state, deler) {
-  var hva = broderes(state), r = RAMMER[state.details.metode.broderamme], ut = [];
+function broderiPlan(state, deler, r, bareTell) {
+  var hva = broderes(state), bro = state.details.bro, ut = [], teller = 0;
   function grenser(l) { return polyRamme(l.flat()); }
+  function linjerTil(del, n) { return n === 'klippelinje' ? [del.poly.concat([del.poly[0]])] : n === 'merker' ? broderiMerker(del) : del[n]; }
   function legg(del, gruppe, typer) {
-    var lag = typer.map(function (n) { return { type: n, linjer: del[n] }; }).filter(function (x) { return x.linjer.length; });
+    var lag = typer.map(function (n) { return { type: n, linjer: linjerTil(del, n) }; }).filter(function (x) { return x.linjer.length; });
     if (!lag.length) return;
     var b = grenser(lag.flatMap(function (x) { return x.linjer; })), w = b[2] - b[0], h = b[3] - b[1];
-    function rutenett(rw, rh) { return [Math.max(1, Math.ceil(w / rw - 1e-6)), Math.max(1, Math.ceil(h / rh - 1e-6))]; }
+    function rutenett(rw, rh) { if (bro.pass && (w > rw || h > rh)) { rw -= 6; rh -= 6; } return [Math.max(1, Math.ceil(w / rw - 1e-6)), Math.max(1, Math.ceil(h / rh - 1e-6))]; }
     var rett = rutenett(r[0], r[1]), vridd = rutenett(r[1], r[0]), snudd = vridd[0] * vridd[1] < rett[0] * rett[1], n = snudd ? vridd : rett;
+    teller += n[0] * n[1];
+    if (bareTell) return;
     for (var j = 0; j < n[1]; j++) for (var i = 0; i < n[0]; i++) {
       var rute = [b[0] + w * i / n[0], b[1] + h * j / n[1], b[0] + w * (i + 1) / n[0], b[1] + h * (j + 1) / n[1]].map(function (v) { return v + 0.02; }); /* linjer som følger skillet, skal bare med i den ene */
       if (!i) rute[0] -= 1; if (!j) rute[1] -= 1;
       if (n[0] * n[1] === 1) rute = [-1e6, -1e6, 1e6, 1e6];
       var her = lag.map(function (x) { return { type: x.type, linjer: x.linjer.flatMap(function (l) { return klippTilRute(l, rute); }) }; }).filter(function (x) { return x.linjer.length; });
       if (!her.length) continue;
+      if (bro.pass && n[0] * n[1] > 1) her.unshift({ type: 'pass', linjer: passmerker(b, w, h, n, i, j) });
       var g = grenser(her.flatMap(function (x) { return x.linjer; }));
-      ut.push({ nr: ut.length + 1, del: del, gruppe: gruppe, antall: gruppe === 'motiv' && del.motivFlere ? 1 : del.antall.ytter, snudd: snudd, p: [(g[0] + g[2]) / 2, (g[1] + g[3]) / 2], w: g[2] - g[0], h: g[3] - g[1], lag: her });
+      ut.push({ nr: ut.length + 1, del: del, gruppe: gruppe, antall: gruppe === 'motiv' && del.motivFlere ? 1 : del.antall.ytter, snudd: snudd, p: [(g[0] + g[2]) / 2, (g[1] + g[3]) / 2], w: g[2] - g[0], h: g[3] - g[1], lag: her, ramme: r });
     }
+  }
+  /* kryss på skillet til naboen, 6 mm inn fra hver ende, så begge filene får dem på samme sted */
+  function passmerker(b, w, h, n, i, j) {
+    var p = [], dx = w / n[0], dy = h / n[1];
+    [i, i + 1].forEach(function (k) { if (k > 0 && k < n[0]) [6, dy - 6].forEach(function (d) { p.push([b[0] + dx * k, b[1] + dy * j + d]); }); });
+    [j, j + 1].forEach(function (k) { if (k > 0 && k < n[1]) [6, dx - 6].forEach(function (d) { p.push([b[0] + dx * i + d, b[1] + dy * k]); }); });
+    return p.flatMap(function (q) { return [[pluss(q, [-3, -3]), pluss(q, [3, 3])], [pluss(q, [-3, 3]), pluss(q, [3, -3])]]; });
   }
   function har(n) { return hva.indexOf(n) >= 0; }
   deler.forEach(function (del) {
     if (!del.ytter) return;
     if (har('vattelinjer')) legg(del, 'quilting', ['vattelinjer']);
-    var rest = ['sashiko', 'pynt'].filter(har), motiv = har('motiv') && del.motiv.length, alle = rest.concat(motiv ? ['motiv'] : []).flatMap(function (n) { return del[n]; });
+    var rest = (bro.klippelinje ? ['klippelinje'] : []).concat(bro.hakk ? ['merker'] : [], ['sashiko', 'pynt'].filter(har)), motiv = har('motiv') && del.motiv.length, alle = rest.concat(motiv ? ['motiv'] : []).flatMap(function (n) { return linjerTil(del, n); });
     if (!alle.length) return;
     var b = grenser(alle), w = b[2] - b[0], h = b[3] - b[1], passer = (w <= r[0] && h <= r[1]) || (w <= r[1] && h <= r[0]);
     if (motiv && passer && !(del.motivFlere && del.antall.ytter > 1)) legg(del, 'dekor', rest.concat('motiv'));
     else { legg(del, 'dekor', rest); if (motiv) legg(del, 'motiv', ['motiv']); }
   });
+  if (bareTell) return teller;
   return ut;
 }
 function leggTilRammer(state, ut) {
-  ut.rammer = broderiPlan(state, ut.deler);
+  ut.ramme = finnRamme(state, ut.deler);
+  ut.rammer = broderiPlan(state, ut.deler, ut.ramme);
   ut.rammer.forEach(function (r) {
     (r.del.rammer = r.del.rammer || []).push({ nr: r.nr, p: r.p, snudd: r.snudd });
     r.del.merkelapper.push({ x: r.p[0] - 11, y: r.p[1] - 11, w: 22, h: 22 });
@@ -2081,11 +2169,18 @@ function redworkGraf(linjer) {
 /* Hver linje sys to ganger, først som underlag og så som toppsøm på vei tilbake, så maskinen slipper å hoppe. Start og slutt er samme sted. */
 function redworkLoep(linjer, valg, fra) {
   var g = redworkGraf(linjer), brukt = {}, ut = [], naa = fra;
-  g.noder.forEach(function (n) { n.k.sort(function (a, b) { return g.kanter[a].d - g.kanter[b].d; }); n.neste = 0; });
+  g.noder.forEach(function (n) { n.neste = 0; n.tett = n.k.length > 4 && valg.aapne > 0;
+    n.k.sort(function (a, b) { return n.tett ? vinkel(n, a) - vinkel(n, b) : g.kanter[a].d - g.kanter[b].d; }); });
+  function vinkel(n, k) { var e = g.kanter[k], p = g.noder[e.a] === n ? e.p : e.p.slice().reverse(), q = linjeBit(p, 0, 2).slice(-1)[0]; return Math.atan2(q[1] - p[0][1], q[0] - p[0][0]); }
+  /* der mange linjer møtes, stopper de litt før krysset, slik man gjør i sashiko for hånd */
+  g.kanter.forEach(function (e) {
+    var ta = g.noder[e.a].tett ? valg.aapne : 0, tb = g.noder[e.b].tett ? valg.aapne : 0, L = linjeLengde(e.p);
+    if ((ta || tb) && L > ta + tb + 1.5) e.p = linjeBit(e.p, ta, L - tb);
+  });
   function sy(run, k, fraNode, topp) {
     var e = g.kanter[k], s = broderiStikk(e.a === fraNode ? e.p : e.p.slice().reverse(), valg.lengde, valg.toleranse);
     if (topp && valg.bean) s = beanSting(s, valg.bean);
-    s.forEach(function (p, i) { if (i || !run.length) run.push(p); });
+    s.forEach(function (p, i) { if (i || !run.length || lengde(p, run[run.length - 1]) > 0.3) run.push(p); });
   }
   while (true) {
     var start = -1, bd = Infinity;
@@ -2136,28 +2231,29 @@ function broderiRekkefolge(linjer, fra) {
   return ut;
 }
 /* Alt maskinen skal gjøre: [hva, dx, dy] i tideler av en millimeter, x mot høyre og y nedover, fra midten av rammen */
-function broderiOrdre(state, ramme) {
-  var ut = [], x = 0, y = 0, naermest = state.details.metode.hopp, siste = null;
+function broderiOrdre(state, ramme, vedLag) {
+  var ut = [], x = 0, y = 0, naermest = state.details.metode.hopp, bro = state.details.bro, siste = null;
   function flytt(p) { var v = minus(p, ramme.p); return ramme.snudd ? [v[1], -v[0]] : v; }
-  function til(hva, p) {
+  function til(hva, p, feste) {
     var X = Math.round(p[0] * 10), Y = Math.round(p[1] * 10), n = Math.max(1, Math.ceil(Math.max(Math.abs(X - x), Math.abs(Y - y)) / 120)), x0 = x, y0 = y;
     if (X === x && Y === y) return;
-    for (var i = 1; i <= n; i++) { var a = Math.round(x0 + (X - x0) * i / n), b = Math.round(y0 + (Y - y0) * i / n); ut.push([hva, a - x, b - y]); x = a; y = b; }
+    for (var i = 1; i <= n; i++) { var a = Math.round(x0 + (X - x0) * i / n), b = Math.round(y0 + (Y - y0) * i / n); ut.push(feste ? [hva, a - x, b - y, 1] : [hva, a - x, b - y]); x = a; y = b; }
   }
-  /* tre små sting på samme sted fester tråden */
+  /* små sting frem og tilbake langs linjen fester tråden. De ligger litt inn på linjen, så start og slutt ikke treffer samme hull */
   function fest(p, mot) {
-    var v = minus(mot, p), d = Math.min(0.8, Math.hypot(v[0], v[1])), q = pluss(p, enhetsvektor(v), d);
-    til('sting', q); til('sting', p); til('sting', q); til('sting', p);
+    var v = minus(mot, p), d = Math.min(1.6, Math.hypot(v[0], v[1])), q = pluss(p, enhetsvektor(v), d), n = pluss(p, enhetsvektor(v), d / 2);
+    til('sting', n, 1); til('sting', q, 1); til('sting', n, 1); til('sting', q, 1); til('sting', n, 1);
   }
   /* korte hopp festes og klippes ikke, som «Minimum jump stitch length» i Ink/Stitch */
-  function avslutt() { if (siste) { fest(siste[siste.length - 1], siste[siste.length - 2]); ut.push(['klipp', 0, 0]); } siste = null; }
+  function avslutt() { if (siste) { if (bro.fest) fest(siste[siste.length - 1], siste[siste.length - 2]); if (bro.klipp) ut.push(['klipp', 0, 0]); } siste = null; }
   ramme.lag.forEach(function (lag, nr) {
-    if (nr) { avslutt(); ut.push(['farge', 0, 0]); }
-    broderiLoep(lag.linjer.map(function (l) { return l.map(flytt); }), state.details.brosting[lag.type], [x / 10, y / 10]).forEach(function (s) {
+    if (vedLag) vedLag(nr, ut.length);
+    if (nr && (bro.farger || ramme.lag[nr - 1].type === 'pass')) { avslutt(); ut.push(['farge', 0, 0]); }
+    broderiLoep(lag.linjer.map(function (l) { return l.map(flytt); }), stingFor(state, lag.type), [x / 10, y / 10]).forEach(function (s) {
       var kort = siste && lengde(siste[siste.length - 1], s[0]) <= naermest;
       if (!kort) avslutt();
       til('hopp', s[0]);
-      if (!kort) { ut.push(['sting', 0, 0]); fest(s[0], s[1]); }
+      if (!kort) { ut.push(['sting', 0, 0]); if (bro.fest) fest(s[0], s[1]); }
       s.slice(1).forEach(function (p) { til('sting', p); });
       siste = s;
     });
@@ -2166,18 +2262,103 @@ function broderiOrdre(state, ramme) {
   til('hopp', [0, 0]);
   return ut;
 }
+/* Hvor mange andre stikk som ligger innen 0,5 mm fra hvert stikk, som tetthetskartet i Ink/Stitch.
+   Der er 6 rødt og 3 gult. Grensene for tynt og kraftig stoff er vårt eget forslag. */
+var TETT = { tynt: 4, vanlig: 6, kraftig: 9 }, TETT_RADIUS = 5; /* tideler av en mm */
+function broderiTetthet(state, ordre) {
+  var x = 0, y = 0, p = [], ruter = new Map(), rod = TETT[state.details.bro.stoff], ut = { p: p, rod: [], gul: [], mest: 0, korte: 0, sting: 0 };
+  ordre.forEach(function (o) {
+    x += o[1]; y += o[2];
+    if (o[0] !== 'sting') return;
+    var i = p.length, k = Math.floor(x / 5) * 10000 + Math.floor(y / 5); p.push([x, y]);
+    if (!ruter.has(k)) ruter.set(k, []);
+    ruter.get(k).push(i);
+    if (!o[3] && (o[1] || o[2])) { ut.sting++; if (Math.hypot(o[1], o[2]) < 8) ut.korte++; }
+  });
+  p.forEach(function (q, i) {
+    var n = -1, a = Math.floor(q[0] / 5), b = Math.floor(q[1] / 5);
+    for (var u = a - 1; u <= a + 1; u++) for (var v = b - 1; v <= b + 1; v++) (ruter.get(u * 10000 + v) || []).forEach(function (j) { var d = p[j]; if ((d[0] - q[0]) * (d[0] - q[0]) + (d[1] - q[1]) * (d[1] - q[1]) <= 25) n++; });
+    if (n > ut.mest) ut.mest = n;
+    if (n >= rod) ut.rod.push(i); else if (n >= rod / 2) ut.gul.push(i);
+  });
+  return ut;
+}
+/* Hvor broderiklart designet er. grad: 0 klart, 1 bør justeres, 2 ikke klart. Grensene i prosent og antall er vårt eget forslag. */
+var BRODERIGRAD = ['Broderiklart', 'Bør justeres', 'Ikke broderiklart'];
+function broderiVurdering(state, m) {
+  m = m || bygg(state);
+  var plan = m.rammer || [], rod = 0, gul = 0, mest = 0, sting = 0, korte = 0, klipp = 0, punkter = 0, funn = [], stor = storsteRamme(state);
+  plan.forEach(function (r) {
+    var o = broderiOrdre(state, r), t = broderiTetthet(state, o);
+    rod += t.rod.length; gul += t.gul.length; mest = Math.max(mest, t.mest); sting += t.sting; korte += t.korte; punkter += t.p.length;
+    klipp = Math.max(klipp, o.filter(function (q) { return q[0] === 'klipp'; }).length);
+  });
+  var pr = punkter ? 100 * rod / punkter : 0, pk = sting ? 100 * korte / sting : 0;
+  if (pr > 5 || mest >= 3 * TETT[state.details.bro.stoff]) funn.push({ grad: pr > 15 || mest >= 4 * TETT[state.details.bro.stoff] ? 2 : 1, tekst: 'Nålen treffer nesten samme sted mange ganger. Det kan ødelegge stoffet eller ryke tråden.' });
+  if (pk > 20) funn.push({ grad: pk > 50 ? 2 : 1, tekst: 'Mange sting er kortere enn 0,8 mm. Motivet er lite, eller har små detaljer.' });
+  if (klipp > 25) funn.push({ grad: 1, tekst: 'Det er mange hopp og trådklipp i én fil. Redwork gir færre.' });
+  if (plan.length > 2) funn.push({ grad: 1, tekst: 'Rammen må flyttes flere ganger. En større ramme gjør det lettere.' });
+  if (plan.some(function (r) { return Math.max(r.w, r.h) > Math.max(stor[0], stor[1]) + 0.1; })) funn.push({ grad: 2, tekst: 'Motivet får ikke plass i rammen.' });
+  if (!state.details.bro.fest) funn.push({ grad: 1, tekst: 'Tråden festes ikke i start og slutt.' });
+  return { grad: funn.reduce(function (g, f) { return Math.max(g, f.grad); }, 0), funn: funn, rod: rod, gul: gul, mest: mest, klipp: klipp, plasseringer: plan.length, sting: sting,
+    poeng: 4 * pr + 0.3 * (punkter ? 100 * gul / punkter : 0) + 2 * Math.max(0, mest - 2 * TETT[state.details.bro.stoff]) + 0.5 * pk + 0.3 * Math.max(0, klipp - 10) + 4 * Math.max(0, plan.length - 1) + (state.details.bro.fest ? 0 : 5) };
+}
+/* Forslag til et mer broderiklart design. Balansen 0, 1 og 2 sier hvor mye motivet får endre seg: ikke, inntil 25 % eller inntil 60 %.
+   Mål og form på lommeboken røres aldri. */
+function broderiForslag(state) {
+  function kopi(s) { return JSON.parse(JSON.stringify(s)); }
+  var naa = kopi(state), foer = broderiVurdering(state), best = foer, d = state.details, grense = [1, 1.25, 1.6][d.bro.balanse], prov = [], valg = {};
+  function felt(sti) { return FELT.filter(function (f) { return f.sti === sti; })[0]; }
+  function legg(sti, verdier) { if (hentSti(state, sti) !== undefined) prov.push([sti, verdier.filter(function (v) { return v !== hentSti(state, sti); })]); }
+  if (!d.bro.fest) legg('details.bro.fest', [true]);
+  if (d.metode.rammemerke !== 'egen') legg('details.metode.broderamme', ['auto']);
+  broderes(state).forEach(function (n) {
+    var b = d.brosting[n], sti = 'details.brosting.' + n + '.';
+    if (b.type !== 'redwork' && n !== 'pynt') legg(sti + 'type', ['redwork']);
+    legg(sti + 'aapne', [1.5, 2].filter(function (v) { return v > b.aapne; }));
+    if (b.bean > 1) legg(sti + 'bean', [1]);
+    if (b.gjenta > 1) legg(sti + 'gjenta', [1]);
+    legg(sti + 'lengde', [2.5, 3, 3.5].filter(function (v) { return v > b.lengde; }));
+  });
+  if (grense > 1) {
+    [['sashiko', 'details.sashiko.stoerrelse'], ['motiv', 'details.motiv.stoerrelse'], ['vattelinjer', 'details.dekor.avstand'], ['pynt', 'details.pynt.bredde']].forEach(function (x) {
+      if (broderes(state).indexOf(x[0]) < 0) return;
+      var v = hentSti(state, x[1]), maks = felt(x[1]).maks;
+      legg(x[1], [1.15, 1.25, 1.4, 1.6].filter(function (k) { return k <= grense; }).map(function (k) { return Math.min(maks, Math.round(v * k)); }).filter(function (q) { return q > v; }));
+    });
+  }
+  prov.some(function (x) {
+    var bra = null;
+    if (best.grad === 0) return true;
+    x[1].forEach(function (v) {
+      var s = kopi(naa); settSti(s, x[0], v);
+      if (/brosting\.\w+\.type$/.test(x[0]) && v === 'redwork') settSti(s, x[0].replace(/type$/, 'bean'), 0);
+      var m = bygg(s), r = broderiVurdering(s, m);
+      if (m.varsler.length > bygg(naa).varsler.length) return;
+      if (r.poeng < best.poeng * 0.93 - 0.1 && (!bra || r.poeng < bra.r.poeng * 0.97)) bra = { r: r, s: s, v: v };
+    });
+    if (bra) { naa = bra.s; best = bra.r; valg[x[0]] = bra.v; }
+  });
+  return { state: naa, foer: foer, etter: best, endringer: Object.keys(valg).map(function (sti) { return { felt: felt(sti), fra: hentSti(state, sti), til: valg[sti] }; }) };
+}
 /* Det forhåndsvisningen trenger: stikk og hopp i mm fra midten av rammen, og tallene */
 function broderiBilde(state, ramme) {
-  var lag = [], hopp = [], x = 0, y = 0, sting = 0, klipp = 0, naa = null, nr = 0;
-  function ny() { if (!naa) { naa = [[x / 10, y / 10]]; lag.push({ type: ramme.lag[nr].type, p: naa }); } }
-  broderiOrdre(state, ramme).forEach(function (o) {
-    if (o[0] === 'sting') { ny(); sting++; x += o[1]; y += o[2]; naa.push([x / 10, y / 10]); return; }
+  var lag = [], hopp = [], x = 0, y = 0, sting = 0, klipp = 0, naa = null, nr = 0, skifter = [], ordre;
+  ordre = broderiOrdre(state, ramme, function (n, plass) { skifter[n] = plass; });
+  ordre.forEach(function (o, i) {
+    while (nr + 1 < skifter.length && i >= skifter[nr + 1]) { nr++; naa = null; }
+    if (o[0] === 'sting') {
+      if (!naa) { naa = [[x / 10, y / 10]]; lag.push({ type: ramme.lag[nr].type, p: naa }); }
+      sting++; x += o[1]; y += o[2]; naa.push([x / 10, y / 10]);
+      return;
+    }
     naa = null;
     if (o[0] === 'klipp') klipp++;
-    if (o[0] === 'farge') nr++;
     if (o[0] === 'hopp') { hopp.push([[x / 10, y / 10], [(x + o[1]) / 10, (y + o[2]) / 10]]); x += o[1]; y += o[2]; }
   });
-  return { lag: lag, hopp: hopp, sting: sting, klipp: klipp, farger: ramme.lag.length };
+  var tett = broderiTetthet(state, ordre);
+  function mm(i) { return [tett.p[i][0] / 10, tett.p[i][1] / 10]; }
+  return { rod: tett.rod.map(mm), gul: tett.gul.map(mm), lag: lag, hopp: hopp, sting: sting, klipp: klipp, farger: fargetyper(state, ramme.lag.map(function (l) { return l.type; })).length };
 }
 function ordreGrenser(ordre) {
   var x = 0, y = 0, b = [Infinity, Infinity, -Infinity, -Infinity];
@@ -2216,9 +2397,10 @@ function lagDST(ordre, navn) {
   return ut;
 }
 /* Janome JEF. Kilder: community.kde.org/Projects/Liberty/File_Formats/Janome_Embroidery_Format og pyembroidery (MIT) */
-var JEF_TRAAD = { vattelinjer: 24, sashiko: 2, pynt: 13, motiv: 6 }; /* grå, hvit, gull, grønn */
-var JEF_RAMME = { r100: 0, r126: 0, r130: 2, r140: 2, r200: 4 };
-function lagJEF(ordre, typer, ramme, tid) {
+var JEF_TRAAD = { klippelinje: 1, merker: 1, pass: 3, vattelinjer: 24, sashiko: 2, pynt: 13, motiv: 6 }; /* grå, hvit, gull, grønn */
+/* rammekodene i JEF, valgt etter størrelsen på motivet slik pyembroidery gjør. Større rammer har ingen kjent kode. */
+function jefRamme(w, h) { return w < 500 && h < 500 ? 1 : w < 1260 && h < 1100 ? 3 : w < 1400 && h < 2000 ? 2 : w < 2000 && h < 2000 ? 4 : 0; }
+function lagJEF(ordre, typer, tid) {
   var kropp = [], antall = 1, b = ordreGrenser(ordre), hw = Math.round((b[2] - b[0]) / 2), hh = Math.round((b[3] - b[1]) / 2), hode = [];
   function byte(v) { return v & 255; }
   function i32(v) { for (var i = 0; i < 4; i++) hode.push((v >> (8 * i)) & 255); }
@@ -2231,22 +2413,26 @@ function lagJEF(ordre, typer, ramme, tid) {
   i32(0x74 + typer.length * 8); i32(0x14);
   for (var i = 0; i < 14; i++) hode.push(tid.charCodeAt(i));
   hode.push(0, 0);
-  i32(typer.length); i32(antall); i32(JEF_RAMME[ramme]);
+  i32(typer.length); i32(antall); i32(jefRamme(2 * hw, 2 * hh));
   [hw, hh, hw, hh].forEach(i32);
   [[550, 550], [250, 250], [700, 1000], [700, 1000]].forEach(function (r) { var x = r[0] - hw, y = r[1] - hh; (Math.min(x, y) >= 0 ? [x, y, x, y] : [-1, -1, -1, -1]).forEach(i32); });
   typer.forEach(function (n) { i32(JEF_TRAAD[n]); });
   typer.forEach(function () { i32(13); });
   return Uint8Array.from(hode.concat(kropp));
 }
-var BRODERINAVN = { vattelinjer: 'quilting', sashiko: 'sashiko', pynt: 'pyntesøm', motiv: 'broderimotiv' };
+var FASTE_STING = { klippelinje: { type: 'loep', lengde: 3, toleranse: 0.2, gjenta: 1 }, merker: { type: 'loep', lengde: 2, toleranse: 0.2, gjenta: 1 }, pass: { type: 'loep', lengde: 3, toleranse: 0.2, gjenta: 1 } };
+function stingFor(state, type) { return FASTE_STING[type] || state.details.brosting[type]; }
+var BRODERINAVN = { klippelinje: 'klippelinje', merker: 'hakk og merker', pass: 'passmerker', vattelinjer: 'quilting', sashiko: 'sashiko', pynt: 'pyntesøm', motiv: 'broderimotiv' };
+/* En farge per stopp. Uten stopp sys alt med den første, bortsett fra passmerkene, som skal sprettes. */
+function fargetyper(state, typer) { return state.details.bro.farger ? typer : typer.filter(function (n, i) { return i === 0 || typer[i - 1] === 'pass'; }); }
 /* Filene til ZIP-en: én per plassering av rammen, og en liste over hvor de hører hjemme */
 function broderiFiler(state, tid) {
-  var plan = bygg(state).rammer || [], format = state.ui.broderiFormat, r = RAMMER[state.details.metode.broderamme], ut = [], tekst = [state.designNavn, '', 'Broderiramme: ' + r.join(' × ') + ' mm.', 'Mønsteret har et kryss med samme nummer som filen. Sett midten av rammen på krysset, og la pilen peke mot overkanten av rammen.', 'Sy en prøve på et stoffstykke først.', ''];
+  var m = bygg(state), plan = m.rammer || [], format = state.ui.broderiFormat, r = m.ramme || [], ut = [], tekst = [state.designNavn, '', 'Broderiramme: ' + r.join(' × ') + ' mm.', 'Mønsteret har et kryss med samme nummer som filen. Sett midten av rammen på krysset, og la pilen peke mot overkanten av rammen.', 'Sy en prøve på et stoffstykke først.', ''];
   plan.forEach(function (p) {
     var ordre = broderiOrdre(state, p), typer = p.lag.map(function (x) { return x.type; }), navn = String(p.nr).padStart(2, '0') + '-' + p.gruppe;
     if (format !== 'jef') ut.push({ navn: navn + '.dst', innhold: lagDST(ordre, navn) });
-    if (format !== 'dst') ut.push({ navn: navn + '.jef', innhold: lagJEF(ordre, typer, state.details.metode.broderamme, tid) });
-    tekst.push(p.nr + ': ' + navn + ', ' + p.del.navn + (p.antall > 1 ? ', sys på ' + p.antall + ' like deler' : '') + '. ' + maalTekst(state, p.snudd ? [p.h, p.w] : [p.w, p.h]) + ', ' + ordre.filter(function (o) { return o[0] === 'sting'; }).length + ' sting. Trådfarger: ' + typer.map(function (n) { var b = state.details.brosting[n]; return BRODERINAVN[n] + ' (' + { loep: 'løpesting', bean: 'beanstitch', redwork: 'redwork' }[b.type] + ', ' + fmtMm(b.lengde) + ' mm)'; }).join(', ') + '.');
+    if (format !== 'dst') ut.push({ navn: navn + '.jef', innhold: lagJEF(ordre, fargetyper(state, typer), tid) });
+    tekst.push(p.nr + ': ' + navn + ', ' + p.del.navn + (p.antall > 1 ? ', sys på ' + p.antall + ' like deler' : '') + '. ' + maalTekst(state, p.snudd ? [p.h, p.w] : [p.w, p.h]) + ', ' + ordre.filter(function (o) { return o[0] === 'sting'; }).length + ' sting. ' + (state.details.bro.farger && typer.length > 1 ? 'Sys med stopp for trådbytte: ' : 'Sys med én tråd: ') + typer.map(function (n) { var b = stingFor(state, n); return BRODERINAVN[n] + ' (' + { loep: 'løpesting', bean: 'beanstitch', redwork: 'redwork' }[b.type] + ', ' + fmtMm(b.lengde) + ' mm)'; }).join(', ') + '.');
   });
   ut.push({ navn: 'LES-MEG.txt', innhold: '\ufeff' + tekst.join('\r\n') + '\r\n' });
   return ut;
@@ -2291,6 +2477,11 @@ function rammeTekst(state, quilting) {
   var n = (bygg(state).rammer || []).filter(function (r) { return (r.gruppe === 'quilting') === quilting; }).reduce(function (sum, r) { return sum + r.antall; }, 0);
   return 'Midten av rammen skal stå på krysset, og pilen skal peke mot overkanten av rammen. Broderifilene lager du under Eksport.' + (n > 1 ? ' Rammen må flyttes, for det er ' + n + ' plasseringer. Filen har samme nummer som krysset.' : '');
 }
+/* Rådet som står i Eksport, på første side i PDF-en og i syveiledningen */
+function utskriftRaad(state) {
+  if (state.ui.utskrift !== 'skriver') return '';
+  return state.ui.kontrollrute ? 'Skriv ut i 100 %, og mål kontrollruten (5 × 5 cm) før du klipper.' : 'Skriv ut i 100 %, og mål en av mållinjene med linjal før du klipper.';
+}
 function syveiledning(state) {
   var m = bygg(state);
   return {
@@ -2302,6 +2493,7 @@ function syveiledning(state) {
       }).join(', ') + (d && d.klippTillegg ? '. ' + d.klippTillegg : '');
     }),
     maal: m.info.map(function (i) { return i[0] + ': ' + maalTekst(state, i[1]); }).join('. ') + '. Sømrom: ' + maalTekst(state, [state.base.soemrom]) + '.',
+    utskrift: utskriftRaad(state),
     brett: m.deler.some(function (d) { return d.brettStreker.length || d.dalStreker.length; }) ? BRETTFORKLARING : '',
     steg: syrekkefolge(state)
   };
@@ -3431,6 +3623,7 @@ function syBlokk(sy, bredde) {
   }
   avsnitt(sy.tittel, 5, true, 0);
   avsnitt(sy.maal, 3.5, false, 1);
+  if (sy.utskrift) avsnitt(sy.utskrift, 3.5, true, 1);
   avsnitt('Klipp (minste stoffstykke, med sømrom)', 3.8, true, 2);
   sy.deler.forEach(function (d) { avsnitt(d, 3.5, false, 0); });
   avsnitt('Sy', 3.8, true, 2);
@@ -3584,6 +3777,8 @@ function byggPDFSider(tegning, innst) {
     }
     sider.push({ w: papir.w, h: papir.h, ops: kOps, kalibrering: true });
   }
+  /* øverst i margen på første side, utenfor mønsteret */
+  if (innst.raad && sider[0]) sider[0].ops += pdfTekstOp(PDF_MARG, PDF_MARG - 2, innst.raad, 4, papir.h, 'F2');
 
   return sider;
 }
@@ -3952,11 +4147,13 @@ var FAGORDBOK = [
     g.format = f;
     return g;
   }
-  function visUtskrift() {
+  function visUtskrift(m) {
+    m = m || bygg(state);
     var ut = state.ui.utskrift, plotter = ut === 'plotter' || ut === 'kutter', navn = ut === 'kutter' ? t('SVG til vinylkutter') : t('SVG til penplotter');
     document.querySelectorAll('#utskrift button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.ut === ut)); });
     document.querySelectorAll('[data-ut-tips]').forEach(function (e) { e.hidden = e.dataset.utTips !== ut; });
     $('pdf').textContent = plotter ? t('Last ned SVG') : t('Last ned PDF');
+    $('raad').textContent = t(utskriftRaad(state));
     $('hoved').textContent = plotter ? (tegning.format && tegning.fliser.length > 1 ? navn + ', ' + t('alle') + ' ' + tegning.fliser.length + ' ' + t('ark') : navn) : ut === 'projektor' ? t('PDF til projektor') : t('PDF til printer');
     var fler = plotter && tegning.format && tegning.fliser.length > 1;
     $('arkliste').replaceChildren.apply($('arkliste'), fler ? tegning.fliser.map(function (f) {
@@ -3964,26 +4161,66 @@ var FAGORDBOK = [
       b.addEventListener('click', function () { lastArk(tegning, f); });
       return b;
     }) : []);
-    var bro = (bygg(state).rammer || []).length;
-    $('broderi').hidden = !bro; $('broforhand').hidden = !bro; if (bro) visBroderi();
+    var bro = (m.rammer || []).length;
+    var fare = bro ? [state.details.bro.fest ? '' : t('Uten festing kan sømmen rakne. Fest trådene for hånd på vrangen.'), state.details.bro.klipp ? '' : t('Uten trådklipp må du klippe bort trådene mellom motivene selv.'), state.ui.broderiFormat !== 'dst' && storsteRamme(state)[1] > 200 ? t('JEF er ikke kontrollert for rammer over 20 × 20 cm. Bruk DST til dem.') : ''].filter(Boolean) : [];
+    $('brofare').hidden = !fare.length; $('brofare').textContent = fare.join(' ');
+    $('broderi').hidden = !bro; $('broforhand').hidden = !bro; if (bro) visBroderi(m);
     $('brotips').textContent = bro ? (bro === 1 ? t('Rammen står ett sted.') : t('Rammen må stå flere steder:') + ' ' + bro + '.') + ' ' + t('Krysset på mønsteret viser midten av rammen, og pilen peker mot overkanten. Pakk ut ZIP-filen, og sy en prøve først.')
-      : harBroderi(state) ? t('Det er ikke noe å brodere på dette designet.') : t('Velg sashiko, pyntesøm, broderimotiv eller quilting under Detaljer. Sett så «Med broderimaskin» under Symetode.');
+      : harBroderi(state) ? t('Det er ikke noe å brodere på dette designet.') : t('Vil du ha dekor også, velger du den under Detaljer og setter «Med broderimaskin» under Symetode.');
     $('syfil').hidden = !(plotter && state.ui.syveiledning);
   }
   /* Stingene i én broderifil, slik maskinen syr dem */
-  var broNr = 0;
-  function visBroderi() {
-    var plan = bygg(state).rammer, r = plan[broNr = Math.min(broNr, plan.length - 1)], b = broderiBilde(state, r), hoop = RAMMER[state.details.metode.broderamme], w = hoop[0], h = hoop[1];
-    if ($('side3').hidden) return;
-    var FARGE = { vattelinjer: '#6b7684', sashiko: '#b03080', pynt: '#a06a00', motiv: '#0b7a75' };
+  var broNr = 0, FARGE = { klippelinje: '#1c232b', merker: '#7a4a12', pass: '#0a6fb8', vattelinjer: '#6b7684', sashiko: '#6a4fb0', pynt: '#0b6e8a', motiv: '#0b7a75' };
+  function broSVG(r, b) {
+    var w = r.ramme[0], h = r.ramme[1];
     function sti(l) { return stiTilD(l, false); }
-    /* utsnittet er rammen, så brukeren ser hvor mye plass motivet tar */
-    $('brobilde').replaceChildren(svgFra('<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + [-w / 2 - 2, -h / 2 - 2, w + 4, h + 4].join(' ') + '" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="' + -w / 2 + '" y="' + -h / 2 + '" width="' + w + '" height="' + h + '" rx="4" stroke="#a9b7c6" stroke-width=".6"/>' +
+    function prikker(l, farge, tykk) { return l.length ? '<path d="' + l.map(function (q) { return 'M' + fmt(q[0]) + ',' + fmt(q[1]) + 'h0'; }).join('') + '" stroke="' + farge + '" stroke-width="' + tykk + '"/>' : ''; }
+    /* rammen vises når motivet fyller en del av den. Et lite motiv vises større. */
+    var m = Math.max(r.w, r.h) / Math.max(w, h) > 0.35 ? [w + 4, h + 4] : [Math.max(r.w, r.h) * 1.3, Math.max(r.w, r.h) * 1.3];
+    return svgFra('<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + [-m[0] / 2, -m[1] / 2, m[0], m[1]].join(' ') + '" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="' + -w / 2 + '" y="' + -h / 2 + '" width="' + w + '" height="' + h + '" rx="4" stroke="#a9b7c6" stroke-width=".6"/>' +
       b.hopp.map(function (l) { return '<path d="' + sti(l) + '" stroke="#8a97a5" stroke-width=".25" stroke-dasharray="1,1"/>'; }).join('') +
-      b.lag.map(function (l) { return '<path d="' + sti(l.p) + '" stroke="' + FARGE[l.type] + '" stroke-width=".3"/><path d="' + l.p.map(function (q) { return 'M' + fmt(q[0]) + ',' + fmt(q[1]) + 'h0'; }).join('') + '" stroke="' + FARGE[l.type] + '" stroke-width=".8"/>'; }).join('') + '</svg>'));
-    $('brofil').textContent = t('Fil') + ' ' + (broNr + 1) + ' ' + t('av') + ' ' + plan.length + ': ' + maalTxt(r.snudd ? [r.h, r.w] : [r.w, r.h]);
+      b.lag.map(function (l) { return '<path d="' + sti(l.p) + '" stroke="' + FARGE[l.type] + '" stroke-width=".3"/>' + prikker(l.p, FARGE[l.type], 0.8); }).join('') + prikker(b.gul, '#e0a800', 1.4) + prikker(b.rod, '#d3221c', 1.8) + '</svg>');
+  }
+  function visBroderi(m) {
+    var plan = (m && m.rammer) || bygg(state).rammer;
+    if ($('side3').hidden || !plan || !plan.length) return;
+    var r = plan[broNr = Math.max(0, Math.min(broNr, plan.length - 1))], b = broderiBilde(state, r);
+    $('brobilde').replaceChildren(broSVG(r, b));
+    $('brofil').textContent = t('Fil') + ' ' + (broNr + 1) + ' ' + t('av') + ' ' + plan.length + ': ' + maalTxt(r.snudd ? [r.h, r.w] : [r.w, r.h]) + ' ' + t('i ramme') + ' ' + r.ramme.join(' × ') + ' mm';
     $('brotall').textContent = b.sting.toLocaleString('nb') + ' ' + t('sting') + ', ' + b.klipp + ' ' + t('trådklipp') + ', ' + b.farger + ' ' + (b.farger === 1 ? t('trådfarge') : t('trådfarger')) + '.';
     $('broforrige').disabled = broNr === 0; $('broneste').disabled = broNr === plan.length - 1;
+  }
+  /* Vurderingen regnes ut like etter en endring, så gliderne ikke hakker */
+  var vurderKlokke = 0, forslag = null, foerForslag = null, IKON_GRAD = ['✓', '!', '✕'];
+  function visVurdering(m) {
+    var bro = (m.rammer || []).length > 0;
+    clearTimeout(vurderKlokke);
+    $('vurder').hidden = !bro; $('brostatus').hidden = !bro || tre.paa;
+    $('forslag').hidden = true; forslag = null;
+    $('angre').hidden = !foerForslag;
+    if (!bro) return;
+    var balanse = state.details.bro.balanse;
+    $('balanse').value = balanse;
+    $('balansetekst').textContent = [t('Behold designet: bare stingene og rammen justeres.'), t('Balanse: motivet kan bli inntil 25 % større.'), t('Best for broderi: motivet kan bli inntil 60 % større.')][balanse] + ' ' + t('Målene på lommeboken endres aldri.');
+    $('balanse').setAttribute('aria-valuetext', $('balansetekst').textContent);
+    vurderKlokke = setTimeout(function () {
+      var v = broderiVurdering(state, m);
+      [$('grad'), $('brostatus')].forEach(function (e) { e.dataset.grad = v.grad; e.textContent = IKON_GRAD[v.grad] + ' ' + t(BRODERIGRAD[v.grad]); });
+      $('gradtall').textContent = v.sting.toLocaleString('nb') + ' ' + t('sting i alt');
+      $('funn').replaceChildren.apply($('funn'), v.funn.map(function (f) { return el('li', { tekst: t(f.tekst) }); }));
+      $('foreslaa').hidden = v.grad === 0;
+    }, 120);
+  }
+  function visForslag() {
+    forslag = broderiForslag(state);
+    var e = forslag.endringer;
+    $('forslag').hidden = false; $('brukforslag').hidden = !e.length;
+    function bilde(s, inn, ut, v, navn) { var r = bygg(s).rammer[0]; $(inn).replaceChildren(broSVG(r, broderiBilde(s, r))); $(ut).textContent = navn + ': ' + t(BRODERIGRAD[v.grad]); }
+    bilde(state, 'foerbilde', 'foertekst', forslag.foer, t('Før'));
+    bilde(forslag.state, 'etterbilde', 'ettertekst', forslag.etter, t('Etter'));
+    function verdi(f, v) { return f.type === 'valg' ? t(f.valg[v]) : f.type === 'ja' ? (v ? t('på') : t('av')) : visTall(f, v) + ' ' + (f.enhet || state.enhet); }
+    $('endringer').replaceChildren.apply($('endringer'), e.length ? e.map(function (x) { return el('li', { tekst: t(x.felt.navn) + ': ' + verdi(x.felt, x.fra) + ' → ' + verdi(x.felt, x.til) }); })
+      : [el('li', { tekst: state.details.bro.balanse < 2 ? t('Appen fant ingen forbedring innenfor denne grensen. Prøv å la forslagene endre mer.') : t('Appen fant ingen forbedring. Prøv et annet motiv, eller sy en prøve først.') })]);
   }
   function figur(s, hoyde) {
     var f = ferdigFigur(s), m = Math.max(f.b, f.h) * 0.04;
@@ -4010,7 +4247,7 @@ var FAGORDBOK = [
     $('sy').replaceChildren.apply($('sy'), syrekkefolge(state).map(function (s) { return el('li', { tekst: t(s) }); }));
     $('brettord').hidden = !m.deler.some(function (d) { return d.brettStreker.length || d.dalStreker.length; });
     $('arkinfo').textContent = tegning.format ? tegning.fliser.length + ' ' + t('ark med mønster på') + ' ' + tegning.format : t('Én side') + ', ' + maalTxt([tegning.arkW, tegning.arkH]);
-    visUtskrift(); vis3D();
+    visUtskrift(m); vis3D(); visVurdering(m);
     if (vis.tilpasset) tilpass(); else plasser();
     try { localStorage.setItem(LAGER, JSON.stringify(state)); } catch (e) { /* privat nettleservindu: designet huskes ikke */ }
   }
@@ -4146,7 +4383,7 @@ var FAGORDBOK = [
   }
   function lastPDF() {
     var g = lagTegning();
-    lastPDFfil(filnavn(state.ui.utskrift === 'projektor' ? '-projektor.pdf' : '.pdf'), genererPDF(g, { flislagt: !!g.format, format: g.format || 'A4', oversiktskart: state.ui.oversiktskart, sy: state.ui.syveiledning ? syveiledning(state) : null }));
+    lastPDFfil(filnavn(state.ui.utskrift === 'projektor' ? '-projektor.pdf' : '.pdf'), genererPDF(g, { flislagt: !!g.format, format: g.format || 'A4', oversiktskart: state.ui.oversiktskart, raad: utskriftRaad(state), sy: state.ui.syveiledning ? syveiledning(state) : null }));
   }
   function lastArk(g, f) { last(filnavn((state.ui.utskrift === 'kutter' ? '-vinylkutter' : '-plotter') + (f && g.fliser.length > 1 ? '-' + f.merke : '') + '.svg'), genererSVGFraTegning(f ? (state.ui.utskrift === 'kutter' ? flisTegning(g, g.format, f, state.ui.kuttMarg, state.ui.bareKlipp) : flisTegning(g, g.format, f)) : g, {}), 'image/svg+xml'); }
   /* Én SVG per ark. Litt tid mellom filene, ellers stopper nettleseren dem. */
@@ -4155,6 +4392,19 @@ var FAGORDBOK = [
     if (!g.format) lastArk(g, null);
     else g.fliser.forEach(function (f, i) { setTimeout(function () { lastArk(g, f); }, i * 500); });
   }
+  /* Rådet om 100 % vises før en PDF til printer. Nedlastingen starter fra trykket på «Last ned». */
+  var RAADLAGER = 'urtica-openpouchdesigner-raad', raadSkjult = false;
+  try { raadSkjult = localStorage.getItem(RAADLAGER) === 'skjult'; } catch (e) { /* uten lager vises rådet hver gang */ }
+  function velgPDF() {
+    if (state.ui.utskrift !== 'skriver' || raadSkjult) return lastValgt();
+    $('raadTekst').textContent = t(utskriftRaad(state)); $('raadSkjul').checked = false;
+    $('raadBoks').showModal(); $('raadLast').focus();
+  }
+  $('raadLukk').addEventListener('click', function () { $('raadBoks').close(); });
+  $('raadLast').addEventListener('click', function () {
+    if ($('raadSkjul').checked) { raadSkjult = true; try { localStorage.setItem(RAADLAGER, 'skjult'); } catch (e) { /* gjelder da bare til siden lukkes */ } }
+    $('raadBoks').close(); lastValgt();
+  });
   function lastValgt() { if (state.ui.utskrift === 'plotter' || state.ui.utskrift === 'kutter') lastPlotter(); else lastPDF(); }
   /* hele mønsteret samlet, til andre programmer */
   function samlet() { return byggTegning(state, bygg(state).deler, { papir: null, tett: true, maalSjekk: state.ui.maalSjekk, kontrollrute: state.ui.kontrollrute }); }
@@ -4202,7 +4452,7 @@ var FAGORDBOK = [
   var mobil = matchMedia('(max-width:760px)');
   function visMeny(paa) { $('meny').setAttribute('aria-expanded', String(paa)); $('topp').classList.toggle('meny', paa); }
   function plasserKnapper() {
-    if (mobil.matches) { $('bunn').append($('arkinfo'), $('pdf')); $('valg').append($('versjon')); } else { $('tittel').append($('versjon')); $('valg').append($('pdf')); document.querySelector('.verktoy').append($('arkinfo')); }
+    if (mobil.matches) { $('topp').insertBefore($('pdf'), $('meny')); $('valg').append($('versjon')); } else { $('tittel').append($('versjon')); $('valg').append($('pdf')); }
     visMeny(false); vis.tilpasset = true;
   }
   $('meny').addEventListener('click', function () { visMeny(this.getAttribute('aria-expanded') !== 'true'); });
@@ -4215,8 +4465,8 @@ var FAGORDBOK = [
     faner.forEach(function (b) {
       var paa = b === fane && b.getAttribute('aria-expanded') !== 'true';
       b.setAttribute('aria-expanded', String(paa)); $(b.getAttribute('aria-controls')).hidden = !paa;
-      if (paa && b.id === 'fane3') setTimeout(visUtskrift);
-      if (b === fane) { $('panel').classList.toggle('aapen', paa); document.documentElement.classList.toggle('redigerer', paa); if (mobil.matches) scrollTo(0, 0); }
+      if (paa && b.id === 'fane3') setTimeout(function () { visUtskrift(); });
+      if (b === fane) { $('panel').classList.toggle('aapen', paa); document.documentElement.classList.toggle('redigerer', paa); if (mobil.matches) { scrollTo(0, 0); $('panel').scrollTop = 0; if (paa) $('panel').scrollTop = b.offsetTop - $('panel').offsetTop; } }
     });
   }
   faner.forEach(function (b) { b.addEventListener('click', function () { velgFane(b); }); });
@@ -4227,7 +4477,13 @@ var FAGORDBOK = [
     var forrige = state;
     skjult = null; state = standardState(); state.enhet = forrige.enhet; state.nivaa = forrige.nivaa; vis.tilpasset = true; tegnAlt();
   });
-  [['pdf', lastValgt], ['hoved', lastValgt], ['syfil', lastSy], ['svg', lastSVG], ['dxf', lastDXF], ['broderi', lastBroderi], ['lagre', lagre]].forEach(function (k) { $(k[0]).addEventListener('click', k[1]); });
+  [['pdf', velgPDF], ['hoved', velgPDF], ['syfil', lastSy], ['svg', lastSVG], ['dxf', lastDXF], ['broderi', lastBroderi], ['lagre', lagre]].forEach(function (k) { $(k[0]).addEventListener('click', k[1]); });
+  $('balanse').addEventListener('input', function () { state.details.bro.balanse = Number(this.value); tegnAlt(); });
+  $('foreslaa').addEventListener('click', visForslag);
+  $('brukforslag').addEventListener('click', function () { foerForslag = JSON.stringify(state); state = forslag.state; tegnAlt(); melding(t('Forslaget er brukt. Du kan angre det.')); });
+  $('avvis').addEventListener('click', function () { $('forslag').hidden = true; });
+  $('angre').addEventListener('click', function () { state = JSON.parse(foerForslag); foerForslag = null; tegnAlt(); });
+  $('brostatus').addEventListener('click', function () { if ($('side3').hidden) velgFane($('fane3')); $('vurder').scrollIntoView({ block: 'start' }); });
   $('broforrige').addEventListener('click', function () { broNr--; visBroderi(); });
   $('broneste').addEventListener('click', function () { broNr++; visBroderi(); });
   $('aapne').addEventListener('click', function () { $('fil').click(); });

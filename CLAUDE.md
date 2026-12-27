@@ -27,7 +27,9 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - `stoffliste` gir minste stoffstykke per del. Skjermen og syveiledningen bruker samme liste.
 - `delIBiter` kjøres sist i `bygg` og deler ytterstoffet i et rutenett (`klippPoly` tåler innbuktede former). Hele delen blir stående til fôr og tilklipping, med `delt`, `biter` og `skjoeter`. Egne mønstre til bitene har `bit: true`.
 - Broderi: `broderes` sier hva som sys i broderimaskin, `broderiPlan` fordeler det på plasseringer av rammen (`rammer` på mønsteret og på delene), `broderiLoep` lager løpesting, beanstitch eller redwork (`redworkGraf`) etter `details.brosting`, `broderiOrdre` legger på hopp og festesting, og `lagDST` og `lagJEF` skriver filene. Midten av rammen er alltid midten av det som sys.
-- Mobil (under 760 px): `plasserKnapper` flytter knappene til menyen og bunnlinjen, og klassen `redigerer` på `html` holder forhåndsvisningen synlig. App-ikonene ligger som data-URI i hodet, fra Urtica OpenPlot.
+- Tetthet: `broderiTetthet` teller stikk innen 0,5 mm, `broderiVurdering` gir grad og grunner, og `broderiForslag` prøver endringer uten å røre målene på lommeboken. Rammene står i `RAMMELISTE`.
+- `utskriftRaad` er rådet om 100 % og kontrollruten. Det vises i Eksport, i boksen før nedlasting, på første side i PDF-en og i syveiledningen.
+- Mobil (under 760 px): mønsteret øverst og Base, Detaljer og Eksport under hverandre. `plasserKnapper` flytter PDF-knappen ut av menyen, og klassen `redigerer` på `html` holder forhåndsvisningen synlig. App-ikonene ligger som data-URI i hodet, fra Urtica OpenPlot.
 - 3D (bare Erfaren): `figur3D` i kjernen bretter mønsteret til flater og linjer i rommet, `tegn3D` i appen tegner dem med dybdebuffer.
 - Venstre og høyre i skjemaet gjelder den ferdige lommeboken sett forfra. Klaffen er speilvendt på mønsteret.
 - En base melder kanter som sys sammen i `par`. Er de mer enn 0,5 mm ulike, får brukeren et varsel.

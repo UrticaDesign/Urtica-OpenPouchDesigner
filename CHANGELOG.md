@@ -1,5 +1,16 @@
 # Endringer
 
+## v0.11.0 (2026-12-27), testversjon
+
+- Broderirammer fra Janome, Brother, Bernina, Husqvarna Viking og Pfaff, med Janome MC550E, DST og én tråd som standard. Appen velger den minste rammen som passer
+- Tetthetssjekk: stikk som ligger for tett, blir gule og røde i forhåndsvisningen. Grensen følger stoffet
+- Vurdering av designet: broderiklart, bør justeres eller ikke broderiklart, med grunnen
+- Forslag til forbedringer med før og etter. Du bruker, avviser eller angrer dem, og målene på lommeboken endres aldri
+- Broderimaskinen kan sy hakk, brett, lukking, klippelinje og passmerker. Festing, trådklipp og fargestopp kan slås av og på
+- Redwork åpner kryss der mange linjer møtes, og festestingene ligger inn på linjen, så nålen ikke treffer samme hull mange ganger
+- Mobil: Base, Detaljer og Eksport ligger under hverandre, mønsteret er fortsatt synlig, og «Last ned PDF» er en mindre knapp øverst
+- Rådet om å skrive ut i 100 % og måle kontrollruten vises før nedlasting, ved printervalget, på første side i PDF-en og i syveiledningen
+
 ## v0.10.0 (2026-12-27), testversjon
 
 - Still på stingene før du laster ned broderifilene: løpesting, beanstitch eller redwork, stinglengde, gjentakelser og avvik i buer, hver for seg for sashiko, pyntesøm, motiv og quilting

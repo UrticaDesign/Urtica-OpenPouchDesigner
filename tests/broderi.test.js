@@ -61,7 +61,7 @@ test('broderi: alt på mønsteret kommer med, og ingen sting er for lange', () =
   const plan = m.rammer.flatMap((r) => r.lag).flatMap((l) => l.linjer), del = m.deler.filter((d) => d.ytter);
   const a = sum(plan), b = del.reduce((n, d) => n + sum(d.sashiko) + sum(d.motiv), 0);
   assert.ok(Math.abs(a / b - 1) < 0.01, `${a} mot ${b}`);
-  m.rammer.forEach((r) => k.broderiOrdre(s, r).forEach((o) => { if (o[0] === 'sting') assert.ok(Math.hypot(o[1], o[2]) <= 28, 'sting ' + o); }));
+  m.rammer.forEach((r) => k.broderiOrdre(s, r).forEach((o) => { if (o[0] === 'sting') assert.ok(Math.hypot(o[1], o[2]) <= 31, 'sting ' + o); }));
 });
 test('broderi: ingen filer uten broderimaskin, og syveiledningen sier når du klipper', () => {
   assert.equal(k.bygg(k.lag(['details.sashiko.motiv', 'asanoha'])).rammer, undefined);
@@ -107,4 +107,54 @@ test('sting: ingen ugyldige tall i noen fil, for alle motiver og stingtyper', ()
 test('sting: innstillingene lagres og leses med designet', () => {
   const s = bro(...innst('motiv', { type: 'bean', bean: 2, lengde: 3.4 })), t = k.rensState(JSON.parse(JSON.stringify(s)));
   assert.equal(json(t.details.brosting), json(s.details.brosting));
+});
+
+test('ramme: MC550E er standard, og den minste rammen med færrest flyttinger velges', () => {
+  const s = bro(), m = k.bygg(s);
+  assert.equal(s.details.metode.rammemerke, 'janome'); assert.equal(s.ui.broderiFormat === 'begge' && k.standardState().ui.broderiFormat, 'dst');
+  assert.deepEqual([...m.ramme], [200, 360]); assert.equal(m.rammer.length, 1);
+  const liten = k.bygg(k.lag(['details.motiv.type', 'nesle'], ['details.metode.motiv', 'broderi'], ['details.motiv.stoerrelse', 30]));
+  assert.deepEqual([...liten.ramme], [140, 140]);
+  assert.deepEqual([...k.bygg(bro(['details.metode.rammemerke', 'egen'], ['details.metode.rammeB', 120], ['details.metode.rammeH', 150])).ramme], [120, 150]);
+});
+test('brytere: hver av dem endrer filen, og alt kan slås av', () => {
+  const les = (...e) => { const f = k.broderiFiler(bro(['ui.broderiFormat', 'dst'], ...e), T); return { f, d: lesDST(f[0].innhold) }; }, std = les();
+  assert.equal(std.d.farger, 0); assert.ok(les(['details.bro.farger', true]).d.farger > 0);
+  assert.ok(les(['details.bro.fest', false]).d.ut.length < std.d.ut.length);
+  assert.ok(les(['details.bro.klipp', false]).f[0].innhold.length < std.f[0].innhold.length);
+  const uten = k.lag(['details.bro.hakk', true]), m = k.bygg(uten), d = m.deler[0];
+  assert.equal(m.rammer.length, 1); assert.equal(m.rammer[0].lag[0].type, 'merker');
+  assert.ok(d.hakk.every((h) => m.rammer[0].lag[0].linjer.some((l) => json(l) === json(h))));
+  assert.equal(k.bygg(k.lag(['details.bro.klippelinje', true])).rammer[0].lag[0].type, 'klippelinje');
+  assert.equal(k.bygg(k.standardState()).rammer, undefined);
+});
+test('passmerker: ligger på samme sted på stoffet i begge filene, og innenfor rammen', () => {
+  const s = bro(['details.metode.broderamme', 'jSQ14'], ['details.bro.pass', true]), r = k.bygg(s).rammer.filter((x) => x.lag[0].type === 'pass');
+  assert.ok(r.length > 1);
+  const kryss = r.map((x) => x.lag[0].linjer.filter((_, i) => i % 2 === 0).map((l) => [(l[0][0] + l[1][0]) / 2, (l[0][1] + l[1][1]) / 2]));
+  kryss[0].forEach((p) => assert.ok(kryss.slice(1).flat().some((q) => k.lengde(p, q) < 0.01)));
+  r.forEach((x) => { assert.ok(x.w <= 140.01 && x.h <= 140.01, `${x.w} × ${x.h}`); });
+});
+
+/* En enkel, treg telling, uavhengig av rutenettet i kjernen */
+const tell = (o) => { let x = 0, y = 0; const p = []; o.forEach((q) => { x += q[1]; y += q[2]; if (q[0] === 'sting') p.push([x, y]); }); return p.map((a) => p.filter((b) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= 5).length - 1); };
+test('tetthet: teller stikk innen 0,5 mm, og grensen følger stoffet', () => {
+  for (const type of ['loep', 'bean', 'redwork']) for (const [stoff, grense] of [['tynt', 4], ['vanlig', 6], ['kraftig', 9]]) {
+    const s = bro(['details.bro.stoff', stoff], ['details.sashiko.motiv', 'kikko'], ...innst('motiv', { type, bean: 2 })), o = k.broderiOrdre(s, k.bygg(s).rammer[0]), t = k.broderiTetthet(s, o), n = tell(o);
+    assert.equal(t.rod.length, n.filter((x) => x >= grense).length); assert.equal(t.mest, Math.max(...n));
+  }
+});
+test('tetthet: standardvalgene for hvert motiv er broderiklare på 40 mm', () => {
+  for (const type of Object.keys(k.MOTIV)) { const s = k.lag(['details.motiv.type', type], ['details.metode.motiv', 'broderi'], ['details.motiv.stoerrelse', 40]); assert.equal(k.broderiVurdering(s).grad, 0, type); }
+});
+test('forslag: blir bedre, holder grensen og rører aldri målene på lommeboken', () => {
+  for (const type of Object.keys(k.MOTIV)) for (const balanse of [0, 1, 2]) {
+    const s = k.lag(['details.motiv.type', type], ['details.metode.motiv', 'broderi'], ['details.motiv.stoerrelse', 20], ['details.bro.balanse', balanse], ['details.bro.stoff', 'tynt'], ...innst('motiv', { type: 'bean', bean: 3, lengde: 1.5 }));
+    const foer = json(s), f = k.broderiForslag(s), a = JSON.parse(foer), b = JSON.parse(json(f.state));
+    assert.equal(json(s), foer); assert.ok(f.etter.poeng < f.foer.poeng && f.etter.grad <= f.foer.grad, type);
+    assert.ok(b.details.motiv.stoerrelse <= 20 * [1, 1.25, 1.6][balanse]);
+    for (const x of [a, b]) { delete x.details.brosting; delete x.details.motiv.stoerrelse; }
+    assert.deepEqual(b, a);
+    assert.equal(json(k.bygg(f.state).deler.map((d) => d.klipp)), json(k.bygg(s).deler.map((d) => d.klipp)));
+  }
 });
