@@ -42,7 +42,7 @@ Motivene er linjer i syrekkefølge og tegnes av `sashikoLinjer`. De holder avsta
 ## Glidelås rundt kanten, snorepose og bøyle
 
 - Glidelås rundt hjørner: hakk i båndet, 6 mm dype og 1 cm fra hverandre ([Sew4Home](https://sew4home.com/how-to-insert-a-full-circle-zipper/)). Eget forslag: 2,5 cm avrunding, og at låsen stopper 1 cm fra bretten.
-- Snorepose: løpegang 2,5 cm fra kanten, 2 cm høy, og snor på posens bredde pluss 30 cm ([Treasurie](https://blog.treasurie.com/how-to-make-drawstring-bags/)).
+- Snorepose: løpegang 2,5 cm fra kanten, 2 cm høy, og snoren går rundt hele posen, to ganger bredden, pluss 30 cm til å knyte. Løpegangen følger [Treasurie](https://blog.treasurie.com/how-to-make-drawstring-bags/), lengden er regnet ut.
 - Bøylelommebok: kanten svinges ut ved hengselet, rundt 2,5 cm på en bøyle på 10 cm ([Guthrie & Ghani](https://guthrie-ghani.co.uk/blogs/blog/how-to-draft-your-own-pattern-to-make-a-metal-frame-purse)). Eget forslag: 1,5 cm som utgangspunkt.
 
 ## Vinylkutter

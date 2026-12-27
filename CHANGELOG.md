@@ -1,5 +1,18 @@
 # Endringer
 
+## v0.15.1 (2026-12-27)
+
+Åtte feil rettet etter en egen kontroll av utregningene. Hver har fått en test i `tests/kontroll.test.js`.
+
+- Sidestykker på lommebøker med lavere forside: mønsteret og syveiledningen sier nå at halvparten klippes speilvendt.
+- Snoren var for kort på snoreposer med to snorer. Hver snor får nå hele veien rundt og 30 cm til å knyte.
+- Borrelåsen på klaffen og motstykket på forsiden lå 10 mm forskjøvet.
+- Bøylelommebok med bøyle som er høyere enn lommeboken, ga et ødelagt mønster. Lommeboken tegnes nå høyere, og appen sier fra.
+- Bøylelommebok som er nesten like bred som ved hengselet, mistet et hjørne og fikk feil klippelinje.
+- Lomme på fôret som er flyttet til siden: syveiledningen sier hvordan merket overføres, så lommen kommer på riktig side.
+- Brettet lomme på avrundet klaff: små sløyfer i klippelinjen er fjernet.
+- Ferdig mål på snorepose med bunn oppgis som på lommebok med glidelås, med bredden øverst og bunnen for seg.
+
 ## v0.15.0 (2026-12-27)
 
 - Nye lukkinger på klaff og konvolutt: knytebånd, strikkløkke, bredt strikk, klaff som stikkes inn i en stropp, avlang knapp med snorløkke, hekter, magnetlås, skjult magnet, stropp med spenne eller to D-ringer, vridelås, snøring og kohaze. De mer krevende hører til Erfaren.
