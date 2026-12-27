@@ -1,0 +1,71 @@
+# Endringer
+
+## v0.7.0 (2026-12-27), testversjon
+
+- Glidelås rundt to eller tre sider (Erfaren)
+- Ny base: snorepose, flat, eller med bunn i Erfaren
+- Ny base: bøylelommebok, tilpasset målene på din egen bøyle (Erfaren)
+- Seks nye maler, og nye ord i fagordboken
+
+## v0.6.0 (2026-12-27), testversjon
+
+- 3D-visning i Erfaren: snu lommeboken, og åpne og lukk den. Sashiko, pyntesøm og broderimotiv vises på stoffet
+- Rettet: venstre og høyre på en skjev klaff gjelder nå den ferdige lommeboken sett forfra. Før ble klaffen speilvendt når den var sydd
+
+## v0.5.0 (2026-12-27), testversjon
+
+- Base, Detaljer og Eksport ligger sammenklappet i venstre side og åpnes når du trykker
+- Skrå klaff: lengde på hver side, hvor klaffen er lengst, og rett eller buet underkant. Hakk og lukking følger formen
+- Minste stoffstykke til hver mønsterdel, også lagt på skrå, på skjermen og i syveiledningen
+- Pyntesøm rundt kanten: enkel, dobbel, sikksakk eller bølger
+- Broderimotiver: nesleblad, blomst, hjerte, åttebladrose og kvist
+- Ny mal: lommebok med skrå klaff
+
+## v0.4.0 (2026-12-27), testversjon
+
+- Sashiko på ytterstoffet: asanoha, seigaiha, shippo og kikko, på hele stoffet, baksiden, forsiden eller klaffen
+- Motivet følger formen på delen, går opp i bredden og står riktig vei på den ferdige lommeboken
+- Hvert sting kan tegnes, med sting i hvert hjørne
+- Velg håndsøm, symaskin eller broderimaskin for sashiko og quilting, og håndsøm eller symaskin til sammensyingen. Syveiledningen følger valget
+
+## v0.3.0 (2026-12-27), testversjon
+
+- Eksport til printer, projektor, penplotter og vinylkutter på 12 × 12 inch. Projektorfilen har valgfri linjetykkelse, lyse linjer på svart og rutenett på 5 × 5 cm
+- Syveiledningen følger med i PDF-en, og kan slås av
+- Ny glidelåsbase: glidelåsen sitter midt på forsiden. Under Erfaren kan den flyttes mot langsiden, stå på skrå eller sitte i overkanten
+- Sidene, bunnen og hjørnene på glidelåsbasen formes hver for seg
+- Firkantene i hjørnene kan justeres direkte, og dybden følger med
+- Dalbrett og fjellbrett har hver sin strek, og er forklart i appen, syveiledningen og fagordboken
+- Malene er sortert etter base, og hver base har en knapp for tilfeldig design
+- Mellomlegg og quilting er to egne valg. Delene grovklippes større når de skal quiltes, med kilder til tallene
+- Penplotteren får rene SVG-filer, én per ark
+- Målene vises i cm eller mm. Tommer er tatt bort
+- «Skjæremaskin» heter nå «vinylkutter»
+- Mønstre med skrå klaff eller skrå glidelås sier fra at fôret klippes speilvendt
+
+## v0.2.2 (2026-12-27), testversjon
+
+- Flat og rund lommebok med glidelås er tilbake i Nybegynner. Innsydde hjørner og tetraeder ligger under Erfaren
+- Hjørnene på en skrå klaff kan avrundes, like mye eller hver for seg
+
+## v0.2.1 (2026-12-27), testversjon
+
+- Kontrollruten står med grå strek inne i en mønsterdel, uten å røre linjer, merker eller tekst
+- PDF-en har ikke lenger et eget kalibreringsark. Det kommer bare hvis ruten ikke får plass i mønsteret
+
+## v0.2.0 (2026-12-27), testversjon
+
+- Ny base: brettet kortlommebok
+- Innerlomme og kortlommer, håndleddsreim, hank og skulderrem
+- Trekkspillsider på basen med klaff, og endestykker på glidelåsen
+- Vattelinjer og felt til dekor for hånd, symaskin og broderiramme
+- Fagordbok på fem språk, med søk
+- To nye maler
+- Nybegynner viser bare flate lommebøker. Dybde og glidelås ligger under Erfaren
+
+## v0.1.0 (2026-12-27), testversjon
+
+- Tre baser: brettet lommebok med klaff, konvolutt og glidelås
+- Hakk, klipping av hjørner, vrengeåpning, lukking, fôr og stabilisator
+- PDF på A4, A3 eller hel side, SVG per ark til penplotter, SVG og DXF
+- Ti maler, og lagring av design som fil

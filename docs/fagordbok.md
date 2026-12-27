@@ -1,0 +1,115 @@
+# Fagordbok
+
+Listen ligger også i appen, med søk.
+
+## Typer
+
+| Norsk | Dansk | Svensk | Tysk | Engelsk |
+|---|---|---|---|---|
+| Lommebok | Pung / lommebog | Plånbok | Geldbörse / Portemonnaie | Wallet / pouch |
+| Snorepose | Snørepose | Snörpåse | Zugbeutel | Drawstring pouch |
+| Bøylelommebok | Bøjlepung | Bygelbörs | Bügelbörse | Frame purse / kiss-lock purse |
+| Myntlommebok | Møntpung | Myntbörs / portmonnä | Münzbörse / Münztäschchen | Coin purse |
+| Tetraederveske / trekantveske | Tetraeder-pung | Tetraederbörs / trekantsväska | Tetraeder-Täschchen / Pyramidentasche | Pyramid pouch / tetrahedron pouch |
+| Liten poseveske | Pose-pung | Dragskoväska / påse | Beuteltäschchen / Kordelzugbeutel | Drawstring pouch |
+| Liten glidelåsveske | Lille lynlåstaske | Liten dragkedjeväska | Kleines Reißverschlusstäschchen | Small zippered pouch / wristlet |
+| Kortholder | Kortholder | Korthållare | Kartenetui | Card holder / card sleeve |
+| L-glidelåslommebok | L-lynlåspung | L-dragkedjeplånbok | Geldbörse mit L-Reißverschluss | L-zip wallet |
+| Toalettveske | Toilettaske | Necessär | Kulturbeutel / Kosmetiktasche | Toiletry bag / wash bag |
+| Boksveske | Box-pouch | Boxväska / lådfodral | Kastentasche | Box pouch |
+| Penal | Penalhus | Pennfodral | Federmäppchen / Stiftetui | Pencil case |
+
+## Mønsterdeler
+
+| Norsk | Dansk | Svensk | Tysk | Engelsk |
+|---|---|---|---|---|
+| Ytterstoff | Yderstof | Yttertyg | Außenstoff | Outer fabric / exterior |
+| Fôr / innerstoff | For / inderstof | Foder | Futter / Innenstoff | Lining |
+| Stabilisator | Indlæg / stabilisator | Mellanlägg | Einlage / Vlieseline | Interfacing / stabilizer |
+| Mellomlegg (vatt eller gjenbrukt stoff mellom lagene) | Mellemlag / pladevat | Vadd | Volumenvlies | Batting / wadding |
+| Quilting (søm gjennom lagene) | Quiltning | Quiltning | Quilten | Quilting |
+| Klaff | Klap | Lock / klaff | Klappe / Überschlag | Flap |
+| Kile / bunnkile | Kile / bundkile | Kil / bottenkil | Bodenfalte / Keil / Zwickel | Gusset / base gusset |
+| Innsydde hjørner | Hjørnefolder / kassehjørner | Insydda hörn | Abgenähte Ecken | Boxed corners |
+| Lomme / innerlomme | Lomme / inderlomme | Ficka / innerficka | Tasche / Innentasche | Pocket / interior pocket |
+| Kortlomme / kortspor | Kortslidse | Kortfack | Kartenfach / Steckfach | Card slot |
+| Trekkspillside | Harmonikaside | Dragspelsveck / bälg | Ziehharmonikafalte / Fächerfalte | Accordion gusset |
+| Hank / stropp | Hank / strop | Rem / ögla | Schlaufe / Henkel / Riemen | Strap / handle / loop |
+| Bærehank | Bærehank | Bärhandtag | Tragegriff | Grab handle |
+| Håndleddsreim | Håndledsrem | Handledsrem | Handschlaufe | Wrist strap |
+| D-ring-fane / feste | D-ring fane | D-ringsfäste / flik | D-Ring-Lasche | D-ring tab |
+| Endestykke til glidelås | Lynlås-endestykke | Dragkedjeände / flik | Reißverschluss-Endstück | Zipper end tab |
+
+## Mål og merker
+
+| Norsk | Dansk | Svensk | Tysk | Engelsk |
+|---|---|---|---|---|
+| Bredde | Bredde | Bredd | Breite | Width |
+| Dybde | Dybde | Djup | Tiefe | Depth |
+| Høyde | Højde | Höjd | Höhe | Height |
+| Sømrom | Sømrum | Sömsmån | Nahtzugabe | Seam allowance |
+| Vrengeåpning | Vendehul | Vändöppning | Wendeöffnung | Turning gap / turning opening |
+| Hakk / kontrollmerke | Hak / kontrolhak | Jack / kontrollmärke | Knips / Passzeichen | Notch |
+| Brettelinje | Foldelinje | Viklinje | Faltlinie / Bruchlinie | Fold line |
+| Dalbrett (brettet går inn) | Dalfold | Dalveck | Talfalte | Valley fold |
+| Fjellbrett (brettet stikker ut mot deg) | Bjergfold | Bergveck | Bergfalte | Mountain fold |
+| Trådretning | Trådretning | Trådriktning | Fadenlauf | Grainline |
+| Midtlinje | Midtlinje | Mittlinje | Mittellinie | Center line |
+| Klipp mot brett | Klip på fold | Klipp mot vikt kant | Im Stoffbruch zuschneiden | Cut on fold |
+| Klippelinje | Skærelinje / klippelinje | Klipplinje | Schnittlinie | Cut line |
+| Risselinje | Ridselinje | Risplinje | Ritzlinie | Score line |
+| Sømlinje | Sy-linje | Sömlinje | Nahtlinie | Stitch line |
+| Kontrollrute (50 × 50 mm) | Kontrolrude (50 × 50 mm) | Kontrollruta (50 × 50 mm) | Kontrollkästchen (50 × 50 mm) | Calibration square (50 × 50 mm) |
+| Papirmodell / prøve | Papirmodel / prototype | Pappersmodell / prototyp | Papiermodell / Prototyp | Paper mockup / prototype |
+
+## Lukking
+
+| Norsk | Dansk | Svensk | Tysk | Engelsk |
+|---|---|---|---|---|
+| Uten lukking | Uden lukning | Utan knäppning | Ohne Verschluss | No closure / open top |
+| Bøyle | Bøjle | Bygel | Taschenbügel | Purse frame |
+| Løpegang | Løbegang | Löpgång | Tunnelzug | Casing / drawstring channel |
+| Glidelås | Lynlås | Dragkedja / blixtlås | Reißverschluss | Zipper |
+| Skjult glidelås | Skjult lynlås | Dold dragkedja | Nahtverdeckter Reißverschluss | Hidden / invisible zipper |
+| Dobbel glidelås | Dobbelt lynlås | Dubbel dragkedja | Doppelreißverschluss | Double zipper |
+| Glidelåshode / glider | Lynlås-skyder | Dragkedjelöpare | Reißverschluss-Schieber | Zipper pull / slider |
+| Knapp | Knap | Knapp | Knopf | Button |
+| Knapphull | Knaphul | Knapphål | Knopfloch | Buttonhole |
+| Båndløkke | Båndstrop | Bandögla | Schlaufenknopfloch | Loop buttonhole |
+| Trykknapp | Trykknap | Tryckknapp | Druckknopf | Snap button / press stud |
+| Plasttrykknapp (KAM-snap) | Plast-trykknap (KAM-snap) | Plasttryckknapp (KAM-snap) | Kunststoff-Druckknopf (KAM Snap) | Plastic snap (KAM snap) |
+| Metalltrykknapp | Metal-trykknap | Metalltryckknapp | Metall-Druckknopf | Metal snap |
+| Magnetlås | Magnetlås | Magnetlås | Magnetverschluss | Magnetic snap |
+| Borrelås | Burrebånd / velcro | Kardborreband | Klettverschluss | Hook and loop / Velcro |
+| Knytebånd | Bindebånd | Knytband | Bindeband | Tie closure / ribbon |
+
+## Søm og broderi
+
+| Norsk | Dansk | Svensk | Tysk | Engelsk |
+|---|---|---|---|---|
+| Håndsøm | Håndsøm | Handsömnad | Handnaht / Handnähen | Hand stitching / hand sewing |
+| Stingmarkering / prikklinje | Stingmarkering / priklinje | Stygnmarkering / pricklinje | Stichmarkierung | Stitch marking / pricking line |
+| Salmakersting | Sadelmagersting | Sadelmakarstygn | Sattlerstich | Saddle stitch |
+| Skjulte sting / stigesting | Skjult sting / madrassting | Dolda stygn / madrasstygn | Matratzenstich / Leiterstich | Ladder stitch / blind stitch |
+| Vanlig symaskin | Almindelig symaskine | Vanlig symaskin | Haushaltsnähmaschine | Regular sewing machine |
+| Stikning / pyntesøm | Topstikning / pyntesøm | Stickning / prydnadssöm | Absteppen / Ziernaht | Topstitching |
+| Sikksakk / overlock | Zigzag / overlock | Sicksack / overlock | Zickzack / Overlock | Zigzag / overlock / serger |
+| Festesøm / forsterkning | Forstærkningssøm | Fästsöm / förstärkning | Verriegelungsnaht / Rückstich | Backstitch / reinforcement |
+| Broderisymaskin | Broderisymaskine | Broderimaskin | Stickmaschine | Embroidery machine |
+| Broderiramme | Broderiramme | Broderiram | Stickrahmen | Embroidery hoop |
+| I ramme (ITH) | In-the-hoop (ITH) | I ram (ITH) | In-the-Hoop (ITH) | In-the-hoop (ITH) |
+| Plasseringssøm | Placeringssøm | Placeringssöm | Platzierungsstich | Placement stitch |
+| Festesøm (broderi) | Fastgørelsessøm | Fästsöm | Heftstich / Fixierstich | Tack-down stitch |
+| Applikasjonslinje | Applikationslinje | Applikationslinje | Applikationslinie | Appliqué line |
+| Satengsøm | Satinsøm | Satängsöm | Satinstich | Satin stitch |
+
+## Utskrift
+
+| Norsk | Dansk | Svensk | Tysk | Engelsk |
+|---|---|---|---|---|
+| Flislagt utskrift (A4/A3) | Fliselagt udskrift (A4/A3) | Kaklad utskrift (A4/A3) | Gekachelter Druck (A4/A3) | Tiled print (A4/A3) |
+| Hel side / projektorfil | Hel side / projektorfil | Helsida / projektorfil | Großformat / Beamerdatei | Full-size / projector file |
+| Penplotter | Penplotter | Pennplotter | Stiftplotter | Pen plotter |
+| Vinylkutter | Vinylcutter | Skärplotter | Schneideplotter | Vinyl cutter |
+| Lag | Lag | Lager | Ebene | Layer |
+| Skala 1:1 (100 %) | Skala 1:1 (100 %) | Skala 1:1 (100 %) | Maßstab 1:1 (100 %) | Scale 1:1 (100%) |
