@@ -75,7 +75,10 @@ På sikt skal lommeboken kunne sys helt eller delvis i broderirammen (in-the-hoo
 - [x] Sashiko tilpasset delens form: asanoha, seigaiha, shippo og kikko
 - [x] Symetode for hver sying: hånd, symaskin eller broderimaskin
 - [ ] ITH, sying i broderirammen
-- [ ] Dekormotiver: pyntesøm rundt kanten, enkle broderimotiver
+- [x] Dekormotiver: pyntesøm rundt kanten, enkle broderimotiver
+- [x] Friere skrå klaff: lengde på hver side, lengste punkt og buet underkant
+- [x] Stoffliste: minste stoffstykke til hver mønsterdel
+- [ ] Dele en mønsterdel i flere stoffbiter (venter på svar fra brukeren)
 - [ ] Flere språk
 - [x] Ny base: brettet kortlommebok
 - [ ] Flere baser: snorepose og bøylelommebok

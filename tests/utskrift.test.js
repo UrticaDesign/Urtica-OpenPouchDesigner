@@ -159,3 +159,54 @@ test('syveiledningen følger symetoden', () => {
   assert.match(steg('maskin', 'haand'), /med symaskin og rettsøm.*attersting/);
   assert.match(steg('broderi', 'maskin'), /broderirammen.*plasseringer/);
 });
+const UT_FLATER = ['alt', 'bakside', 'forside', 'klaff'];
+test('pyntesøm holder avstanden til kanten, på alle baser', () => {
+  for (const type of Object.keys(k.BASENAVN)) for (const pynt of ['rett', 'dobbel', 'sikksakk', 'boelge']) for (const flate of UT_FLATER) {
+    const hva = [type, pynt, flate].join(), m = k.bygg(med(['base.type', type], ['base.bredde', 180], ['base.hoyde', 140], ['base.glidelaas.form', 'rundet'], ['details.pynt.type', pynt], ['details.pynt.flate', flate]));
+    assert.ok(m.deler.some((d) => d.pynt.length), hva);
+    for (const d of m.deler) d.pynt.flat().forEach((p) => {
+      assert.ok(k.innenforPoly(d.soemPoly, p[0], p[1]), hva);
+      const a = k.avstandTilOmriss(p, d.soemPoly);
+      assert.ok(a > 3.4 && a < 7.6, hva + ' ' + a);
+    });
+  }
+});
+test('broderimotiv: riktig høyde, inne på flaten, unna lukkingen og med sashikoen rundt', () => {
+  for (const type of Object.keys(k.BASENAVN)) for (const motiv of Object.keys(k.MOTIV)) for (const flate of UT_FLATER.slice(1)) {
+    const hva = [type, motiv, flate].join(), m = k.bygg(sash(type, 'kikko', ['details.motiv.type', motiv], ['details.motiv.stoerrelse', 25], ['details.motiv.flate', flate]));
+    const med1 = m.deler.filter((d) => d.motiv.length);
+    assert.equal(med1.length, 1, hva);
+    const d = med1[0], p = d.motiv.flat(), y = p.map((q) => q[1]), x = p.map((q) => q[0]);
+    assert.ok(Math.abs(Math.max(...y) - Math.min(...y) - 25) < 1e-6, hva);
+    p.forEach((q) => assert.ok(k.innenforPoly(d.soemPoly, q[0], q[1]) && k.avstandTilOmriss(q, d.soemPoly) > 3.9, hva));
+    d.symboler.filter((s) => s.type === 'knapp').forEach((s) => p.forEach((q) => assert.ok(k.lengde(s.p, q) > 8, hva)));
+    d.sashiko.flat().forEach((q) => assert.ok(!(q[0] > Math.min(...x) && q[0] < Math.max(...x) && q[1] > Math.min(...y) && q[1] < Math.max(...y)), hva));
+  }
+});
+test('broderimotiv som ikke får plass, gir et varsel', () => {
+  const m = k.bygg(med(['details.motiv.type', 'hjerte'], ['details.motiv.stoerrelse', 180]));
+  assert.ok(m.varsler.some((v) => /Broderimotivet får ikke plass/.test(v)) && m.deler.every((d) => !d.motiv.length));
+});
+test('stofflisten gir minste stykke til hver del, med sømrom, grovklipp og skrå plassering', () => {
+  const liste = (...e) => { const s = med(...e); return k.stoffliste(s, k.bygg(s)); };
+  const maal = (r) => [...r.maal].join('x');
+  let l = liste(['base.type', 'glidelaas'], ['base.bredde', 120], ['base.hoyde', 90], ['details.stivhet.type', 'vattering']);
+  const d = k.bygg(med(['base.type', 'glidelaas'], ['base.bredde', 120], ['base.hoyde', 90])).deler[0];
+  assert.deepEqual([...l.map((r) => r.stoff)].slice(0, 3), ['Ytterstoff', 'Fôr', 'Mellomlegg']);
+  assert.equal(maal(l[0]), [Math.ceil(d.b.w - 0.01), Math.ceil(d.b.h - 0.01)].join('x'));
+  assert.equal(maal(l[2]), [l[0].maal[0] - 20, l[0].maal[1] - 20].join('x')); /* mellomlegget klippes uten sømrom */
+  l = liste(['base.type', 'glidelaas'], ['details.dekor.linjer', 'ruter']);
+  assert.ok(l[0].maal[0] > l[1].maal[0] + 20 && l[0].maal[1] > l[1].maal[1] + 20);
+  /* konvolutten er en firkant på spissen, så den får plass på et mindre stykke på skrå */
+  l = liste(['base.type', 'konvolutt']);
+  assert.ok(l[0].skraa && l[0].skraa[0] * l[0].skraa[1] < 0.9 * l[0].maal[0] * l[0].maal[1]);
+  assert.deepEqual([...k.minsteRamme([[0, 0], [10, 10], [0, 20], [-10, 10]])].map((v) => Math.round(v * 100) / 100), [14.14, 14.14]);
+  assert.ok(liste(['details.stropp.type', 'skulder'], ['details.stropp.lengde', 1200]).some((r) => r.del === 'Remse til stropp' && r.maal[1] === 1220));
+});
+test('syveiledningen får plass på ett A4-ark', () => {
+  for (const mal of Object.keys(k.MALER)) {
+    const s = k.brukMal(k.standardState(), mal);
+    for (const [sti, v] of [['details.sashiko.motiv', 'kikko'], ['details.pynt.type', 'rett'], ['details.motiv.type', 'hjerte'], ['details.dekor.linjer', 'ruter'], ['details.stivhet.type', 'vattering'], ['details.stropp.type', 'skulder'], ['details.lomme.type', 'kortlommer']]) k.settSti(s, sti, v);
+    assert.ok(k.syBlokk(k.syveiledning(s), 180).h < 280, mal);
+  }
+});

@@ -172,3 +172,27 @@ test('lukkingen på klaffen treffer motstykket når lommeboken lukkes', () => {
     nær(m.K - a, (m.H - m.F) + (m.yE - b), 'lukking');
   }
 });
+
+test('skrå klaff kan formes fritt: like lang som valgt, gyldig omriss og klipp i buene', () => {
+  for (const [b, K] of [[120, 60], [60, 150], [300, 40]]) for (const lavest of [0, 30, 50, 98, 100]) for (const [v, h] of [[60, 60], [10, 100], [100, 40]])
+    for (const kant of ['rett', 'ut', 'inn']) for (const bue of [40, 100]) for (const [r, sym] of [[0, true], [350, true], [350, false], [15, true]]) {
+      const hva = [b, K, lavest, v, h, kant, bue, r, sym].join();
+      const s = klaff(['base.klaff.form', 'skraa'], ['base.bredde', b], ['base.hoyde', 160], ['base.klaff.hoyde', K], ['base.klaff.skraaLavest', lavest], ['base.klaff.skraaV', v], ['base.klaff.skraaH', h],
+        ['base.klaff.skraaKant', kant], ['base.klaff.skraaBue', bue], ['base.klaff.radiusV', r], ['base.klaff.radiusH', r], ['base.klaff.radiusL', r], ['base.klaff.symmetrisk', sym]);
+      const d = k.bygg(s).deler[0], q = d.soemPoly, y = q.map((p) => p[1]), x = q.map((p) => p[0]);
+      assert.ok(q.flat().every(Number.isFinite), hva);
+      nær(Math.max(...x) - Math.min(...x), b, hva);
+      const lengde = K + 320 - (Math.max(...y) - Math.min(...y));
+      assert.ok(lengde > -0.1 && (r || lengde < 0.1), hva + ' lengde ' + lengde);
+      d.poly.forEach((p) => assert.ok(k.avstandTilOmriss(p, q) >= 9.8, hva));
+      /* omrisset går rundt akkurat én gang uten å krysse seg selv */
+      let sum = 0; q.forEach((p, i) => { const a = q[(i + q.length - 1) % q.length], c = q[(i + 1) % q.length]; const t = Math.atan2(k.kryss(k.minus(p, a), k.minus(c, p)), k.prikk(k.minus(p, a), k.minus(c, p))); sum += t; assert.ok(Math.abs(t) < 3, hva); });
+      nær(sum, 2 * Math.PI, hva);
+      if (kant === 'inn' && bue === 100 && b >= 120) assert.ok(d.omriss.innover.length > 0, hva);
+    }
+});
+test('lukkingen følger det laveste punktet på en skrå klaff', () => {
+  const m = k.bygg(klaff(['base.klaff.form', 'skraa'], ['base.klaff.skraaLavest', 30])), d = m.deler[0], kn = d.symboler.filter((s) => s.type === 'knapp');
+  kn.forEach((s) => nær(s.p[0] - d.soem.x, 36, 'plass'));
+  assert.ok(k.avstandTilOmriss(kn[0].p, d.soemPoly) >= 11);
+});

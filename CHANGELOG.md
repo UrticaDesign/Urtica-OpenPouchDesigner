@@ -1,5 +1,14 @@
 # Endringer
 
+## v0.5.0 (2026-12-27), testversjon
+
+- Base, Detaljer og Eksport ligger sammenklappet i venstre side og åpnes når du trykker
+- Skrå klaff: lengde på hver side, hvor klaffen er lengst, og rett eller buet underkant. Hakk og lukking følger formen
+- Minste stoffstykke til hver mønsterdel, også lagt på skrå, på skjermen og i syveiledningen
+- Pyntesøm rundt kanten: enkel, dobbel, sikksakk eller bølger
+- Broderimotiver: nesleblad, blomst, hjerte, åttebladrose og kvist
+- Ny mal: lommebok med skrå klaff
+
 ## v0.4.0 (2026-12-27), testversjon
 
 - Sashiko på ytterstoffet: asanoha, seigaiha, shippo og kikko, på hele stoffet, baksiden, forsiden eller klaffen
