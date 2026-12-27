@@ -178,7 +178,7 @@ test('Simuleringen viser nøyaktig stingene og stoppene i DST-filen', () => {
 test('Pyntesømmer langs kanten: går opp, holder avstanden og er broderiklare med startbredden', () => {
   for (const n of Object.keys(k.PYNT)) {
     const s = k.lag(['nivaa', 'erfaren'], ['details.pynt.type', n]); k.velgPynt(s); s.details.metode.pynt = 'broderi';
-    const m = k.bygg(s), d = m.deler[0], v = k.broderiVurdering(s, m); assert.equal(v.grad, 0, n + JSON.stringify(v.funn)); assert.deepEqual(Array.from(m.varsler), [], n);
+    const m = k.bygg(s), d = m.deler[0], v = k.broderiVurdering(s, m); assert.ok(v.grad <= (n === 'motiv' ? 1 : 0), n + JSON.stringify(v.funn)); /* motiver på rad har mange hopp */ assert.deepEqual(Array.from(m.varsler), [], n);
     d.pynt.flat().forEach((p) => assert.ok(p.every(Number.isFinite) && k.innenforPoly(d.soemPoly, p[0], p[1]) && k.avstandTilOmriss(p, d.soemPoly) > 3.4, n));
     /* bare motiver på rad har mange løp, resten sys i ett til tre løp rundt kanten */
     if (n !== 'motiv') { assert.ok(d.pynt.length <= 3 && v.klipp <= 3, n); d.pynt.forEach((l) => assert.ok(k.lengde(l[0], l.at(-1)) < 0.05, n + ' lukket')); }

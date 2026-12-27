@@ -1,5 +1,13 @@
 # Endringer
 
+## v0.31.0 (2026-12-27)
+
+- 93 nye broderimotiver i elleve grupper, blant annet planter, dyr, sy og håndarbeid, hav, folkekunst og japanske motiver, og alfabetet fra A til Å med Ä, Ö og Ü, vanlig og med blad.
+- Alle kan også gjentas langs kanten med «Broderimotiv på rad», og de lukkede formene kan skjæres på vinylkutter.
+- Broderimotiv, pyntesøm og sashiko velges i en liste med bilder, som lukker seg når du har valgt. Listen med motiver har grupper og søk.
+- Er et motiv mindre enn det som er tydelig i broderimaskin, får du et råd om høyden.
+- Nybegynner har et lite utvalg motiver.
+
 ## v0.30.0 (2026-12-27)
 
 - 29 pyntesømmer langs kanten, vist som små bilder i tre grupper: Sting, Border og Figurer. Nye er blant annet satengsøm, knapphullsting, heksesting, korssting, tunger, gresk bord, flette, asanoha, seigaiha, hjerter, blomster og ranke med blader.
