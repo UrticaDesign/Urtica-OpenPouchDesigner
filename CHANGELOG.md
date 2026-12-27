@@ -1,5 +1,38 @@
 # Endringer
 
+## v0.15.1 (2026-12-27)
+
+Åtte feil rettet etter en egen kontroll av utregningene. Hver har fått en test i `tests/kontroll.test.js`.
+
+- Sidestykker på lommebøker med lavere forside: mønsteret og syveiledningen sier nå at halvparten klippes speilvendt.
+- Snoren var for kort på snoreposer med to snorer. Hver snor får nå hele veien rundt og 30 cm til å knyte.
+- Borrelåsen på klaffen og motstykket på forsiden lå 10 mm forskjøvet.
+- Bøylelommebok med bøyle som er høyere enn lommeboken, ga et ødelagt mønster. Lommeboken tegnes nå høyere, og appen sier fra.
+- Bøylelommebok som er nesten like bred som ved hengselet, mistet et hjørne og fikk feil klippelinje.
+- Lomme på fôret som er flyttet til siden: syveiledningen sier hvordan merket overføres, så lommen kommer på riktig side.
+- Brettet lomme på avrundet klaff: små sløyfer i klippelinjen er fjernet.
+- Ferdig mål på snorepose med bunn oppgis som på lommebok med glidelås, med bredden øverst og bunnen for seg.
+
+## v0.15.0 (2026-12-27)
+
+- Nye lukkinger på klaff og konvolutt: knytebånd, strikkløkke, bredt strikk, klaff som stikkes inn i en stropp, avlang knapp med snorløkke, hekter, magnetlås, skjult magnet, stropp med spenne eller to D-ringer, vridelås, snøring og kohaze. De mer krevende hører til Erfaren.
+- Lukkingen merkes på klaffen og på forsiden, og er med i beslaglisten, stofflisten og syveiledningen. Appen sier fra når klaffen er for kort eller for lang.
+- Mål en gjenstand: skriv inn målene på det du vil ha etui til, og få forslag som passer.
+- Ny base: rulleetui, med lommer, bånd eller begge deler. Kanalene følger tykkelsen på tingene, og gjenbrukt gardinbånd kan brukes. Maler for verktøy, strikkepinner, blyanter, pensler og heklenåler.
+- Hussif, det historiske rulleetuiet til sysaker, med nåleblad, nålepute og kort historie med kilder.
+- Lite syskrin til en trådrulle. På små etuier ligger vrengeåpningen øverst på forsiden.
+
+## v0.14.0 (2026-12-27)
+
+- Lommer etter Urticas beskrivelse, hver for seg på fôret og på ytterstoffet, og på baksiden, forsiden eller klaffen: påsatt i dobbelt eller ett lag stoff, kortlommer, brettet og passpolert.
+- Påsatte lommer kan være rette, runde, spisse eller ha skrå åpning. Lommene lukkes med trykknapp, knapp, løkke rundt en knapp, borrelås eller glidelås, og kan flyttes til siden og opp og ned.
+- Brettede lommer forlenger stoffstykket med to ganger høyden. Ytterstoff og fôr får da hver sin mønsterdel med to dalbrett og et fjellbrett per lomme, og klaffens form speiles i folden.
+- Passpolerte lommer med eller uten lommepose, vannrett eller loddrett.
+- Løse skillevegger i trekkspillsidene, med egne lommer. Trekkspillsiden kan være vifteformet, og brettene stopper 1 cm over bunnen.
+- Snoren på klaffen kan gå rundt hele lommeboken eller rundt en knapp, og lengden regnes ut.
+- Snoreposen har firkanter i bunnen som standard i Erfaren. Ny mal: liten snorepose med bunn.
+- Lommene er med i syveiledningen, stofflisten og 3D-visningen, på alle fem språk.
+
 ## v0.13.0 (2026-12-27)
 
 - Fire nye språk: dansk, svensk, tysk og engelsk, også på mønster, syveiledning og broderifiler. Fagordene er kontrollert mot kilder, resten bør leses av en som syr på språket.

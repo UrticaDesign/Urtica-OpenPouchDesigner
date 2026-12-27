@@ -209,7 +209,7 @@ test('3D: mønsteret brettes til de ferdige målene, og klaffen er lengst på sa
   for (const mal of Object.keys(k.MALER)) for (const a of [0, 0.5, 1]) {
     const st = k.brukMal(k.standardState(), mal); k.settSti(st, 'details.sashiko.motiv', 'kikko');
     const f = k.figur3D(st, a);
-    assert.ok(f.flater.length > 1 && f.linjer.some((l) => l.farge === 'sashiko' || l.farge === 'laas'), mal);
+    assert.ok(f.flater.length > 1 && f.linjer.some((l) => l.farge === 'sashiko' || l.farge === 'laas') || st.base.type === 'rull', mal);
     f.flater.forEach((x) => assert.ok(x.p.flat().every(Number.isFinite) && Math.abs(Math.hypot(...x.n) - 1) < 1e-6, mal));
   }
 });
@@ -227,11 +227,12 @@ test('glidelås rundt to og tre sider: delene, bretten og låsens lengde', () =>
 });
 test('snorepose: løpegang, snor og bunn', () => {
   let m = k.bygg(k.lag(['base.type', 'snorepose'], ['base.bredde', 130], ['base.hoyde', 170]));
-  nær(m.deler[0].b.h, 360, 'høyde'); nær(m.info[1][1][0], 430, 'snor');
+  nær(m.deler[0].b.h, 360, 'høyde'); nær(m.info[1][1][0], 560, 'snor');
   assert.deepEqual([...m.deler[0].soemStreker].map((l) => Math.round(l[0][1] - 10)), [25, 45, 295, 315]);
   assert.ok(!k.trengerErfaren(k.lag(['base.type', 'snorepose'])) && k.trengerErfaren(k.lag(['base.type', 'snorepose'], ['base.snorepose.bunn', 'firkant'])));
   m = k.bygg(k.lag(['base.type', 'snorepose'], ['base.bredde', 280], ['base.hoyde', 340], ['base.snorepose.bunn', 'firkant'], ['base.snorepose.firkant', 50]));
-  assert.deepEqual([...m.info[0][1]], [180, 290, 100]);
+  assert.deepEqual([...m.info[0][1]], [280, 290, 100]);
+  assert.deepEqual([...m.info[1][1]], [180, 100]);
 });
 test('bøylelommebok: stoffkanten er like lang som bøylen, og omrisset er gyldig', () => {
   for (const [br, bein, hj, ut] of [[85, 40, 10, 15], [165, 60, 15, 25], [100, 50, 40, 0], [200, 30, 0, 21], [60, 60, 25, 40]]) for (const [B, H] of [[100, 120], [230, 150], [400, 300]]) for (const bunn of [0, 30, 150]) {

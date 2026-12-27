@@ -8,6 +8,8 @@ Listen ligger også i appen, med søk.
 |---|---|---|---|---|
 | Lommebok | Pung / lommebog | Plånbok | Geldbörse / Portemonnaie | Wallet / pouch |
 | Snorepose | Snørepose | Snörpåse | Zugbeutel | Drawstring pouch |
+| Rulleetui | Rulleetui | Rullfodral | Rolletui | Roll-up case / tool roll |
+| Hussif | Hussif | Hussif | Hussif | Hussif / housewife |
 | Bøylelommebok | Bøjlepung | Bygelbörs | Bügelbörse | Frame purse / kiss-lock purse |
 | Myntlommebok | Møntpung | Myntbörs / portmonnä | Münzbörse / Münztäschchen | Coin purse |
 | Tetraederveske / trekantveske | Tetraeder-pung | Tetraederbörs / trekantsväska | Tetraeder-Täschchen / Pyramidentasche | Pyramid pouch / tetrahedron pouch |
@@ -84,6 +86,11 @@ Listen ligger også i appen, med søk.
 | Magnetlås | Magnetlås | Magnetlås | Magnetverschluss | Magnetic snap |
 | Borrelås | Burrebånd / velcro | Kardborreband | Klettverschluss | Hook and loop / Velcro |
 | Knytebånd | Bindebånd | Knytband | Bindeband | Tie closure / ribbon |
+| Avlang knapp / pinneknapp | Aflang knap / knebelknap | Avlång knapp / duffelknapp | Knebelknopf | Toggle button |
+| Hekter | Hægter | Hakar och hyskor | Haken und Ösen | Hooks and eyes |
+| Vridelås | Drejelås | Vridlås | Drehverschluss | Twist lock / turn lock |
+| Snøring | Snøring | Snörning | Schnürung | Lacing |
+| Kohaze (japanske metallhekter) | Kohaze (japanske metalhægter) | Kohaze (japanska metallhakar) | Kohaze (japanische Metallhaken) | Kohaze (Japanese metal clasps) |
 
 ## Søm og broderi
 

@@ -33,7 +33,8 @@ test('kontrollruten ligger inne på en mønsterdel, uten å røre noe annet', ()
     const g = tegn(k.brukMal(k.standardState(), id), format), q = g.kontroll, hva = `${id} ${format}`;
     assert.equal(q.s, 50);
     assert.ok(g.fliser.some((f) => q.x >= f.x && q.y >= f.y && q.x + 50 <= f.x + f.w && q.y + 50 <= f.y + f.h), hva);
-    assert.ok(g.deler.some((d) => [[0, 0], [50, 0], [50, 50], [0, 50]].every(([x, y]) => k.innenforPoly(d.soemPoly, q.x + x - d.pos.x, q.y + y - d.pos.y - g.tittelHoyde))), hva);
+    /* delene til syskrinet er for små, så der står ruten på ledig plass på arket */
+    if (id !== 'syskrin') assert.ok(g.deler.some((d) => [[0, 0], [50, 0], [50, 50], [0, 50]].every(([x, y]) => k.innenforPoly(d.soemPoly, q.x + x - d.pos.x, q.y + y - d.pos.y - g.tittelHoyde))), hva);
     for (const lag of ['layer-cut', 'layer-seam', 'layer-fold', 'layer-valley', 'layer-notches', 'layer-decoration']) for (const l of g.lagLinjer[lag])
       l.p.forEach((a, i) => { const b = l.p[(i + 1) % l.p.length]; if (l.lukket || i < l.p.length - 1) assert.ok(!k.klippSegment(a[0], a[1], b[0], b[1], q.x, q.y, 50, 50), hva + ' ' + lag); });
     g.tekster.filter((t) => t.lag !== 'layer-control').map(k.tekstRute).forEach((r) => assert.ok(r.x >= q.x + 50 || r.x + r.w <= q.x || r.y >= q.y + 50 || r.y + r.h <= q.y, hva + ' tekst'));
