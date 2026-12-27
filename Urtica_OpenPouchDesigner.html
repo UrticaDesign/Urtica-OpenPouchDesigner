@@ -164,9 +164,9 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
   header{flex-wrap:nowrap;gap:10px;padding:6px 12px;position:relative;z-index:5}
   header svg{height:36px}
   #tittel,#navnfelt span{display:none}
-  #navnfelt{flex:1;margin:0;min-width:0}
-  #navn{width:100%;font-weight:600}
-  #navnfelt #versjonsmerke{display:inline}
+  #navnfelt{flex:1;margin:0;min-width:0;flex-direction:column;align-items:stretch;gap:1px}
+  #navn{width:100%;font-weight:600;padding-top:3px;padding-bottom:3px}
+  #navnfelt #versjonsmerke{display:block;font-size:.72rem;line-height:1.2}
   main{display:flex;flex-direction:column;height:auto;min-height:0}
   /* mønsteret øverst, og Base, Detaljer og Eksport under hverandre */
   #visning{display:contents}
@@ -372,7 +372,7 @@ figure{margin:0;font-size:.78rem}figure svg{display:block;width:100%;height:150p
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.16.0';
+var UOPD_VERSJON = 'v0.16.1';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -446,7 +446,7 @@ function lommevalg(flate) { return { type: 'ingen', flate: flate, bredde: 90, ho
 function ting(antall, lengde, tykk) { return { antall: antall, lengde: lengde, tykk: tykk }; }
 function standardState() {
   return {
-    app: APP_ID, schemaVersion: 1, nivaa: 'nybegynner', enhet: 'cm', designNavn: 'Min lommebok', versjon: { nr: 1, auto: true, avtrykk: '', dato: '' },
+    app: APP_ID, schemaVersion: 1, nivaa: 'nybegynner', enhet: 'cm', designNavn: BASENAVN.klaff, navnFra: 'base', egetNavn: false, versjon: { nr: 1, auto: true, avtrykk: '', dato: '' },
     base: {
       type: 'klaff', bredde: 120, hoyde: 90, dybde: 0, soemrom: 10, vrengeaapning: 50,
       klaff: { hoyde: 60, form: 'rundet', symmetrisk: true, radiusV: 20, radiusH: 20, radiusL: 20, spissRadius: 0, skraaV: 60, skraaH: 60, skraaLavest: 100, skraaKant: 'rett', skraaBue: 60, bredde: 120, tunge: false,
@@ -1019,6 +1019,25 @@ function datoTekst(iso) {
 }
 function merkVersjon(s) { s.versjon.avtrykk = avtrykk(s); }
 function versjonTekst(s) { return 'v' + s.versjon.nr + (s.versjon.dato ? ' · ' + datoTekst(s.versjon.dato) : ''); }
+/* Navnet følger modellen eller malen, helt til brukeren skriver sitt eget. navnFra er 'base', 'tilfeldig' eller en av MALER. */
+function autoNavn(s) {
+  var m = eier(MALER, s.navnFra) ? MALER[s.navnFra] : null, b = s.base;
+  if (m && m.base.type === b.type && (b.type !== 'omslag' || ((m.base.omslag || {}).slag || 'bok') === b.omslag.slag)) return t(m.navn);
+  return s.navnFra === 'tilfeldig' ? t('Tilfeldig') + ' ' + t(BASENAVN[b.type]).toLowerCase() : t(BASENAVN[b.type]);
+}
+function oppdaterNavn(s) { if (!s.egetNavn) s.designNavn = autoNavn(s); }
+/* Et nytt design begynner på v1. Er navnet det samme som før, fortsetter nummeret, så to filer ikke får samme navn. */
+function nyttDesign(s, fra, forrige) {
+  s.navnFra = fra; s.egetNavn = forrige.egetNavn; s.designNavn = forrige.designNavn; oppdaterNavn(s);
+  s.versjon = s.designNavn === forrige.designNavn ? forrige.versjon : { nr: 1, auto: forrige.versjon.auto, avtrykk: '', dato: '' };
+  return s;
+}
+/* Lagrede design fra før v0.16.1 sier ikke hvor navnet kommer fra */
+function finnNavnFra(s, navn) {
+  function er(n) { return n === navn || Object.keys(ORDLISTER).some(function (k) { return ORDLISTER[k][n] === navn; }); }
+  if (typeof navn !== 'string' || !navn.trim() || er('Min lommebok') || er(BASENAVN[s.base.type])) return 'base';
+  return Object.keys(MALER).filter(function (id) { return MALER[id].base.type === s.base.type && er(MALER[id].navn); })[0] || null;
+}
 function designTittel(s) { return s.designNavn + ' ' + versjonTekst(s); }
 /* Navnet foran i alle filnavn: bare a–z, tall og bindestrek, og ikke lenger enn maks før versjonen */
 function filstamme(s, maks) {
@@ -1042,6 +1061,9 @@ function rensState(inn) {
   var gammel = hentSti(inn, 'details.stropp.type');
   if (gammel === 'haandledd') ut.details.stropp.type = 'haandhekte';
   if (hentSti(inn, 'details.fester') === undefined && (gammel === 'haandledd' || gammel === 'skulder')) { ut.details.fester.plass = gammel === 'skulder' ? 'begge' : 'hoyre'; ut.details.fester.bredde = ut.details.stropp.bredde; }
+  if (typeof inn.egetNavn === 'boolean') { ut.egetNavn = inn.egetNavn; if (inn.navnFra === 'tilfeldig' || eier(MALER, String(inn.navnFra))) ut.navnFra = inn.navnFra; }
+  else { var fra = finnNavnFra(ut, inn.designNavn); ut.egetNavn = !fra; ut.navnFra = fra || 'base'; }
+  oppdaterNavn(ut);
   ut.base.glidelaas.form = glidelaasForm(ut);
   if (glidelaasDybde(ut) && typeof hentSti(inn, 'base.glidelaas.firkant') !== 'number' && ut.base.dybde > 0) ut.base.glidelaas.firkant = Math.max(5, Math.min(100, ut.base.dybde / 2));
   return ut;
@@ -1104,10 +1126,8 @@ function brukMal(state, id) {
   ny.nivaa = state.nivaa; ny.enhet = state.enhet; ny.ui = state.ui; ny.base.soemrom = state.base.soemrom; ny.details.hakk = state.details.hakk;
   flett(ny.base, m.base);
   if (m.details) flett(ny.details, m.details);
-  ny.designNavn = t(m.navn);
-  if (ny.designNavn === state.designNavn) ny.versjon = state.versjon;
   standardLukking(ny);
-  return ny;
+  return nyttDesign(ny, id, state);
 }
 
 /* Et tilfeldig design på samme base: en mal der mål og former er blandet på nytt.
@@ -1142,7 +1162,7 @@ function tilfeldigDesign(state, tall) {
       if (f.etter) f.etter(s);
     });
     if (!erfaren && trengerErfaren(s)) continue;
-    if (!bygg(s).varsler.length) { s.designNavn = t('Tilfeldig') + ' ' + t(BASENAVN[type]).toLowerCase(); if (s.designNavn === state.designNavn) s.versjon = state.versjon; return s; }
+    if (!bygg(s).varsler.length) return nyttDesign(s, 'tilfeldig', state);
   }
   return brukMal(state, maler[0]);
 }
@@ -2928,7 +2948,7 @@ function etuiForslag(state) {
 function brukForslag(state, f) {
   var s = JSON.parse(JSON.stringify(state)), ny = standardState().base;
   ny.soemrom = state.base.soemrom; flett(ny, f.base); s.base = ny; standardLukking(s);
-  return s;
+  return nyttDesign(s, 'base', state);
 }
 
 /* ---------- Base 6: bøylelommebok ---------- */
@@ -12791,6 +12811,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     $('menynivaa').textContent = state.nivaa === 'erfaren' ? t('Erfaren') : t('Nybegynner');
     $('nivaa').value = state.nivaa; $('enhet').value = state.enhet;
     if (document.activeElement !== $('navn')) $('navn').value = state.designNavn;
+    $('navn').placeholder = autoNavn(state);
     document.querySelectorAll('#baser button').forEach(function (b) { b.hidden = ERFARENBASER.indexOf(b.dataset.base) >= 0 && state.nivaa !== 'erfaren'; b.setAttribute('aria-pressed', String(b.dataset.base === state.base.type)); });
   }
 
@@ -12888,6 +12909,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   }
   function lagreLokalt() { try { localStorage.setItem(LAGER, JSON.stringify(state)); } catch (e) { /* privat nettleservindu: designet huskes ikke */ } }
   function tegnAlt() {
+    oppdaterNavn(state);
     var n = new Date();
     sjekkVersjon(state, [n.getFullYear(), n.getMonth() + 1, n.getDate()].map(function (v) { return String(v).padStart(2, '0'); }).join('-'));
     var m = bygg(state);
@@ -13174,7 +13196,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   function byggBaser() { Object.keys(BASENAVN).forEach(function (type) {
     var s = standardState(); s.base.type = type;
     var b = el('button', { type: 'button', 'data-base': type }, [type === 'snorepose' ? svgFra(POSEIKON) : figur(s, 46), el('span', { tekst: t(BASENAVN[type]) })]);
-    b.addEventListener('click', function () { if (state.base.type !== type) { state.base.type = type; standardBunn(state); } skjult = null; vis.tilpasset = true; tegnAlt(); });
+    b.addEventListener('click', function () { if (state.base.type !== type) { state.base.type = type; standardBunn(state); nyttDesign(state, 'base', { designNavn: state.designNavn, egetNavn: state.egetNavn, versjon: state.versjon }); } skjult = null; vis.tilpasset = true; tegnAlt(); });
     $('baser').append(b);
   }); }
   $('mal').addEventListener('change', function () {
@@ -13198,9 +13220,8 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     }
   })();
   function visSpraak(kode) {
-    var standard = t('Min lommebok');
     settSpraak(kode);
-    if (state.designNavn === standard) state.designNavn = t('Min lommebok');
+    oppdaterNavn(state);
     document.documentElement.lang = SPRAAK; $('spraak').value = SPRAAK;
     FASTTEKST.forEach(function (x) {
       var kjerne = x.s.trim(), ny = x.s.replace(kjerne, function () { return t(kjerne); });
@@ -13239,13 +13260,14 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     });
   }
   faner.forEach(function (b) { b.addEventListener('click', function () { velgFane(b); }); });
-  if (!mobil.matches) velgFane(faner[0]); /* på telefon er mønsteret alene først */
+  velgFane(faner[0]); /* Base er åpen ved oppstart, på alle skjermer */
   $('enhet').addEventListener('change', function () { state.enhet = this.value; tegnAlt(); });
   $('nivaa').addEventListener('change', function () { byttNivaa(this.value); visMeny(false); });
-  $('navn').addEventListener('input', function () { state.designNavn = this.value; tegnAlt(); });
+  $('navn').addEventListener('input', function () { state.egetNavn = this.value.trim() !== ''; state.designNavn = this.value; tegnAlt(); });
+  $('navn').addEventListener('blur', function () { this.value = state.designNavn; }); /* er feltet tømt, kommer navnet på modellen tilbake */
   $('nytt').addEventListener('click', function () {
     var forrige = state;
-    skjult = null; state = standardState(); state.enhet = forrige.enhet; state.nivaa = forrige.nivaa; state.ui = forrige.ui; state.versjon = forrige.versjon; standardBunn(state); vis.tilpasset = true; tegnAlt();
+    skjult = null; state = standardState(); state.enhet = forrige.enhet; state.nivaa = forrige.nivaa; state.ui = forrige.ui; standardBunn(state); nyttDesign(state, 'base', { designNavn: forrige.designNavn, egetNavn: false, versjon: forrige.versjon }); vis.tilpasset = true; tegnAlt();
   });
   [['pdf', velgPDF], ['hoved', velgPDF], ['syfil', lastSy], ['svg', lastSVG], ['dxf', lastDXF], ['broderi', lastBroderi], ['lagre', lagre]].forEach(function (k) { $(k[0]).addEventListener('click', k[1]); });
   $('balanse').addEventListener('input', function () { state.details.bro.balanse = Number(this.value); tegnAlt(); });

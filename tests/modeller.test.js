@@ -106,3 +106,27 @@ test('etui til pass, bok og papirlommetørklær: det er plass til innholdet', ()
   assert.ok(p.soem.w >= 110 + 25 && H >= 55 + 25);
   nær(y[0] + p.soem.h - y[1] - H, s.base.omslag.overlapp, 'kantene over hverandre');
 });
+test('navnet på designet følger modellen og malen, men et eget navn beholdes', () => {
+  let s = k.standardState();
+  assert.equal(s.designNavn, 'Brettet lommebok med klaff');
+  s.versjon = { nr: 4, auto: true, avtrykk: 'x', dato: '2026-12-27' };
+  s = k.brukMal(s, 'pennal'); assert.equal(s.designNavn, 'Pennal med glidelås'); assert.equal(s.versjon.nr, 1);
+  assert.match(k.filstamme(s, 40), /^pennal-med-glidelas-v1/);
+  s.versjon.nr = 3; assert.equal(k.brukMal(s, 'pennal').versjon.nr, 3); /* samme navn: nummeret fortsetter */
+  /* byttes basen, passer ikke malnavnet lenger */
+  s.base.type = 'kome'; k.oppdaterNavn(s); assert.equal(s.designNavn, 'Komebukuro');
+  assert.match(k.tilfeldigDesign(s).designNavn, /^Tilfeldig komebukuro$/);
+  k.settSpraak('en'); k.oppdaterNavn(s); s.navnFra = 'base'; assert.equal(k.brukMal(s, 'pennal').designNavn, 'Pencil case with zipper'); k.settSpraak('nb');
+  /* eget navn */
+  s.egetNavn = true; s.designNavn = 'Til mormor'; s.versjon.nr = 5;
+  for (const n of [k.brukMal(s, 'pass'), k.tilfeldigDesign(s), k.brukForslag(s, k.etuiForslag(s)[0])]) { assert.equal(n.designNavn, 'Til mormor'); assert.equal(n.versjon.nr, 5); }
+  assert.equal(k.rensState(JSON.parse(JSON.stringify(s))).designNavn, 'Til mormor');
+  s.egetNavn = false; k.oppdaterNavn(s); assert.equal(s.designNavn, 'Komebukuro');
+});
+test('navn i lagrede design fra eldre versjoner: standardnavn følger modellen, egne navn beholdes', () => {
+  const gammel = (navn, ...p) => { const s = JSON.parse(JSON.stringify(k.lag(...p))); delete s.egetNavn; delete s.navnFra; s.designNavn = navn; return k.rensState(s); };
+  assert.equal(gammel('Min lommebok', ['base.type', 'snorepose']).designNavn, 'Snorepose');
+  assert.equal(gammel(k.ORDLISTER.de['Min lommebok'], ['base.type', 'rull']).designNavn, 'Rulleetui');
+  assert.equal(gammel('Brilleetui').navnFra, 'briller');
+  const s = gammel('Til mormor'); assert.ok(s.egetNavn); assert.equal(s.designNavn, 'Til mormor');
+});

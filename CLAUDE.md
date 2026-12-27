@@ -27,6 +27,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Hver symetode har egen sashiko: `haandSting` (mellomrom der linjer krysser), `maskinLoep` (få, sammenhengende løp) og `broderiLoep`. `sashikoEtter` sier om den sys gjennom alle lag etter vending, og `sashikoSteg` gir teksten.
 - `details.fester` er stroppene på lommeboken (og ringen i dem), `details.stropp` er hank eller rem. `stroppSteg` gir teksten.
 - Verktøyene i mønstervinduet ligger i `state.ui` (rutenett, `vislag`, `linjestyrke`, `stil`, `linjemaal`) og teller ikke som endring av designet.
+- Navn: `autoNavn` følger basen eller malen (`navnFra`) til brukeren skriver et eget (`egetNavn`). `nyttDesign` kalles når modellen byttes.
 - Versjon og dato: `sjekkVersjon` øker nummeret når designet er endret etter en nedlasting, `merkVersjon` kalles ved nedlasting, og `filstamme` lager filnavnet. Skjermen sender inn dagens dato.
 - Pyntesøm og broderimotiver: `pyntLinjer` og `MOTIV`. `leggTilMotiv` kjøres etter at delene er laget, finner plass på flaten og fjerner sashiko og quilting under motivet.
 - Skrå klaff: `klaffPunkter` gir hjørnene, `klaffTopp` avrundingen. Buer er hjørner med stor radius, og de som går innover er merket med `true` til slutt.
@@ -43,6 +44,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Brettede lommer: `brettListe` gir foldene, `brettVei` veien langs stoffet, `brettUt` omrisset og `brettedeDeler` ytterstoff og fôr hver for seg. Fôret tegnes da fra retten, speilvendt mot ytterstoffet.
 - Skillevegger: `sideMaal` er trekkspillsiden, `veggdeler` veggene.
 - `utskriftRaad` er rådet om 100 % og kontrollruten. Det vises i Eksport, i boksen før nedlasting, på første side i PDF-en og i syveiledningen.
+- Base er åpen ved oppstart på alle skjermer.
 - Mobil (under 760 px): mønsteret øverst og Base, Detaljer og Eksport under hverandre. `plasserKnapper` flytter PDF-knappen ut av menyen, og klassen `redigerer` på `html` holder forhåndsvisningen synlig. App-ikonene ligger som data-URI i hodet, fra Urtica OpenPlot.
 - 3D (bare Erfaren): `figur3D` i kjernen bretter mønsteret til flater og linjer i rommet, `tegn3D` i appen tegner dem med dybdebuffer.
 - Venstre og høyre i skjemaet gjelder den ferdige lommeboken sett forfra. Klaffen er speilvendt på mønsteret.

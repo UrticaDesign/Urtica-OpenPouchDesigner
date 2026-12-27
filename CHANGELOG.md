@@ -1,5 +1,11 @@
 # Endringer
 
+## v0.16.1 (2026-12-27)
+
+- Base er åpen ved oppstart på alle skjermer, også på mobil.
+- Navnet på designet følger modellen eller malen du velger, og språket. Skriver du et eget navn, beholdes det. Tømmer du feltet, kommer det automatiske navnet tilbake. En ny modell begynner på v1.
+- Navnet har fått plass på mobil.
+
 ## v0.16.0 (2026-12-27)
 
 - Ny base i Erfaren: boks med glidelås, med fri lengde, høyde og dybde. Maler for pennal og stor boks.
