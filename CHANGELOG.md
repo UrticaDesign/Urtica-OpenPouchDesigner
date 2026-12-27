@@ -1,5 +1,27 @@
 # Endringer
 
+## v0.27.0 (2026-12-27)
+
+- Fire nye japanske modeller under Erfaren: shingen-bukuro, sukiyabukuro, tabako-ire og hakoseko.
+- Shingen-bukuro har rund bunn, 6 eller 8 hemper og to snorer. Rund bunn er et valg på komebukuro, og det finnes en mal i barnestørrelse.
+- Hakoseko er en ny base: tre plater av papp i et sydd omslag, og et bånd rundt. Den er en egen forenkling, uten speil og lommer.
+- Sukiyabukuro og tabako-ire bygger på den brettede lommeboken med klaff.
+
+## v0.26.0 (2026-12-27)
+
+- Sashiko går som standard 4 mm forbi sømlinjen, så det ikke blir en tom stripe langs kanten. «Stopp før sømmen» er et valg, med egen avstand. Sashiko for hånd sys nå før sammensying som standard.
+- Sashikoen holder seg unna knapper, trykknapper, hull og glidelås. Det kan slås av.
+- Nytt under Eksport: Sashikoark til håndsøm, som PDF med syplan og som SVG. Det kan speilvendes til strykepenn, og SVG-en kan ha bare stingene, til penplotter.
+- Lagrede design og delte lenker med sashiko ser ut som før.
+- Kontrollruten kostet et eget ark på noen lommebøker med sashiko. Det er rettet.
+
+## v0.25.1 (2026-12-27)
+
+- Lastes siden på nytt, står alt som før: åpent panel, rulling og angreliste. Base er fortsatt åpen når appen startes.
+- Skjemaet hopper ikke lenger når et valg legger til eller fjerner felter over det.
+- Store design med tett sashiko i broderimaskin kunne stoppe med en feil. Det er rettet.
+- Navn og merker har fått en lys kant, så de kan leses oppå sashiko, quilting og broderi. Arknavnet ligger ikke lenger over kontrollruten.
+
 ## v0.25.0 (2026-12-27)
 
 - Del design: en lenke som åpner nøyaktig samme design, med mål, valg, navn og versjon. Alt ligger i selve lenken, og ingenting lagres på nett.

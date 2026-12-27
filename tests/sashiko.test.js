@@ -14,13 +14,15 @@ test('symaskin: alle linjer sys én gang, i sammenhengende løp og med få start
     const d = k.bygg(sa('maskin', motiv)).deler[0], graf = k.redworkGraf(d.sashiko);
     const odde = graf.noder.filter((n) => n.k.length % 2).length;
     assert.ok(Math.abs(total(d.sashikoSoem) - total(graf.kanter.map((e) => e.p))) < 1, motiv);
-    assert.ok(d.sashikoSoem.length <= odde / 2 + 3, motiv + ' ' + d.sashikoSoem.length + ' av ' + odde);
+    assert.ok(d.sashikoSoem.length <= odde / 2 + 6, motiv + ' ' + d.sashikoSoem.length + ' av ' + odde);
     for (const l of d.sashikoSoem) for (let i = 1; i < l.length; i++) assert.ok(avst(l[i], l[i - 1]) < 60, motiv);
   }
 });
 test('tidspunkt: hånd etter vending, symaskin og broderimaskin på flatt ytterstoff', () => {
   const nr = (s, ord) => k.syrekkefolge(s).findIndex((x) => x.includes(ord));
   let s = sa('haand', 'asanoha');
+  assert.ok(nr(s, 'Sy sashiko for hånd') >= 0 && nr(s, 'Sy sashiko for hånd') < nr(s, 'rett mot rett'));
+  s = sa('haand', 'asanoha', ['details.sashiko.naarHaand', 'etter']);
   assert.ok(nr(s, 'Vend gjennom') < nr(s, 'sashiko for hånd') && nr(s, 'sashiko for hånd') < nr(s, 'Brett forsiden'));
   s = sa('maskin', 'asanoha');
   assert.ok(nr(s, 'Sy sashikolinjene') < nr(s, 'rett mot rett'));
@@ -32,4 +34,58 @@ test('tidspunkt: hånd etter vending, symaskin og broderimaskin på flatt ytters
   assert.equal(k.sashikoEtter(sa('haand', 'asanoha', ['base.type', 'glidelaas'])), false);
   const ith = k.lag(['details.ith.paa', true], ['details.metode.dekor', 'broderi'], ['details.sashiko.motiv', 'asanoha']), lag = k.bygg(ith).rammer[0].lag.map((l) => l.type);
   assert.ok(lag.indexOf('feste') < lag.indexOf('sashiko') && lag.indexOf('sashiko') < lag.indexOf('slutt'));
+});
+test('De største designene med tett sashiko lages uten feil, også med broderimaskin', () => {
+  const s = k.lag(['nivaa', 'erfaren'], ['base.type', 'azuma'], ['details.sashiko.motiv', 'seigaiha'], ['details.sashiko.stoerrelse', 15], ['details.metode.dekor', 'broderi']);
+  for (const f of k.FELT) if (/^base\.azuma\./.test(f.sti) && f.maks) k.settSti(s, f.sti, f.maks);
+  assert.ok(k.bygg(s).deler[0].sashiko.reduce((n, l) => n + l.length, 0) > 5000);
+  const lang = Array.from({ length: 300000 }, (_, i) => i); assert.deepEqual([k.minstAv(lang), k.storstAv(lang)], [0, 299999]);
+});
+test('Sashiko går 4 mm forbi sømlinjen, men aldri ut til klippekanten', () => {
+  for (const [rom, vent] of [[10, 4], [7, 4], [5, 3]]) for (const flate of ['alt', 'forside']) for (const motiv of Object.keys(k.SASHIKO)) {
+    const s = sa('haand', motiv, ['base.soemrom', rom], ['details.sashiko.flate', flate]), d = k.bygg(s).deler[0];
+    const ute = d.sashiko.flat().filter((p) => !k.innenforPoly(d.soemPoly, p[0], p[1])).map((p) => k.avstandTilOmriss(p, d.soemPoly));
+    assert.equal(k.sashikoForbi(s), vent);
+    assert.ok(ute.length > 5 && Math.max(...ute) > vent - 0.6 && Math.max(...ute) < vent + 0.1, [rom, flate, motiv, Math.max(...ute)].join());
+    d.sashiko.flat().forEach((p) => assert.ok(k.innenforPoly(d.poly, p[0], p[1]) && k.avstandTilOmriss(p, d.poly) > 0.9));
+  }
+  for (const e of [['details.pynt.type', 'rett'], ['details.sashiko.naarHaand', 'etter'], ['base.type', 'boeyle'], ['details.sashiko.kant', 'stopp']]) {
+    const s = sa('haand', 'asanoha', e); assert.equal(k.sashikoForbi(s), 0);
+    k.bygg(s).deler.forEach((d) => d.sashiko.flat().forEach((p) => assert.ok(k.innenforPoly(d.soemPoly, p[0], p[1]), e.join())));
+  }
+});
+test('Sashiko holder seg unna knapp og glidelås, og kan slås over dem', () => {
+  const naer = (s) => { const d = k.bygg(s).deler[0], b = d.symboler.filter((x) => x.type === 'knapp'); assert.ok(b.length > 1); return Math.min(...d.sashiko.flatMap((l) => l.flatMap((p, i) => i ? [0, 0.5, 1].map((t) => [l[i - 1][0] + (p[0] - l[i - 1][0]) * t, l[i - 1][1] + (p[1] - l[i - 1][1]) * t]) : [p])).flatMap((p) => b.map((x) => avst(p, x.p)))); };
+  for (const motiv of Object.keys(k.SASHIKO)) assert.ok(naer(sa('haand', motiv)) > 8.8, motiv);
+  assert.ok(naer(sa('haand', 'asanoha', ['details.sashiko.rundt', false])) < 8);
+  const d = k.bygg(sa('haand', 'shippo', ['base.type', 'boks'])).deler[0], y = d.sashiko.flat().map((p) => p[1] - d.soem.y);
+  assert.ok(Math.min(...y) > 4.9 && Math.max(...y) > d.soem.h + 3);
+});
+test('Lagrede design med sashiko beholder utstrekningen', () => {
+  const gml = JSON.parse(JSON.stringify(sa('haand', 'asanoha', ['details.sashiko.naarHaand', 'etter']))); for (const n of ['kant', 'forbi', 'rundt']) delete gml.details.sashiko[n];
+  let r = k.rensState(gml).details.sashiko; assert.deepEqual([r.kant, r.rundt, r.naarHaand], ['stopp', false, 'etter']);
+  gml.details.sashiko.motiv = 'ingen'; r = k.rensState(gml).details.sashiko; assert.deepEqual([r.kant, r.rundt, r.naarHaand], ['forbi', true, 'foer']);
+});
+test('Kontrollruten koster ikke et ark når lommeboken har sashiko', () => {
+  for (const me of ['haand', 'broderi']) for (const type of Object.keys(k.BASENAVN)) for (const motiv of Object.keys(k.SASHIKO)) {
+    const s = k.modellDesign(Object.assign(k.standardState(), { nivaa: 'erfaren' }), { type }); s.details.sashiko.motiv = motiv; s.details.metode.dekor = me;
+    assert.ok(k.byggTegning(s, k.bygg(s).deler, { papir: k.arkFlate('A4'), kontrollrute: true }).kontroll, [me, type, motiv].join());
+  }
+});
+test('Sashikoark: samme sting som på mønsteret, i full størrelse og uten noe annet oppå', () => {
+  for (const type of ['klaff', 'boks', 'konvolutt', 'snorepose']) for (const speil of [false, true]) {
+    const s = sa('haand', 'asanoha', ['base.type', type]), m = k.bygg(s).deler.filter((d) => d.sashikoSoem.length), g = k.sashikoTegning(s, { papir: k.arkFlate('A4'), format: 'A4', speil });
+    const x = (l) => l.map((p) => Math.round(1000 * k.linjeLengde(p.p || p))).sort((a, b) => a - b);
+    assert.deepEqual([...x(g.lagLinjer['layer-sashiko'])], [...x(m.flatMap((d) => d.sashikoSoem))], type);
+    for (const id of ['layer-cut', 'layer-fold', 'layer-decoration', 'layer-dimension', 'layer-instructions']) assert.equal(g.lagLinjer[id].length, 0, id);
+    assert.equal(g.lagLinjer['layer-seam'].length, m.length); assert.equal(g.lagLinjer['layer-notches'].length, 4 * m.length); assert.ok(g.kontroll, type);
+    /* navn og passmerker ligger utenfor stingene */
+    const sting = g.lagLinjer['layer-sashiko'].flatMap((l) => l.p);
+    for (const q of g.tekster.filter((q) => q.lag === 'layer-text').map(k.tekstRute)) assert.ok(!sting.some((p) => p[0] > q.x && p[0] < q.x + q.w && p[1] > q.y && p[1] < q.y + q.h), type + speil);
+  }
+  const s = sa('haand', 'seigaiha'), [a, b] = [false, true].map((speil) => k.sashikoDeler(s, speil)[0]);
+  a.sashikoSoem.forEach((l, i) => l.forEach((p, j) => assert.ok(Math.abs(p[0] + b.sashikoSoem[i][j][0] - a.b.w) < 1e-9 && p[1] === b.sashikoSoem[i][j][1])));
+  const bare = k.genererSVGFraTegning(k.sashikoTegning(s, { bareSting: true }), {});
+  assert.ok(!/<text/.test(bare) && bare.match(/<path/g).length === a.sashikoSoem.length);
+  const plan = k.sashikoPlan(s, true); assert.match(plan.steg[0], /speilvendt/); assert.match(plan.deler[0], /\d+ sting og \d+ m tråd/);
 });

@@ -18,13 +18,14 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 
 ## Oppbygning
 
-- Mellom `/* KJERNE START */` og `/* KJERNE SLUTT */`: `FELT` (alle innstillinger, grenser og når de vises), én funksjon per base (`byggKlaff`, `byggKonvolutt`, `byggGlidelaas`, `byggRundt` for glidelås rundt kanten, `byggKort`, `byggSnorepose`, `byggBoeyle`, `byggRull`, `byggBoks`, `byggKome`, `byggOmslag`, `byggSkrin`, `byggAzuma`), `leggTilDetaljer` (lommer, stropp), `lagDel` (omriss, klippelinje, hakk) og eksporten fra OpenBagDesigner v0.6.38. Ingen DOM her.
+- Mellom `/* KJERNE START */` og `/* KJERNE SLUTT */`: `FELT` (alle innstillinger, grenser og når de vises), én funksjon per base (`byggKlaff`, `byggKonvolutt`, `byggGlidelaas`, `byggRundt` for glidelås rundt kanten, `byggKort`, `byggSnorepose`, `byggBoeyle`, `byggRull`, `byggBoks`, `byggKome`, `byggOmslag`, `byggSkrin`, `byggAzuma`, `byggHakoseko`), `leggTilDetaljer` (lommer, stropp), `lagDel` (omriss, klippelinje, hakk) og eksporten fra OpenBagDesigner v0.6.38. Ingen DOM her.
 - Etter kjernen: `FAGORDBOK` og skjermbildet. `docs/fagordbok.md` har samme ord, så endre begge.
 - Omriss går med klokken, y peker ned. `lagOmriss` tar hjørner `[x, y, radius]`.
 - En ny innstilling: legg den i `standardState()` og `FELT`. Skjema, lagring og kontroll av designfiler følger da med.
 - Glidelåsbasen: `lagKropp` former fire kanter hver for seg, og `glidelaasMaal` gir målene som mønster, figur og tekst deler.
 - Sashiko: `SASHIKO` har motivene, og hver del melder `flater` (forside, bakside, klaff) med `snu` når de står på hodet på mønsteret. `details.metode` er symetoden.
 - Hver symetode har egen sashiko: `haandSting` (mellomrom der linjer krysser), `maskinLoep` (få, sammenhengende løp) og `broderiLoep`. `sashikoEtter` sier om den sys gjennom alle lag etter vending, og `sashikoSteg` gir teksten.
+- Sashikoens utstrekning: `sashikoForbi` gir hvor langt den går forbi sømlinjen (0 når den må stoppe før), og `holdSashikoUnna` klipper den rundt knapper, hull og glidelås. Sashikoarket: `sashikoDeler`, `sashikoTegning` (`kunSting` i `byggTegning`) og `sashikoPlan`.
 - `details.fester` er stroppene på lommeboken (og ringen i dem), `details.stropp` er hank eller rem. `stroppSteg` gir teksten.
 - Verktøyene i mønstervinduet ligger i `state.ui` (rutenett, `vislag`, `linjestyrke`, `stil`, `linjemaal`) og teller ikke som endring av designet.
 - Avdelingene i Base står i `AVDELINGER`. En modell er en base (`type`) eller en mal (`mal`), og kan stå flere steder.
@@ -44,7 +45,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Tetthet: `broderiTetthet` teller stikk innen 0,5 mm, `broderiVurdering` gir grad og grunner, og `broderiForslag` prøver endringer uten å røre målene på lommeboken. Rammene står i `RAMMELISTE`.
 - ITH: `ithLag` gir sømmene i rekkefølge med `beskjed` og `stopp`, `sluttsoem` er sømlinjen uten vrengeåpningen, og `ithSteg` er teksten brukeren følger. Alt må få plass i én ramme (`ithRamme`), ellers settes `ithFeil`.
 - Lukkinger: `lukketype` gir lukkingen som brukes (basen kan avvise valget), `LUKKE` sier hva som passer hvor, `lukkemerker` setter merkene på klaffen og forsiden, `lukkedeler` strimler og beslag, `lukkeSteg` teksten.
-- Boks: `boksMaal` (to like stykker, lengde + høyde ganger dybde + høyde minus halve den synlige låsen, og firkanter på halve høyden). Komebukuro: `byggKome`. Pass, bok og lommetørklær: `omslagMaal`, med slag `bok` eller `lommetoerkle`. Baser med dybde står i `ERFARENBASER`.
+- Boks: `boksMaal` (to like stykker, lengde + høyde ganger dybde + høyde minus halve den synlige låsen, og firkanter på halve høyden). Komebukuro: `byggKome`, og `byggKomeRund` når bunnen er rund (shingen-bukuro). Hakoseko: `hakosekoMaal`, en stripe der pappen skyves inn fra den åpne enden. Pass, bok og lommetørklær: `omslagMaal`, med slag `bok` eller `lommetoerkle`. Baser med dybde står i `ERFARENBASER`.
 - Rulleetui: `rullMaal` regner kanaler, lommehøyde, klaff og bånd av `base.rull.t1` til `t6`. Fôret ses fra den andre siden, så alt er speilvendt på hoveddelen.
 - Mål en gjenstand: `state.ui.ting`, `etuiForslag` og `brukForslag`. I flate etuier legges tykkelsen til bredde og høyde.
 - Lommer på flere flater: `LOMMEPLASSER` har tre plasser på hvert stoff (`lomme`, `lomme2`, `lomme3` og `utelomme`, `utelomme2`, `utelomme3`), og `lommeflate` sørger for at to ikke havner på samme flate. `brettListe` samler foldene fra alle plassene på et stoff, `sideMedLomme` er brettet lomme på siden, og `lommefigurer` tegner dem under «Ferdig».
@@ -52,7 +53,8 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Brettede lommer: `brettListe` gir foldene, `brettVei` veien langs stoffet, `brettUt` omrisset og `brettedeDeler` ytterstoff og fôr hver for seg. Fôret tegnes da fra retten, speilvendt mot ytterstoffet.
 - Skillevegger: `sideMaal` er trekkspillsiden, `veggdeler` veggene.
 - `utskriftRaad` er rådet om 100 % og kontrollruten. Det vises i Eksport, i boksen før nedlasting, på første side i PDF-en og i syveiledningen.
-- Base er åpen ved oppstart på alle skjermer.
+- Base er åpen ved oppstart på alle skjermer. `huskOkt` og `hentOkt` (sessionStorage) gir panel, rulling og angreliste tilbake etter en ny lasting.
+- Bruk `minstAv` og `storstAv`, aldri `Math.min.apply`: lange lister stopper appen, først i Safari.
 - Mobil (under 760 px): mønsteret øverst og Base, Detaljer og Eksport under hverandre. `plasserKnapper` flytter PDF-knappen ut av menyen, og klassen `redigerer` på `html` holder forhåndsvisningen synlig. App-ikonene ligger som data-URI i hodet, fra Urtica OpenPlot.
 - 3D (bare Erfaren): `figur3D` i kjernen bretter mønsteret til flater og linjer i rommet, `tegn3D` i appen tegner dem med dybdebuffer.
 - Venstre og høyre i skjemaet gjelder den ferdige lommeboken sett forfra. Klaffen er speilvendt på mønsteret.

@@ -262,3 +262,26 @@ test('Snorepose: hemper, hull, bue, kanal på innsiden, hullbånd og trådhemper
   const s = k.lag(['base.type', 'snorepose'], ['base.bredde', 160], ['base.hoyde', 200], ['base.snorepose.loep', 'bue'], ['base.snorepose.bue', 20]), y = k.bygg(s).deler[0].soemPoly.map((p) => p[1]);
   assert.ok(Math.abs(Math.max(...y) - Math.min(...y) - 440) < 0.2); /* to ganger høyden og buen */
 });
+
+test('shingen-bukuro: sidene går rundt bunnen, og hempene står jevnt', () => {
+  for (const hemper of [6, 8]) {
+    const s = k.lag(['base.type', 'kome'], ['base.bredde', 190], ['base.hoyde', 180], ['base.kome.bunn', 'rund'], ['base.kome.hemper', hemper]);
+    s.nivaa = 'erfaren';
+    const m = alleTing(s), side = m.deler.find((d) => d.id === 'side'), bunn = m.deler.find((d) => d.id === 'bunn');
+    nær(2 * (side.b.w - 20), k.polyLengde ? k.polyLengde(bunn.soemPoly) : Math.PI * 190, 'rundt bunnen', 1);
+    nær(bunn.b.w - 20, 190, 'diameteren');
+    const x = side.symboler.filter((q) => q.type === 'kryss').map((q) => q.p[0]);
+    assert.equal(x.length, hemper / 2);
+    nær(x[1] - x[0], 2 * (x[0] - 10), 'avstanden over sidesømmen er den samme', 0.01);
+    assert.equal(m.deler.find((d) => d.id === 'hempe').antall.ytter, hemper);
+    assert.equal(m.varsler.length, 0);
+  }
+});
+test('hakoseko: innsiden får plass bak forsiden, og båndet når rundt', () => {
+  const s = k.lag(['base.type', 'hakoseko']); s.nivaa = 'erfaren';
+  const m = alleTing(s), h = m.deler.find((d) => d.id === 'hoveddel'), b = m.deler.find((d) => d.id === 'baand');
+  nær(h.b.h - 20, 70 + 23 + 70 + 20 + 66, 'lengden på stripen');
+  assert.ok(b.b.w - 20 > 2 * (120 + 20 + 2 * 1.5), 'båndet er lengre enn omkretsen');
+  assert.equal(m.deler.length, 2);
+  assert.equal(m.varsler.length, 0);
+});

@@ -126,7 +126,7 @@ test('vinylkutter: 12 × 12 inch, margen holdes, og hele deler er én lukket lin
 const sash = (type, motiv, ...e) => med(['base.type', type], ['base.bredde', 180], ['base.hoyde', 140], ['details.sashiko.motiv', motiv], ...e);
 test('sashiko holder avstanden til sømlinjen, på alle baser og med alle motiver', () => {
   for (const type of Object.keys(k.BASENAVN)) for (const motiv of Object.keys(k.SASHIKO)) for (const flate of ['alt', 'bakside', 'forside']) {
-    const m = k.bygg(sash(type, motiv, ['details.sashiko.flate', flate], ['base.glidelaas.form', 'rundet'])), hva = [type, motiv, flate].join();
+    const m = k.bygg(sash(type, motiv, ['details.sashiko.kant', 'stopp'], ['details.sashiko.flate', flate], ['base.glidelaas.form', 'rundet'])), hva = [type, motiv, flate].join();
     assert.ok(m.deler.some((d) => d.sashiko.length > 3), hva);
     for (const d of m.deler) d.sashiko.forEach((l) => l.filter((p, i) => i % 5 === 0).forEach((p) => {
       assert.ok(k.innenforPoly(d.soemPoly, p[0], p[1]) && k.avstandTilOmriss(p, d.soemPoly) > 4.7, hva);
