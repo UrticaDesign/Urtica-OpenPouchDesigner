@@ -73,11 +73,6 @@ test('skrå glidelås: delene blir skrå firkanter, låsen følger linjen, og f�
   assert.equal(d.length, 4);
   assert.ok(Math.abs(k.lengde(d[0], d[3]) - k.lengde(d[1], d[2])) < 1e-9);
 });
-test('Nybegynner har glidelåsen midt på', () => {
-  const g = (sti, v) => k.trengerErfaren(med(['base.type', 'glidelaas'], ['base.glidelaas.' + sti, v]));
-  assert.ok(!g('sider', 'ut') && !g('form', 'rundet'));
-  assert.ok(g('plass', 'kant') && g('forskyv', 10) && g('skraa', 10));
-});
 test('dalbrett og fjellbrett: kortlommene og trekkspillsidene veksler', () => {
   const kort = k.bygg(med(['base.type', 'kort'], ['base.kort.spor', 3])).deler.find((d) => d.id === 'kortdel');
   assert.deepEqual([kort.dalStreker.length, kort.brettStreker.length], [3, 3]);

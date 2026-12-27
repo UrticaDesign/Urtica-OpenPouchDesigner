@@ -61,7 +61,7 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 
 - [x] Skjermbilde, eksport og tester
 - [x] Base 1, klaff, med og uten dybde
-- [x] Base 3, glidelås midt på (Nybegynner), forskjøvet, skrå eller i overkanten (Erfaren)
+- [x] Base 3, glidelås midt på, forskjøvet, skrå eller i overkanten (alt i Erfaren)
 - [x] Sider og bunn på glidelåsbasen formes hver for seg, firkantede hjørner kan justeres
 - [x] Utskrift til printer, projektor, penplotter og vinylkutter (12 × 12 inch, marg kan endres), med syveiledning av og på
 - [x] Dalbrett og fjellbrett med hver sin strek
@@ -101,8 +101,11 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Brettede lommer: figurer og egen mal, valg for hver flate for seg, og på sidene fra 5 cm dybde (grensen er eget forslag). De går ikke på konvolutten, der hjørnene brettes over hverandre
 - [ ] Brettede lommer på baksiden av glidelåslommeboken
 - [x] Syskrin til trådrulle med runde endestykker og nåleblad i klaffen. Omkretsen er pi × diameteren. Ekstra plass (5 mm), åpningen (30 %) og overlappen (26 mm) er egne forslag
-- [ ] Modellene gruppert i Base: lommebøker, poser, etuier og ruller, bokser og figurer
-- [ ] Fra tavlen, først: to klaffer som krysser hverandre, halvmåne med glidelås, rund myntlommebok med smal klaff, liten boks med klaff, nålebok, stoffender på glidelåsen, nøkkelring, håndleddsrem og kantbånd
+- [x] Modellene gruppert i Base: lommebøker, poser, etuier og bokser, sy og reparere, japanske modeller. Figurer kommer
+- [x] Nålebok (målene er eget forslag, byggemåten følger https://5outof4.com/sewing-needle-book/) og azuma-bukuro (1:3, https://kokka-fabric.com/en/recipe/azuma-bukuro-japanese-traditional-cloth-bag/ og https://sewverycrafty.com/how-to-make-a-japanese-bento-bag/)
+- [ ] Japanske modeller, bare i Erfaren: sukiyabukuro, shingen-bukuro, tabako-ire og hakoseko. Konstruksjonen må kildesjekkes først
+- [ ] Løpegang på snoreposen: bredde og antall kanaler i eget stoff, bånd som kanal (også Nybegynner), hemper, maljer eller knapphull, buet kanal, kanal på innsiden, blonde eller hullbånd, trådhemper
+- [ ] Fra tavlen, først: to klaffer som krysser hverandre, halvmåne med glidelås, rund myntlommebok med smal klaff, liten boks med klaff, stoffender på glidelåsen, nøkkelring, håndleddsrem og kantbånd
 - [ ] Fra tavlen, etter snoreposene: mandelform uten glidelås, etui av et parallellogram, trekkspill av én strimmel, skål som knappes sammen, mini uten søm, etui av trekant eller bukselomme, halvkule med glidelås, pennebånd og etui til perm, stoffboks med klaff, tannbørsteetui, lommeorganiser, toalettmappe, håndleddslomme, lommebok av baklomme, glidelås i spiral, overkant som slås ned, lomme med klart vindu, glidelås rundt hjørnet, blonder og merkelapper
 - [ ] Figurer fra tavlen: ugle, katt, fugl, fisk, blad, hjerte, tekopp og monster med glidelås som munn
 - [ ] Snoreposer med figur

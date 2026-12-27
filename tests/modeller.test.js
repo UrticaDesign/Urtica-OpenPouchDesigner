@@ -46,8 +46,8 @@ test('rulleetui: gardinbånd bruker avstanden mellom hempene, og sier fra når t
   assert.ok(k.rullMaal(lag(7)).kol.every((x) => x.w === 25));
   assert.ok(!k.rullMaal(lag(9)).trang); assert.match(alleTing(lag(10)).varsler.join(), /for tykke til hempene/);
 });
-test('rulleetui og hussif hører til Nybegynner', () => {
-  for (const id of ['blyantrull', 'pinnerull', 'heklerull', 'penselrull', 'verktoyrull', 'hussif']) { const s = k.brukMal(k.standardState(), id); assert.ok(!k.trengerErfaren(s)); assert.deepEqual([...alleTing(s).varsler], [], id); }
+test('rulleetui med lommer hører til Nybegynner, bånd, skrå lommer og hussif til Erfaren', () => {
+  for (const id of ['blyantrull', 'pinnerull', 'heklerull', 'penselrull', 'verktoyrull', 'hussif']) { const s = k.brukMal(k.standardState(), id); assert.equal(k.trengerErfaren(s), ['penselrull', 'verktoyrull', 'hussif'].includes(id), id); assert.deepEqual([...alleTing(s).varsler], [], id); }
   assert.ok(k.trengerErfaren(k.brukMal(k.standardState(), 'syskrin')));
 });
 
@@ -97,7 +97,7 @@ test('komebukuro: fire sider, firkantet bunn og snor rundt hele', () => {
 });
 test('etui til pass, bok og papirlommetørklær: det er plass til innholdet', () => {
   let s = k.lag(['base.type', 'omslag']), m = alleTing(s), p = m.deler[0];
-  assert.ok(!k.trengerErfaren(s)); assert.deepEqual([...m.varsler], []);
+  assert.ok(k.trengerErfaren(s) && !k.trengerErfaren(k.brukMal(k.standardState(), 'lommetoerkle'))); assert.deepEqual([...m.varsler], []);
   assert.ok(p.soem.w >= 2 * 88 + 6 && p.soem.h - 6 >= 125); /* passet er 88 × 125 mm, og omslaget stikkes 3 mm fra kanten */
   nær(m.deler[1].soem.w, 2 * s.base.omslag.flik, 'lommen er dobbel'); nær(m.deler[1].soem.h, p.soem.h, 'lommen er like høy');
   s = k.lag(['base.type', 'omslag'], ['base.omslag.slag', 'lommetoerkle']); m = alleTing(s); p = m.deler[0];
@@ -133,6 +133,7 @@ test('navn i lagrede design fra eldre versjoner: standardnavn følger modellen, 
 test('ingen modell starter med varsler: bytte mellom alle baser, maler og nivåer', () => {
   const typer = Object.keys(k.BASENAVN);
   for (const nivaa of ['nybegynner', 'erfaren']) for (const a of typer) for (const b of typer) {
+    if (nivaa === 'nybegynner' && (a === 'omslag' || b === 'omslag')) continue; /* passetuiet er i Erfaren */
     if (nivaa === 'nybegynner' && (k.ERFARENBASER.includes(a) || k.ERFARENBASER.includes(b))) continue;
     const s = k.standardState(); s.nivaa = nivaa;
     if (a !== s.base.type) assert.equal(k.byttBase(s, a), false);
@@ -189,4 +190,40 @@ test('syskrin til trådrulle: stripen er like lang som kanten den sys til, og lu
     assert.ok(!m.varsler.some((v) => /like lange/.test(v)));
   }
   assert.equal(k.trengerErfaren(k.brukMal(k.standardState(), 'syskrin')), true);
+});
+test('Nybegynner: ingen glidelås, og bare de enkleste modellene', () => {
+  const s = k.standardState(), vist = [...k.avdelinger(s)].flatMap((a) => [...a.l].map((m) => m.mal || m.type));
+  assert.deepEqual([...vist], ['klaff', 'snorepose', 'lommetoerkle', 'rull', 'naalebok', 'heklerull', 'pinnerull']);
+  for (const m of k.avdelinger(s).flatMap((a) => a.l)) { const d = k.modellDesign(s, m); assert.ok(!/glidelås/i.test(k.syrekkefolge(d).join(' ') + JSON.stringify(k.bygg(d).info))); }
+  for (const id of Object.keys(k.MALER)) if (!k.trengerErfaren(k.brukMal(s, id))) assert.ok(!/glidelås/i.test(k.syrekkefolge(k.brukMal(s, id)).join(' ')), id);
+  for (const [L, W, T] of [[160, 80, 10], [200, 100, 40], [90, 60, 5]]) { Object.assign(s.ui.ting, { lengde: L, bredde: W, tykkelse: T }); assert.ok(k.etuiForslag(s).every((f) => !/glidelås/i.test(f.navn))); }
+  const skjult = (sti) => k.FELT.find((f) => f.sti === sti).skjulValg(s);
+  assert.ok(skjult('details.lomme.lukking').includes('glidelaas') && skjult('details.lomme.type').includes('kortlommer') && skjult('base.klaff.form').includes('skraa'));
+  /* én enkel lomme er greit, to er for Erfaren */
+  const en = k.lag(['details.lomme.type', 'innerlomme']); assert.ok(!k.trengerErfaren(en));
+  assert.ok(!k.FELT.find((f) => f.sti === 'details.utelomme.type').vis(en));
+  const to = k.lag(['details.lomme.type', 'innerlomme'], ['details.utelomme.type', 'innerlomme'], ['base.dybde', 30]), e = k.forNybegynner(to);
+  assert.equal(e.length, 2); e.forEach(([sti, v]) => k.settSti(to, sti, v)); assert.ok(!k.trengerErfaren(to));
+});
+test('avdelingene har alle modellene, og hver mal finnes', () => {
+  const s = k.standardState(); s.nivaa = 'erfaren';
+  const alle = k.AVDELINGER.flatMap((a) => a.l);
+  for (const type of Object.keys(k.BASENAVN)) assert.ok(alle.some((m) => m.type === type), type);
+  for (const m of alle) { const d = k.modellDesign(s, m); assert.deepEqual([...k.bygg(d).varsler], [], m.mal || m.type); }
+  assert.equal(k.avdelinger(s).at(-1).navn, 'Japanske modeller');
+});
+test('nålebok: arkene ligger innenfor omslaget, og vrengeåpningen står på baksiden', () => {
+  for (const ark of [1, 2, 3]) for (const nlukk of ['ingen', 'loekke', 'knyte']) {
+    const s = k.brukMal(k.standardState(), 'naalebok'); s.base.omslag.ark = ark; s.base.omslag.nlukk = nlukk;
+    const m = k.bygg(s), d = m.deler[0], i = m.info.find((x) => /ullfilt/.test(x[0]))[1];
+    assert.equal(d.soem.w, 160 + 2 + 2 * ark); assert.equal(d.soem.h, 100); assert.equal(i[0], d.soem.w - 20); assert.equal(i[1], 80);
+    assert.equal(k.syrekkefolge(s).some((x) => /knappen/.test(x)), nlukk === 'loekke');
+  }
+});
+test('azuma-bukuro: stripen er 1:3, og posen fra Kokka blir 51 cm', () => {
+  const s = k.brukMal(k.standardState(), 'azumastor'), m = k.bygg(s), d = m.deler[0];
+  assert.equal(d.soem.w, 3 * d.soem.h); assert.ok(Math.abs(m.info[0][1][0] - 510) < 2);
+  /* de seks trekantene i 3D dekker hele stripen på begge sider av bunnen */
+  const f = k.figur3D(s, 0).flater, areal = f.reduce((sum, x) => { const [a, b, c] = x.p, u = b.map((v, i) => v - a[i]), w = c.map((v, i) => v - a[i]); return sum + Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]) / 2; }, 0);
+  assert.equal(f.length, 6); assert.ok(Math.abs(areal / (3 * 360 * 360) - 1) < 0.01);
 });

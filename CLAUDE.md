@@ -10,7 +10,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Appen heter «Urtica OpenPouchDesigner» overalt. Navnet oversettes ikke.
 - En D-ring sitter alltid i en stropp på lommeboken, aldri på hanken eller remmen.
 - Mål er alltid mm internt. cm er standard på skjermen, mm kan velges, tommer finnes ikke som enhet (bare i arknavnet 12 × 12 inch), og komma er desimaltegn.
-- Nivået Nybegynner viser bare flate lommebøker (`trengerErfaren`), og glidelås bare midt på forsiden. Dybde, og glidelås som er forskjøvet, skrå eller i kanten, og bøylelommebok, hører til Erfaren.
+- Nivået Nybegynner har bare de enkleste modellene og ingen glidelås noe sted: klaff (flat), flat snorepose, lommetørkleetui, rulleetui med én rad lommer, og nålebok, og høyst én enkel lomme. `forNybegynner` gir endringene som trengs, og `ERFARENVALG` valgene som skjules. Japanske modeller finnes bare i Erfaren.
 - Kontrollruten (50 × 50 mm, grå) skal ligge ved siden av delene når det er plass på et ark som skrives ut uansett, ellers inne i en mønsterdel. Den skal ikke koste et ark. Eget ark er bare siste utvei (`finnKontrollplass`).
 - Det heter vinylkutter på norsk og vinylcutter på dansk, aldri «skjæremaskin».
 - Fjellbrett er strek og prikk, dalbrett er lange streker (`dal()` i `brett`), sett fra retten av ytterstoffet.
@@ -18,7 +18,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 
 ## Oppbygning
 
-- Mellom `/* KJERNE START */` og `/* KJERNE SLUTT */`: `FELT` (alle innstillinger, grenser og når de vises), én funksjon per base (`byggKlaff`, `byggKonvolutt`, `byggGlidelaas`, `byggRundt` for glidelås rundt kanten, `byggKort`, `byggSnorepose`, `byggBoeyle`, `byggRull`, `byggBoks`, `byggKome`, `byggOmslag`, `byggSkrin`), `leggTilDetaljer` (lommer, stropp), `lagDel` (omriss, klippelinje, hakk) og eksporten fra OpenBagDesigner v0.6.38. Ingen DOM her.
+- Mellom `/* KJERNE START */` og `/* KJERNE SLUTT */`: `FELT` (alle innstillinger, grenser og når de vises), én funksjon per base (`byggKlaff`, `byggKonvolutt`, `byggGlidelaas`, `byggRundt` for glidelås rundt kanten, `byggKort`, `byggSnorepose`, `byggBoeyle`, `byggRull`, `byggBoks`, `byggKome`, `byggOmslag`, `byggSkrin`, `byggAzuma`), `leggTilDetaljer` (lommer, stropp), `lagDel` (omriss, klippelinje, hakk) og eksporten fra OpenBagDesigner v0.6.38. Ingen DOM her.
 - Etter kjernen: `FAGORDBOK` og skjermbildet. `docs/fagordbok.md` har samme ord, så endre begge.
 - Omriss går med klokken, y peker ned. `lagOmriss` tar hjørner `[x, y, radius]`.
 - En ny innstilling: legg den i `standardState()` og `FELT`. Skjema, lagring og kontroll av designfiler følger da med.
@@ -27,6 +27,8 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Hver symetode har egen sashiko: `haandSting` (mellomrom der linjer krysser), `maskinLoep` (få, sammenhengende løp) og `broderiLoep`. `sashikoEtter` sier om den sys gjennom alle lag etter vending, og `sashikoSteg` gir teksten.
 - `details.fester` er stroppene på lommeboken (og ringen i dem), `details.stropp` er hank eller rem. `stroppSteg` gir teksten.
 - Verktøyene i mønstervinduet ligger i `state.ui` (rutenett, `vislag`, `linjestyrke`, `stil`, `linjemaal`) og teller ikke som endring av designet.
+- Avdelingene i Base står i `AVDELINGER`. En modell er en base (`type`) eller en mal (`mal`), og kan stå flere steder.
+- `samleArk` flytter arkene mot hverandre etter pakkingen, bare med hele ark.
 - Startmål: `BASEMAAL`. Bytt alltid modell med `byttBase`, så den ikke starter med varsler. `rettForslag` finner minste mål som passer.
 - Snorepose: `poseLoep` gir løpegangen (`loep`: `under`, `topp` eller `kanal`), tegnet i laget `layer-casing`. `poseFigur` er figuren.
 - Navn: `autoNavn` følger basen eller malen (`navnFra`) til brukeren skriver et eget (`egetNavn`). `nyttDesign` kalles når modellen byttes.

@@ -1,5 +1,17 @@
 # Endringer
 
+## v0.20.0 (2026-12-27)
+
+- Modellene i Base står i avdelinger: Lommebøker, Poser, Etuier og bokser, Sy og reparere, og Japanske modeller. Avdelingen vises bare når den har noe som passer nivået, og «Japanske modeller» finnes bare i Erfaren.
+- Nybegynner har bare de enkleste modellene, og ingen glidelås noe sted: lommebok med klaff, flat snorepose, etui til papirlommetørklær, rulleetui med én rad lommer, og nålebok. En lommebok har høyst én enkel lomme.
+- Bytter du fra Erfaren til Nybegynner, sier appen fra om det som tas bort. Det kommer tilbake når du velger Erfaren igjen. Lagrede design med noe fra Erfaren åpnes i Erfaren.
+- Ny modell: nålebok med ark av ullfilt.
+- Ny modell: azuma-bukuro, en japansk pose av én stripe på 1:3.
+- Kinchaku og gamaguchi står som egne innganger til snorepose og bøylelommebok.
+- Knapper for A4 og A3 i designvinduet viser utskriften. Et trykk til skjuler arkgrensene.
+- Strekene i mønsteret er alltid tydeligere enn rutenettet, også på mobil.
+- Rulleetuiet til heklenåler har nå bare lommer. Bånd kan velges i Erfaren.
+
 ## v0.19.1 (2026-12-27)
 
 - Delene ligger samlet i designvinduet. Arkene med mønster legges ved siden av hverandre uten tomme ark imellom, også i oversikten i PDF-en. Arktallet er det samme.

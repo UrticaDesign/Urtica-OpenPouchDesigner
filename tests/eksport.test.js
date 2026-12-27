@@ -73,10 +73,10 @@ test('designfiler kontrolleres før de brukes', () => {
 });
 test('design med dybde åpnes på nivået Erfaren', () => {
   const nivaa = (...e) => k.lesDesignfil(JSON.stringify(k.lag(...e))).nivaa;
-  assert.equal(nivaa(['base.type', 'glidelaas']), 'nybegynner');
+  assert.equal(nivaa(['base.type', 'klaff']), 'nybegynner'); assert.equal(nivaa(['base.type', 'glidelaas']), 'erfaren');
   for (const form of ['innsydd', 'tetraeder']) assert.equal(nivaa(['base.type', 'glidelaas'], ['base.glidelaas.plass', 'kant'], ['base.glidelaas.form', form]), 'erfaren');
   assert.equal(nivaa(['base.type', 'glidelaas'], ['base.glidelaas.plass', 'kant']), 'erfaren');
   assert.equal(nivaa(['base.dybde', 30]), 'erfaren');
-  assert.equal(nivaa(['base.type', 'konvolutt']), 'nybegynner');
+  assert.equal(nivaa(['base.type', 'konvolutt']), 'erfaren');
   assert.equal(k.FELT.find((f) => f.sti === 'base.dybde').avansert, true);
 });

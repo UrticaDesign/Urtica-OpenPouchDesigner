@@ -26,7 +26,7 @@ Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker ut
 
 Du kan også måle en gjenstand og få forslag til et etui som passer.
 
-Nivået Nybegynner viser de flate lommebøkene. Dybde, og glidelås som ikke sitter midt på, finner du under Erfaren.
+**Nybegynner** har bare de enkleste modellene: lommebok med klaff, flat snorepose, etui til papirlommetørklær, rulleetui med én rad lommer, og nålebok. Der er det ingen glidelås. **Erfaren** har alt: glidelås, dybde, bøyle, mange lommer, de japanske modellene og 3D-visning. Bytter du til Nybegynner, sier appen fra om det som tas bort, og du får det tilbake når du velger Erfaren igjen.
 
 Alle baser får vrengeåpning, hakk på runde kanter, klipping av hjørner og stabilisator. Du kan også legge til lukking (trykknapp, knapp, magnetlås, knytebånd, strikk, hekter, spenne, vridelås, snøring, kohaze og flere), lommer på fôret og ytterstoffet (påsatte, brettede, passpolerte og kortlommer), skillevegger, stropp, sashiko, pyntesøm, broderimotiver, quilting og et felt til dekor. Appen finnes på norsk, dansk, svensk, tysk og engelsk. Hva som gjenstår, står i [planen](docs/plan.md). Faguttrykk på fem språk står i [fagordboken](docs/fagordbok.md).
 
