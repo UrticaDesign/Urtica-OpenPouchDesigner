@@ -119,6 +119,25 @@ En strek betyr at jeg ikke har funnet navnet i en kilde. Navnene kan variere, s�
 3. Skyv glideren forbi.
 4. Senk foten, og sy videre.
 
+## I broderirammen (ITH)
+
+Lommeboken med glidelås midt på forsiden kan sys i broderirammen. Slå det på under **Eksport → Broderimaskin**. Låsen kan også være skrå eller flyttet mot overkanten.
+
+1. Sy hvert av de to forsidestykkene sammen med fôret sitt langs kanten mot glidelåsen, vend og press.
+2. Spenn stabilisatoren i rammen. Maskinen syr omrisset og strekene for glidelåsen.
+3. **Stopp:** teip på den lukkede glidelåsen, med glideren utenfor klippelinjen.
+4. **Stopp:** legg på det øverste stykket. **Stopp:** legg på det nederste.
+5. Maskinen broderer dekoren. Den går også gjennom fôret.
+6. **Stopp:** teip på stroppen, hvis du har valgt en.
+7. **Stopp:** dra glideren inn til midten, og legg baksiden og fôret oppå. Er låsen lukket, kan du ikke vende lommeboken.
+8. Maskinen syr rundt og setter klippemerkene. Klipp ut, riv bort stabilisatoren, og vend gjennom glidelåsen.
+
+Skal baksiden ha dekor, broderes den i en egen omgang først. Sømrommet blir synlig inni lommeboken, så sy sikksakk rundt det.
+
+Bruk spirallås. Nålen syr over tennene, og metall eller støpt plast kan brekke den. Låsen må være minst 6 cm lengre enn lommeboken er bred. ITH finnes ikke for glidelås i overkanten eller rundt kanten.
+
+Rekkefølgen er den samme som hos [Embroidery Library](https://emblibrary.com/learn/projects/zipper-pouches-in-the-hoop-machine-embroidery/pdf), [Embroidery Library med fôr](https://emblibrary.com/learn/projects/double-sided-lined-zipper-pouch-in-the-hoop-machine-embroidery) og [Janome](https://www.janome.com/wp-content/uploads/2025/03/ithappliquepouch.pdf). Avstandene mellom sømmene, 6 cm ekstra glidelås og måten fôret legges på, er egne forslag. Ikke prøvd i en maskin.
+
 ## Kilder
 
 - Måling, varme og toleranse: [YKK](https://ykkamericas.com/wp-content/uploads/2021/10/ykk-zipper-instruction-manual-compressed.pdf).

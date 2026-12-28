@@ -54,6 +54,10 @@ test('språk: ingen norsk tekst står igjen i skjema, syveiledning, mønster og 
     /* små modeller: ytterpunktene og alle valg, så også varslene er med */
     for (const f of k.FELT.filter((f) => /^base\.smaa\.\w+\./.test(f.sti))) for (const v of f.type === 'valg' ? Object.keys(f.valg) : f.type === 'ja' ? [true, false] : [f.min, f.maks]) ekstra.push(d(['base.type', 'smaa'], ['base.smaa.slag', f.sti.split('.')[2]], [f.sti, v]));
     ekstra.push(d(['details.blonde.paa', true]));
+    /* broderirammen med glidelås */
+    const ithl = [[], [['details.for.paa', false], ['details.laas.meter', true]], [['details.fester.plass', 'begge'], ['details.fester.ring', 'dring'], ['details.merke.side', 'hoyre']], [['details.metode.dekor', 'broderi'], ['details.sashiko.motiv', 'kikko'], ['details.bro.farger', true], ['details.bro.hakk', true]], [['base.bredde', 400]], [['details.hemmelig.type', 'soem']], [['details.ith.stropp', false], ['details.fester.plass', 'hoyre'], ['details.stropp.type', 'haandsoem']]].map((e) => d(['base.type', 'glidelaas'], ['details.ith.paa', true], ...e));
+    ekstra.push(...ithl);
+    for (const s of ithl) { k.broderiFiler(s, '20261227120000'); k.FELT.forEach((f) => { if (f.varsel && f.vis(s)) k.t(f.varsel(s)); }); for (const r of k.bygg(s).rammer) { k.t(r.del.navn); k.broderiSteg(s, r).stopp.forEach((q) => { k.t(q.tekst); q.legg.forEach((l) => k.t(l.navn)); }); } }
     for (const s of ekstra) {
       for (const f of k.FELT) if (f.varsel && f.gr === 'laas' && f.vis(s)) k.t(f.varsel(s));
       s.designNavn = 'X'; const m = k.bygg(s); m.varsler.forEach((v) => k.t(v)); m.info.forEach((v) => k.t(v[0]));

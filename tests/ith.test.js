@@ -45,8 +45,10 @@ test('ITH: får lommeboken ikke plass i rammen, sier appen fra', () => {
     assert.match(k.syrekkefolge(s).join('\n'), /Legg ytterstoff og fôr rett mot rett/);
   }
 });
-test('ITH: bare for den flate lommeboken med klaff', () => {
+test('ITH: bare for den flate lommeboken med klaff og for glidelås midt på forsiden', () => {
   for (const e of [['base.type', 'konvolutt'], ['base.type', 'kort'], ['base.dybde', 30]]) assert.equal(k.harIth(ith(e)), false);
+  for (const plass of ['kant', 'to', 'tre']) assert.equal(k.harIth(ith(['base.type', 'glidelaas'], ['base.glidelaas.plass', plass])), false);
+  assert.equal(k.harIth(ith(['base.type', 'glidelaas'])), true);
 });
 test('ITH: standardmålene er broderiklare, og filene får like mange stopp i DST og JEF', () => {
   for (const soem of ['bean', 'dobbel', 'enkel']) {
@@ -102,4 +104,46 @@ test('teknisk fargeskift: bare der noe skal gjøres, og likt i veiledningen, sim
     let j = 0; for (let i = start; i < jef.length; ) { if (jef[i] === 0x80) { if (jef[i + 1] === 1) j++; if (jef[i + 1] === 0x10) break; i += 4; } else i += 2; } assert.equal(j, plass.length);
     for (let i = 1; i < farger; i++) assert.notEqual(v.getInt32(116 + 4 * i, true), v.getInt32(112 + 4 * i, true));
   }
+});
+
+const laas = (...e) => ith(['base.type', 'glidelaas'], ...e);
+const sisteRamme = (s) => k.bygg(s).rammer.at(-1);
+test('ITH med glidelås: låsen først, så de to stykkene av forsiden, dekor, åpen lås, bakside og sømmen rundt', () => {
+  const s = laas(['base.hoyde', 130], ['base.bredde', 160], ['details.motiv.type', 'hjerte'], ['details.metode.motiv', 'broderi'], ['details.fester.plass', 'begge']), m = k.bygg(s), r = m.rammer.at(-1);
+  assert.deepEqual([...m.varsler], []);
+  assert.deepEqual([...r.lag.map((l) => l.type)], ['laasplass', 'laasfeste', 'delplass', 'delfeste', 'delfeste2', 'motiv', 'stroppmerke', 'stroppfeste', 'slutt', 'kantmerker']);
+  /* teknisk fargeskift bare der noe skal legges på */
+  assert.deepEqual([...r.lag.filter((l) => l.stopp).map((l) => l.type)], ['laasfeste', 'delfeste', 'delfeste2', 'stroppfeste', 'slutt']);
+  for (const l of r.lag.filter((x) => x.stopp)) assert.ok(l.legg.length, l.type);
+  assert.match(r.lag.find((l) => l.type === 'slutt').beskjed.join(' '), /Dra glideren inn til midten.*Legg baksiden oppå/);
+  const steg = k.syrekkefolge(s).join('\n');
+  assert.match(steg, /Vend lommeboken gjennom glidelåsen/); assert.doesNotMatch(steg, /vrengeåpning/i);
+  assert.ok(m.deler.every((d) => !d.vreng));
+});
+test('ITH med glidelås: sømmen rundt er lukket og lik sømlinjen, og ingen dekor kommer nær tennene', () => {
+  for (const e of [[], [['base.glidelaas.skraa', 25], ['base.hoyde', 150]], [['base.glidelaas.forskyv', 10], ['base.hoyde', 130]], [['base.glidelaas.form', 'rundet'], ['base.glidelaas.sider', 'smal'], ['base.hoyde', 130]], [['base.glidelaas.bunn', 'ut'], ['base.glidelaas.sider', 'inn'], ['base.hoyde', 130]]]) {
+    const s = laas(['base.bredde', 160], ['details.sashiko.motiv', 'kikko'], ['details.metode.dekor', 'broderi'], ['details.pynt.type', 'rett'], ['details.metode.pynt', 'broderi'], ...e), r = sisteRamme(s), g = k.glidelaasMaal(s), d = r.del;
+    const lag = Object.fromEntries(r.lag.map((l) => [l.type, l.linjer])), ende = lag.slutt[0];
+    assert.ok(k.lengde(ende[0], ende.at(-1)) < 1e-9);
+    assert.ok(Math.abs(k.linjeLengde(ende) - k.linjeLengde(d.soemPoly.concat([d.soemPoly[0]]))) < 1e-6);
+    const fra = (p) => Math.abs(p[1] + d.start[1] - k.skraaLinje(g.W, g.midtY, g.fall)(p[0] + d.start[0])) / Math.hypot(1, g.fall / g.W);
+    for (const n of ['sashiko', 'pynt']) { assert.ok(lag[n].length); for (const l of lag[n]) for (const p of l) assert.ok(fra(p) >= g.v / 2 + 3.4, n + ' ' + fra(p)); }
+    for (const [n, mm] of [['laasfeste', 3], ['delplass', 0.5], ['delfeste', 2], ['delfeste2', 2]]) assert.ok(Math.abs(Math.min(...lag[n].flat().map(fra)) - g.v / 2 - mm) < 0.01, n);
+    /* de to stykkene ligger på hver sin side */
+    const side = (l) => Math.sign(l[1][1] + d.start[1] - k.skraaLinje(g.W, g.midtY, g.fall)(l[1][0] + d.start[0]));
+    assert.deepEqual([side(lag.delfeste[0]), side(lag.delfeste2[0])], [-1, 1]);
+  }
+});
+test('ITH med glidelås: bare spirallås uten stoffender, og baksiden broderes for seg først', () => {
+  const s = laas(['details.laas.type', 'metall'], ['base.glidelaas.endestykker', true], ['details.sashiko.motiv', 'kikko'], ['details.metode.dekor', 'broderi']), m = k.bygg(s);
+  assert.equal(k.laastype(s), 'spiral'); assert.equal(k.harEnder(s), false); assert.equal(k.laasTall(s).maal, k.laasAapning(s) + 60);
+  assert.deepEqual([...m.rammer.map((r) => [r.nr, r.gruppe, r.del.id].join())], ['1,dekor,bakside', '2,ith,ith']);
+  assert.match(k.syrekkefolge(s).join('\n'), /Broder baksiden først/);
+  /* valgene er ikke endret, bare satt til side */
+  s.details.ith.paa = false; assert.equal(k.laastype(s), 'metall'); assert.equal(k.harEnder(s), true); assert.equal(k.glidelaasMaal(s).ettStykke, true);
+});
+test('ITH med glidelås: uten plass i rammen sys lommeboken på vanlig måte, med vrengeåpning', () => {
+  const s = laas(['base.bredde', 400]), m = k.bygg(s);
+  assert.ok(m.varsler.some((v) => /ikke plass i broderirammen/.test(v)));
+  assert.ok(m.deler.some((d) => d.vreng)); assert.match(k.syrekkefolge(s).join('\n'), /sy igjen åpningen/);
 });

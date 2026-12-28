@@ -1,5 +1,16 @@
 # Endringer
 
+## v0.51.0 (2026-12-28)
+
+- Broderifiler i PES (Brother og Baby Lock), VP3 (Husqvarna Viking og Pfaff) og EXP (Melco og BERNINA), i tillegg til DST og JEF. Du kan også laste ned alle fem samlet.
+- Lommebok med glidelås midt på forsiden kan sys i broderirammen (ITH), også når låsen er skrå eller forskjøvet. Maskinen stopper med teknisk fargeskift for glidelåsen, de to stykkene av forsiden, stroppen og baksiden.
+- Simuleringen viser glidelåsen og stykkene der de skal legges på.
+
+## v0.50.1 (2026-12-28)
+
+- Tydeligere forbehold om manglende testing: mønstrene er ikke prøvesydd, og broderifilene er ikke prøvd i maskin.
+- Syveiledningen bruker litt mindre skrift når det sparer et ark.
+
 ## v0.50.0 (2026-12-28)
 
 - Nytt app-ikon: lommeboken med klaff, hvit på blå bunn.

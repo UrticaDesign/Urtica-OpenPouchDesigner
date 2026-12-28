@@ -473,7 +473,7 @@ html.installert.full main{height:calc(100dvh - max(env(safe-area-inset-top),12px
   <div id="panel">
     <button type="button" class="bolk" id="fane1" aria-expanded="false" aria-controls="side1">1 Base</button>
     <div class="side" id="side1" role="region" aria-labelledby="fane1" hidden>
-      <p class="alltid">Testversjon: Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.</p>
+      <p class="alltid">Testversjon: Mønstrene er ikke prøvesydd, og broderifilene er ikke prøvd i maskin. Sy en prøve i rimelig stoff først.</p>
       <div id="forrige" hidden></div>
       <h3 class="delt">Modell</h3>
       <details class="boks" id="b-base" open><summary><span class="ikon"></span><span class="btekst"><h2>Velg base</h2><small class="naa"></small></span></summary><div class="innhold"><button type="button" class="knapp" id="overrask">Overrask meg</button><input type="search" id="modellsok" placeholder="Søk i modellene" aria-label="Søk i modellene" autocomplete="off" hidden><div id="baser"></div><p class="alltid" id="modelltreff" hidden>Ingen modeller passer til søket.</p><p class="hint">Her er de enkleste modellene. Alt med glidelås, dybde, bøyle eller mange lag, og de japanske modellene, finner du når du velger nivået Erfaren.</p></div></details>
@@ -639,7 +639,7 @@ html.installert.full main{height:calc(100dvh - max(env(safe-area-inset-top),12px
 </dialog>
 <dialog id="omBoks" aria-labelledby="omTittel">
   <h2 id="omTittel">Om Urtica OpenPouchDesigner</h2>
-  <p><strong>Testversjon: Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.</strong></p>
+  <p><strong>Testversjon: Mønstrene er regnet ut og kontrollert på skjerm, men ikke prøvesydd. Broderifilene er ikke prøvd i maskin. Sy en prøve i rimelig stoff først, og kontroller målene på utskriften. Prøv broderifiler på en stoffrest, og følg med på maskinen mens den syr.</strong></p>
   <p>Velg en base, still inn målene og last ned mønsteret. Alt regnes ut på din egen maskin, og ingenting sendes over nettet.</p>
   <p>Svart er klippelinjen, blå er sømlinjen, grønn er fjellbrett, dalbrett og trådretning, rød er hakk, lilla er lukking, lommer og dekor, rosa er sashiko, turkis er pyntesøm og broderi, og grå er kontrollruten.</p>
   <p>Bruk helst vevd stoff som holder formen. Strekkstoff som isoli og jersey går an, men er vanskelig.</p>
@@ -705,8 +705,9 @@ html.installert.full main{height:calc(100dvh - max(env(safe-area-inset-top),12px
   <div class="rad"><button type="button" class="knapp" id="tegnAvbryt">Avbryt</button><button type="button" class="last" id="tegnJa">Fortsett</button></div>
 </dialog>
 <dialog id="raadBoks" aria-labelledby="raadTittel">
-  <h2 id="raadTittel">Før du skriver ut</h2>
+  <h2 id="raadTittel">Før du laster ned</h2>
   <p id="raadTekst"></p>
+  <p id="raadForbehold"></p>
   <label class="ja"><input type="checkbox" id="raadSkjul"> Ikke vis igjen</label>
   <div class="rad"><button type="button" class="knapp" id="raadLukk">Avbryt</button><button type="button" class="last" id="raadLast">Last ned</button></div>
 </dialog>
@@ -727,7 +728,7 @@ html.installert.full main{height:calc(100dvh - max(env(safe-area-inset-top),12px
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.50.0';
+var UOPD_VERSJON = 'v0.51.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -1071,13 +1072,13 @@ function visLaas(s) { return s.nivaa === 'erfaren' && harLaas(s); }
 function visFot(s) { return visLaas(s) && s.details.metode.sammen !== 'haand'; }
 function harHovedlaas(s) { return s.base.type === 'glidelaas' || s.base.type === 'boks' || !!smaaLaas(s); }
 function harLaas(s) { return harHovedlaas(s) || FLATELOMMER.some(function (k) { return lommelukking(s, k) === 'glidelaas'; }) || hemtype(s) === 'glidelaas'; }
-function laasUtelukket(s) { return !harHovedlaas(s) ? ['usynlig'] : smaaLaas(s) ? (SMAA[s.base.smaa.slag].buet ? ['plast', 'usynlig'] : ['usynlig']) : laasRundt(s) ? ['plast', 'usynlig'] : s.base.type === 'boks' || (!laasMidt(s) && s.base.glidelaas.dekkbredde > 0) ? ['usynlig'] : []; }
+function laasUtelukket(s) { return !harHovedlaas(s) ? ['usynlig'] : ithMedLaas(s) ? ['plast', 'metall', 'usynlig'] : smaaLaas(s) ? (SMAA[s.base.smaa.slag].buet ? ['plast', 'usynlig'] : ['usynlig']) : laasRundt(s) ? ['plast', 'usynlig'] : s.base.type === 'boks' || (!laasMidt(s) && s.base.glidelaas.dekkbredde > 0) ? ['usynlig'] : []; }
 function laastype(s) { var v = s.details.laas.type; return laasUtelukket(s).indexOf(v) >= 0 ? 'spiral' : v; }
 function laasUsynlig(s) { return laastype(s) === 'usynlig'; }
 function laasStiv(s) { return ['plast', 'metall'].indexOf(laastype(s)) >= 0; }
 /* Så mye av glidelåsen som synes mellom sømmene. En usynlig glidelås viser bare en søm. */
 function laasBredde(s) { return laasUsynlig(s) ? 0 : s.base.glidelaas.synligBredde; }
-function kanEnder(s) { return s.base.type === 'glidelaas' && !laasRundt(s) && !laasUsynlig(s); }
+function kanEnder(s) { return s.base.type === 'glidelaas' && !laasRundt(s) && !laasUsynlig(s) && !ithMedLaas(s); }
 function harEnder(s) { return kanEnder(s) && s.base.glidelaas.endestykker; }
 function laasMeter(s) { return s.details.laas.meter && laastype(s) === 'spiral'; }
 function laasEgen(s) { return s.details.laas.egen && !laasMeter(s) && harHovedlaas(s); }
@@ -1092,10 +1093,11 @@ function laasAapning(s) {
 /* Det synlige av hvert stoffende. Bretten dekker 5 mm av låsen. Er låsen kortere enn åpningen, blir stoffendene lengre. */
 var LAASDEKK = 5;
 function laasEnde(s) { return !harEnder(s) ? 0 : laasEgen(s) ? Math.max(10, Math.ceil((laasAapning(s) - s.details.laas.egenLengde) / 2) + LAASDEKK) : s.details.laas.ende; }
+var ITH_LAAS = 30; /* mm glidelås utenfor lommeboken på hver side, så glideren er unna broderifoten. Vårt eget forslag. */
 /* Lengdene i mm: aapning, synlige tenner, det låsen klippes til (eller må være minst), og hva tallet gjelder */
 function laasTall(s) {
   var L = laasAapning(s), e = laasEnde(s), stiv = laasStiv(s) && !harEnder(s), rundt = laasRundt(s);
-  var maal = e ? L - 2 * e + 2 * LAASDEKK : stiv ? (rundt ? L : L - 10) : laasUsynlig(s) ? L + 40 : L + 20;
+  var maal = e ? L - 2 * e + 2 * LAASDEKK : stiv ? (rundt ? L : L - 10) : laasUsynlig(s) ? L + 40 : ithMedLaas(s) ? L + 2 * ITH_LAAS : L + 20;
   return { aapning: L, ende: e, synlig: e ? L - 2 * e : stiv ? maal : L, maal: maal, slag: e ? 'klipp' : stiv ? 'tenner' : 'minst' };
 }
 function laasInfo(s) {
@@ -1110,7 +1112,7 @@ function laasRegning(s) {
   var ut = 'Åpningen er ' + f(m.aapning) + (laasRundt(s) ? ' langs kanten. ' : ' mellom sømmene. ');
   if (m.ende) ut += 'Stoffendene tar ' + f(m.ende) + ' på hver side, og dekker 5 mm av låsen. Klipp den til ' + f(m.maal) + '.';
   else if (m.slag === 'tenner') ut += (laasRundt(s) ? '' : 'Tennene må stoppe 5 mm fra sømmen i hver ende. ') + 'Tennene skal være ' + f(m.maal) + ' lange.';
-  else ut += laasUsynlig(s) ? 'Kjøp en som er minst 4 cm lengre, så glideren kan ligge utenfor stoffet mens du syr.' : 'Kjøp en som er minst 2 cm lengre. Sømmene på tvers holder endene.';
+  else ut += laasUsynlig(s) ? 'Kjøp en som er minst 4 cm lengre, så glideren kan ligge utenfor stoffet mens du syr.' : ithMedLaas(s) ? 'Kjøp en som er minst 6 cm lengre, så glideren ligger utenfor lommeboken mens maskinen syr.' : 'Kjøp en som er minst 2 cm lengre. Sømmene på tvers holder endene.';
   return ut;
 }
 function laasForKort(s) { var m = laasTall(s); return laasEgen(s) && (m.ende ? m.synlig < 60 : s.details.laas.egenLengde < m.maal); }
@@ -1304,10 +1306,17 @@ function broderes(s) {
 }
 /* den slags søm brukeren stiller på nå */
 function broValgt(s) { var b = broderes(s); return b.indexOf(s.ui.brovalg) >= 0 ? s.ui.brovalg : b[0]; }
+/* Filformatene. begge er det første valget appen hadde, og må virke for gamle design. */
+var BRODERIFORMAT = { dst: 'DST (Tajima, leses av mange maskiner)', jef: 'JEF (Janome og Elna)', pes: 'PES (Brother og Baby Lock)', vp3: 'VP3 (Husqvarna Viking og Pfaff)', exp: 'EXP (Melco og BERNINA)', begge: 'DST og JEF', alle: 'Alle fem' };
+function broderiFormater(state) { var f = state.ui.broderiFormat; return f === 'alle' ? ['dst', 'jef', 'pes', 'vp3', 'exp'] : f === 'begge' ? ['dst', 'jef'] : [f]; }
 var STINGTYPE = { loep: 'Forsting (running stitch)', bean: 'Beanstitch, flere lag tråd', redwork: 'Redwork, hver linje to ganger' };
 function harBroderi(s) { return broderes(s).length > 0 || harMerker(s) || harIth(s); }
-/* ITH, «in the hoop»: ytterstoff og fôr sys sammen i broderirammen. Finnes for den flate lommeboken med klaff. */
-function kanIth(s) { return s.base.type === 'klaff' && s.base.dybde === 0 && !harBrettet(s) && !harKantbaand(s); }
+/* ITH, «in the hoop»: ytterstoff og fôr sys sammen i broderirammen. Finnes for den flate lommeboken med klaff, og med glidelås midt på forsiden. */
+function kanIth(s) { return (s.base.type === 'klaff' && s.base.dybde === 0 && !harBrettet(s) && !harKantbaand(s)) || laasMidt(s); }
+function ithMedLaas(s) { return harIth(s) && laasMidt(s); }
+function ithMedKlaff(s) { return harIth(s) && !laasMidt(s); }
+/* Med glidelås er sluttsømmen alltid med. Da finnes lommeboken ikke uten. */
+function harIthSlutt(s) { return harIth(s) && (laasMidt(s) || s.details.ith.slutt); }
 /* Kantbånd rundt kanten i stedet for å sy og vende. Går på de flate basene som ellers sys rett mot rett hele veien rundt. */
 function kanKantes(s) { return (s.base.type === 'klaff' && s.base.dybde === 0 && !harBrettet(s)) || s.base.type === 'rund'; }
 function harKantbaand(s) { return kanKantes(s) && s.base.kant.type === 'baand'; }
@@ -1323,7 +1332,7 @@ function kanMerkes(s) {
 }
 function harMerke(s) { return kanMerkes(s) && s.details.merke.side !== 'ingen'; }
 /* i broderirammen ligger fôret løst oppå, så stroppen inni kan ikke festes der */
-function kanNokkel(s) { return kanMerkes(s) && !(harIth(s) && s.details.ith.slutt); }
+function kanNokkel(s) { return kanMerkes(s) && !harIthSlutt(s); }
 function harNokkel(s) { return kanNokkel(s) && s.details.nokkel.side !== 'ingen'; }
 function sideHoyde(s) { return s.base.type === 'rund' ? s.base.rund.diameter : s.base.hoyde; }
 function harIth(s) { return kanIth(s) && s.details.ith.paa; }
@@ -1461,10 +1470,10 @@ function hemMaal(s) { var h = s.details.hemmelig; return { a: Math.min(h.aapning
 function hemRaad(s) {
   var type = hemtype(s);
   if (type === 'ingen') return '';
-  if (hemIRammen(s)) return 'Denne lommen kan ikke sys når ytterstoff og fôr sys sammen i broderirammen. Slå av sluttsømmen i Eksport, eller velg en annen hemmelig lomme.';
+  if (hemIRammen(s)) return 'Denne lommen kan ikke sys når ytterstoff og fôr sys sammen i broderirammen. ' + (laasMidt(s) ? 'Velg en annen hemmelig lomme.' : 'Slå av sluttsømmen i Eksport, eller velg en annen hemmelig lomme.');
   return 'Mynter og nøkler synes utenpå. Lommen passer best til sedler, kort og papir.' + (lukketype(s) === 'magnet' ? ' Hold kort med magnetstripe unna magnetlåsen.' : '') + (harIth(s) ? ' Lag lommen ferdig på fôret før du legger det i broderirammen.' : '');
 }
-function hemIRammen(s) { return harIth(s) && s.details.ith.slutt && ['soem', 'klaff'].indexOf(hemtype(s)) >= 0; }
+function hemIRammen(s) { return harIthSlutt(s) && ['soem', 'klaff'].indexOf(hemtype(s)) >= 0; }
 
 var LOMMELUKKING = { ingen: 'Ingen lukking', trykknapp: 'Trykknapp', knapp: 'Knapp og knapphull', loekke: 'Løkke rundt en knapp', borrelaas: 'Borrelås', glidelaas: 'Glidelås' };
 /* Hvorfor brettede lommer ikke går her. Tomt når de går. */
@@ -1881,7 +1890,7 @@ var FELT = [
   { gr: 'form', sti: 'base.glidelaas.sideMaal', navn: 'Så mye på hver side', type: 'mm', min: 2, maks: 150, dynMaks: maksSide, vis: function (s) { return friForm(s) && s.base.glidelaas.sider !== 'rett'; } },
   { gr: 'form', sti: 'base.glidelaas.bunn', navn: 'Bunnen', type: 'valg', valg: { rett: 'Rett', ut: 'Buet ned', inn: 'Buet opp', spiss: 'Spiss' }, vis: friForm },
   { gr: 'form', sti: 'base.glidelaas.bunnMaal', navn: 'Så mye i bunnen', type: 'mm', min: 2, maks: 150, dynMaks: maksBunn, vis: function (s) { return friForm(s) && s.base.glidelaas.bunn !== 'rett'; } },
-  { gr: 'form', sti: 'base.glidelaas.ettStykke', navn: 'Ett stykke, med brett oppe og nede', type: 'ja', vis: function (s) { return laasMidt(s) && rettKropp(s); }, hint: 'Da er det bare sidene som sys.' },
+  { gr: 'form', sti: 'base.glidelaas.ettStykke', navn: 'Ett stykke, med brett oppe og nede', type: 'ja', vis: function (s) { return laasMidt(s) && rettKropp(s) && !harIth(s); }, hint: 'Da er det bare sidene som sys.' },
   { gr: 'form', sti: 'base.glidelaas.brettIBunn', navn: 'Brett i bunnen (ett stykke)', type: 'ja', vis: function (s) { return friForm(s) && !laasMidt(s) && rettKropp(s) && !s.base.glidelaas.dekkbredde; } },
   { gr: 'form', sti: 'base.glidelaas.synligBredde', navn: 'Synlig glidelås', type: 'mm', min: 4, maks: 30, vis: function (s) { return harHovedlaas(s) && !laasUsynlig(s); }, hint: 'Bredden på den delen av glidelåsen som synes.', varsel: laasTrangTekst },
   { gr: 'form', sti: 'base.glidelaas.dekkbredde', navn: 'Dekkant over glidelåsen', type: 'mm', min: 0, maks: 30, avansert: true, vis: function (s) { return s.base.type === 'glidelaas' && !laasMidt(s) && !laasRundt(s) && !laasUsynlig(s); }, hint: 'Ytterstoffet på baksiden forlenges, så det dekker glidelåsen. 0 er uten.' },
@@ -2283,13 +2292,13 @@ var FELT = [
   { gr: 'eksport', sti: 'ui.snuDeler', navn: 'Snu deler når det sparer ark', type: 'ja', vis: function (s) { return !!valgtArk(s); } },
   { gr: 'eksport', sti: 'ui.kontrollrute', navn: 'Kontrollrute på 5 × 5 cm', type: 'ja', vis: medTekst, hint: 'Grå firkant ved siden av delene, eller inne i en del når arket er fullt. Mål den med linjal før du klipper.' },
   { gr: 'eksport', sti: 'ui.maalSjekk', navn: 'Mål rundt delene', type: 'ja', vis: medTekst },
-  { gr: 'ith', sti: 'details.ith.paa', navn: 'Sy lommeboken i broderirammen (ITH)', type: 'ja', vis: kanIth, hint: 'Maskinen syr ytterstoff og fôr sammen. Etterpå vender du, bretter forsiden opp og syr sidene.' },
-  { gr: 'ith', sti: 'details.ith.plass', navn: 'Plasseringssøm, viser hvor stoffet skal ligge', type: 'ja', vis: harIth },
-  { gr: 'ith', sti: 'details.ith.feste', navn: 'Festesøm, holder stoffet på plass', type: 'ja', vis: harIth },
-  { gr: 'ith', sti: 'details.ith.slutt', navn: 'Sluttsøm, syr ytterstoff og fôr sammen', type: 'ja', vis: harIth, hint: 'Vrengeåpningen blir stående åpen.' },
-  { gr: 'ith', sti: 'details.ith.stropp', navn: 'Fest stroppene i rammen, med merker i sømrommet', type: 'ja', vis: function (s) { return harIth(s) && s.details.ith.slutt; }, hint: 'Selve stroppen syr du ferdig først, for hånd eller med symaskin.' },
-  { gr: 'ith', sti: 'details.ith.hakk', navn: 'Klippemerker i sømrommet, etter sluttsømmen', type: 'ja', vis: function (s) { return harIth(s) && s.details.ith.slutt; } },
-  { gr: 'ith', sti: 'details.ith.soem', navn: 'Sluttsømmen sys', type: 'valg', valg: { bean: 'Med beanstitch, tre lag tråd', dobbel: 'To ganger', enkel: 'Én gang' }, vis: function (s) { return harIth(s) && s.details.ith.slutt; } },
+  { gr: 'ith', sti: 'details.ith.paa', navn: 'Sy lommeboken i broderirammen (ITH)', type: 'ja', vis: kanIth, hint: 'Maskinen syr ytterstoff og fôr sammen. Etterpå vender du lommeboken og syr det som gjenstår.', varsel: function (s) { return ithMedLaas(s) ? 'Med glidelås i rammen brukes spirallås uten stoffender, for nålen syr over tennene. Forsiden er i to stykker, og låsen må være minst 6 cm lengre enn lommeboken er bred.' : ''; } },
+  { gr: 'ith', sti: 'details.ith.plass', navn: 'Plasseringssøm, viser hvor stoffet skal ligge', type: 'ja', vis: ithMedKlaff },
+  { gr: 'ith', sti: 'details.ith.feste', navn: 'Festesøm, holder stoffet på plass', type: 'ja', vis: ithMedKlaff },
+  { gr: 'ith', sti: 'details.ith.slutt', navn: 'Sluttsøm, syr ytterstoff og fôr sammen', type: 'ja', vis: ithMedKlaff, hint: 'Vrengeåpningen blir stående åpen.' },
+  { gr: 'ith', sti: 'details.ith.stropp', navn: 'Fest stroppene i rammen, med merker i sømrommet', type: 'ja', vis: harIthSlutt, hint: 'Selve stroppen syr du ferdig først, for hånd eller med symaskin.' },
+  { gr: 'ith', sti: 'details.ith.hakk', navn: 'Klippemerker i sømrommet, etter sluttsømmen', type: 'ja', vis: harIthSlutt },
+  { gr: 'ith', sti: 'details.ith.soem', navn: 'Sluttsømmen sys', type: 'valg', valg: { bean: 'Med beanstitch, tre lag tråd', dobbel: 'To ganger', enkel: 'Én gang' }, vis: harIthSlutt },
   { gr: 'broramme', sti: 'details.bro.hakk', navn: 'Merk hakk, brett og lukking', type: 'ja', hint: 'Maskinen syr merkene fra mønsteret på ytterstoffet.' },
   { gr: 'broramme', sti: 'details.bro.klippelinje', navn: 'Sy klippelinjen', type: 'ja' },
   { gr: 'broramme', sti: 'details.metode.rammemerke', navn: 'Broderimaskin', type: 'valg', valg: { janome: 'Janome MC550E', brother: 'Brother', bernina: 'Bernina', viking: 'Husqvarna Viking', pfaff: 'Pfaff', egen: 'Annen, skriv rammens mål' }, vis: harBroderi, etter: function (s) { s.details.metode.broderamme = 'auto'; } },
@@ -2302,7 +2311,7 @@ var FELT = [
   { gr: 'brovalg', sti: 'details.bro.pass', navn: 'Passmerker når rammen må flyttes', type: 'ja', vis: harBroderi, hint: 'Små kryss som sys i begge filene, så du kan se at rammen treffer. Sprett dem etterpå.' },
   { gr: 'brovalg', sti: 'ui.brovalg', navn: 'Still på stingene til', type: 'valg', valg: { sashiko: 'Sashiko', pynt: 'Pyntesøm', motiv: 'Broderimotiv', vattelinjer: 'Quilting' }, skjulValg: function (s) { var b = broderes(s); return ['sashiko', 'pynt', 'motiv', 'vattelinjer'].filter(function (n) { return b.indexOf(n) < 0; }); }, vis: function (s) { return broderes(s).length > 0; } },
   { gr: 'brovurder', sti: 'details.bro.stoff', navn: 'Ytterstoffet er', type: 'valg', valg: { tynt: 'Tynt', vanlig: 'Vanlig bomull', kraftig: 'Kraftig, som canvas eller denim' }, vis: harBroderi },
-  { gr: 'broderi', sti: 'ui.broderiFormat', navn: 'Filformat', type: 'valg', valg: { dst: 'DST (Tajima, leses av mange maskiner)', jef: 'JEF (Janome og Elna)', begge: 'Begge' }, vis: harBroderi },
+  { gr: 'broderi', sti: 'ui.broderiFormat', navn: 'Filformat', type: 'valg', valg: BRODERIFORMAT, vis: harBroderi },
   { gr: 'sashikoark', sti: 'ui.sashSpeil', navn: 'Speilvend, til strykepenn', type: 'ja', hint: 'Arket legges med den tegnede siden ned mot stoffet.' },
   { gr: 'sashikoark', sti: 'ui.sashBare', navn: 'Bare stingene i SVG-en, til penplotter', type: 'ja', hint: 'Plotteren kan tegne rett på stoffet med en penn som kan vaskes ut. Prøv på en stoffrest først.' },
   { gr: 'topp', sti: 'ui.utskrift', navn: 'Hvor skal mønsteret ut?', type: 'valg', valg: UTSKRIFT },
@@ -4416,7 +4425,7 @@ function merkeSteg(state) {
   var ut = [], m = state.details.merke, kant = maalTekst(state, [Math.min(state.details.fester.forsoem, state.base.soemrom - 2)]);
   if (harMerke(state)) {
     if (m.slag === 'stoff') ut.push('Brett merkelappen rett mot rett på midten. Sy de to korte sidene, vend og press.');
-    if (!(harIth(state) && state.details.ith.slutt)) ut.push((m.slag === 'stoff' ? 'Legg merkelappen' : 'Brett merkelappen dobbelt, og legg den') + ' på retten av ytterstoffet ved merket, med de åpne endene mot kanten. Fest den med en søm ' + kant + ' fra kanten.');
+    if (!harIthSlutt(state)) ut.push((m.slag === 'stoff' ? 'Legg merkelappen' : 'Brett merkelappen dobbelt, og legg den') + ' på retten av ytterstoffet ved merket, med de åpne endene mot kanten. Fest den med en søm ' + kant + ' fra kanten.');
   }
   if (harNokkel(state)) ut.push('Lag stroppen til nøkler. Brett remsen på midten av langsiden, og åpne den igjen. Brett langsidene inn til midten, og brett remsen sammen. Sy den åpne siden, 2–3 mm fra kanten.',
     'Tre stroppen gjennom karabinkroken eller nøkkelringen, og brett den dobbelt. Legg den på retten av fôret ved merket, med endene mot kanten. Fest den med en søm ' + kant + ' fra kanten.');
@@ -4503,7 +4512,7 @@ function leggTilHemmelig(state, ut) {
     del({ id: 'hemmelig-kant', navn: 'Kant over den hemmelige glidelåsen', hjorner: [[0, 0], [pw, 0], [pw, 60], [0, 60]], brett: [[[0, 30], [pw, 30]]], hakkBredde: pw });
     ut.info.push(['Glidelås til den hemmelige lommen, minst', [pw]]);
   }
-  if (hemIRammen(state)) ut.varsler.push('Den hemmelige lommen kan ikke sys når ytterstoff og fôr sys sammen i broderirammen. Slå av sluttsømmen i Eksport, eller velg en annen hemmelig lomme.');
+  if (hemIRammen(state)) ut.varsler.push('Den hemmelige lommen kan ikke sys når ytterstoff og fôr sys sammen i broderirammen. ' + (laasMidt(state) ? 'Velg en annen hemmelig lomme.' : 'Slå av sluttsømmen i Eksport, eller velg en annen hemmelig lomme.'));
 }
 /* Stegene før delene sys sammen, eller helt til slutt for den løse bunnen */
 function hemmeligSteg(state, slutt) {
@@ -4962,11 +4971,11 @@ function glidelaasMaal(state) {
   var vh = v * Math.hypot(1, fall / W), midtY = b.hoyde / 2 - Math.min(g.forskyv, maksForskyv(state)), nedre = midt ? b.hoyde - midtY - vh / 2 : 0; /* vh: synlig glidelås målt loddrett */
   var xs = kropp.omriss.pkt.map(function (p) { return p[0]; }), fra = minstAv(xs), til = storstAv(xs);
   return { W: W, H: b.hoyde, h: h, v: v, midt: midt, form: form, rett: rett, kropp: kropp, o: o, nedre: nedre, ovre: midt ? midtY - vh / 2 : 0, vh: vh, fall: fall, midtY: midtY, helling: Math.abs(fall) / W, fra: fra, til: til,
-    ettStykke: midt && rett && g.ettStykke, brettet: !midt && rett && g.brettIBunn && !g.dekkbredde && form !== 'tetraeder' };
+    ettStykke: midt && rett && g.ettStykke && !harIth(state), brettet: !midt && rett && g.brettIBunn && !g.dekkbredde && form !== 'tetraeder' };
 }
 function byggGlidelaas(state) {
   var b = state.base, g = b.glidelaas, m = glidelaasMaal(state), W = m.W, h = m.h, k = m.kropp, om = k.omriss, s = b.soemrom, c = m.o.firkant ? k.nede : 0, D = 2 * c, r = m.o.firkant ? 0 : k.nede;
-  var varsler = [], deler = [], harFor = state.details.for.paa, inn = Math.max(0, m.o.skraa, -m.o.side), x0 = Math.max(0, inn);
+  var varsler = [], deler = [], harFor = state.details.for.paa, vendFor = harFor && !(harIth(state) && ithPasser(state, om.pkt)), inn = Math.max(0, m.o.skraa, -m.o.side), x0 = Math.max(0, inn);
   /* felter midt på delen der tekst, lomme og dekor får plass */
   function felt(y, hoyde, luft) { return { x: x0 + luft + r * 0.3, y: y + luft, w: W - 2 * (x0 + luft + r * 0.3), h: hoyde - 2 * luft }; }
   /* bakfra: delen er baksiden alene, så høyre på den ferdige lommeboken er til venstre på mønsteret */
@@ -4987,11 +4996,11 @@ function byggGlidelaas(state) {
     return valg.filter(function (x) { return x.l >= b.vrengeaapning - 0.01; })[0] || valg.sort(function (a, b) { return b.l - a.l; })[0];
   }
   function sjekkAapning(vr) {
-    if (!harFor) return;
+    if (!vendFor) return;
     if (vr.l < 30) varsler.push('Det er ikke plass til vrengeåpningen. Gjør lommeboken større.');
     else if (vr.l < b.vrengeaapning - 0.01) varsler.push('Vrengeåpningen er kortet ned til ' + Math.round(vr.l) + ' mm, så den holder seg unna hjørnene.');
   }
-  function del(o) { return lagDel(state, Object.assign({ forAnt: 0, vrengTekst: 'Vrengeåpning, bare i fôret,', hakkBredde: W }, o, { vreng: harFor && o.forAnt ? o.vreng : null })); }
+  function del(o) { return lagDel(state, Object.assign({ forAnt: 0, vrengTekst: 'Vrengeåpning, bare i fôret,', hakkBredde: W }, o, { vreng: vendFor && o.forAnt ? o.vreng : null })); }
   var f1 = harFor ? 1 : 0, vr, hele = [m.fra, 0, m.til, m.H];
 
   if (m.ettStykke) {
@@ -6616,7 +6625,7 @@ function snuddPaaMoenster(state, k, l) {
 }
 function stroppSteg(state, foer) {
   var f = state.details.fester, st = harStropp(state) ? state.details.stropp : { type: 'ingen' }, n = festeSider(state).length, ut = [], ring = { dring: 'D-ringen', rund: 'ringen', firkant: 'ringen' }[f.ring], b = state.base;
-  var tvil = b.type === 'konvolutt', brettes = 'Brett remsen på midten av langsiden, og åpne den igjen. Brett langsidene inn til midten, og brett remsen sammen. Sy den åpne siden, 2–3 mm fra kanten.', ith = harIth(state) && state.details.ith.slutt;
+  var tvil = b.type === 'konvolutt', brettes = 'Brett remsen på midten av langsiden, og åpne den igjen. Brett langsidene inn til midten, og brett remsen sammen. Sy den åpne siden, 2–3 mm fra kanten.', ith = harIthSlutt(state);
   if (!kanStroppes(state)) return ut;
   if (foer) {
     if (n) {
@@ -6644,14 +6653,17 @@ function hovedsteg(state) {
   if (harBiter(state) && bygg(state).deler.some(function (d) { return d.delt; })) ut.push('Klipp bitene til ytterstoffet. Legg dem ut som på mønsteret: A er øverste rad, og 1 er lengst til venstre.',
     'Sy bitene rett mot rett med ' + maalTekst(state, [state.details.biter.soemrom]) + ' sømrom, først til rader, og så radene sammen. Press.',
     quiltes(state) ? 'Bruk det sammensydde stykket som ytterstoff når du quilter.' : broderFoerst ? 'Legg hele mønsterdelen på det sammensydde stykket, og tegn av klippelinjen.' : 'Legg hele mønsterdelen på det sammensydde stykket, og klipp kantene til så de passer.');
-  if (st !== 'ingen' && !quiltes(state) && !(ith && erMellomlegg(state))) ut.push('Fest ' + (erMellomlegg(state) ? 'mellomlegget' : 'stabilisatoren') + ' på vrangen av ytterstoffet.');
+  if (st !== 'ingen' && !quiltes(state) && !(ith && erMellomlegg(state) && !laasMidt(state))) ut.push('Fest ' + (erMellomlegg(state) ? 'mellomlegget' : 'stabilisatoren') + ' på vrangen av ytterstoffet.');
   var dk = state.details.dekor, sr = state.details.stropp.type;
   if (quiltes(state) && !(ith && !quiltesFoer(state))) {
     var lag = 'ytterstoffet' + (st === 'ingen' ? '' : erMellomlegg(state) ? ' og mellomlegget' : ' og stabilisatoren');
     ut.push(quiltesDel(state) ? 'Klipp ' + lag + ' grovt, i målene som står på delene.' : 'Klipp ' + lag + ' i ett stykke som er større enn alle delene til sammen.',
       (st === 'ingen' ? 'Quilt ytterstoffet' : 'Legg lagene oppå hverandre, og quilt dem sammen') + { haand: ' for hånd', maskin: ' med symaskin', broderi: ' i broderimaskin' }[state.details.metode.quilting] + ' fra midten og utover. Press lett.' + (state.details.metode.quilting === 'broderi' ? ' Overfør kryssene først. ' + rammeTekst(state, true) + ' Rekker ikke stoffet ut i rammen, fester du det på stabilisatoren i rammen.' : ''), broderFoerst ? 'Legg mønsteret på det quiltede stoffet, og tegn av klippelinjen.' : 'Legg mønsteret på det quiltede stoffet, og klipp langs klippelinjen.');
   }
-  if (ith) ut.push('Klipp ytterstoffet og fôret grovt, omtrent 2 cm større enn mønsteret på alle kanter. De klippes til etterpå.');
+  if (ith && laasMidt(state)) {
+    ut.push('Klipp delene omtrent 1 cm større enn mønsteret på alle kanter, men følg klippelinjen langs glidelåsen. De klippes til etterpå.');
+    if ((bygg(state).rammer || []).some(function (r) { return !r.utenKryss; })) ut.push('Broder baksiden først, i sin egen omgang. ' + rammeTekst(state, false));
+  } else if (ith) ut.push('Klipp ytterstoffet og fôret grovt, omtrent 2 cm større enn mønsteret på alle kanter. De klippes til etterpå.');
   else if (bro.length) ut.push('Vent med å klippe ut delene du skal brodere, for stoffet må fylle broderirammen. Overfør kryssene med nummer og pil til retten av ytterstoffet.',
     'Legg stoffet i broderirammen med stabilisator, og broder ' + bro.map(function (n) { return { klippelinje: 'klippelinjen', merker: 'hakk og merker', sashiko: 'sashikoen', pynt: 'pyntesømmen', motiv: 'motivet' }[n]; }).join(', ').replace(/, ([^,]*)$/, ' og $1') + '. ' + rammeTekst(state, false), 'Klipp delene langs klippelinjen.');
   if (harSashiko(state) && bro.indexOf('sashiko') < 0 && !sashikoEtter(state)) ut = ut.concat(sashikoSteg(state));
@@ -6790,6 +6802,13 @@ function hovedsteg(state) {
     if (tr) ut.push('Sy de korte åpningene mellom strekene og bretten sammen for hånd, på begge sider.');
   } else {
     var g = b.glidelaas, f = state.details.for.paa;
+    if (ith) {
+      if (laasMeter(state)) ut = ut.concat(laasSteg(state).slice(1, 3));
+      return ut.concat(f ? 'Legg hvert av de to forsidestykkene rett mot rett med fôret sitt. Sy langs kanten mot glidelåsen, vend vrangen inn, og press.' : 'Brett sømrommet mot glidelåsen til vrangen på de to forsidestykkene, og press.',
+        'Finn fram en spirallås som er minst ' + maalTekst(state, [laasTall(state).maal]) + ' lang. Metall og støpt plast kan brekke nålen, for maskinen syr over tennene.',
+        ithSteg(ith), 'Ta arbeidet ut av rammen. Klipp gjennom alle lag langs den ytterste sømmen, som du ser på stabilisatoren. Endene av glidelåsen klippes av samtidig, så la glideren stå midt på.',
+        'Riv bort stabilisatoren, også der den dekker glidelåsen.', 'Sy sikksakk rundt sømrommet, eller kast over det for hånd, så det ikke rakner. Klipp hjørner og hakk som merket.', 'Vend lommeboken gjennom glidelåsen, og press.', dragSteg(state), hemmeligSteg(state, true));
+    }
     var us2 = laasUsynlig(state); ut = ut.concat(laasSteg(state));
     if (g.plass === 'midt') {
       var ett = glidelaasMaal(state).ettStykke;
@@ -6999,46 +7018,117 @@ function sluttsoem(del) {
   return ut.concat([pluss(v.midt, e, -v.l / 2)]);
 }
 /* Sømmene i rammen, i rekkefølge. beskjed er det brukeren gjør før sømmen, og maskinen stopper der. */
+function ithSamler() {
+  var ut = [], gjoer = ['Spenn en stabilisator som kan rives bort, i broderirammen.'], legg = []; /* legg skal legges på ved neste stopp, så simuleringen kan vise det */
+  return {
+    ut: ut,
+    si: function (tekst) { gjoer.push(tekst); },
+    paa: function (navn, poly) { legg.push({ navn: navn, poly: poly }); },
+    sy: function (type, linjer) { if (!linjer.length) return; ut.push({ type: type, linjer: linjer, beskjed: gjoer, legg: legg, stopp: ut.length > 0 && gjoer.length > 0 }); gjoer = []; legg = []; }
+  };
+}
+/* Festesøm mm utenfor sømlinjen, i sømrommet */
+function ithKant(state, del, mm) { var p = utvid(del.soemPoly, Math.min(mm, state.base.soemrom * mm / 5)); return p.concat([p[0]]); }
 function ithLag(state, del) {
-  var d = state.details, i = d.ith, hva = broderes(state), sting = d.stivhet.type, sr = d.stropp.type, ut = [], gjoer = ['Spenn en stabilisator som kan rives bort, i broderirammen.'];
-  function kant(mm) { var p = utvid(del.soemPoly, Math.min(mm, state.base.soemrom * mm / 5)); return p.concat([p[0]]); }
-  var legg = []; /* det som skal legges på ved neste stopp, så simuleringen kan vise det */
-  function sy(type, linjer) { if (!linjer.length) return; ut.push({ type: type, linjer: linjer, beskjed: gjoer, legg: legg, stopp: ut.length > 0 && gjoer.length > 0 }); gjoer = []; legg = []; }
-  if (i.plass) sy('plass', [del.poly.concat([del.poly[0]])]);
+  var d = state.details, i = d.ith, hva = broderes(state), l = ithSamler();
+  if (i.plass) l.sy('plass', [del.poly.concat([del.poly[0]])]);
   if (erMellomlegg(state) && !quiltesFoer(state)) {
-    gjoer.push(i.plass ? 'Legg mellomlegget over strekene.' : 'Legg mellomlegget midt i rammen.');
-    legg.push({ navn: 'Mellomlegg', poly: utvid(del.poly, 6) });
-    if (i.feste) { sy('mellomlegg', [kant(1)]); gjoer.push('Klipp bort mellomlegget rett utenfor sømmen. La rammen være spent.'); }
+    l.si(i.plass ? 'Legg mellomlegget over strekene.' : 'Legg mellomlegget midt i rammen.');
+    l.paa('Mellomlegg', utvid(del.poly, 6));
+    if (i.feste) { l.sy('mellomlegg', [ithKant(state, del, 1)]); l.si('Klipp bort mellomlegget rett utenfor sømmen. La rammen være spent.'); }
   }
-  gjoer.push((i.plass ? 'Legg ytterstoffet over strekene med retten opp, så det dekker dem hele veien rundt.' : 'Legg ytterstoffet med retten opp, med krysset fra mønsteret midt i rammen.') + ' Teip kantene utenfor sømmene.');
-  legg.push({ navn: 'Ytterstoff', poly: utvid(del.poly, 10) });
-  if (i.feste) sy('feste', [kant(3)]);
-  if (hva.indexOf('vattelinjer') >= 0) sy('vattelinjer', del.vattelinjer);
-  if (d.bro.klippelinje && !i.slutt) sy('klippelinje', [del.poly.concat([del.poly[0]])]);
-  if (d.bro.hakk) sy('merker', i.slutt ? broderiKryss(del) : broderiMerker(del));
-  ['sashiko', 'pynt', 'motiv'].forEach(function (n) { if (hva.indexOf(n) >= 0) sy(n, del[n]); });
+  l.si((i.plass ? 'Legg ytterstoffet over strekene med retten opp, så det dekker dem hele veien rundt.' : 'Legg ytterstoffet med retten opp, med krysset fra mønsteret midt i rammen.') + ' Teip kantene utenfor sømmene.');
+  l.paa('Ytterstoff', utvid(del.poly, 10));
+  if (i.feste) l.sy('feste', [ithKant(state, del, 3)]);
+  if (hva.indexOf('vattelinjer') >= 0) l.sy('vattelinjer', del.vattelinjer);
+  if (d.bro.klippelinje && !i.slutt) l.sy('klippelinje', [del.poly.concat([del.poly[0]])]);
+  if (d.bro.hakk) l.sy('merker', i.slutt ? broderiKryss(del) : broderiMerker(del));
+  ['sashiko', 'pynt', 'motiv'].forEach(function (n) { if (hva.indexOf(n) >= 0) l.sy(n, del[n]); });
   if (i.slutt) {
-    var ring = d.fester.ring !== 'ingen', plasser = i.stropp ? kantfester(del) : [], imellom = plasser.length ? ' Legg den mellom strekene i sømrommet og teip den, med endene mot kanten og ' : ' Teip den ved merket, med endene mot kanten og ';
-    if (plasser.length) sy('stroppmerke', stroppstreker(state, plasser));
-    if (harFeste(state)) gjoer.push((ring ? 'Tre stroppen rundt den rette siden av ringen, og brett den dobbelt.' : 'Brett stroppen dobbelt.') + imellom + (ring ? 'ringen' : 'bretten') + ' inn mot midten, unna sømmen.');
-    if (sr === 'haandsoem') gjoer.push('Legg håndremmen dobbelt, og teip endene mot kanten ved merket. Resten skal ligge inn mot midten, unna sømmen.');
-    if (LUKKE.bort[lukketype(state)] && harKlaff(state)) gjoer.push('Teip ' + { knyte: 'det ene knytebåndet', strikkloekke: 'løkken', pinneknapp: 'løkken', spenne: 'den lange stroppen', dring: 'den lange stroppen' }[lukketype(state)] + ' ved merket på klaffens kant. Resten skal ligge inn mot midten, unna sømmen.');
-    if (lukketype(state) === 'snor') gjoer.push('Teip snoren midt på klaffens kant. Den skal ligge inn mot midten, unna sømmen.');
-    if (harMerke(state)) gjoer.push((d.merke.slag === 'stoff' ? 'Legg merkelappen' : 'Brett merkelappen dobbelt, og legg den') + ' på retten av ytterstoffet ved merket, med de åpne endene mot kanten. Teip den.');
-    kantfester(del).forEach(function (f) { /* fra klippekanten og inn mot midten */
-      var v = [-f.u[1], f.u[0]], inn = f.b === 10 ? 30 : d.fester.ut + (ring ? 12 : 0), a = pluss(f.p, f.u, state.base.soemrom), c = pluss(f.p, f.u, -inn);
-      legg.push({ navn: f.feste ? 'Stropp' : '', poly: [pluss(a, v, -f.b / 2), pluss(a, v, f.b / 2), pluss(c, v, f.b / 2), pluss(c, v, -f.b / 2)] });
-    });
-    if (plasser.length) sy('stroppfeste', stroppsoem(state, plasser));
-    if (plasser.length) gjoer.push('Ta bort teipen fra det som er sydd fast.');
-    gjoer.push('Legg fôret oppå med retten ned, så det dekker alt. Teip kantene utenfor sømmene.');
-    legg.push({ navn: 'Fôr', poly: utvid(del.poly, 10) });
-    sy('slutt', [sluttsoem(del)]);
-    /* merkene kommer til slutt, så de synes på fôret når alt klippes ut */
-    if (i.hakk || d.bro.hakk) sy('kantmerker', broderiKantmerker(del, Math.min(6, state.base.soemrom - 1)));
-    if (d.bro.klippelinje) sy('klippelinje', [del.poly.concat([del.poly[0]])]);
+    ithFester(state, del, l);
+    l.si('Legg fôret oppå med retten ned, så det dekker alt. Teip kantene utenfor sømmene.');
+    l.paa('Fôr', utvid(del.poly, 10));
+    ithSlutt(state, del, l);
   }
-  return ut;
+  return l.ut;
+}
+/* Stropper, bånd og merkelapp som skal sitte fast i sluttsømmen */
+function ithFester(state, del, l) {
+  var d = state.details, ring = d.fester.ring !== 'ingen', plasser = d.ith.stropp ? kantfester(del) : [], imellom = plasser.length ? ' Legg den mellom strekene i sømrommet og teip den, med endene mot kanten og ' : ' Teip den ved merket, med endene mot kanten og ';
+  if (plasser.length) l.sy('stroppmerke', stroppstreker(state, plasser));
+  if (harFeste(state)) l.si((ring ? 'Tre stroppen rundt den rette siden av ringen, og brett den dobbelt.' : 'Brett stroppen dobbelt.') + imellom + (ring ? 'ringen' : 'bretten') + ' inn mot midten, unna sømmen.');
+  if (d.stropp.type === 'haandsoem') l.si('Legg håndremmen dobbelt, og teip endene mot kanten ved merket. Resten skal ligge inn mot midten, unna sømmen.');
+  if (LUKKE.bort[lukketype(state)] && harKlaff(state)) l.si('Teip ' + { knyte: 'det ene knytebåndet', strikkloekke: 'løkken', pinneknapp: 'løkken', spenne: 'den lange stroppen', dring: 'den lange stroppen' }[lukketype(state)] + ' ved merket på klaffens kant. Resten skal ligge inn mot midten, unna sømmen.');
+  if (lukketype(state) === 'snor' && harKlaff(state)) l.si('Teip snoren midt på klaffens kant. Den skal ligge inn mot midten, unna sømmen.');
+  if (harMerke(state)) l.si((d.merke.slag === 'stoff' ? 'Legg merkelappen' : 'Brett merkelappen dobbelt, og legg den') + ' på retten av ytterstoffet ved merket, med de åpne endene mot kanten. Teip den.');
+  kantfester(del).forEach(function (f) { /* fra klippekanten og inn mot midten */
+    var v = [-f.u[1], f.u[0]], inn = f.b === 10 ? 30 : d.fester.ut + (ring ? 12 : 0), a = pluss(f.p, f.u, state.base.soemrom), c = pluss(f.p, f.u, -inn);
+    l.paa(f.feste ? 'Stropp' : '', [pluss(a, v, -f.b / 2), pluss(a, v, f.b / 2), pluss(c, v, f.b / 2), pluss(c, v, -f.b / 2)]);
+  });
+  if (plasser.length) { l.sy('stroppfeste', stroppsoem(state, plasser)); l.si('Ta bort teipen fra det som er sydd fast.'); }
+}
+/* Sømmen rundt, og klippemerkene i sømrommet til slutt, så de synes når alt klippes ut */
+function ithSlutt(state, del, l) {
+  var d = state.details;
+  l.sy('slutt', [sluttsoem(del)]);
+  if (d.ith.hakk || d.bro.hakk) l.sy('kantmerker', broderiKantmerker(del, Math.min(6, state.base.soemrom - 1)));
+  if (d.bro.klippelinje) l.sy('klippelinje', [del.poly.concat([del.poly[0]])]);
+}
+/* ITH med glidelås midt på forsiden. Hele lommeboken sett forfra, med baksiden speilvendt, i baksidens mål.
+   Forsiden er to stykker som er sydd sammen med fôret langs glidelåsen på forhånd, så kanten der er ferdig. */
+function ithLaasdel(ut) {
+  var bak = ut.deler.filter(function (d) { return d.id === 'bakside'; })[0], w = bak.b.w;
+  function sp(p) { return [w - p[0], p[1]]; }
+  return { id: 'ith', navn: 'Hele lommeboken', start: bak.start, poly: bak.poly.map(sp).reverse(), soemPoly: bak.soemPoly.map(sp).reverse(), hakk: bak.hakk.map(function (l) { return l.map(sp); }), brettStreker: [], dalStreker: [], vreng: null,
+    symboler: bak.symboler.map(function (m) { return Object.assign({}, m, { p: sp(m.p) }); }), antall: { ytter: 1, for: 1, lag: 0 } };
+}
+var ITH_STIKK = 2, ITH_LUFT = 3.5; /* mm fra den ferdige kanten til stikningen og til dekoren, vårt eget forslag */
+/* Rekkefølgen følger emblibrary.com/learn/projects/zipper-pouches-in-the-hoop-machine-embroidery og
+   janome.com/wp-content/uploads/2025/03/ithappliquepouch.pdf: glidelås, øvre del, nedre del, dekor, åpne låsen, bakside, søm rundt. */
+function ithLaasLag(state, del, deler) {
+  var d = state.details, hva = broderes(state), l = ithSamler(), m = glidelaasMaal(state), hyp = Math.hypot(1, m.fall / m.W), v = m.v / 2;
+  /* linjen mm fra midten av glidelåsen, regnet nedover */
+  function langs(mm) { return function (x) { return skraaLinje(m.W, m.midtY, m.fall)(x + del.start[0]) - del.start[1] + mm * hyp; }; }
+  function strek(mm, luft) { var e = enderLangs(del.poly, langs(mm)), u = enhetsvektor(minus(e[1], e[0])); return [pluss(e[0], u, luft), pluss(e[1], u, -luft)]; }
+  /* den delen av en lukket kant som ligger over (-1) eller under (1) linjen, med linjen som siste side */
+  function halv(kant, mm, side) {
+    var f = langs(mm), ut = [], start = 0, p = kant.slice(0, -1);
+    function inne(q) { return (q[1] - f(q[0])) * side > 0; }
+    p.forEach(function (q, i) { if (inne(q) && !inne(p[(i + p.length - 1) % p.length])) start = i; });
+    function snitt(a, b) { var da = a[1] - f(a[0]), db = b[1] - f(b[0]); return pluss(a, minus(b, a), da / (da - db)); }
+    ut.push(snitt(p[(start + p.length - 1) % p.length], p[start]));
+    for (var i = 0; i < p.length && inne(p[(start + i) % p.length]); i++) ut.push(p[(start + i) % p.length]);
+    ut.push(snitt(p[(start + i - 1) % p.length], p[(start + i) % p.length]), ut[0]);
+    return ut;
+  }
+  function dekor(n) {
+    return [['forside-oppe', -1], ['forside-nede', 1]].flatMap(function (x) {
+      var f = deler.filter(function (q) { return q.id === x[0]; })[0], fl = minus(f.start, del.start), g = langs(x[1] * (v + ITH_LUFT));
+      return (n === 'merker' ? broderiKryss(f) : f[n]).flatMap(function (q) {
+        var hel = somLinje(q, q.map(function (p) { return pluss(p, fl); }));
+        return hel.every(function (p) { return (p[1] - g(p[0])) * x[1] >= 0; }) ? [hel] : klippLinje(hel, function (px, py) { return (py - g(px)) * x[1] >= 0; }, 1).map(function (b) { return somLinje(q, b); });
+      });
+    });
+  }
+  var ytre = del.poly.concat([del.poly[0]]), kant = ithKant(state, del, 3), foring = d.for.paa;
+  l.sy('laasplass', [ytre, strek(-v - 8, 1), strek(0, 1), strek(v + 8, 1)]);
+  l.si('Lukk glidelåsen. Teip den på med vrangen ned, så midten av tennene ligger på den midterste streken. Den skal stikke ut på begge sider, med glideren utenfor klippelinjen.');
+  l.paa('Glidelås', (function () { var a = strek(-v - 8, -20), b = strek(v + 8, -20); return [a[0], a[1], b[1], b[0]]; })());
+  l.sy('laasfeste', [strek(-v - 3, 1), strek(v + 3, 1).reverse()]);
+  l.sy('delplass', [strek(-v - 0.5, 1), strek(v + 0.5, 1).reverse()]);
+  [['delfeste', 'Ta bort teipen på glidelåsen. Legg det øverste stykket av forsiden med retten opp, så den ferdige kanten så vidt dekker streken over tennene. Teip kantene utenfor sømmene.', 'Forside, over glidelåsen', -1], ['delfeste2', 'Legg det nederste stykket av forsiden på samme måte, med den ferdige kanten på streken under tennene. Teip kantene utenfor sømmene.', 'Forside, under glidelåsen', 1]].forEach(function (x) {
+    l.si(x[1]); l.paa(x[2], halv(utvid(del.poly, 6).concat([utvid(del.poly, 6)[0]]), x[3] * v, x[3]).slice(0, -1));
+    l.sy(x[0], [halv(kant, x[3] * (v + ITH_STIKK), x[3])]);
+  });
+  if (hva.indexOf('vattelinjer') >= 0) l.sy('vattelinjer', dekor('vattelinjer'));
+  if (d.bro.hakk) l.sy('merker', dekor('merker'));
+  ['sashiko', 'pynt', 'motiv'].forEach(function (n) { if (hva.indexOf(n) >= 0) l.sy(n, dekor(n)); });
+  ithFester(state, del, l);
+  l.si('Dra glideren inn til midten av lommeboken. Er glidelåsen lukket nå, kan du ikke vende lommeboken etterpå.');
+  l.si('Legg baksiden oppå med retten ned, så den dekker alt.' + (foring ? ' Legg fôret til baksiden oppå den, med retten opp.' : '') + ' Teip kantene utenfor sømmene.');
+  l.paa('Bakside', utvid(del.poly, 10));
+  ithSlutt(state, del, l);
+  return l.ut;
 }
 /* Det som skal stikke ut av sømmen: stropp, håndrem, merkelapp og bånd til lukkingen. p er på sømlinjen, u peker ut mot kanten. */
 function kantfester(del) {
@@ -7072,17 +7162,23 @@ function quiltesFoer(state) { return quiltes(state) && state.details.metode.quil
 function ithRamme(state, w, h) {
   return rammevalg(state).filter(function (r) { return (w <= r[0] + 0.01 && h <= r[1] + 0.01) || (w <= r[1] + 0.01 && h <= r[0] + 0.01); }).sort(function (a, b) { return a[0] * a[1] - b[0] * b[1]; })[0] || null;
 }
+/* Får hele omrisset med sømrom plass i en ramme? Uten plass sys lommeboken på vanlig måte, og trenger vrengeåpning. */
+function ithPasser(state, pkt) { var r = polyRamme(pkt), s = 2 * state.base.soemrom; return !!ithRamme(state, r[2] - r[0] + s, r[3] - r[1] + s); }
 function ithPlan(state, ut) {
-  var del = ut.deler.filter(function (d) { return d.ytter; })[0], lag = ithLag(state, del);
+  var laas = laasMidt(state), del = laas ? ithLaasdel(ut) : ut.deler.filter(function (d) { return d.ytter; })[0], lag = laas ? ithLaasLag(state, del, ut.deler) : ithLag(state, del);
   if (!lag.length) return false;
   var b = polyRamme(lag.flatMap(function (x) { return x.linjer; }).flat()), w = b[2] - b[0], h = b[3] - b[1], r = ithRamme(state, w, h);
+  if (r && laas) r = ithRamme(state, w + 2 * (ITH_LAAS - state.base.soemrom), h) || r; /* helst en ramme der endene av glidelåsen også ligger innenfor */
   if (!r) {
     ut.ithFeil = true;
     ut.varsler.push('Lommeboken får ikke plass i broderirammen. Den trenger ' + maalTekst(state, [w, h]) + ' med sømrom. Den største rammen du har valgt, er ' + maalTekst(state, storsteRamme(state)) + '. Da kan ikke sømmen rundt sys i én omgang. Velg en større ramme, eller gjør lommeboken mindre. Ellers broderer du bare dekoren i rammen, og syr sammen på symaskin eller for hånd.');
     return false;
   }
   ut.ramme = r;
-  ut.rammer = [{ nr: 1, del: del, gruppe: 'ith', antall: 1, snudd: !(w <= r[0] + 0.01 && h <= r[1] + 0.01), p: [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], w: w, h: h, lag: lag, ramme: r }];
+  /* baksiden av en lommebok med glidelås broderes for seg først */
+  var hva = broderes(state), foerst = laas ? ut.deler.filter(function (d) { return d.id === 'bakside' && hva.some(function (n) { return d[n].length; }); }) : [];
+  ut.rammer = foerst.length ? broderiPlan(state, foerst, finnRamme(state, foerst)) : [];
+  ut.rammer.push({ nr: ut.rammer.length + 1, utenKryss: laas, del: del, gruppe: 'ith', antall: 1, snudd: !(w <= r[0] + 0.01 && h <= r[1] + 0.01), p: [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2], w: w, h: h, lag: lag, ramme: r });
   /* sashiko på påsatte lommer broderes for seg */
   var lommer = ut.deler.filter(function (d) { return !d.ytter && d.sashiko.length; });
   if (lommer.length) broderiPlan(state, lommer, finnRamme(state, lommer)).forEach(function (x) { x.nr = ut.rammer.length + 1; ut.rammer.push(x); });
@@ -7094,6 +7190,7 @@ function leggTilRammer(state, ut) {
     ut.rammer = broderiPlan(state, ut.deler, ut.ramme);
   }
   ut.rammer.forEach(function (r) {
+    if (r.utenKryss) return; /* strekene i rammen viser hvor alt skal ligge */
     (r.del.rammer = r.del.rammer || []).push({ nr: r.nr, p: r.p, snudd: r.snudd });
     r.del.merkelapper.push({ x: r.p[0] - 11, y: r.p[1] - 11, w: 22, h: 22, ramme: true });
   });
@@ -7509,7 +7606,7 @@ function lagDST(ordre, navn) {
   return ut;
 }
 /* Janome JEF. Kilder: community.kde.org/Projects/Liberty/File_Formats/Janome_Embroidery_Format og pyembroidery (MIT) */
-var JEF_TRAAD = { klippelinje: 1, merker: 1, pass: 3, vattelinjer: 24, sashiko: 2, pynt: 13, motiv: 6, plass: 1, mellomlegg: 6, feste: 3, stroppmerke: 7, stroppfeste: 8, slutt: 5, kantmerker: 9 }; /* koder i Janomes trådliste. Naboer i ITH har ulik kode, så maskinen stopper mellom dem. */
+var JEF_TRAAD = { klippelinje: 1, merker: 1, pass: 3, vattelinjer: 24, sashiko: 2, pynt: 13, motiv: 6, plass: 1, mellomlegg: 6, feste: 3, stroppmerke: 7, stroppfeste: 8, slutt: 5, kantmerker: 9, laasplass: 1, laasfeste: 10, delplass: 11, delfeste: 12, delfeste2: 14 }; /* koder i Janomes trådliste. Naboer i ITH har ulik kode, så maskinen stopper mellom dem. */
 /* rammekodene i JEF, valgt etter størrelsen på motivet slik pyembroidery gjør. Større rammer har ingen kjent kode. */
 function jefRamme(w, h) { return w < 500 && h < 500 ? 1 : w < 1260 && h < 1100 ? 3 : w < 1400 && h < 2000 ? 2 : w < 2000 && h < 2000 ? 4 : 0; }
 function lagJEF(ordre, typer, tid) {
@@ -7532,24 +7629,174 @@ function lagJEF(ordre, typer, tid) {
   typer.forEach(function () { i32(13); });
   return Uint8Array.from(hode.concat(kropp));
 }
+/* Trådene i PES og VP3: nummeret i Brothers trådliste og fargen. Hver søm har sin egen, for maskinen kan slå sammen like farger.
+   Kilde for listen: EmbThreadPec.py i pyembroidery (MIT) */
+var PEC_TRAAD = { klippelinje: [20, 0x000000], merker: [5, 0xED171F], pass: [13, 0xFFFF00], vattelinjer: [16, 0xA8A8A8], sashiko: [29, 0xF0F0F0], pynt: [6, 0xD15C00], motiv: [2, 0x0A55A3], plass: [39, 0x878787], mellomlegg: [54, 0x00673E], feste: [12, 0xFEBA35], stroppmerke: [7, 0x913697], stroppfeste: [30, 0x6A1C8A], slutt: [1, 0x0E1F7C], kantmerker: [37, 0x66BA49],
+  laasplass: [19, 0x4F5556], laasfeste: [11, 0xE8A900], delplass: [4, 0x4B6BAF], delfeste: [43, 0xF993BC], delplass2: [32, 0x2584BB], delfeste2: [25, 0xF64A8A] };
+/* Bytene i en fil, med minste byte først (PES) eller sist (VP3) */
+function byteskriver() {
+  var ut = [];
+  function n(v, antall, stor) { for (var i = 0; i < antall; i++) ut.push(Math.floor(v / Math.pow(256, stor ? antall - 1 - i : i)) & 255); }
+  return { ut: ut, le: function (v, a) { n(v, a); }, be: function (v, a) { n(v, a, true); }, tekst: function (s) { for (var i = 0; i < s.length; i++) ut.push(s.charCodeAt(i) & 255); },
+    rett: function (plass, v, a, stor) { for (var i = 0; i < a; i++) ut[plass + i] = Math.floor(v / Math.pow(256, stor ? a - 1 - i : i)) & 255; } };
+}
+/* Melco EXP, som også BERNINA leser. To byte per sting, og 80 foran alt annet. Filen har ikke hode, farger eller navn.
+   Kilde: ExpWriter.py i pyembroidery (MIT) */
+function lagEXP(ordre) {
+  var ut = [];
+  ordre.forEach(function (o) {
+    if (o[0] === 'sting') ut.push(o[1] & 255, -o[2] & 255);
+    else if (o[0] === 'hopp') ut.push(0x80, 4, o[1] & 255, -o[2] & 255);
+    else if (o[0] === 'farge') ut.push(0x80, 1, 0, 0);
+    else ut.push(0x80, 0x80, 7, 0);
+  });
+  return Uint8Array.from(ut);
+}
+/* Ordren som blokker mellom fargeskiftene, med punktene regnet fra midten av rammen. Hopp på rad blir ett hopp. */
+function broderiBlokker(ordre) {
+  var x = 0, y = 0, ut = [{ fra: [0, 0], alt: [] }];
+  ordre.forEach(function (o) {
+    x += o[1]; y += o[2];
+    var b = ut[ut.length - 1], sist = b.alt[b.alt.length - 1];
+    if (o[0] === 'farge') ut.push({ fra: [x, y], alt: [] });
+    else if (o[0] === 'hopp' && sist && sist[0] === 'hopp') { sist[1] = x; sist[2] = y; }
+    else b.alt.push([o[0], x, y]);
+  });
+  return ut;
+}
+/* Brother PES, versjon 1. Maskinen leser PEC-delen til slutt i filen. Delen foran er til programmer på PC.
+   Kilder: PesWriter.py og PecWriter.py i pyembroidery (MIT) */
+function lagPES(ordre, typer, navn) {
+  var f = byteskriver(), b = ordreGrenser(ordre), w = b[2] - b[0], h = b[3] - b[1], blokker = broderiBlokker(ordre), seksjoner = 0, farger = [], foerste = true, px = 0, py = 0;
+  function flyt(v) { var d = new DataView(new ArrayBuffer(4)); d.setFloat32(0, v, true); for (var i = 0; i < 4; i++) f.ut.push(d.getUint8(i)); }
+  function navnet(s) { f.le(s.length, 2); f.tekst(s); }
+  f.tekst('#PES0001'); f.le(0, 4);
+  [1, 1, 1, 0xFFFF, 0].forEach(function (v) { f.le(v, 2); });
+  navnet('CEmbOne');
+  for (var i = 0; i < 8; i++) f.le(0, 2);
+  [1, 0, 0, 1, 350 + 650 - w / 2, 100 + h + 900 - h / 2].forEach(flyt);
+  [1, 0, 0, w, h, 0, 0, 0, 0].forEach(function (v) { f.le(v, 2); });
+  var antall = f.ut.length; f.le(0, 2);
+  [0xFFFF, 0].forEach(function (v) { f.le(v, 2); });
+  navnet('CSewSeg');
+  function seksjon(flagg, kode, punkter) {
+    if (!foerste) f.le(0x8003, 2);
+    foerste = false;
+    if (!farger.length || farger[farger.length - 1][1] !== kode) farger.push([seksjoner, kode]);
+    f.le(flagg, 2); f.le(kode, 2); f.le(punkter.length, 2);
+    punkter.forEach(function (p) { f.le(p[0] - b[0], 2); f.le(p[1] - b[3], 2); });
+    seksjoner++;
+  }
+  blokker.forEach(function (bl, nr) {
+    var kode = PEC_TRAAD[typer[nr]][0], sting = [];
+    function toem() { if (sting.length) seksjon(0, kode, sting); sting = []; }
+    bl.alt.forEach(function (o) {
+      if (o[0] === 'sting') { sting.push([o[1], o[2]]); px = o[1]; py = o[2]; return; }
+      toem();
+      if (o[0] === 'hopp') seksjon(1, kode, [[px, py], [o[1], o[2]]]);
+    });
+    toem();
+  });
+  f.le(farger.length, 2);
+  farger.forEach(function (x) { f.le(x[0], 2); f.le(x[1], 2); });
+  f.rett(antall, seksjoner, 2);
+  f.le(0, 2); f.le(0, 2);
+  /* PEC: navn, farger, sting og små bilder til skjermen */
+  f.rett(8, f.ut.length, 4);
+  f.tekst('LA:' + navn.slice(0, 8).padEnd(16, ' ') + '\r' + ' '.repeat(12)); f.ut.push(0xFF, 0, 6, 38);
+  f.tekst(' '.repeat(12)); f.ut.push(typer.length - 1);
+  typer.forEach(function (n) { f.ut.push(PEC_TRAAD[n][0]); });
+  f.tekst(' '.repeat(463 - typer.length));
+  var start = f.ut.length;
+  f.le(0, 2); f.le(0, 3); f.ut.push(0x31, 0xFF, 0xF0);
+  [w, h, 0x1E0, 0x1B0].forEach(function (v) { f.le(v, 2); });
+  function lang(v, flagg) { var q = (v & 0xFFF) | 0x8000 | flagg << 8; f.ut.push(q >> 8, q & 255); }
+  function verdi(v) { if (v > -64 && v < 63) f.ut.push(v & 127); else lang(v, 0); }
+  var x = 0, y = 0, klippet = false;
+  blokker.forEach(function (bl, nr) {
+    if (nr) f.ut.push(0xFE, 0xB0, nr % 2 ? 2 : 1);
+    bl.alt.forEach(function (o) {
+      if (o[0] === 'klipp') { klippet = true; return; }
+      var dx = o[1] - x, dy = o[2] - y; x = o[1]; y = o[2];
+      if (o[0] === 'sting') { verdi(dx); verdi(dy); return; }
+      /* 0x20 er hopp med trådklipp, 0x10 uten. Hopp over 20 cm deles, for et tall har bare 12 bit */
+      var n = Math.ceil(Math.max(Math.abs(dx), Math.abs(dy), 1) / 2000), gx = 0, gy = 0;
+      for (var k = 1; k <= n; k++) { var ax = Math.round(dx * k / n), ay = Math.round(dy * k / n); lang(ax - gx, klippet ? 0x20 : 0x10); lang(ay - gy, klippet ? 0x20 : 0x10); gx = ax; gy = ay; klippet = false; }
+    });
+  });
+  f.ut.push(0xFF);
+  f.rett(start + 2, f.ut.length - start, 3);
+  /* bildene er 48 × 38 punkter: hele broderiet, og så hver farge */
+  var skala4 = Math.min(44 / Math.max(1, w), 34 / Math.max(1, h)), skala5 = Math.min(43 / Math.max(1, w), 33 / Math.max(1, h));
+  function bilde(hvilke, skala) {
+    var g = []; for (var r = 0; r < 38; r++) g.push.apply(g, r === 0 || r === 37 ? [0, 0, 0, 0, 0, 0] : r === 1 || r === 36 ? [0xF0, 0xFF, 0xFF, 0xFF, 0xFF, 0x0F] : r === 2 || r === 35 ? [8, 0, 0, 0, 0, 16] : r === 3 || r === 34 ? [4, 0, 0, 0, 0, 32] : [2, 0, 0, 0, 0, 64]);
+    hvilke.forEach(function (bl) { bl.alt.forEach(function (o) {
+      if (o[0] !== 'sting') return;
+      var bx = Math.floor((o[1] - (b[0] + b[2]) / 2) * skala + 24), by = Math.floor((o[2] - (b[1] + b[3]) / 2) * skala + 19);
+      g[by * 6 + (bx >> 3)] |= 1 << (bx & 7);
+    }); });
+    g.forEach(function (v) { f.ut.push(v); });
+  }
+  bilde(blokker, skala4);
+  blokker.forEach(function (bl) { bilde([bl], skala5); });
+  return Uint8Array.from(f.ut);
+}
+/* Husqvarna Viking og Pfaff VP3. Tallene er tusendels mm med største byte først, og hver farge er en blokk for seg.
+   Formatet har ikke hopp: neste sting går rett til det nye stedet, og tråden klippes foran. Kilde: Vp3Writer.py i pyembroidery (MIT) */
+function lagVP3(ordre, typer) {
+  var f = byteskriver(), b = ordreGrenser(ordre), blokker = broderiBlokker(ordre), hw = (b[2] - b[0]) / 2, hh = (b[3] - b[1]) / 2, cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, apne = [];
+  function tall(v) { v = Math.round(v * 100); f.be(v < 0 ? v + 4294967296 : v, 4); }
+  function bred(s) { f.be(2 * s.length, 2); for (var i = 0; i < s.length; i++) f.ut.push(0, s.charCodeAt(i)); }
+  function smal(s) { f.be(s.length, 2); f.tekst(s); }
+  function aapne(kode) { f.ut.push(0, kode, 0); apne.push(f.ut.length); f.be(0, 4); }
+  function lukk() { var p = apne.pop(); f.rett(p, f.ut.length - p - 4, 4, true); }
+  f.tekst('%vsm%'); f.ut.push(0); bred('Produced by     Software Ltd');
+  aapne(2); bred('');
+  [b[2], -b[1], b[0], -b[3]].forEach(tall);
+  f.be(ordre.filter(function (o) { return o[0] === 'sting'; }).length, 4); f.ut.push(0, blokker.length, 12, 0, 1);
+  aapne(3);
+  tall(cx); tall(-cy); f.ut.push(0, 0, 0);
+  [-hw, hw, -hh, hh, 2 * hw, 2 * hh].forEach(tall); bred('');
+  f.ut.push(100, 100); [4096, 0, 0, 4096].forEach(function (v) { f.be(v, 4); });
+  f.tekst('xxPP'); f.ut.push(1, 0); bred('Produced by     Software Ltd'); f.be(blokker.length, 2);
+  blokker.forEach(function (bl, nr) {
+    var traad = PEC_TRAAD[typer[nr]], x = bl.fra[0], y = bl.fra[1], siste = x, sisteY = y;
+    bl.alt.forEach(function (o) { if (o[0] === 'sting') { siste = o[1]; sisteY = o[2]; } });
+    aapne(5); tall(x - cx); tall(-(y - cy));
+    f.ut.push(1, 0); f.be(traad[1], 3); f.ut.push(0, 0, 0, 5, 40); smal(String(traad[0])); smal('#' + traad[1].toString(16).padStart(6, '0')); smal('');
+    tall(siste - x); tall(-(sisteY - y));
+    aapne(1); f.ut.push(0x0A, 0xF6, 0);
+    bl.alt.forEach(function (o) {
+      if (o[0] === 'klipp') f.ut.push(0x80, 3);
+      if (o[0] !== 'sting') return;
+      var dx = o[1] - x, dy = o[2] - y; x = o[1]; y = o[2];
+      if (Math.abs(dx) <= 127 && Math.abs(dy) <= 127) f.ut.push(dx & 255, dy & 255);
+      else { f.ut.push(0x80, 1); f.be(dx & 0xFFFF, 2); f.be(dy & 0xFFFF, 2); f.ut.push(0x80, 2); }
+    });
+    lukk(); f.ut.push(0); lukk();
+  });
+  lukk(); lukk();
+  return Uint8Array.from(f.ut);
+}
 var MINSTE_STING = 0.5; /* mm mellom stikkene i en egen tegning, vårt eget forslag */
 var FASTE_STING = { klippelinje: { type: 'loep', lengde: 3, toleranse: 0.2, gjenta: 1 }, merker: { type: 'loep', lengde: 2, toleranse: 0.2, gjenta: 1 }, pass: { type: 'loep', lengde: 3, toleranse: 0.2, gjenta: 1 } };
 ['plass', 'mellomlegg', 'feste'].forEach(function (n) { FASTE_STING[n] = FASTE_STING.klippelinje; });
+FASTE_STING.laasplass = FASTE_STING.laasfeste = FASTE_STING.delplass = FASTE_STING.klippelinje; FASTE_STING.delfeste = FASTE_STING.delfeste2 = { type: 'loep', lengde: 2.5, toleranse: 0.2, gjenta: 2 };
 FASTE_STING.stroppmerke = FASTE_STING.kantmerker = FASTE_STING.merker; FASTE_STING.stroppfeste = { type: 'loep', lengde: 2, toleranse: 0.2, gjenta: 3 };
 function stingFor(state, type) {
   if (type === 'slutt') { var s = state.details.ith.soem; return { type: s === 'bean' ? 'bean' : 'loep', bean: 1, lengde: 2.5, toleranse: 0.2, gjenta: s === 'dobbel' ? 2 : 1 }; }
   return FASTE_STING[type] || state.details.brosting[type];
 }
-var BRODERINAVN = { klippelinje: 'klippelinje', merker: 'hakk og merker', pass: 'passmerker', vattelinjer: 'quilting', sashiko: 'sashiko', pynt: 'pyntesøm', motiv: 'broderimotiv', plass: 'plasseringssøm', mellomlegg: 'festesøm rundt mellomlegget', feste: 'festesøm', stroppmerke: 'merker til stroppen', stroppfeste: 'festesøm på stroppen', slutt: 'sluttsøm', kantmerker: 'klippemerker' };
+var BRODERINAVN = { klippelinje: 'klippelinje', merker: 'hakk og merker', pass: 'passmerker', vattelinjer: 'quilting', sashiko: 'sashiko', pynt: 'pyntesøm', motiv: 'broderimotiv', plass: 'plasseringssøm', mellomlegg: 'festesøm rundt mellomlegget', feste: 'festesøm', stroppmerke: 'merker til stroppen', stroppfeste: 'festesøm på stroppen', slutt: 'sluttsøm', kantmerker: 'klippemerker', laasplass: 'plasseringssøm', laasfeste: 'festesøm på glidelåsen', delplass: 'streker langs tennene', delfeste: 'stikning på øverste stykke', delfeste2: 'stikning på nederste stykke' };
 /* En farge per stopp. Uten stopp sys alt med den første, bortsett fra passmerkene, som skal sprettes. */
 function fargetyper(state, lag) { return lag.filter(function (l, i) { return i === 0 || state.details.bro.farger || l.stopp || lag[i - 1].type === 'pass'; }).map(function (l) { return l.type; }); }
 /* Filene til ZIP-en: én per plassering av rammen, og en liste over hvor de hører hjemme */
 function broderiFiler(state, tid) {
-  var m = bygg(state), plan = m.rammer || [], format = state.ui.broderiFormat, r = m.ramme || [], ut = [], tekst = [designTittel(state), '', t('Broderiramme') + ': ' + r.join(' × ') + ' mm.', t('Mønsteret har et kryss med samme nummer som filen. Sett midten av rammen på krysset, og la pilen peke mot overkanten av rammen.'), t('Sy en prøve på et stoffstykke først.'), ''];
+  var m = bygg(state), plan = m.rammer || [], r = m.ramme || [], ut = [], tekst = [designTittel(state), '', t('Broderiramme') + ': ' + r.join(' × ') + ' mm.', plan.some(function (p) { return !p.utenKryss; }) ? t('Mønsteret har et kryss med samme nummer som filen. Sett midten av rammen på krysset, og la pilen peke mot overkanten av rammen.') : t('Strekene som sys først, viser hvor alt skal ligge.'), t(FORBEHOLD.broderi), ''];
   plan.forEach(function (p) {
     var ordre = broderiOrdre(state, p), typer = p.lag.map(function (x) { return x.type; }), merke = String(p.nr).padStart(2, '0') + '-' + asciiSafe(t(p.gruppe)), navn = filstamme(state, 8) + '-' + merke;
-    if (format !== 'jef') ut.push({ navn: navn + '.dst', innhold: lagDST(ordre, merke) });
-    if (format !== 'dst') ut.push({ navn: navn + '.jef', innhold: lagJEF(ordre, fargetyper(state, p.lag), tid) });
+    var farger = fargetyper(state, p.lag), lag = { dst: function () { return lagDST(ordre, merke); }, jef: function () { return lagJEF(ordre, farger, tid); }, pes: function () { return lagPES(ordre, farger, merke); }, vp3: function () { return lagVP3(ordre, farger); }, exp: function () { return lagEXP(ordre); } };
+    broderiFormater(state).forEach(function (f) { ut.push({ navn: navn + '.' + f, innhold: lag[f]() }); });
     tekst.push(p.nr + ': ' + navn + ', ' + t(p.del.navn) + (p.antall > 1 ? ', ' + t('sys på ' + p.antall + ' like deler') : '') + '. ' + maalTekst(state, p.snudd ? [p.h, p.w] : [p.w, p.h]) + ', ' + ordre.filter(function (o) { return o[0] === 'sting'; }).length + ' ' + t('sting') + '. ' + t(state.details.bro.farger && typer.length > 1 ? 'Sys med stopp for trådbytte:' : 'Sys med én tråd:') + ' ' + typer.map(function (n) { var b = stingFor(state, n); return t(BRODERINAVN[n]) + ' (' + t({ loep: 'forsting', bean: 'beanstitch', redwork: 'redwork' }[b.type]) + ', ' + fmtMm(b.lengde) + ' mm)'; }).join(', ') + '.');
   });
   plan.filter(function (p) { return p.gruppe === 'ith'; }).forEach(function (p) { tekst.push('', t('Slik gjør du i rammen. ' + (state.details.bro.farger ? TEKNISK[0] + ' ' + TEKNISK[2] : TEKNISK.join(' ')))); ithSteg(p).forEach(function (s, i) { tekst.push((i + 1) + '. ' + t(s)); }); });
@@ -7594,7 +7841,7 @@ function lagZip(filer) {
 /* Bare der noe skal legges på eller gjøres for hånd. Skal maskinen bare sy videre, er det ikke noe fargeskift i filen.
    At stoppene hoppes over når maskinen syr ensfarget, er fra makema.de/en/blogs/faq/stickmaschine-stoppt-nicht */
 var TEKNISK = ['Filen har et teknisk fargeskift hver gang du skal legge på noe eller gjøre noe for hånd, og da stopper maskinen.', 'Behold den samme tråden, og trykk start igjen.', 'Slå av ensfarget broderi (monokrom) på maskinen, ellers kan den hoppe over stoppene.'];
-var ITHNAVN = { plass: 'plasseringssømmen', mellomlegg: 'festesømmen rundt mellomlegget', feste: 'festesømmen', slutt: 'sluttsømmen', klippelinje: 'klippelinjen', merker: 'hakk og merker', vattelinjer: 'quiltingen', sashiko: 'sashikoen', pynt: 'pyntesømmen', motiv: 'motivet', stroppmerke: 'merkene til det som skal stikke ut av sømmen', stroppfeste: 'sømmen som fester det', kantmerker: 'klippemerkene i sømrommet' };
+var ITHNAVN = { plass: 'plasseringssømmen', mellomlegg: 'festesømmen rundt mellomlegget', feste: 'festesømmen', slutt: 'sluttsømmen', klippelinje: 'klippelinjen', merker: 'hakk og merker', vattelinjer: 'quiltingen', sashiko: 'sashikoen', pynt: 'pyntesømmen', motiv: 'motivet', stroppmerke: 'merkene til det som skal stikke ut av sømmen', stroppfeste: 'sømmen som fester det', kantmerker: 'klippemerkene i sømrommet', laasplass: 'plasseringssømmen', laasfeste: 'festesømmen på glidelåsen', delplass: 'strekene langs tennene', delfeste: 'stikningen rundt stykket', delfeste2: 'stikningen rundt stykket' };
 /* Det brukeren gjør i rammen, og hva maskinen syr etterpå */
 function ithSteg(p) {
   var ut = [];
@@ -7609,6 +7856,8 @@ function rammeTekst(state, quilting) {
   var n = (bygg(state).rammer || []).filter(function (r) { return (r.gruppe === 'quilting') === quilting; }).reduce(function (sum, r) { return sum + r.antall; }, 0);
   return 'Midten av rammen skal stå på krysset, og pilen skal peke mot overkanten av rammen. Broderifilene lager du under Eksport.' + (n > 1 ? ' Rammen må flyttes, for det er ' + n + ' plasseringer. Filen har samme nummer som krysset.' : '');
 }
+/* Forbeholdet om manglende testing. Det vises før nedlasting, i syveiledningen, i LES-MEG og under Om appen. */
+var FORBEHOLD = { moenster: 'Mønsteret er regnet ut og kontrollert på skjerm, men ikke prøvesydd. Sy en prøve i rimelig stoff først, og kontroller målene på utskriften.', broderi: 'Broderifilene er ikke prøvd i maskin. Prøv dem på en stoffrest, og følg med på maskinen mens den syr.' };
 /* Rådet som står i Eksport, på første side i PDF-en og i syveiledningen */
 function utskriftRaad(state) {
   if (state.ui.utskrift !== 'skriver') return '';
@@ -7626,6 +7875,7 @@ function syveiledning(state) {
     }),
     maal: m.info.map(function (i) { return t(i[0]) + ': ' + maalTekst(state, i[1]); }).join('. ') + '. ' + t('Sømrom') + ': ' + maalTekst(state, [state.base.soemrom]) + '.',
     utskrift: utskriftRaad(state),
+    forbehold: FORBEHOLD.moenster + (harBroderi(state) ? ' ' + FORBEHOLD.broderi : ''),
     brett: m.deler.some(function (d) { return d.brettStreker.length || d.dalStreker.length; }) ? brettforklaring(state) : '',
     steg: syrekkefolge(state)
   };
@@ -9414,9 +9664,10 @@ function pdfSideOps(tegning, prosj, sideHoydeMm, klippRekt, skala, inkluderTekst
 }
 
 /* Syveiledningen som linjer med y-plass, brutt til bredden. h er samlet høyde. */
-function syBlokk(sy, bredde) {
+function syBlokk(sy, bredde, faktor) {
   var ut = [], y = 0;
   function avsnitt(str, size, fet, luft) {
+    size *= faktor || 1;
     delTekst(str, size, fet, 'sans-serif', bredde - 5).forEach(function (l, i) {
       y += size * 1.35 + (i ? 0 : luft);
       ut.push({ x: i && /^\d+\. /.test(str) ? 5 : 0, y: y, str: l, size: size, fet: fet, ny: !i });
@@ -9425,6 +9676,7 @@ function syBlokk(sy, bredde) {
   avsnitt(sy.tittel, 5, true, 0);
   avsnitt(sy.maal, 3.5, false, 1);
   if (sy.utskrift) avsnitt(t(sy.utskrift), 3.5, true, 1);
+  if (sy.forbehold) avsnitt(t(sy.forbehold), 3, true, 0.5);
   avsnitt(t(sy.delerTittel || 'Klipp (minste stoffstykke, med sømrom)'), 3.8, true, 2);
   sy.deler.forEach(function (d) { avsnitt(d, 3.5, false, 0); });
   avsnitt(t('Sy'), 3.8, true, 2);
@@ -9449,8 +9701,9 @@ function sySider(blokk, hoyde) {
   return ut.concat([side]).map(function (s) { return { linjer: s }; });
 }
 function syAleine(sy) {
-  var p = PAPIR.A4;
-  return sySider(syBlokk(sy, p.w - 2 * PDF_MARG - 10), p.h - 2 * PDF_MARG - 8).map(function (b) { return { w: p.w, h: p.h, ops: syOps(b, PDF_MARG + 5, PDF_MARG + 5, p.h) }; });
+  var p = PAPIR.A4, hoyde = p.h - 2 * PDF_MARG - 8, blokk = syBlokk(sy, p.w - 2 * PDF_MARG - 10);
+  if (blokk.h > hoyde) { var tett = syBlokk(sy, p.w - 2 * PDF_MARG - 10, 0.92); if (tett.h <= hoyde) blokk = tett; } /* litt mindre skrift i stedet for et ark til med få linjer */
+  return sySider(blokk, hoyde).map(function (b) { return { w: p.w, h: p.h, ops: syOps(b, PDF_MARG + 5, PDF_MARG + 5, p.h) }; });
 }
 function byggPDFSider(tegning, innst) {
   var sider = [], egenSide = tegning.kontrollrute && !tegning.kontroll; /* eget ark bare når ruten ikke får plass på arkene med mønster */
@@ -13678,7 +13931,58 @@ ORDLISTER = {
 "Lagre alle i én fil hvis du vil flytte dem eller ta vare på dem.": "Gem alle i én fil, hvis du vil flytte dem eller beholde dem.",
 "Lagre alle i én fil": "Gem alle i én fil",
 "Hent fra fil": "Hent fra fil",
-"Hentet # design.": "Hentede # design."
+"Hentet # design.": "Hentede # design.",
+"Testversjon: Mønstrene er ikke prøvesydd, og broderifilene er ikke prøvd i maskin.": "Testversion: Mønstrene er ikke prøvesyet, og broderifilerne er ikke prøvet i maskine.",
+"Sy en prøve i rimelig stoff først.": "Sy en prøve i billigt stof først.",
+"Testversjon: Mønstrene er regnet ut og kontrollert på skjerm, men ikke prøvesydd.": "Testversion: Mønstrene er regnet ud og kontrolleret på skærm, men ikke prøvesyet.",
+"Mønsteret er regnet ut og kontrollert på skjerm, men ikke prøvesydd.": "Mønsteret er regnet ud og kontrolleret på skærm, men ikke prøvesyet.",
+"Broderifilene er ikke prøvd i maskin.": "Broderifilerne er ikke prøvet i maskine.",
+"Sy en prøve i rimelig stoff først, og kontroller målene på utskriften.": "Sy en prøve i billigt stof først, og kontrollér målene på udskriften.",
+"Prøv broderifiler på en stoffrest, og følg med på maskinen mens den syr.": "Prøv broderifiler på en stofrest, og hold øje med maskinen, mens den syr.",
+"Prøv dem på en stoffrest, og følg med på maskinen mens den syr.": "Prøv dem på en stofrest, og hold øje med maskinen, mens den syr.",
+"Før du laster ned": "Før du downloader",
+"PES (Brother og Baby Lock)": "PES (Brother og Baby Lock)",
+"VP# (Husqvarna Viking og Pfaff)": "VP# (Husqvarna Viking og Pfaff)",
+"EXP (Melco og BERNINA)": "EXP (Melco og BERNINA)",
+"DST og JEF": "DST og JEF",
+"Alle fem": "Alle fem",
+"festesøm på glidelåsen": "fastgørelsessøm på lynlåsen",
+"streker langs tennene": "streger langs tænderne",
+"stikning på øverste stykke": "stikning på øverste stykke",
+"stikning på nederste stykke": "stikning på nederste stykke",
+"festesømmen på glidelåsen": "fastgørelsessømmen på lynlåsen",
+"strekene langs tennene": "stregerne langs tænderne",
+"stikningen rundt stykket": "stikningen rundt om stykket",
+"Etterpå vender du lommeboken og syr det som gjenstår.": "Bagefter vender du pungen og syr det, der mangler.",
+"Strekene som sys først, viser hvor alt skal ligge.": "Stregerne, der sys først, viser, hvor alt skal ligge.",
+"Hele lommeboken": "Hele pungen",
+"Lukk glidelåsen.": "Luk lynlåsen.",
+"Teip den på med vrangen ned, så midten av tennene ligger på den midterste streken.": "Tape den på med vrangsiden nedad, så midten af tænderne ligger på den midterste streg.",
+"Den skal stikke ut på begge sider, med glideren utenfor klippelinjen.": "Den skal stikke ud på begge sider, med skyderen uden for klippelinjen.",
+"Ta bort teipen på glidelåsen.": "Fjern tapen på lynlåsen.",
+"Legg det øverste stykket av forsiden med retten opp, så den ferdige kanten så vidt dekker streken over tennene.": "Læg det øverste stykke af forsiden med retsiden opad, så den færdige kant lige netop dækker stregen over tænderne.",
+"Legg det nederste stykket av forsiden på samme måte, med den ferdige kanten på streken under tennene.": "Læg det nederste stykke af forsiden på samme måde, med den færdige kant på stregen under tænderne.",
+"Dra glideren inn til midten av lommeboken.": "Træk skyderen ind til midten af pungen.",
+"Er glidelåsen lukket nå, kan du ikke vende lommeboken etterpå.": "Er lynlåsen lukket nu, kan du ikke vende pungen bagefter.",
+"Legg baksiden oppå med retten ned, så den dekker alt.": "Læg bagsiden ovenpå med retsiden nedad, så den dækker alt.",
+"Legg fôret til baksiden oppå den, med retten opp.": "Læg bagsidens for oven på den, med retsiden opad.",
+"Kjøp en som er minst # cm lengre, så glideren ligger utenfor lommeboken mens maskinen syr.": "Køb en, der er mindst # cm længere, så skyderen ligger uden for pungen, mens maskinen syr.",
+"Med glidelås i rammen brukes spirallås uten stoffender, for nålen syr over tennene.": "Med lynlås i rammen bruges spirallynlås uden stofender, for nålen syr over tænderne.",
+"Forsiden er i to stykker, og låsen må være minst # cm lengre enn lommeboken er bred.": "Forsiden er i to stykker, og lynlåsen skal være mindst # cm længere, end pungen er bred.",
+"Klipp delene omtrent # cm større enn mønsteret på alle kanter, men følg klippelinjen langs glidelåsen.": "Klip delene cirka # cm større end mønstret på alle kanter, men følg klippelinjen langs lynlåsen.",
+"Legg hvert av de to forsidestykkene rett mot rett med fôret sitt.": "Læg hvert af de to forsidestykker ret mod ret med sit for.",
+"Sy langs kanten mot glidelåsen, vend vrangen inn, og press.": "Sy langs kanten mod lynlåsen, vend vrangsiden ind, og pres.",
+"Finn fram en spirallås som er minst # cm lang.": "Find en spirallynlås, der er mindst # cm lang.",
+"Metall og støpt plast kan brekke nålen, for maskinen syr over tennene.": "Metal og støbt plast kan knække nålen, for maskinen syr over tænderne.",
+"Endene av glidelåsen klippes av samtidig, så la glideren stå midt på.": "Enderne af lynlåsen klippes af samtidig, så lad skyderen stå på midten.",
+"Riv bort stabilisatoren, også der den dekker glidelåsen.": "Riv stabilisatoren væk, også der, hvor den dækker lynlåsen.",
+"Sy sikksakk rundt sømrommet, eller kast over det for hånd, så det ikke rakner.": "Sy zigzag rundt om sømrummet, eller kast over det i hånden, så det ikke trævler.",
+"Vend lommeboken gjennom glidelåsen, og press.": "Vend pungen gennem lynlåsen, og pres.",
+"Brett sømrommet mot glidelåsen til vrangen på de to forsidestykkene, og press.": "Fold sømrummet mod lynlåsen om på vrangsiden på de to forsidestykker, og pres.",
+"Broder baksiden først, i sin egen omgang.": "Broder bagsiden først, i sin egen omgang.",
+"EXP har verken farger eller navn.": "EXP har hverken farver eller navn.",
+"Følg rekkefølgen i LES-MEG-filen.": "Følg rækkefølgen i LAES-MIG-filen.",
+"Velg en annen hemmelig lomme.": "Vælg en anden hemmelig lomme."
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -17631,7 +17935,58 @@ ORDLISTER = {
 "Lagre alle i én fil hvis du vil flytte dem eller ta vare på dem.": "Spara alla i en fil om du vill flytta eller behålla dem.",
 "Lagre alle i én fil": "Spara alla i en fil",
 "Hent fra fil": "Hämta från fil",
-"Hentet # design.": "Hämtade # designer."
+"Hentet # design.": "Hämtade # designer.",
+"Testversjon: Mønstrene er ikke prøvesydd, og broderifilene er ikke prøvd i maskin.": "Testversion: Mönstren är inte provsydda, och broderifilerna är inte provade i maskin.",
+"Sy en prøve i rimelig stoff først.": "Sy ett prov i billigt tyg först.",
+"Testversjon: Mønstrene er regnet ut og kontrollert på skjerm, men ikke prøvesydd.": "Testversion: Mönstren är uträknade och kontrollerade på skärm, men inte provsydda.",
+"Mønsteret er regnet ut og kontrollert på skjerm, men ikke prøvesydd.": "Mönstret är uträknat och kontrollerat på skärm, men inte provsytt.",
+"Broderifilene er ikke prøvd i maskin.": "Broderifilerna är inte provade i maskin.",
+"Sy en prøve i rimelig stoff først, og kontroller målene på utskriften.": "Sy ett prov i billigt tyg först, och kontrollera måtten på utskriften.",
+"Prøv broderifiler på en stoffrest, og følg med på maskinen mens den syr.": "Prova broderifiler på en tygrest, och håll ett öga på maskinen medan den syr.",
+"Prøv dem på en stoffrest, og følg med på maskinen mens den syr.": "Prova dem på en tygrest, och håll ett öga på maskinen medan den syr.",
+"Før du laster ned": "Innan du laddar ner",
+"PES (Brother og Baby Lock)": "PES (Brother och Baby Lock)",
+"VP# (Husqvarna Viking og Pfaff)": "VP# (Husqvarna Viking och Pfaff)",
+"EXP (Melco og BERNINA)": "EXP (Melco och BERNINA)",
+"DST og JEF": "DST och JEF",
+"Alle fem": "Alla fem",
+"festesøm på glidelåsen": "fästsöm på dragkedjan",
+"streker langs tennene": "streck längs tänderna",
+"stikning på øverste stykke": "stickning på övre stycket",
+"stikning på nederste stykke": "stickning på nedre stycket",
+"festesømmen på glidelåsen": "fästsömmen på dragkedjan",
+"strekene langs tennene": "strecken längs tänderna",
+"stikningen rundt stykket": "stickningen runt stycket",
+"Etterpå vender du lommeboken og syr det som gjenstår.": "Efteråt vänder du plånboken och syr det som återstår.",
+"Strekene som sys først, viser hvor alt skal ligge.": "Strecken som sys först visar var allt ska ligga.",
+"Hele lommeboken": "Hela plånboken",
+"Lukk glidelåsen.": "Stäng dragkedjan.",
+"Teip den på med vrangen ned, så midten av tennene ligger på den midterste streken.": "Tejpa fast den med avigsidan ned, så att mitten av tänderna ligger på det mittersta strecket.",
+"Den skal stikke ut på begge sider, med glideren utenfor klippelinjen.": "Den ska sticka ut på båda sidorna, med löparen utanför klipplinjen.",
+"Ta bort teipen på glidelåsen.": "Ta bort tejpen på dragkedjan.",
+"Legg det øverste stykket av forsiden med retten opp, så den ferdige kanten så vidt dekker streken over tennene.": "Lägg framsidans övre stycke med rätsidan upp, så att den färdiga kanten precis täcker strecket ovanför tänderna.",
+"Legg det nederste stykket av forsiden på samme måte, med den ferdige kanten på streken under tennene.": "Lägg framsidans nedre stycke på samma sätt, med den färdiga kanten på strecket under tänderna.",
+"Dra glideren inn til midten av lommeboken.": "Dra in löparen till mitten av plånboken.",
+"Er glidelåsen lukket nå, kan du ikke vende lommeboken etterpå.": "Är dragkedjan stängd nu kan du inte vända plånboken efteråt.",
+"Legg baksiden oppå med retten ned, så den dekker alt.": "Lägg baksidan ovanpå med rätsidan ned, så att den täcker allt.",
+"Legg fôret til baksiden oppå den, med retten opp.": "Lägg baksidans foder ovanpå den, med rätsidan upp.",
+"Kjøp en som er minst # cm lengre, så glideren ligger utenfor lommeboken mens maskinen syr.": "Köp en som är minst # cm längre, så att löparen ligger utanför plånboken medan maskinen syr.",
+"Med glidelås i rammen brukes spirallås uten stoffender, for nålen syr over tennene.": "Med dragkedja i ramen används spiraldragkedja utan tygändar, för nålen syr över tänderna.",
+"Forsiden er i to stykker, og låsen må være minst # cm lengre enn lommeboken er bred.": "Framsidan är i två stycken, och dragkedjan måste vara minst # cm längre än plånboken är bred.",
+"Klipp delene omtrent # cm større enn mønsteret på alle kanter, men følg klippelinjen langs glidelåsen.": "Klipp delarna ungefär # cm större än mönstret på alla kanter, men följ klipplinjen längs dragkedjan.",
+"Legg hvert av de to forsidestykkene rett mot rett med fôret sitt.": "Lägg vart och ett av de två framstyckena rät mot rät med sitt foder.",
+"Sy langs kanten mot glidelåsen, vend vrangen inn, og press.": "Sy längs kanten mot dragkedjan, vänd avigsidan inåt och pressa.",
+"Finn fram en spirallås som er minst # cm lang.": "Ta fram en spiraldragkedja som är minst # cm lång.",
+"Metall og støpt plast kan brekke nålen, for maskinen syr over tennene.": "Metall och gjuten plast kan bryta av nålen, för maskinen syr över tänderna.",
+"Endene av glidelåsen klippes av samtidig, så la glideren stå midt på.": "Dragkedjans ändar klipps av samtidigt, så låt löparen stå i mitten.",
+"Riv bort stabilisatoren, også der den dekker glidelåsen.": "Riv bort stabiliseringen, även där den täcker dragkedjan.",
+"Sy sikksakk rundt sømrommet, eller kast over det for hånd, så det ikke rakner.": "Sy sicksack runt sömsmånen, eller kasta över den för hand, så att den inte repar upp sig.",
+"Vend lommeboken gjennom glidelåsen, og press.": "Vänd plånboken genom dragkedjan och pressa.",
+"Brett sømrommet mot glidelåsen til vrangen på de to forsidestykkene, og press.": "Vik sömsmånen mot dragkedjan till avigsidan på de två framstyckena och pressa.",
+"Broder baksiden først, i sin egen omgang.": "Brodera baksidan först, i en egen omgång.",
+"EXP har verken farger eller navn.": "EXP har varken färger eller namn.",
+"Følg rekkefølgen i LES-MEG-filen.": "Följ ordningen i LAS-MIG-filen.",
+"Velg en annen hemmelig lomme.": "Välj en annan hemlig ficka."
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -21584,7 +21939,58 @@ ORDLISTER = {
 "Lagre alle i én fil hvis du vil flytte dem eller ta vare på dem.": "Speichere alle in einer Datei, wenn du sie verschieben oder behalten möchtest.",
 "Lagre alle i én fil": "Alle in einer Datei speichern",
 "Hent fra fil": "Aus Datei laden",
-"Hentet # design.": "# Entwürfe geladen."
+"Hentet # design.": "# Entwürfe geladen.",
+"Testversjon: Mønstrene er ikke prøvesydd, og broderifilene er ikke prøvd i maskin.": "Testversion: Die Schnittmuster sind nicht probegenäht, und die Stickdateien sind nicht auf einer Maschine getestet.",
+"Sy en prøve i rimelig stoff først.": "Nähe zuerst eine Probe aus günstigem Stoff.",
+"Testversjon: Mønstrene er regnet ut og kontrollert på skjerm, men ikke prøvesydd.": "Testversion: Die Schnittmuster sind berechnet und am Bildschirm geprüft, aber nicht probegenäht.",
+"Mønsteret er regnet ut og kontrollert på skjerm, men ikke prøvesydd.": "Das Schnittmuster ist berechnet und am Bildschirm geprüft, aber nicht probegenäht.",
+"Broderifilene er ikke prøvd i maskin.": "Die Stickdateien sind nicht auf einer Maschine getestet.",
+"Sy en prøve i rimelig stoff først, og kontroller målene på utskriften.": "Nähe zuerst eine Probe aus günstigem Stoff, und prüfe die Maße auf dem Ausdruck.",
+"Prøv broderifiler på en stoffrest, og følg med på maskinen mens den syr.": "Probiere Stickdateien auf einem Stoffrest aus, und beobachte die Maschine, während sie stickt.",
+"Prøv dem på en stoffrest, og følg med på maskinen mens den syr.": "Probiere sie auf einem Stoffrest aus, und beobachte die Maschine, während sie stickt.",
+"Før du laster ned": "Vor dem Herunterladen",
+"PES (Brother og Baby Lock)": "PES (Brother und Baby Lock)",
+"VP# (Husqvarna Viking og Pfaff)": "VP# (Husqvarna Viking und Pfaff)",
+"EXP (Melco og BERNINA)": "EXP (Melco und BERNINA)",
+"DST og JEF": "DST und JEF",
+"Alle fem": "Alle fünf",
+"festesøm på glidelåsen": "Heftnaht auf dem Reißverschluss",
+"streker langs tennene": "Linien entlang der Zähnchen",
+"stikning på øverste stykke": "Steppnaht auf dem oberen Teil",
+"stikning på nederste stykke": "Steppnaht auf dem unteren Teil",
+"festesømmen på glidelåsen": "die Heftnaht auf dem Reißverschluss",
+"strekene langs tennene": "die Linien entlang der Zähnchen",
+"stikningen rundt stykket": "die Steppnaht rund um das Teil",
+"Etterpå vender du lommeboken og syr det som gjenstår.": "Danach wendest du die Geldbörse und nähst den Rest.",
+"Strekene som sys først, viser hvor alt skal ligge.": "Die Linien, die zuerst genäht werden, zeigen, wo alles liegen soll.",
+"Hele lommeboken": "Die ganze Geldbörse",
+"Lukk glidelåsen.": "Schließe den Reißverschluss.",
+"Teip den på med vrangen ned, så midten av tennene ligger på den midterste streken.": "Klebe ihn mit der linken Seite nach unten fest, sodass die Mitte der Zähnchen auf der mittleren Linie liegt.",
+"Den skal stikke ut på begge sider, med glideren utenfor klippelinjen.": "Er soll auf beiden Seiten überstehen, mit dem Schieber außerhalb der Schnittlinie.",
+"Ta bort teipen på glidelåsen.": "Entferne das Klebeband vom Reißverschluss.",
+"Legg det øverste stykket av forsiden med retten opp, så den ferdige kanten så vidt dekker streken over tennene.": "Lege das obere Teil der Vorderseite mit der rechten Seite nach oben, sodass die fertige Kante die Linie über den Zähnchen gerade verdeckt.",
+"Legg det nederste stykket av forsiden på samme måte, med den ferdige kanten på streken under tennene.": "Lege das untere Teil der Vorderseite genauso, mit der fertigen Kante auf der Linie unter den Zähnchen.",
+"Dra glideren inn til midten av lommeboken.": "Ziehe den Schieber bis zur Mitte der Geldbörse.",
+"Er glidelåsen lukket nå, kan du ikke vende lommeboken etterpå.": "Ist der Reißverschluss jetzt geschlossen, kannst du die Geldbörse danach nicht wenden.",
+"Legg baksiden oppå med retten ned, så den dekker alt.": "Lege die Rückseite mit der rechten Seite nach unten darauf, sodass sie alles bedeckt.",
+"Legg fôret til baksiden oppå den, med retten opp.": "Lege das Futter der Rückseite darauf, mit der rechten Seite nach oben.",
+"Kjøp en som er minst # cm lengre, så glideren ligger utenfor lommeboken mens maskinen syr.": "Kaufe einen, der mindestens # cm länger ist, damit der Schieber außerhalb der Geldbörse liegt, während die Maschine stickt.",
+"Med glidelås i rammen brukes spirallås uten stoffender, for nålen syr over tennene.": "Mit Reißverschluss im Rahmen wird ein Spiralreißverschluss ohne Stoffenden verwendet, denn die Nadel näht über die Zähnchen.",
+"Forsiden er i to stykker, og låsen må være minst # cm lengre enn lommeboken er bred.": "Die Vorderseite besteht aus zwei Teilen, und der Reißverschluss muss mindestens # cm länger sein, als die Geldbörse breit ist.",
+"Klipp delene omtrent # cm større enn mønsteret på alle kanter, men følg klippelinjen langs glidelåsen.": "Schneide die Teile an allen Kanten etwa # cm größer als das Schnittmuster zu, aber folge am Reißverschluss der Schnittlinie.",
+"Legg hvert av de to forsidestykkene rett mot rett med fôret sitt.": "Lege jedes der beiden Vorderteile rechts auf rechts auf sein Futter.",
+"Sy langs kanten mot glidelåsen, vend vrangen inn, og press.": "Nähe entlang der Kante zum Reißverschluss, wende die linke Seite nach innen und bügle.",
+"Finn fram en spirallås som er minst # cm lang.": "Nimm einen Spiralreißverschluss, der mindestens # cm lang ist.",
+"Metall og støpt plast kan brekke nålen, for maskinen syr over tennene.": "Metall und Kunststoffzähnchen können die Nadel abbrechen, denn die Maschine näht über die Zähnchen.",
+"Endene av glidelåsen klippes av samtidig, så la glideren stå midt på.": "Die Enden des Reißverschlusses werden dabei abgeschnitten, also lass den Schieber in der Mitte.",
+"Riv bort stabilisatoren, også der den dekker glidelåsen.": "Reiße das Stickvlies ab, auch dort, wo es den Reißverschluss verdeckt.",
+"Sy sikksakk rundt sømrommet, eller kast over det for hånd, så det ikke rakner.": "Versäubere die Nahtzugabe rundum mit Zickzack oder von Hand, damit sie nicht ausfranst.",
+"Vend lommeboken gjennom glidelåsen, og press.": "Wende die Geldbörse durch den Reißverschluss und bügle.",
+"Brett sømrommet mot glidelåsen til vrangen på de to forsidestykkene, og press.": "Falte an den beiden Vorderteilen die Nahtzugabe am Reißverschluss auf die linke Seite und bügle.",
+"Broder baksiden først, i sin egen omgang.": "Besticke zuerst die Rückseite, in einem eigenen Durchgang.",
+"EXP har verken farger eller navn.": "EXP enthält weder Farben noch Namen.",
+"Følg rekkefølgen i LES-MEG-filen.": "Folge der Reihenfolge in der Datei LIES-MICH.",
+"Velg en annen hemmelig lomme.": "Wähle ein anderes Geheimfach."
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -25537,7 +25943,58 @@ ORDLISTER = {
 "Lagre alle i én fil hvis du vil flytte dem eller ta vare på dem.": "Save them all in one file if you want to move or keep them.",
 "Lagre alle i én fil": "Save all in one file",
 "Hent fra fil": "Load from file",
-"Hentet # design.": "Loaded # designs."
+"Hentet # design.": "Loaded # designs.",
+"Testversjon: Mønstrene er ikke prøvesydd, og broderifilene er ikke prøvd i maskin.": "Test version: The patterns are not test-sewn, and the embroidery files are not tested on a machine.",
+"Sy en prøve i rimelig stoff først.": "Sew a test in cheap fabric first.",
+"Testversjon: Mønstrene er regnet ut og kontrollert på skjerm, men ikke prøvesydd.": "Test version: The patterns are calculated and checked on screen, but not test-sewn.",
+"Mønsteret er regnet ut og kontrollert på skjerm, men ikke prøvesydd.": "The pattern is calculated and checked on screen, but not test-sewn.",
+"Broderifilene er ikke prøvd i maskin.": "The embroidery files are not tested on a machine.",
+"Sy en prøve i rimelig stoff først, og kontroller målene på utskriften.": "Sew a test in cheap fabric first, and check the measurements on the printout.",
+"Prøv broderifiler på en stoffrest, og følg med på maskinen mens den syr.": "Try embroidery files on a fabric scrap, and keep an eye on the machine while it stitches.",
+"Prøv dem på en stoffrest, og følg med på maskinen mens den syr.": "Try them on a fabric scrap, and keep an eye on the machine while it stitches.",
+"Før du laster ned": "Before you download",
+"PES (Brother og Baby Lock)": "PES (Brother and Baby Lock)",
+"VP# (Husqvarna Viking og Pfaff)": "VP# (Husqvarna Viking and Pfaff)",
+"EXP (Melco og BERNINA)": "EXP (Melco and BERNINA)",
+"DST og JEF": "DST and JEF",
+"Alle fem": "All five",
+"festesøm på glidelåsen": "tack-down seam on the zipper",
+"streker langs tennene": "lines along the teeth",
+"stikning på øverste stykke": "topstitching on the top piece",
+"stikning på nederste stykke": "topstitching on the bottom piece",
+"festesømmen på glidelåsen": "the tack-down seam on the zipper",
+"strekene langs tennene": "the lines along the teeth",
+"stikningen rundt stykket": "the topstitching around the piece",
+"Etterpå vender du lommeboken og syr det som gjenstår.": "Afterwards you turn the pouch and sew what remains.",
+"Strekene som sys først, viser hvor alt skal ligge.": "The lines sewn first show where everything goes.",
+"Hele lommeboken": "The whole pouch",
+"Lukk glidelåsen.": "Close the zipper.",
+"Teip den på med vrangen ned, så midten av tennene ligger på den midterste streken.": "Tape it on wrong side down, with the centre of the teeth on the middle line.",
+"Den skal stikke ut på begge sider, med glideren utenfor klippelinjen.": "It should stick out on both sides, with the slider outside the cutting line.",
+"Ta bort teipen på glidelåsen.": "Remove the tape from the zipper.",
+"Legg det øverste stykket av forsiden med retten opp, så den ferdige kanten så vidt dekker streken over tennene.": "Place the top piece of the front right side up, so the finished edge just covers the line above the teeth.",
+"Legg det nederste stykket av forsiden på samme måte, med den ferdige kanten på streken under tennene.": "Place the bottom piece of the front in the same way, with the finished edge on the line below the teeth.",
+"Dra glideren inn til midten av lommeboken.": "Pull the slider in to the middle of the pouch.",
+"Er glidelåsen lukket nå, kan du ikke vende lommeboken etterpå.": "If the zipper is closed now, you cannot turn the pouch afterwards.",
+"Legg baksiden oppå med retten ned, så den dekker alt.": "Place the back on top right side down, so it covers everything.",
+"Legg fôret til baksiden oppå den, med retten opp.": "Place the lining for the back on top of it, right side up.",
+"Kjøp en som er minst # cm lengre, så glideren ligger utenfor lommeboken mens maskinen syr.": "Buy one at least # cm longer, so the slider is outside the pouch while the machine sews.",
+"Med glidelås i rammen brukes spirallås uten stoffender, for nålen syr over tennene.": "With a zipper in the hoop, a coil zipper without fabric tabs is used, because the needle sews over the teeth.",
+"Forsiden er i to stykker, og låsen må være minst # cm lengre enn lommeboken er bred.": "The front is in two pieces, and the zipper must be at least # cm longer than the pouch is wide.",
+"Klipp delene omtrent # cm større enn mønsteret på alle kanter, men følg klippelinjen langs glidelåsen.": "Cut the pieces about # cm larger than the pattern on all edges, but follow the cutting line along the zipper.",
+"Legg hvert av de to forsidestykkene rett mot rett med fôret sitt.": "Place each of the two front pieces right sides together with its lining.",
+"Sy langs kanten mot glidelåsen, vend vrangen inn, og press.": "Sew along the edge facing the zipper, turn wrong sides in, and press.",
+"Finn fram en spirallås som er minst # cm lang.": "Find a coil zipper that is at least # cm long.",
+"Metall og støpt plast kan brekke nålen, for maskinen syr over tennene.": "Metal and moulded plastic can break the needle, because the machine sews over the teeth.",
+"Endene av glidelåsen klippes av samtidig, så la glideren stå midt på.": "The ends of the zipper are cut off at the same time, so leave the slider in the middle.",
+"Riv bort stabilisatoren, også der den dekker glidelåsen.": "Tear away the stabilizer, also where it covers the zipper.",
+"Sy sikksakk rundt sømrommet, eller kast over det for hånd, så det ikke rakner.": "Zigzag around the seam allowance, or overcast it by hand, so it does not fray.",
+"Vend lommeboken gjennom glidelåsen, og press.": "Turn the pouch through the zipper, and press.",
+"Brett sømrommet mot glidelåsen til vrangen på de to forsidestykkene, og press.": "Fold the seam allowance at the zipper to the wrong side on the two front pieces, and press.",
+"Broder baksiden først, i sin egen omgang.": "Embroider the back first, in its own round.",
+"EXP har verken farger eller navn.": "EXP has neither colours nor names.",
+"Følg rekkefølgen i LES-MEG-filen.": "Follow the order in the README file.",
+"Velg en annen hemmelig lomme.": "Choose another secret pocket."
 }
 };
 /* KJERNE SLUTT */
@@ -25827,7 +26284,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     if (d.id === 'b-maal') return maalTxt(l.filter(function (x) { return x.f.type === 'mm' && lesFelt(x.f) > 0; }).map(function (x) { return lesFelt(x.f); }));
     if (d.id === 'b-ting') return '';
     if (d.id === 'b-ut') return t(UTSKRIFT[ui.utskrift]);
-    if (d.id === 'b-bro') return ui.broderiFormat.toUpperCase();
+    if (d.id === 'b-bro') return ui.broderiFormat === 'alle' ? t(BRODERIFORMAT.alle) : broderiFormater(state).join(', ').toUpperCase();
     if (d.id === 'b-pynt') l = l.filter(function (x) { return /^details\.(pynt|motiv)\.type$/.test(x.f.sti); });
     if (d.id === 'b-lomme' || d.id === 'b-utelomme') l = l.filter(function (x) { return x.f.kort; });
     else if (d.id !== 'b-pynt') l = l.slice(0, 1);
@@ -25884,15 +26341,15 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       return b;
     }) : []);
     var bro = (m.rammer || []).length;
-    var fare = bro ? [state.details.bro.fest ? '' : t('Uten festing kan sømmen rakne. Fest trådene for hånd på vrangen.'), state.details.bro.klipp ? '' : t('Uten trådklipp må du klippe bort trådene mellom motivene selv.'), state.ui.broderiFormat !== 'dst' && storsteRamme(state)[1] > 200 ? t('JEF er ikke kontrollert for rammer over 20 × 20 cm. Bruk DST til dem.') : ''].filter(Boolean) : [];
+    var fare = bro ? [state.details.bro.fest ? '' : t('Uten festing kan sømmen rakne. Fest trådene for hånd på vrangen.'), state.details.bro.klipp ? '' : t('Uten trådklipp må du klippe bort trådene mellom motivene selv.'), broderiFormater(state).indexOf('jef') >= 0 && storsteRamme(state)[1] > 200 ? t('JEF er ikke kontrollert for rammer over 20 × 20 cm. Bruk DST til dem.') : '', broderiFormater(state).indexOf('exp') >= 0 ? t('EXP har verken farger eller navn. Følg rekkefølgen i LES-MEG-filen.') : ''].filter(Boolean) : [];
     $('brofare').hidden = !fare.length; $('brofare').textContent = fare.join(' ');
     $('broderi').hidden = !bro; $('broforhand').hidden = !bro; if (bro) visBroderi(m);
-    $('brotips').textContent = bro ? (bro === 1 ? t('Rammen står ett sted.') : t('Rammen må stå flere steder:') + ' ' + bro + '.') + ' ' + t('Krysset på mønsteret viser midten av rammen, og pilen peker mot overkanten. Pakk ut ZIP-filen, og sy en prøve først.')
+    $('brotips').textContent = bro ? (bro === 1 ? t('Rammen står ett sted.') : t('Rammen må stå flere steder:') + ' ' + bro + '.') + ' ' + t((m.rammer.some(function (r) { return !r.utenKryss; }) ? 'Krysset på mønsteret viser midten av rammen, og pilen peker mot overkanten.' : 'Strekene som sys først, viser hvor alt skal ligge.') + ' Pakk ut ZIP-filen, og sy en prøve først.')
        : m.ithFeil ? t('Lommeboken får ikke plass i broderirammen. Velg en større ramme, eller gjør lommeboken mindre.') : harBroderi(state) ? t('Det er ikke noe å brodere på dette designet.') : t('Vil du ha dekor også, velger du den under Detaljer og setter «Med broderimaskin» under Symetode.');
     $('syfil').hidden = !(plotter && state.ui.syveiledning);
   }
   /* Stingene i én broderifil, slik maskinen syr dem */
-  var broNr = 0, FARGE = { klippelinje: '#1c232b', merker: '#7a4a12', pass: '#0a6fb8', vattelinjer: '#6b7684', sashiko: '#6a4fb0', pynt: '#0b6e8a', motiv: '#0b7a75', plass: '#c2410c', mellomlegg: '#9a7b1c', feste: '#8a97a5', slutt: '#1c4f8c' };
+  var broNr = 0, FARGE = { klippelinje: '#1c232b', merker: '#7a4a12', pass: '#0a6fb8', vattelinjer: '#6b7684', sashiko: '#6a4fb0', pynt: '#0b6e8a', motiv: '#0b7a75', plass: '#c2410c', mellomlegg: '#9a7b1c', feste: '#8a97a5', slutt: '#1c4f8c', laasplass: '#c2410c', laasfeste: '#9a7b1c', delplass: '#c2410c', delfeste: '#8a97a5', delfeste2: '#8a97a5' };
   function broSVG(r, b) {
     var w = r.ramme[0], h = r.ramme[1];
     function sti(l) { return stiTilD(l, false); }
@@ -26835,7 +27292,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     }));
   }
   $('b-sett').addEventListener('toggle', visSett);
-  $('settalle').addEventListener('click', function () { medRaad(function () { settKlare().forEach(function (r, i) { setTimeout(function () { lastSettPDF(r.state); }, i * 500); }); }); });
+  $('settalle').addEventListener('click', function () { medRaad(function () { settKlare().forEach(function (r, i) { setTimeout(function () { lastSettPDF(r.state); }, i * 500); }); }, 'moenster'); });
   function lastPDF() {
     var g = lagTegning();
     lastPDFfil(filnavn(state.ui.utskrift === 'projektor' ? '-' + t('projektor') + '.pdf' : '-' + (g.format || 'A4').toLowerCase() + '.pdf'), genererPDF(g, { flislagt: !!g.format, format: g.format || 'A4', oversiktskart: state.ui.oversiktskart, raad: utskriftRaad(state), sy: state.ui.syveiledning ? syveiledning(state) : null }));
@@ -26847,20 +27304,21 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     if (!g.format) lastArk(g, null);
     else g.fliser.forEach(function (f, i) { setTimeout(function () { lastArk(g, f); }, i * 500); });
   }
-  /* Rådet om 100 % vises før en PDF til printer. Nedlastingen starter fra trykket på «Last ned». */
-  var RAADLAGER = 'urtica-openpouchdesigner-raad', raadSkjult = false;
-  try { raadSkjult = localStorage.getItem(RAADLAGER) === 'skjult'; } catch (e) { /* uten lager vises rådet hver gang */ }
-  var raadEtter = null;
-  function velgPDF() { medRaad(lastValgt); }
-  function medRaad(f) {
-    if (state.ui.utskrift !== 'skriver' || raadSkjult) return f();
-    raadEtter = f;
-    $('raadTekst').textContent = t(utskriftRaad(state)); $('raadSkjul').checked = false;
+  /* Rådet om 100 % (bare til printer) og forbeholdet om manglende testing vises før mønstre og broderifiler. Nedlastingen starter fra trykket på «Last ned». */
+  var RAADLAGER = 'urtica-openpouchdesigner-forbehold-', raadSkjult = {};
+  try { Object.keys(FORBEHOLD).forEach(function (n) { raadSkjult[n] = localStorage.getItem(RAADLAGER + n) === 'skjult'; }); } catch (e) { /* uten lager vises rådet hver gang */ }
+  var raadEtter = null, raadSlag = '';
+  function velgPDF() { medRaad(lastValgt, 'moenster'); }
+  function medRaad(f, slag) {
+    if (raadSkjult[slag]) return f();
+    raadEtter = f; raadSlag = slag;
+    var raad = slag === 'broderi' ? '' : utskriftRaad(state);
+    $('raadTekst').textContent = t(raad); $('raadTekst').hidden = !raad; $('raadForbehold').textContent = t(FORBEHOLD[slag]); $('raadSkjul').checked = false;
     $('raadBoks').showModal(); $('raadLast').focus();
   }
   $('raadLukk').addEventListener('click', function () { $('raadBoks').close(); });
   $('raadLast').addEventListener('click', function () {
-    if ($('raadSkjul').checked) { raadSkjult = true; try { localStorage.setItem(RAADLAGER, 'skjult'); } catch (e) { /* gjelder da bare til siden lukkes */ } }
+    if ($('raadSkjul').checked) { raadSkjult[raadSlag] = true; try { localStorage.setItem(RAADLAGER + raadSlag, 'skjult'); } catch (e) { /* gjelder da bare til siden lukkes */ } }
     $('raadBoks').close(); raadEtter();
   });
   function lastValgt() { if (state.ui.utskrift === 'plotter' || state.ui.utskrift === 'kutter') lastPlotter(); else lastPDF(); }
@@ -27132,7 +27590,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     var forrige = state;
     skjult = null; state = standardState(); state.enhet = forrige.enhet; state.nivaa = forrige.nivaa; state.ui = forrige.ui; standardBunn(state); nyttDesign(state, 'base', { designNavn: forrige.designNavn, egetNavn: false, versjon: forrige.versjon }); vis.tilpasset = true; tegnAlt();
   });
-  [['pdf', velgPDF], ['hoved', velgPDF], ['syfil', lastSy], ['svg', lastSVG], ['dxf', lastDXF], ['broderi', lastBroderi], ['lagre', lagre]].forEach(function (k) { $(k[0]).addEventListener('click', k[1]); });
+  [['pdf', velgPDF], ['hoved', velgPDF], ['syfil', lastSy], ['svg', function () { medRaad(lastSVG, 'moenster'); }], ['dxf', function () { medRaad(lastDXF, 'moenster'); }], ['broderi', function () { medRaad(lastBroderi, 'broderi'); }], ['lagre', lagre]].forEach(function (k) { $(k[0]).addEventListener('click', k[1]); });
   $('balanse').addEventListener('input', function () { state.details.bro.balanse = Number(this.value); tegnAlt(); });
   $('foreslaa').addEventListener('click', visForslag);
   $('brukforslag').addEventListener('click', function () { foerForslag = JSON.stringify(state); state = forslag.state; tegnAlt(); melding(t('Forslaget er brukt. Du kan angre det.')); });

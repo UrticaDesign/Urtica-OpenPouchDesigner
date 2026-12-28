@@ -202,3 +202,48 @@ test('Mønstre symaskinen ikke kan følge, går til broderimaskin', () => {
   s.details.metode.pynt = 'haand'; s.details.pynt.type = 'ranke'; k.velgPynt(s); assert.equal(s.details.metode.pynt, 'haand');
   s.details.metode.pynt = 'maskin'; s.details.pynt.type = 'tunger'; k.velgPynt(s); assert.equal(s.details.metode.pynt, 'maskin');
 });
+
+/* Små lesere for hvert format. De gir stingene som punkter fra midten, med 'C' der maskinen stopper. */
+const i8 = (v) => v > 127 ? v - 256 : v;
+function lesEXP(b) { let x = 0, y = 0; const ut = []; for (let i = 0; i < b.length; i += 2) { if (b[i] !== 0x80) { x += i8(b[i]); y -= i8(b[i + 1]); ut.push([x, y]); continue; } const kode = b[i + 1]; i += 2; if (kode === 1) ut.push('C'); else if (kode === 4) { x += i8(b[i]); y -= i8(b[i + 1]); } } return ut; }
+function lesPES(b) {
+  const v = new DataView(b.buffer, b.byteOffset), pec = v.getUint32(8, true), antall = b[pec + 48] + 1, blokk = pec + 512, slutt = blokk + b[blokk + 2] + b[blokk + 3] * 256 + b[blokk + 4] * 65536, ut = [];
+  assert.equal(Buffer.from(b.slice(0, 8)).toString(), '#PES0001'); assert.equal(Buffer.from(b.slice(pec, pec + 3)).toString(), 'LA:');
+  assert.equal(b.length, slutt + 228 * (antall + 1));
+  let i = blokk + 16, x = 0, y = 0;
+  const tall = () => { if (!(b[i] & 0x80)) { const q = b[i++]; return [q > 63 ? q - 128 : q, false]; } const q = ((b[i] & 15) << 8) | b[i + 1], hopp = (b[i] & 0x30) > 0; i += 2; return [q > 2047 ? q - 4096 : q, hopp]; };
+  while (b[i] !== 0xFF) { if (b[i] === 0xFE) { ut.push('C'); i += 3; continue; } const [dx, h1] = tall(), [dy] = tall(); x += dx; y += dy; if (!h1) ut.push([x, y]); }
+  assert.equal(i + 1, slutt);
+  return { sting: ut, farger: [...b.slice(pec + 49, pec + 49 + antall)] };
+}
+function lesVP3(b) {
+  const v = new DataView(b.buffer, b.byteOffset), ut = []; let i = 6;
+  const hopp = () => { i += 2 + v.getUint16(i); };
+  hopp(); i += 7; hopp(); i += 32; const cx = v.getInt32(i) / 100, cy = -v.getInt32(i + 4) / 100; i += 35; hopp(); i += 24; hopp();
+  const antall = v.getUint16(i); i += 2;
+  for (let n = 0; n < antall; n++) {
+    const slutt = i + 7 + v.getUint32(i + 3); let x = Math.round(v.getInt32(i + 7) / 100 + cx), y = Math.round(cy - v.getInt32(i + 11) / 100);
+    if (n) ut.push('C');
+    i += 25; hopp(); hopp(); hopp(); i += 18;
+    while (i < slutt - 1) { if (b[i] !== 0x80) { x += i8(b[i]); y += i8(b[i + 1]); i += 2; } else if (b[i + 1] === 1) { x += v.getInt16(i + 2); y += v.getInt16(i + 4); i += 8; } else { i += 2; continue; } ut.push([x, y]); }
+    assert.equal(i, slutt - 1); i = slutt;
+  }
+  assert.equal(i, b.length);
+  return ut;
+}
+test('PES, VP3 og EXP har de samme stingene og stoppene som ordren', () => {
+  const uten = (l) => l.filter((p, i) => p === 'C' || !i || String(p) !== String(l[i - 1]));
+  for (const s of [bro(), bro(['details.bro.farger', true], ['details.bro.klippelinje', true], ['details.bro.hakk', true]), bro(['details.bro.klipp', false]), k.lag(['details.ith.paa', true]), k.lag(['base.type', 'glidelaas'], ['details.ith.paa', true], ['base.bredde', 170], ['base.hoyde', 150])]) for (const r of k.bygg(s).rammer) {
+    const ordre = k.broderiOrdre(s, r), farger = [...k.fargetyper(s, r.lag)], fasit = []; let x = 0, y = 0;
+    ordre.forEach((o) => { x += o[1]; y += o[2]; if (o[0] === 'sting') fasit.push([x, y]); if (o[0] === 'farge') fasit.push('C'); });
+    const pes = lesPES(k.lagPES(ordre, farger, '01-dekor')), vil = JSON.stringify(uten(fasit));
+    assert.equal(JSON.stringify(uten(pes.sting)), vil); assert.equal(JSON.stringify(uten(lesVP3(k.lagVP3(ordre, farger)))), vil); assert.equal(JSON.stringify(uten(lesEXP(k.lagEXP(ordre)))), vil);
+    assert.equal(pes.farger.length, farger.length); pes.farger.forEach((f, i) => assert.ok(!i || f !== pes.farger[i - 1])); /* like naboer kan bli slått sammen, og da stopper ikke maskinen */
+  }
+});
+test('filformat: alle fem kan lastes ned, og det gamle valget «begge» gir fortsatt DST og JEF', () => {
+  const typer = (f) => [...new Set(k.broderiFiler(bro(['ui.broderiFormat', f]), T).map((x) => x.navn.split('.').pop()))];
+  assert.deepEqual(typer('alle'), ['dst', 'jef', 'pes', 'vp3', 'exp', 'txt']); assert.deepEqual(typer('begge'), ['dst', 'jef', 'txt']);
+  for (const f of ['dst', 'jef', 'pes', 'vp3', 'exp']) assert.deepEqual(typer(f), [f, 'txt']);
+  for (const l of [k.PEC_TRAAD, k.JEF_TRAAD]) for (const n of Object.keys(k.BRODERINAVN)) assert.ok(l[n], n);
+});
