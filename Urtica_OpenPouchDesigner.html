@@ -28,7 +28,7 @@ h2{font-size:1rem;margin:0 0 8px}
 .versjon{font-size:.78rem;color:var(--myk)}
 .topp{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 #navnfelt{margin-left:auto}
-#navn{width:150px}
+#navn{width:clamp(150px,24vw,320px);text-overflow:ellipsis}
 #meny,#bunn{display:none}
 :is(.topp label,#navnfelt){display:flex;align-items:center;gap:6px;font-size:.85rem;color:var(--myk)}
 select,input[type=text]{padding:6px 8px;border:1px solid #a9b7c6;border-radius:6px;background:#fff;color:var(--ink);min-width:0}
@@ -214,13 +214,16 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
   #pdf{flex:none;}
 }
 @media (max-width:760px){
-  #pdf{max-width:86px;padding:4px 8px;font-size:.78rem;line-height:1.2;text-align:center}
-  header{flex-wrap:nowrap;gap:10px;padding:6px 12px;position:relative;z-index:5}
+  #pdf{padding:4px 12px;font-size:.85rem;line-height:1.2;text-align:center}
+  /* navnet får hele bredden på en egen linje */
+  header{flex-wrap:wrap;gap:4px 10px;padding:6px 12px;position:relative;z-index:5}
+  #meny{margin-left:0}
+  #pdf{margin-left:auto}
   header svg{height:36px}
   #tittel,#navnfelt span{display:none}
-  #navnfelt{flex:1;margin:0;min-width:0;flex-direction:column;align-items:stretch;gap:1px}
-  #navn{width:100%;font-weight:600;padding-top:3px;padding-bottom:3px}
-  #navnfelt #versjonsmerke{display:block;font-size:.72rem;line-height:1.2}
+  #navnfelt{order:9;flex:1 0 100%;margin:0;min-width:0;gap:8px}
+  #navn{flex:1;width:auto;font-weight:600;padding-top:3px;padding-bottom:3px;text-overflow:ellipsis}
+  #navnfelt #versjonsmerke{font-size:.76rem}
   main{display:flex;flex-direction:column;height:auto;min-height:0}
   /* mønsteret øverst, og Base, Detaljer og Eksport under hverandre */
   #visning{display:contents}
@@ -230,7 +233,8 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
   #visvalg{margin:8px 12px 0;max-height:38vh}
   #varsler{margin:8px 12px 0;max-height:22vh;flex:none}
   #varsler:empty{display:none}
-  #brostatus{z-index:2;margin:16px 0 -48px 20px;min-height:32px;height:32px;flex:none}
+  #brostatus{margin:0 12px 8px;min-height:36px;flex:none}
+  #delinfo{margin:0 12px 8px}
   #lerret,#treboks{flex:none;height:46vh;min-height:220px;margin:8px 12px}
   #panel,#panel.aapen{order:1;width:auto;border:0;border-top:1px solid var(--linje);display:block}
   .bolk{width:100%;min-height:46px}
@@ -240,12 +244,12 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
   .redigerer body{overflow:hidden}
   .redigerer main{height:calc(100vh - var(--topp,54px));height:calc(100dvh - var(--topp,54px))}
   .redigerer :is(.verktoy,#visvalg,#fakta){display:none}
-  .redigerer :is(#lerret,#treboks){height:26vh;min-height:130px;margin:6px 12px}
-  .redigerer #brostatus{margin-top:12px}
+  .redigerer :is(#lerret,#treboks){height:36vh;min-height:150px;margin:6px 12px}
+  .redigerer :is(#delinfo,#brostatus){margin-bottom:6px}
   .redigerer #panel{flex:1;min-height:0;overflow-y:auto}
   .redigerer .bolk[aria-expanded=true]{position:sticky;top:0;z-index:3}
   .redigerer .trefot .alltid{display:none}
-  .kort{grid-template-columns:repeat(3,1fr);gap:6px}
+  .kort{grid-template-columns:repeat(auto-fill,minmax(min(104px,30%),1fr));gap:6px}
   .kort button{padding:6px 2px;gap:3px;font-size:.74rem}
   .kort svg{height:32px;width:48px}
   #utskrift{grid-template-columns:repeat(4,1fr)}
@@ -332,6 +336,28 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
 .settrad small{display:block;color:var(--myk)}
 .settknapper{display:flex;gap:6px}
 .settknapper .knapp{width:auto;margin:0;min-height:36px;padding:4px 12px}
+
+#forrige{margin:10px 0 4px;padding:10px;border:2px solid var(--blaa,#2563a8);border-radius:12px;background:#e8f2fb;display:grid;gap:8px}
+#forrige[hidden]{display:none}
+#forrige .knapp{width:100%;text-align:left}
+#forrige small{display:block;font-weight:400}
+
+@media (min-width:761px) and (max-width:1000px){
+  header{flex-wrap:wrap}
+  #navnfelt{order:9;flex:1 0 100%;margin:0}
+  #navn{flex:1;width:auto}
+}
+@media (min-width:761px){#delinfo:not([hidden])~#fakta{max-height:calc(34% - 85px)}}
+
+#modellsok{width:100%;min-height:42px;margin:10px 0 4px;padding:6px 10px;border:1px solid #a9b7c6;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+#overrask+#modellsok[hidden]+#baser{margin-top:10px}
+.kort button span{overflow-wrap:break-word;hyphens:auto;max-width:100%}
+#utenpynt{width:100%;margin:0 0 10px}
+.lenke{justify-self:start;border:0;background:none;color:var(--blaa);text-decoration:underline;padding:4px 0}
+#forrige summary{cursor:pointer;font-size:.88rem;padding:6px 0}
+#forrige details .knapp{margin-top:6px}
+#delinfo{margin:0;background:#fff;border:1px solid var(--linje);border-radius:8px;padding:8px 12px;font-size:.88rem;display:grid;gap:2px;flex:none}
+#delinfo span{color:var(--myk)}
 </style>
 </head>
 <body class="nybegynner">
@@ -354,8 +380,9 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
     <button type="button" class="bolk" id="fane1" aria-expanded="false" aria-controls="side1">1 Base</button>
     <div class="side" id="side1" role="region" aria-labelledby="fane1" hidden>
       <p class="alltid">Testversjon: Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.</p>
+      <div id="forrige" hidden></div>
       <h3 class="delt">Modell</h3>
-      <details class="boks" id="b-base" open><summary><span class="ikon"></span><span class="btekst"><h2>Velg base</h2><small class="naa"></small></span></summary><div class="innhold"><button type="button" class="knapp" id="overrask">Overrask meg</button><div id="baser"></div><p class="hint">Her er de enkleste modellene. Alt med glidelås, dybde, bøyle eller mange lag, og de japanske modellene, finner du når du velger nivået Erfaren.</p></div></details>
+      <details class="boks" id="b-base" open><summary><span class="ikon"></span><span class="btekst"><h2>Velg base</h2><small class="naa"></small></span></summary><div class="innhold"><button type="button" class="knapp" id="overrask">Overrask meg</button><input type="search" id="modellsok" placeholder="Søk i modellene" aria-label="Søk i modellene" autocomplete="off" hidden><div id="baser"></div><p class="alltid" id="modelltreff" hidden>Ingen modeller passer til søket.</p><p class="hint">Her er de enkleste modellene. Alt med glidelås, dybde, bøyle eller mange lag, og de japanske modellene, finner du når du velger nivået Erfaren.</p></div></details>
       <details class="boks" id="b-maler"><summary><span class="ikon"></span><span class="btekst"><h2>Maler</h2><small class="naa"></small></span></summary><div class="innhold"><div id="maler" class="malliste"></div><details id="andre"><summary><span>Andre maler</span> (<span id="andretall"></span>)</summary><div id="andremaler"></div></details><button type="button" class="knapp" id="tilfeldig">Tilfeldig design på denne basen</button></div></details>
       <details class="boks" id="b-ting"><summary><span class="ikon"></span><span class="btekst"><h2>Mål en gjenstand, og få et etui som passer</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-ting"></div><p class="alltid" id="tingrad">Velg et etui. Målene fylles inn, og du kan endre dem etterpå.</p><div id="etuier"></div></div></details>
       <h3 class="delt">Mål og form</h3>
@@ -379,6 +406,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
       <details class="boks" id="b-biter" data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Stoffrester</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-biter"></div></div></details>
       <details class="boks" id="b-metode" data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Symetode</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-metode"></div></div></details>
       <h3 class="delt">Dekor</h3>
+      <button type="button" class="knapp" id="utenpynt" hidden>Nullstill pynt</button>
       <details class="boks" id="b-sashiko" data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Sashiko</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-sashiko"></div></div></details>
       <details class="boks" id="b-pynt"><summary><span class="ikon"></span><span class="btekst"><h2>Pyntesøm og broderi</h2><small class="naa"></small></span></summary><div class="innhold"><div id="tegnvalg"><button type="button" class="knapp" id="hentsvg">Hent tegning (SVG)</button><input type="file" id="svgfil" accept=".svg,image/svg+xml" hidden>
         <button type="button" class="knapp" id="redsvg" hidden>Rediger strekene</button><p class="alltid" id="tegninfo"></p></div><div id="gr-pynt"></div></div></details>
@@ -455,8 +483,9 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
       <div class="rad"><button type="button" class="knapp" id="visstandard">Tilbakestill til standard</button><button type="button" class="knapp" id="vislukk">Lukk</button></div>
     </div>
     <div id="varsler" role="status"></div>
-    <button type="button" id="brostatus" hidden></button>
     <div id="lerret" tabindex="0" role="img" aria-label="Mønsterarket. Zoom med pluss og minus."><div id="rute"></div><div id="ark"></div><div id="over"></div><div id="punkter"></div><p id="maaletekst" hidden></p></div>
+    <p id="delinfo" role="status" hidden></p>
+    <button type="button" id="brostatus" hidden></button>
     <div id="simboks" hidden>
       <div class="rad" id="simfiler"><button type="button" class="knapp" id="simforrige" aria-label="Forrige broderifil">‹</button><span id="simfil"></span><button type="button" class="knapp" id="simneste" aria-label="Neste broderifil">›</button></div>
       <canvas id="simtegning" tabindex="0" role="img" aria-label="Broderiet sting for sting. Mellomrom spiller av, og piltastene går ett sting frem eller tilbake."></canvas>
@@ -589,7 +618,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.47.1';
+var UOPD_VERSJON = 'v0.48.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -733,7 +762,7 @@ function standardState() {
     },
     ui: { ting: { form: 'flat', lengde: 150, bredde: 75, tykkelse: 10, diameter: 30, rom: 10, vei: 'lang' }, utskrift: 'skriver', papir: 'a4', plotterArk: 'a3', kuttMarg: 6.5, bareKlipp: true, projFarge: 'lys', projStrek: 2, projRuter: true, settTrinn: 25, syveiledning: true, oversiktskart: true, kontrollrute: true, maalSjekk: true, snuDeler: true, broderiFormat: 'dst', brovalg: 'sashiko', sashSpeil: false, sashBare: false,
       rutenett: true, ruteTall: true, ruteStrek: 'vanlig', linjemaal: false, linjestyrke: 'vanlig',
-      vislag: { soem: true, hakk: true, brett: true, dekor: true, broderi: true, tekst: true, maal: true, ark: true, punkter: true },
+      vislag: { soem: true, hakk: true, brett: true, dekor: true, broderi: true, tekst: true, maal: true, ark: false, punkter: true },
       stil: { klipp: 'hel', soem: 'stiplet', fjell: 'strekprikk', dal: 'lange', loep: 'prikket', hakk: 'hel', dekor: 'korte', sashiko: 'hel', broderi: 'hel' } }
   };
 }
@@ -1204,6 +1233,13 @@ function skjulRammer(s) { return RAMMELISTE.filter(function (r) { return r[0] !=
 function harMerker(s) { return s.details.bro.hakk || s.details.bro.klippelinje; }
 var ETT_TIL_AATTE = { 1: '1', 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 8: '8' };
 function harBiter(s) { return s.details.biter.type !== 'ingen'; }
+/* Tar bort sashiko, pyntesøm og broderimotiv. Mål, lukking, lommer og quilting blir stående, og en hentet tegning ligger fortsatt i designet. */
+function harPynting(s) { return harSashiko(s) || s.details.sashiko.lomme !== 'ingen' || harPynt(s) || s.details.motiv.type !== 'ingen'; }
+function utenPynt(state) {
+  var s = JSON.parse(JSON.stringify(state)), std = standardState().details;
+  ['sashiko', 'pynt', 'motiv'].forEach(function (n) { s.details[n] = std[n]; });
+  return s;
+}
 function harPynt(s) { return s.details.pynt.type !== 'ingen'; }
 function harTegning(s) { return s.details.motiv.type === 'tegning' && s.details.tegning.strek.length > 0; }
 function harMotiv(s) { return s.details.motiv.type !== 'ingen' && (s.details.motiv.type !== 'tegning' || harTegning(s)); }
@@ -2429,7 +2465,7 @@ var MALER = {
   jordbaerpose: { navn: 'Jordbærpose', base: { type: 'snorepose', bredde: 140, hoyde: 170, snorepose: { bunn: 'spiss', spiss: 90, pynt: 'ned', blader: 4, bladform: 'trekant', pynthoyde: 40 } } },
   gulrotpose: { navn: 'Gulrotpose', base: { type: 'snorepose', bredde: 110, hoyde: 220, snorepose: { bunn: 'spiss', spiss: 120, pynt: 'opp', blader: 3, bladform: 'spiss', pynthoyde: 60 } } },
   hvalpose: { navn: 'Hvalpose', base: { type: 'snorepose', bredde: 200, hoyde: 170, vrengeaapning: 40, snorepose: { bunn: 'rund', runding: 55, sidepynt: 'hval', sidelengde: 70 } }, details: { motiv: { type: 'ansiktprofil', stoerrelse: 35 } } },
-  fiskepose: { navn: 'Fiskepose', base: { type: 'snorepose', bredde: 130, hoyde: 210, vrengeaapning: 40, snorepose: { bunn: 'fisk', figurhoyde: 95, sidepynt: 'finner', sidelengde: 40 } }, details: { sashiko: { motiv: 'seigaiha' } } },
+  fiskepose: { navn: 'Fiskepose', base: { type: 'snorepose', bredde: 130, hoyde: 210, vrengeaapning: 40, snorepose: { bunn: 'fisk', figurhoyde: 95, sidepynt: 'finner', sidelengde: 40 } } },
   fuglepose: { navn: 'Fuglepose', base: { type: 'snorepose', bredde: 150, hoyde: 175, vrengeaapning: 40, snorepose: { bunn: 'rund', runding: 60, sidepynt: 'fugl', sidelengde: 50 } }, details: { motiv: { type: 'ansiktprofil', stoerrelse: 30 } } },
   kyllingpose: { navn: 'Kyllingpose', base: { type: 'snorepose', bredde: 150, hoyde: 175, vrengeaapning: 40, snorepose: { bunn: 'rund', runding: 60, sidepynt: 'vinger', sidelengde: 45, pynt: 'opp', blader: 3, bladform: 'rund', pynthoyde: 35 } }, details: { motiv: { type: 'ansiktkylling', stoerrelse: 35 } } },
   sitronpose: { navn: 'Sitronpose', base: { type: 'snorepose', bredde: 130, hoyde: 195, vrengeaapning: 40, snorepose: { bunn: 'sitron', pynt: 'opp', blader: 2, bladform: 'spiss', pynthoyde: 45 } } },
@@ -2481,8 +2517,8 @@ var MALER = {
   hakoseko: { navn: 'Hakoseko', base: { type: 'hakoseko' } },
   azumaliten: { navn: 'Azuma-bukuro til matboks', base: { type: 'azuma', azuma: { side: 240 } } },
   azumastor: { navn: 'Azuma-bukuro som handleveske', base: { type: 'azuma', azuma: { side: 360 } } },
-  kinchaku: { navn: 'Kinchaku', base: { type: 'snorepose', bredde: 160, hoyde: 200, snorepose: { bunn: 'firkant', firkant: 25 } }, details: { sashiko: { motiv: 'asanoha' } } },
-  gamaguchi: { navn: 'Gamaguchi', base: { type: 'boeyle', bredde: 140, hoyde: 115 }, details: { sashiko: { motiv: 'seigaiha' } } },
+  kinchaku: { navn: 'Kinchaku', base: { type: 'snorepose', bredde: 160, hoyde: 200, snorepose: { bunn: 'firkant', firkant: 25 } } },
+  gamaguchi: { navn: 'Gamaguchi', base: { type: 'boeyle', bredde: 140, hoyde: 115 } },
   trekantpose: { navn: 'Trekantpose med glidelås', base: { type: 'glidelaas', bredde: 120, hoyde: 105, glidelaas: { plass: 'kant', form: 'tetraeder' } } },
   trekkspill: { navn: 'Trekkspillommebok', base: { type: 'klaff', bredde: 200, hoyde: 110, dybde: 40, klaff: { hoyde: 70, vinger: 'trekkspill' } }, details: { vegg: { antall: 2 }, vegglomme: { type: 'kortlommer' } } },
   fjaerpose: { navn: 'Pose med fjærbøyle', base: { type: 'snorepose', bredde: 130, hoyde: 150, snorepose: { loep: 'fjaer', bunn: 'flat' } } },
@@ -8761,12 +8797,33 @@ function linjemaal(d) {
   d.brettStreker.concat(d.dalStreker).forEach(function (l) { legg(l, false); });
   return ut;
 }
+/* Delene samlet på skjermen, så de fyller vinduet best mulig. w og h er vinduet. Dette gjelder bare visningen, aldri det som skrives ut.
+   Hver del legges så høyt og så langt til venstre som den kommer, og bredden som gir størst tegning, brukes. */
+function pakkSkjerm(deler, margin, vindu, luft) {
+  if (!luft) { var foerst = pakkSkjerm(deler, margin, vindu, 20); return pakkSkjerm(deler, margin, vindu, Math.min(60, Math.max(20, 14 + 11 * Math.max(foerst.w / vindu.w, foerst.h / vindu.h)))); } /* plass til målene, som er like store på skjermen uansett */
+  var l = deler.map(function (d, i) { d.snudd = false; return { i: i, w: d.b.w + luft, h: d.b.h + luft }; }).sort(function (a, b) { return b.h - a.h || b.w - a.w; }), beste = null;
+  var bredest = storstAv(l.map(function (p) { return p.w; })), sum = l.reduce(function (n, p) { return n + p.w; }, 0);
+  for (var n = 0; n <= 14; n++) {
+    var B = bredest + (sum - bredest) * Math.pow(n / 14, 1.6) + 0.01, lagt = [], w = 0, h = 0;
+    l.forEach(function (p) {
+      var best = null;
+      [0].concat(lagt.map(function (q) { return q.x + q.w; })).forEach(function (x) { if (x + p.w <= B) [0].concat(lagt.map(function (q) { return q.y + q.h; })).forEach(function (y) {
+        if ((!best || y < best.y - 0.01 || (Math.abs(y - best.y) < 0.01 && x < best.x)) && !lagt.some(function (q) { return x < q.x + q.w - 0.01 && q.x < x + p.w - 0.01 && y < q.y + q.h - 0.01 && q.y < y + p.h - 0.01; })) best = { x: x, y: y };
+      }); });
+      lagt.push({ i: p.i, x: best.x, y: best.y, w: p.w, h: p.h }); w = Math.max(w, best.x + p.w); h = Math.max(h, best.y + p.h);
+    });
+    var z = Math.min(vindu.w / w, vindu.h / h);
+    if (!beste || z > beste.z * 1.01) beste = { z: z, lagt: lagt, w: w, h: h };
+  }
+  beste.lagt.forEach(function (p) { deler[p.i].pos = { x: p.x + margin, y: p.y + margin }; });
+  return { w: beste.w + 2 * margin, h: beste.h + 2 * margin };
+}
 function byggTegning(state, deler, opts) {
   opts = opts || {};
   var tittelHoyde = 14, S = { delnavn: 6, etikett: 3, merker: 3.4, tittel: 4.5 };
   /* papir.dy = tittelhøyden, slik at flisberegningen treffer nøyaktig */
   var ytterkant = opts.papir ? 3 : (opts.tett ? 10 : 30);
-  var ark = pakkDeler(deler, ytterkant, 20, opts.papir ? { w: opts.papir.w, h: opts.papir.h, dy: tittelHoyde } : null, state.ui.snuDeler);
+  var ark = opts.skjerm ? pakkSkjerm(deler, ytterkant = 8, opts.skjerm) : pakkDeler(deler, ytterkant, 20, opts.papir ? { w: opts.papir.w, h: opts.papir.h, dy: tittelHoyde } : null, state.ui.snuDeler);
   var arkW = ark.w, arkH = ark.h + tittelHoyde + 16;
   var lagLinjer = {}, lagOppsett = {}, tekster = [];
   LAG.forEach(function (l) { lagLinjer[l.id] = []; lagOppsett[l.id] = { farge: opts.mork ? MORKE_FARGER[l.id] : l.farge, stil: l.stil, aci: ACI_FARGER[l.id], bredde: opts.strek ? opts.strek * (l.id === 'layer-cut' ? 1 : l.id === 'layer-grid' ? 0.25 : 0.6) : l.bredde }; });
@@ -8921,7 +8978,9 @@ function byggTegning(state, deler, opts) {
       return !dekker;
     });
     /* på skjermen kan navnet vises større enn på papiret */
-    navn.forEach(function (q) { var f15 = Math.min(1.5, 0.85 * d.b.w / tekstBredde(q.str, q.size, true)); if (q.size >= 5 && !q.rot && ledig([Object.assign({}, q, { size: q.size * f15 })])) q.stor = f15; });
+    navn.forEach(function (q) { var f15 = Math.min(1.5, 0.85 * d.b.w / tekstBredde(q.str, q.size, true)); if (q.size >= 5 && !q.rot && ledig([Object.assign({}, q, { size: q.size * f15 })])) q.stor = f15;
+      /* navnet på delen kan bli så stort som delen er bred. Da skjules den små teksten på skjermen. */
+      if (!q.fet) q.under = true; else if (navn.filter(function (r) { return r.fet; }).length === 1) q.rom = (2 * (q.rot ? Math.min(q.y - oy, oy + d.b.h - q.y) : Math.min(q.x - ox, ox + d.b.w - q.x)) - 6) / tekstBredde(q.str, q.size, true); });
     tekster = tekster.concat(navn);
     if (state.ui.linjemaal) linjemaal(d).forEach(function (m) {
       var str = maalTekst(state, [m.l]), w = tekstBredde(str, S.merker) + 1, staa = Math.abs(m.e[1]) > 0.9, hb = staa ? 2 : w / 2, hh = staa ? w / 2 : 2, paa = tekster.slice(teksterFor).map(tekstRute);
@@ -8962,8 +9021,8 @@ function byggTegning(state, deler, opts) {
       }, tettH = nabo(true) < 14, tettB = nabo(false) < 16;
       [[[0, mH + 1], [0, mH + (tettB ? 7 : 14)]], [[mB, mH + 1], [mB, mH + (tettB ? 7 : 14)]], [[0, mH + (tettB ? 6 : 12)], [mB, mH + (tettB ? 6 : 12)]],
        [[mB + 1, 0], [mB + (tettH ? 3 : 8), 0]], [[mB + 1, mH], [mB + (tettH ? 3 : 8), mH]], [[mB + (tettH ? 2 : 5), 0], [mB + (tettH ? 2 : 5), mH]]].forEach(function (l) { strek('layer-dimension', l); });
-      skriv(t(d.snudd ? 'H:' : 'B:') + ' ' + fmtMaal(mB) + ' mm', mB / 2, mH + (tettB ? 5 : 10), { lag: 'layer-dimension', stor: tettB ? 1 : 1.8 });
-      skriv(t(d.snudd ? 'B:' : 'H:') + ' ' + fmtMaal(mH) + ' mm', mB + (tettH ? 3.5 : 9), mH / 2, { lag: 'layer-dimension', rot: 90, stor: tettH ? 1 : 1.6 });
+      skriv(t(d.snudd ? 'H:' : 'B:') + ' ' + fmtMaal(mB) + ' mm', mB / 2, mH + (tettB ? 5 : 10), { lag: 'layer-dimension', stor: tettB ? 1 : 1.8, rom: tettB ? 1 : mB / 22 });
+      skriv(t(d.snudd ? 'B:' : 'H:') + ' ' + fmtMaal(mH) + ' mm', mB + (tettH ? 3.5 : 9), mH / 2, { lag: 'layer-dimension', rot: 90, stor: tettH ? 1 : 1.6, rom: tettH ? 1 : mH / 22 });
     }
   });
 
@@ -9001,6 +9060,7 @@ function byggTegning(state, deler, opts) {
   /* Logo og navn: øverst på arket, eller på en ledig plass når delen går helt opp */
   var tittel = (opts.kunSting ? t('Sashikoark') + ' · ' : '') + designTittel(state) + ' · Urtica OpenPouchDesigner ' + UOPD_VERSJON, logo = { x: opts.papir ? 14 : ytterkant, y: 1.5, h: 11 };
   var logoB = logo.h * URTICA_LOGO.w / 100 + 3, tittelB = logoB + tekstBredde(tittel, S.tittel);
+  if (opts.skjerm) logo = null;
   if (foerste) {
     var ledig = function (b) { return finnTittelplass(viste, tekster, brukteFliser(lagLinjer, opts.papir, arkW, arkH), tittelHoyde, kontroll, b, logo.h + 1); };
     var plass = ledig(tittelB);
@@ -9013,7 +9073,7 @@ function byggTegning(state, deler, opts) {
     logoPunkter(logo).forEach(function (p) { lagLinjer['layer-branding'].push({ p: p, lukket: true }); });
   }
   var bunntekst = { x: opts.papir ? 16 : ytterkant, y: arkH - 3, str: t('Sømrom') + ' ' + fmtMaal(state.base.soemrom) + ' mm · ' + t('Skala 1:1 · Alle mål i mm · Mønster: CC0'), size: S.merker, lag: 'layer-text' }, br = tekstRute(bunntekst);
-  if (!kontroll || br.y > kontroll.y + KONTROLL_S || br.x + br.w < kontroll.x || br.y + br.h < kontroll.y) tekster.push(bunntekst);
+  if (!opts.skjerm && (!kontroll || br.y > kontroll.y + KONTROLL_S || br.x + br.w < kontroll.x || br.y + br.h < kontroll.y)) tekster.push(bunntekst);
 
   /* Appen regner i mm, men teksten på arket følger enheten som er valgt */
   tekster.forEach(function (q) { q.str = iEnhet(state, q.str); });
@@ -9063,7 +9123,7 @@ function genererSVGFraTegning(tegning, opts) {
     if (!lagTekst) lagTekster = [];
     lagTekster.forEach(function (t) {
       /* Delnavn i fet skrift */
-      innhold += '<text x="' + fmt(t.x) + '" y="' + fmt(t.y) + '" font-family="' + (t.font || 'sans-serif') + '" font-size="' + t.size + '"' + (t.fet ? ' font-weight="bold"' : '') + (t.anker ? ' text-anchor="' + t.anker + '"' : '') + (opts.visArk && t.stor > 1 ? ' data-stor="' + t.stor.toFixed(2) + '"' : '') + (t.rot ? ' transform="rotate(' + t.rot + ' ' + fmt(t.x) + ' ' + fmt(t.y) + ')"' : '') + ' fill="' + lo.farge + '" ' + kant + '>' + esc(t.str) + '</text>';
+      innhold += '<text x="' + fmt(t.x) + '" y="' + fmt(t.y) + '" font-family="' + (t.font || 'sans-serif') + '" font-size="' + t.size + '"' + (t.fet ? ' font-weight="bold"' : '') + (t.anker ? ' text-anchor="' + t.anker + '"' : '') + (opts.visArk && t.stor > 1 ? ' data-stor="' + t.stor.toFixed(2) + '"' : '') + (opts.visArk && t.rom ? ' data-rom="' + t.rom.toFixed(2) + '"' : '') + (opts.visArk && t.under ? ' data-under="1"' : '') + (t.rot ? ' transform="rotate(' + t.rot + ' ' + fmt(t.x) + ' ' + fmt(t.y) + ')"' : '') + ' fill="' + lo.farge + '" ' + kant + '>' + esc(t.str) + '</text>';
     });
     var dash = (!dashSeg && lo.stil) ? ' stroke-dasharray="' + lo.stil + '"' : '';
     lagStr += '<g id="' + l.id + '" inkscape:groupmode="layer" inkscape:label="' + esc(l.label) + '" fill="none" stroke="' + lo.farge + '" stroke-width="' + (lo.bredde || l.bredde) + '"' + dash + '>' + innhold + '</g>';
@@ -13450,7 +13510,15 @@ ORDLISTER = {
 "Klipp # mm snor.": "Klip # mm snor.",
 "Klipp glidelåsen # cm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Klip lynlåsen # cm uden for sømmen i begge ender, og sy kantbånd over de rå kanter.",
 "Klipp glidelåsen # mm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Klip lynlåsen # mm uden for sømmen i begge ender, og sy kantbånd over de rå kanter.",
-"Posen er for lav til en kurv utenpå.": "Posen er for lav til en kurv udenpå."
+"Posen er for lav til en kurv utenpå.": "Posen er for lav til en kurv udenpå.",
+"Fortsett på forrige design": "Fortsæt på det forrige design",
+"Eldre design": "Ældre design",
+"Skjul": "Skjul",
+"Søk i modellene": "Søg i modellerne",
+"Ingen modeller passer til søket.": "Ingen modeller passer til søgningen.",
+"Nullstill pynt": "Nulstil pynt",
+"Pynten er tatt bort.": "Pynten er fjernet.",
+"Merker på delen:": "Mærker på delen:"
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -17357,7 +17425,15 @@ ORDLISTER = {
 "Klipp # mm snor.": "Klipp # mm snöre.",
 "Klipp glidelåsen # cm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Klipp dragkedjan # cm utanför sömmen i båda ändar, och sy kantband över de råa kanterna.",
 "Klipp glidelåsen # mm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Klipp dragkedjan # mm utanför sömmen i båda ändar, och sy kantband över de råa kanterna.",
-"Posen er for lav til en kurv utenpå.": "Påsen är för låg för en korg utanpå."
+"Posen er for lav til en kurv utenpå.": "Påsen är för låg för en korg utanpå.",
+"Fortsett på forrige design": "Fortsätt med förra designen",
+"Eldre design": "Äldre designer",
+"Skjul": "Dölj",
+"Søk i modellene": "Sök bland modellerna",
+"Ingen modeller passer til søket.": "Inga modeller matchar sökningen.",
+"Nullstill pynt": "Återställ dekor",
+"Pynten er tatt bort.": "Dekoren är borttagen.",
+"Merker på delen:": "Märken på delen:"
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -21264,7 +21340,15 @@ ORDLISTER = {
 "Klipp # mm snor.": "Schneide # mm Kordel ab.",
 "Klipp glidelåsen # cm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Schneide den Reißverschluss an beiden Enden # cm außerhalb der Naht ab, und nähe Schrägband über die offenen Kanten.",
 "Klipp glidelåsen # mm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Schneide den Reißverschluss an beiden Enden # mm außerhalb der Naht ab, und nähe Schrägband über die offenen Kanten.",
-"Posen er for lav til en kurv utenpå.": "Der Beutel ist zu niedrig für einen Korb außen herum."
+"Posen er for lav til en kurv utenpå.": "Der Beutel ist zu niedrig für einen Korb außen herum.",
+"Fortsett på forrige design": "Am letzten Entwurf weiterarbeiten",
+"Eldre design": "Ältere Entwürfe",
+"Skjul": "Ausblenden",
+"Søk i modellene": "Modelle durchsuchen",
+"Ingen modeller passer til søket.": "Keine Modelle passen zur Suche.",
+"Nullstill pynt": "Verzierungen zurücksetzen",
+"Pynten er tatt bort.": "Die Verzierungen sind entfernt.",
+"Merker på delen:": "Markierungen auf dem Teil:"
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -23116,7 +23200,7 @@ ORDLISTER = {
 "Rett det": "Fix it",
 "og ett ark med kontrollrute": "and one sheet with the test square",
 "Målene passet ikke til denne modellen, så den starter med sine egne.": "The measurements did not suit this model, so it starts with its own.",
-"Du kan angre.": "You can undo.",
+"Du kan angre.": "You can undo this.",
 "Snorepose: løpegangen på # cm er fra": "Drawstring pouch: the # cm casing is from",
 "At bare ytterstoffet er åpent i sidene, og at løpegangen sys med to sømmer gjennom begge lagene, er fra": "That only the outer fabric is open at the sides, and that the casing is sewn with two lines through both layers, is from",
 "In Color Order": "In Color Order",
@@ -25171,7 +25255,15 @@ ORDLISTER = {
 "Klipp # mm snor.": "Cut # mm of cord.",
 "Klipp glidelåsen # cm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Trim the zipper # cm beyond the seam at both ends, and sew binding over the raw edges.",
 "Klipp glidelåsen # mm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Trim the zipper # mm beyond the seam at both ends, and sew binding over the raw edges.",
-"Posen er for lav til en kurv utenpå.": "The pouch is too low for an outer basket."
+"Posen er for lav til en kurv utenpå.": "The pouch is too low for an outer basket.",
+"Fortsett på forrige design": "Continue with the previous design",
+"Eldre design": "Older designs",
+"Skjul": "Hide",
+"Søk i modellene": "Search the models",
+"Ingen modeller passer til søket.": "No models match the search.",
+"Nullstill pynt": "Reset decoration",
+"Pynten er tatt bort.": "The decoration has been removed.",
+"Merker på delen:": "Marks on the piece:"
 }
 };
 /* KJERNE SLUTT */
@@ -25488,6 +25580,20 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     g.format = f;
     return g;
   }
+  /* Det som vises i vinduet. Uten arkgrenser ligger delene samlet så store som mulig, uten kontrollrute. trykk er alltid det som skrives ut. */
+  var trykk = null, forhold = { w: 390, h: 390 };
+  function visesArk() { return state.ui.vislag.ark || state.ui.utskrift !== 'skriver'; }
+  function maalVindu() { var r = $('lerret'); if (r.clientWidth) forhold = { w: r.clientWidth - 32, h: r.clientHeight - 26 }; return forhold; }
+  function nyTegning() {
+    trykk = lagTegning();
+    tegning = visesArk() ? trykk : byggTegning(state, bygg(state).deler, { skjerm: maalVindu(), maalSjekk: state.ui.maalSjekk, kontrollrute: false });
+    $('ark').replaceChildren(svgFra(genererSVGFraTegning(tegning, { visArk: true, fyllLogo: true })));
+  }
+  /* vinduet har fått en annen form, for eksempel når telefonen snus: delene legges på nytt */
+  function nyttVindu() {
+    var f = forhold.w / forhold.h, n = maalVindu();
+    if (tegning && !visesArk() && !drar && Math.abs(Math.log(n.w / n.h / f)) > 0.12) { nyTegning(); visVindu(); }
+  }
   function visUtskrift(m) {
     m = m || bygg(state);
     ['a4', 'a3'].forEach(function (f) { $('vis' + f).setAttribute('aria-pressed', String(state.ui.utskrift === 'skriver' && state.ui.papir === f && state.ui.vislag.ark)); });
@@ -25496,11 +25602,11 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     document.querySelectorAll('[data-ut-tips]').forEach(function (e) { e.hidden = e.dataset.utTips !== ut; });
     $('pdf').textContent = plotter ? t('Last ned SVG') : t('Last ned PDF');
     $('raad').textContent = t(utskriftRaad(state));
-    $('hoved').textContent = plotter ? (tegning.format && tegning.fliser.length > 1 ? navn + ', ' + t('alle') + ' ' + tegning.fliser.length + ' ' + t('ark') : navn) : ut === 'projektor' ? t('PDF til projektor') : t('PDF til printer');
-    var fler = plotter && tegning.format && tegning.fliser.length > 1;
-    $('arkliste').replaceChildren.apply($('arkliste'), fler ? tegning.fliser.map(function (f) {
+    $('hoved').textContent = plotter ? (trykk.format && trykk.fliser.length > 1 ? navn + ', ' + t('alle') + ' ' + trykk.fliser.length + ' ' + t('ark') : navn) : ut === 'projektor' ? t('PDF til projektor') : t('PDF til printer');
+    var fler = plotter && trykk.format && trykk.fliser.length > 1;
+    $('arkliste').replaceChildren.apply($('arkliste'), fler ? trykk.fliser.map(function (f) {
       var b = el('button', { type: 'button', class: 'knapp', tekst: t('Ark') + ' ' + f.merke });
-      b.addEventListener('click', function () { lastArk(tegning, f); });
+      b.addEventListener('click', function () { lastArk(trykk, f); });
       return b;
     }) : []);
     var bro = (m.rammer || []).length;
@@ -25575,7 +25681,57 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       f.flater.map(function (l) { return sti(l, true); }).join('') + f.hel.map(function (l) { return sti(l); }).join('') +
       f.stiplet.map(function (l) { return sti(l, false, 'stroke-dasharray="3,2"'); }).join('') + '</svg>');
   }
-  function lagreLokalt() { try { localStorage.setItem(LAGER, JSON.stringify(state)); } catch (e) { /* privat nettleservindu: designet huskes ikke */ } }
+  /* ---------- Tidligere design ---------- */
+  /* Hvert design ligger for seg i nettleseren (LISTE + id). Appen starter alltid med et rent design, og det rene designet lagres ikke
+     før noe er endret. Slik blir et tidligere design aldri skrevet over av en ny start. */
+  var foerste = false, LISTE = LAGER + ':', MAKSLAGRET = 20, designId = nyId(), rentDesign = '', visForrige = false, trukket = '';
+  function nyId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  /* det som teller som designet: ikke nivå, enhet eller visning */
+  function avtrykk(s) { return JSON.stringify([s.base, s.details, s.egetNavn ? s.designNavn : '']); }
+  function lagreLokalt() {
+    if (avtrykk(state) === rentDesign) return;
+    try { localStorage.setItem(LISTE + designId, JSON.stringify({ tid: Date.now(), design: state })); } catch (e) { /* privat nettleservindu: designet huskes ikke */ }
+  }
+  function tidligere() {
+    var ut = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var n = localStorage.key(i);
+        if (n.indexOf(LISTE) !== 0 || n === LISTE + designId) continue;
+        try { var o = JSON.parse(localStorage.getItem(n)); ut.push({ id: n.slice(LISTE.length), tid: Number(o.tid) || 0, design: lesDesignfil(JSON.stringify(o.design)) }); } catch (e) { /* kan ikke leses: vises ikke */ }
+      }
+    } catch (e) { /* uten lager */ }
+    return ut.sort(function (a, b) { return b.tid - a.tid; });
+  }
+  /* Til og med v0.47.1 lå det ene designet i LAGER. Det flyttes til listen, og de eldste ut over MAKSLAGRET tas bort. */
+  function ryddLager() {
+    try {
+      var gammel = localStorage.getItem(LAGER);
+      if (gammel) { foerste = true; localStorage.setItem(LISTE + 'gammel', JSON.stringify({ tid: Date.now(), design: JSON.parse(gammel) })); localStorage.removeItem(LAGER); }
+    } catch (e) { /* kan ikke leses eller flyttes: blir liggende */ }
+    var l = tidligere();
+    l.slice(MAKSLAGRET).forEach(function (o) { try { localStorage.removeItem(LISTE + o.id); } catch (e) { /* blir liggende */ } });
+    return l.slice(0, MAKSLAGRET);
+  }
+  function tegnForrige() {
+    var l = visForrige ? tidligere() : [], b = $('forrige');
+    b.hidden = !l.length;
+    b.replaceChildren.apply(b, l.length ? [knapp(l[0], true)].concat(l.length > 1 ? [el('details', {}, [el('summary', { tekst: t('Eldre design') })].concat(l.slice(1).map(function (o) { return knapp(o); })))] : [], [el('button', { type: 'button', class: 'lenke', id: 'forrigeskjul', tekst: t('Skjul') })]) : []);
+    if (l.length) $('forrigeskjul').addEventListener('click', function () { visForrige = false; tegnForrige(); huskSnart(); });
+    function knapp(o, foerst) {
+      var tekst = o.design.designNavn + ' v' + o.design.versjon.nr + (o.tid ? ' · ' + new Date(o.tid).toLocaleDateString('nb-NO', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '');
+      var e = foerst ? el('button', { type: 'button', class: 'knapp', id: 'fortsett' }, [el('strong', { tekst: t('Fortsett på forrige design') }), el('small', { tekst: tekst })]) : el('button', { type: 'button', class: 'knapp', tekst: tekst });
+      e.addEventListener('click', function () { fortsett(o); });
+      return e;
+    }
+  }
+  /* Angrelisten begynner på nytt, så ingen kan angre seg tilbake og skrive over designet */
+  function fortsett(o) {
+    lagreLokalt();
+    var ui = state.ui, enhet = state.enhet;
+    state = o.design; state.ui = ui; state.enhet = enhet; designId = o.id; historie = { l: [], nr: -1, tid: 0 }; visForrige = false; rentDesign = ''; skjult = null; red.valgt = []; vis.tilpasset = true;
+    tegnAlt(); tegnForrige(); melding(t('Designet er åpnet.'));
+  }
   /* En knapp som gir det minste målet som passer */
   var rettTid = 0;
   function visRetting() {
@@ -25597,8 +25753,8 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     sjekkVersjon(state, [n.getFullYear(), n.getMonth() + 1, n.getDate()].map(function (v) { return String(v).padStart(2, '0'); }).join('-'));
     var m = bygg(state);
     oppdaterSkjema();
-    tegning = lagTegning();
-    $('ark').replaceChildren(svgFra(genererSVGFraTegning(tegning, { visArk: true, fyllLogo: true })));
+    nyTegning();
+    $('utenpynt').hidden = !harPynting(state);
     visVindu(); husk(); visSett();
     $('varsler').replaceChildren.apply($('varsler'), m.varsler.map(function (v) { return el('p', { tekst: t(v) }); }));
     clearTimeout(rettTid); if (m.varsler.length) rettTid = setTimeout(visRetting, 350);
@@ -25615,7 +25771,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     }));
     $('sy').replaceChildren.apply($('sy'), syrekkefolge(state).map(function (s) { return el('li', { tekst: t(s) }); }));
     $('brettord').hidden = !m.deler.some(function (d) { return d.brettStreker.length || d.dalStreker.length; });
-    $('arkinfo').textContent = tegning.format ? tegning.fliser.length + ' ' + t('ark med mønster på') + ' ' + tegning.format + (tegning.kontrollrute && !tegning.kontroll ? ', ' + t('og ett ark med kontrollrute') : '') : t('Én side') + ', ' + maalTxt([tegning.arkW, tegning.arkH]);
+    $('arkinfo').textContent = trykk.format ? trykk.fliser.length + ' ' + t('ark med mønster på') + ' ' + trykk.format + (trykk.kontrollrute && !trykk.kontroll ? ', ' + t('og ett ark med kontrollrute') : '') : t('Én side') + ', ' + maalTxt([trykk.arkW, trykk.arkH]);
     visUtskrift(m); sim.plan = m.rammer || []; vis3D(); visTegnvalg(); visVurdering(m);
     if (vis.tilpasset) tilpass(); else plasser();
     lagreLokalt();
@@ -25631,10 +25787,27 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       var b = g.dataset.strek || (g.dataset.strek = g.getAttribute('stroke-width'));
       g.setAttribute('stroke-width', Math.max(b, (g.id === 'layer-cut' ? 1.4 : g.id === 'layer-seam' || g.id === 'layer-casing' ? 1 : g.id === 'layer-branding' ? 0 : 0.7) / vis.z).toFixed(3));
     });
-    /* navn og mål på delene blir ikke mindre enn 11 punkter på skjermen, så langt det er plass til dem */
-    $('ark').querySelectorAll('[data-stor]').forEach(function (e) {
-      var s = e.dataset.str || (e.dataset.str = e.getAttribute('font-size'));
-      e.setAttribute('font-size', (s * Math.max(1, Math.min(Number(e.dataset.stor), 11 / (s * vis.z)))).toFixed(2));
+    /* Navn og mål blir 12 punkter på skjermen når delen har plass til det. Tekst som blir for liten til å leses, skjules til du
+       zoomer inn eller trykker på delen. På utskriften står alt. */
+    var dekket = false;
+    $('ark').querySelectorAll('text').forEach(function (e) {
+      var s = Number(e.dataset.str || (e.dataset.str = e.getAttribute('font-size'))), rom = Number(e.dataset.rom) || 1, hele = e.textContent, ord = hele.split(' '), linjer = [hele], loddrett = e.hasAttribute('transform');
+      if (e.dataset.hele) { hele = e.dataset.hele; ord = hele.split(' '); linjer = [hele]; }
+      function stoerst(r) { return s * Math.max(1, Math.min(Math.max(1, Number(e.dataset.stor) || 1, r), 12 / (s * vis.z))); }
+      var ny = stoerst(rom), navn = e.dataset.rom && e.getAttribute('font-weight') === 'bold';
+      /* et langt navn går over to linjer når det ellers blir for lite */
+      if (navn && ny * vis.z < 10 && ord.length > 1) {
+        var halv = 1, best = Infinity;
+        for (var i = 1; i < ord.length; i++) { var m = Math.max(ord.slice(0, i).join(' ').length, ord.slice(i).join(' ').length); if (m < best) { best = m; halv = i; } }
+        linjer = [ord.slice(0, halv).join(' '), ord.slice(halv).join(' ')]; ny = stoerst(rom * hele.length / best * 0.95);
+      }
+      if (navn && (linjer.length > 1 || e.dataset.hele)) {
+        e.dataset.hele = hele;
+        e.replaceChildren.apply(e, linjer.map(function (l, i) { var u = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); u.setAttribute('x', e.getAttribute('x')); if (i) u.setAttribute('dy', '1.1em'); u.textContent = l; return u; }));
+      }
+      if (navn) dekket = linjer.length > 1 || ny > 1.02 * s * Math.max(1, Number(e.dataset.stor) || 1); /* et stort navn dekker linjene under */
+      e.setAttribute('font-size', ny.toFixed(2)); e.style.display = (ny * vis.z < 6.5 || (e.dataset.under && dekket)) && !e.closest('#layer-ark') ? 'none' : '';
+      if (e.dataset.rom && !navn && !loddrett) e.setAttribute('dy', ny * 0.75 <= 9 ? 0 : (2 + 0.85 * ny).toFixed(2)); /* stor tekst får ikke plass over mållinjen, så den står under */
     });
     tegnRute(); tegnMaaling(); tegnPunkter();
   }
@@ -25776,7 +25949,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   }
   /* ---------- Etter en ny lasting ---------- */
   /* Nettleseren kan laste siden på nytt, for eksempel når det er lite minne. Da skal alt stå som før: panelet, rullingen og
-     angrelisten. sessionStorage tømmes når siden lukkes, så Base er åpen neste gang brukeren starter appen. */
+     angrelisten. sessionStorage tømmes når fanen lukkes, så da starter appen med et rent design. */
   var OKTLAGER = 'urtica-openpouchdesigner-okt', oktKlokke = 0;
   function rulleflater() { return [$('panel'), $('side1'), $('side2'), $('side3'), document.scrollingElement]; }
   function huskOkt() {
@@ -25785,16 +25958,16 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     while (nr > 0 && l.join('').length > 1500000) { l.shift(); nr--; } /* en stor tegning ligger i hvert trinn */
     try {
       sessionStorage.setItem(OKTLAGER, JSON.stringify({ fane: faner.findIndex(function (b) { return b.getAttribute('aria-expanded') === 'true'; }), rull: rulleflater().map(function (e) { return e.scrollTop; }),
-        bokser: Array.from(document.querySelectorAll('#panel details')).map(function (d) { return d.open; }), l: l, nr: nr, del: vis.del || 0 }));
+        bokser: Array.from(document.querySelectorAll('#panel details')).map(function (d) { return d.open; }), l: l, nr: nr, id: designId, rent: rentDesign, forrige: visForrige, del: vis.del || 0 }));
     } catch (e) { /* uten plass eller lager starter appen bare med Base åpen */ }
   }
   function hentOkt() {
     try {
       var o = JSON.parse(sessionStorage.getItem(OKTLAGER));
-      if (!o || !Array.isArray(o.l) || o.l[o.nr] === undefined) return false;
+      if (!o || typeof o.id !== 'string' || !Array.isArray(o.l) || o.l[o.nr] === undefined) return false;
       /* trinnene kan være lagret av en eldre versjon, så de kontrolleres som en designfil */
       var l = o.l.map(function (s) { return JSON.stringify(lesDesignfil(s)); });
-      if (l[o.nr] !== JSON.stringify(state)) return false;
+      state = JSON.parse(l[o.nr]); designId = o.id; rentDesign = String(o.rent); visForrige = !!o.forrige;
       historie.l = l; historie.nr = o.nr;
       faner.forEach(function (b, i) { if ((b.getAttribute('aria-expanded') === 'true') !== (i === o.fane)) { if (i === o.fane || o.fane < 0) velgFane(b); } });
       tegnAlt();
@@ -25804,6 +25977,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     } catch (e) { return false; }
   }
   window.addEventListener('pagehide', huskOkt);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) huskOkt(); }); /* Safari på iPhone kan stoppe fanen uten å si fra senere */
   document.addEventListener('scroll', function () { clearTimeout(oktKlokke); oktKlokke = setTimeout(huskOkt, 300); }, true);
   /* Det brukeren endrer, blir stående på samme sted på skjermen, også når felter over det kommer til eller blir borte */
   var anker = null;
@@ -25831,10 +26005,27 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       f.x = minstAv(alle.map(function (q) { return q[0]; })) - 3; f.y = minstAv(alle.map(function (q) { return q[1]; })) - 3;
       f.w = storstAv(alle.map(function (q) { return q[2]; })) - f.x; f.h = storstAv(alle.map(function (q) { return q[3]; })) - f.y;
     }
-    var lv = 20, lt = 14; /* plass til linjalene */
-    vis.z = Math.min((w - lv - 12) / f.w, (h - lt - 12) / f.h);
-    vis.x = lv + (w - lv - f.w * vis.z) / 2 - f.x * vis.z; vis.y = lt + (h - lt - f.h * vis.z) / 2 - f.y * vis.z; vis.tilpasset = true;
-    plasser();
+    var lv = 20, lt = 14, mh = 5, mb = 9; /* plass til linjalene, og til målene i lesbar størrelse */
+    vis.z = Math.min((w - lv - mh - 12) / f.w, (h - lt - mb - 12) / f.h);
+    vis.x = lv + (w - lv - mh - f.w * vis.z) / 2 - f.x * vis.z; vis.y = lt + (h - lt - mb - f.h * vis.z) / 2 - f.y * vis.z; vis.tilpasset = true;
+    plasser(); visDel();
+  }
+  /* Et trykk på en del viser den stor, med alt som står på den. Et trykk til, eller utenfor, viser alle igjen. */
+  function trykkDel(px, py) {
+    var x = (px - vis.x) / vis.z, y = (py - vis.y) / vis.z - tegning.tittelHoyde, nr = 0;
+    tegning.deler.forEach(function (d, i) { if (x > d.pos.x && x < d.pos.x + d.b.w && y > d.pos.y && y < d.pos.y + d.b.h) nr = i + 1; });
+    if (vis.del > 0) nr = 0;
+    if (!nr && !(vis.del > 0)) return;
+    vis.del = nr; $('tildel').value = nr; tilpass();
+  }
+  /* Teksten på delen, under tegningen */
+  function visDel() {
+    var d = tegning.deler[(vis.del || 0) - 1], e = $('delinfo');
+    e.hidden = !d || $('lerret').hidden; if (!d) return;
+    var h = bygg(state).deler[vis.del - 1] || {}, navn = {};
+    (h.symboler || []).forEach(function (q) { if (q.tekst) navn[t(q.tekst)] = 1; });
+    e.replaceChildren(el('strong', { tekst: t(d.navn) + ', ' + maalTxt(h.b ? [h.b.w, h.b.h] : [d.b.w, d.b.h]) }), el('span', { tekst: [t(d.klippTekst), d.kantet ? t('Uten sømrom') : t('Sømrom') + ' ' + maalTxt([d.soemrom || state.base.soemrom])].concat(h.klippTillegg ? [t(h.klippTillegg)] : []).join(' · ') }));
+    if (Object.keys(navn).length) e.append(el('span', { tekst: t('Merker på delen:') + ' ' + Object.keys(navn).join(' · ') }));
   }
   function zoom(faktor, px, py) {
     var r = $('lerret'), ny = Math.max(0.2, Math.min(20, vis.z * faktor));
@@ -25855,7 +26046,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     $('treboks').hidden = !paa; $('simboks').hidden = !sim.paa; $('redboks').hidden = !red.paa; $('lerret').hidden = bort;
     if (bort) visPanel(false);
     ['tildel', 'arkvalg', 'visknapp', 'maaleknapp', 'arkinfo'].forEach(function (i) { $(i).hidden = bort; });
-    $('inn').hidden = $('ut').hidden = paa;
+    $('inn').hidden = $('ut').hidden = paa; if (bort) $('delinfo').hidden = true;
     $('simknapp').hidden = $('simapne').hidden = !sim.plan.length;
     document.documentElement.classList.toggle('simulerer', sim.paa || red.paa);
     $('redferdig').hidden = !red.paa; visRed();
@@ -26221,9 +26412,9 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   }
   function visPanel(paa) { $('visvalg').hidden = !paa; $('visknapp').setAttribute('aria-expanded', String(paa)); }
   function kobleLerret() {
-    var r = $('lerret'), fingre = {}, trykk = null;
+    var r = $('lerret'), fingre = {}, start = null;
     function avstand() { var p = Object.values(fingre); return Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); }
-    r.addEventListener('pointerdown', function (e) { trykk = Object.keys(fingre).length ? null : { x: e.clientX, y: e.clientY }; fingre[e.pointerId] = { x: e.clientX, y: e.clientY }; r.setPointerCapture(e.pointerId); });
+    r.addEventListener('pointerdown', function (e) { start = Object.keys(fingre).length ? null : { x: e.clientX, y: e.clientY }; fingre[e.pointerId] = { x: e.clientX, y: e.clientY }; r.setPointerCapture(e.pointerId); });
     r.addEventListener('pointermove', function (e) {
       var p = fingre[e.pointerId]; if (!p) return;
       var to = Object.keys(fingre).length === 2, for_ = to ? avstand() : 0;
@@ -26232,7 +26423,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       if (to && for_ > 0) { var b = r.getBoundingClientRect(), q = Object.values(fingre); zoom(avstand() / for_, (q[0].x + q[1].x) / 2 - b.left, (q[0].y + q[1].y) / 2 - b.top); }
     });
     /* et trykk uten å dra setter et punkt med målebåndet */
-    r.addEventListener('pointerup', function (e) { if (maaling.paa && trykk && Math.hypot(e.clientX - trykk.x, e.clientY - trykk.y) < 6) { var b = r.getBoundingClientRect(); maal(e.clientX - b.left, e.clientY - b.top); } });
+    r.addEventListener('pointerup', function (e) { if (!start || Math.hypot(e.clientX - start.x, e.clientY - start.y) >= 6) return; var b = r.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; if (maaling.paa) maal(x, y); else trykkDel(x, y); });
     ['pointerup', 'pointercancel'].forEach(function (n) { r.addEventListener(n, function (e) { delete fingre[e.pointerId]; }); });
     r.addEventListener('wheel', function (e) { e.preventDefault(); var b = r.getBoundingClientRect(); zoom(Math.exp(-e.deltaY * 0.0015), e.clientX - b.left, e.clientY - b.top); }, { passive: false });
     r.addEventListener('keydown', function (e) { if (e.key === '+') zoom(1.25); else if (e.key === '-') zoom(0.8); else if (e.key === '0') tilpass(); });
@@ -26245,7 +26436,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
         ui.utskrift = 'skriver'; ui.papir = f; ui.vislag.ark = !paa; vis.del = paa ? 0 : -1; $('tildel').value = vis.del; vis.tilpasset = true; tegnAlt();
       });
     });
-    $('tildel').addEventListener('change', function () { vis.del = Number(this.value); tilpass(); });
+    $('tildel').addEventListener('change', function () { vis.del = Number(this.value); if (vis.del < 0 && !visesArk()) { state.ui.vislag.ark = true; tegnAlt(); } tilpass(); });
     $('tildel').addEventListener('click', function () { if (!vis.tilpasset) tilpass(); });
     $('maaleknapp').addEventListener('click', function () { maaling = { paa: !maaling.paa, p: [] }; tegnMaaling(); });
     $('visknapp').addEventListener('click', function () { visPanel($('visvalg').hidden); });
@@ -26258,7 +26449,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       var k = e.key.toLowerCase(), om = k === 'y' || (k === 'z' && e.shiftKey);
       if (k === 'z' || k === 'y') { e.preventDefault(); gaaTil(om ? 1 : -1); }
     });
-    new ResizeObserver(function () { if (vis.tilpasset) tilpass(); }).observe(r);
+    new ResizeObserver(function () { if (!r.clientWidth) return; nyttVindu(); if (vis.tilpasset) tilpass(); }).observe(r);
   }
 
   /* ---------- Filer ---------- */
@@ -26370,6 +26561,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     navigator.share({ title: state.designNavn, url: delt }).catch(function () { /* brukeren lukket delingsmenyen */ });
   }
   /* Brukeren mister aldri sitt eget design uten å bli spurt, og kan angre etterpå */
+  function utenTrukket() { if (trukket && JSON.stringify(state.details.sashiko) === trukket) state.details.sashiko = standardState().details.sashiko; trukket = ''; }
   function motta(s, spoer) {
     s.ui = state.ui; s.enhet = state.enhet; mottatt = s;
     if (!spoer) return brukMottatt();
@@ -26378,7 +26570,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     $('mottaEget').textContent = t('Du har allerede et design åpent:') + ' ' + state.designNavn + '. ' + t('Du kan angre etterpå.');
     $('mottaBoks').showModal();
   }
-  function brukMottatt() { state = mottatt; mottatt = null; $('navn').blur(); /* ellers blir det gamle navnet stående i feltet */ skjult = null; red.valgt = []; vis.tilpasset = true; tegnAlt(); melding(t('Det delte designet er åpnet.')); }
+  function brukMottatt() { lagreLokalt(); designId = nyId(); rentDesign = ''; state = mottatt; mottatt = null; $('navn').blur(); /* ellers blir det gamle navnet stående i feltet */ skjult = null; red.valgt = []; vis.tilpasset = true; tegnAlt(); melding(t('Det delte designet er åpnet.')); }
   function fraLenke(harEget) {
     if (!/[#&]d=/.test(location.hash)) return;
     lesKode(location.hash).then(function (s) { motta(s, harEget); }, function (e) { melding(t(e.message)); });
@@ -26402,7 +26594,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   function aapne() {
     var fil = $('fil').files[0];
     if (!fil) return;
-    fil.text().then(function (tekst) { state = lesDesignfil(tekst); skjult = null; vis.tilpasset = true; tegnAlt(); melding(t('Designet er åpnet.')); })
+    fil.text().then(function (tekst) { var ny = lesDesignfil(tekst); lagreLokalt(); designId = nyId(); rentDesign = ''; state = ny; skjult = null; vis.tilpasset = true; tegnAlt(); melding(t('Designet er åpnet.')); })
       .catch(function (e) { melding(e instanceof SyntaxError ? t('Filen kan ikke leses. Velg en designfil (.json) fra denne appen.') : t(e.message)); });
     $('fil').value = '';
   }
@@ -26418,14 +26610,17 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     var alle = AVDELINGER.flatMap(function (a) { return a.l; }), boks = $('baser');
     if (boks.dataset.for !== state.nivaa) {
       boks.dataset.for = state.nivaa; valgtModell = '';
-      boks.replaceChildren.apply(boks, avdelinger(state).map(function (a) {
-        var d = el('details', { class: 'avdeling' }, [el('summary', { tekst: t(a.navn) })].concat(a.tekst ? [el('p', { class: 'alltid', tekst: t(a.tekst) })] : [], [el('div', { class: 'kort' }, a.l.map(function (m) {
+      var avd = avdelinger(state), faa = avd.reduce(function (n, a) { return n + a.l.length; }, 0) <= 12;
+      if (faa) avd = [{ navn: '', l: avd.flatMap(function (a) { return a.l; }).filter(function (m, i, l) { return l.findIndex(function (x) { return x.mal === m.mal && x.type === m.type; }) === i; }) }];
+      $('modellsok').hidden = faa; $('modellsok').value = '';
+      boks.replaceChildren.apply(boks, avd.map(function (a) {
+        var d = el(faa ? 'div' : 'details', { class: faa ? '' : 'avdeling' }, (faa ? [] : [el('summary', { tekst: t(a.navn) })]).concat(a.tekst ? [el('p', { class: 'alltid', tekst: t(a.tekst) })] : [], [el('div', { class: 'kort' }, a.l.map(function (m) {
           var s = modellDesign(state, m), b = el('button', { type: 'button', 'data-base': m.type || '', 'data-modell': m.mal || m.type }, [m.type === 'snorepose' ? svgFra(POSEIKON) : figur(s, 46), el('span', { tekst: t(m.mal ? MALER[m.mal].navn : BASENAVN[m.type]) })]);
           b.addEventListener('click', function () {
             if (m.mal) state = brukMal(state, m.mal);
             else if (!erModell(state, m, alle)) {
               if (state.base.type === m.type) state = nyttDesign(modellDesign(state, m), 'base', state);
-              else if (byttBase(state, m.type)) melding(t('Målene passet ikke til denne modellen, så den starter med sine egne. Du kan angre.'));
+              else if (utenTrukket(), byttBase(state, m.type)) melding(t('Målene passet ikke til denne modellen, så den starter med sine egne. Du kan angre.'));
             }
             skjult = null; vis.tilpasset = true; tegnAlt();
           });
@@ -26444,8 +26639,20 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       boks.querySelectorAll('details').forEach(function (d) { d.open = state.nivaa !== 'erfaren' || !!d.querySelector('[aria-pressed=true]'); });
     }
   }
-  $('overrask').addEventListener('click', function () { state = overraskDesign(state); skjult = null; vis.tilpasset = true; tegnAlt(); });
-  $('tilfeldig').addEventListener('click', function () { state = tilfeldigDesign(state); skjult = null; vis.tilpasset = true; tegnAlt(); });
+  /* Søket ser i navnet på modellen og på avdelingen */
+  function silModeller() {
+    var q = $('modellsok').value.trim().toLowerCase(), treff = 0;
+    $('baser').querySelectorAll('details').forEach(function (d) {
+      var hele = d.querySelector('summary').textContent.toLowerCase().indexOf(q) >= 0, n = 0;
+      d.querySelectorAll('button').forEach(function (b) { b.hidden = !!q && !hele && b.textContent.toLowerCase().indexOf(q) < 0; if (!b.hidden) n++; });
+      d.hidden = !n; treff += n; d.open = q ? n > 0 : !!d.querySelector('[aria-pressed=true]');
+    });
+    $('modelltreff').hidden = !q || treff > 0;
+  }
+  $('modellsok').addEventListener('input', silModeller);
+  $('utenpynt').addEventListener('click', function () { state = utenPynt(state); skjult = null; red.valgt = []; tegnAlt(); melding(t('Pynten er tatt bort. Du kan angre.')); });
+  $('overrask').addEventListener('click', function () { state = overraskDesign(state); trukket = JSON.stringify(state.details.sashiko); skjult = null; vis.tilpasset = true; tegnAlt(); });
+  $('tilfeldig').addEventListener('click', function () { state = tilfeldigDesign(state); trukket = JSON.stringify(state.details.sashiko); skjult = null; vis.tilpasset = true; tegnAlt(); });
   var IKON = { skriver: 'M14 18V6h32v12M8 18h44v18h-8M16 36H8V18M16 30h28v14H16z', projektor: 'M8 8h22v12H8zM30 11l22-5M30 17l22 24M18 20l-8 24h42', plotter: 'M6 42h48M10 42V10h40v32M10 16h40M28 12h8v10l-4 6-4-6z', kutter: 'M10 8h34v34H10zM18 16h10M18 24h6M52 6l-14 22-2 8 7-4L56 10z' };
   function byggUtskrift() { Object.keys(UTSKRIFT).forEach(function (ut) {
     var b = el('button', { type: 'button', 'data-ut': ut }, [svgFra('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 50" aria-hidden="true" fill="none" stroke="#2563a8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="' + IKON[ut] + '"/></svg>'), el('span', { tekst: t(UTSKRIFT[ut]) })]);
@@ -26476,7 +26683,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     FELT.forEach(function (f) { if (VISES_IKKE.indexOf(f.sti) < 0) byggFelt(f); });
   }
   $('spraak').append.apply($('spraak'), Object.keys(SPRAAKNAVN).map(function (k) { return el('option', { value: k, lang: k, tekst: SPRAAKNAVN[k] }); }));
-  $('spraak').addEventListener('change', function () { visSpraak(this.value); try { localStorage.setItem(SPRAAKLAGER, SPRAAK); } catch (e) { /* språket huskes ikke */ } vis.tilpasset = true; tegnAlt(); });
+  $('spraak').addEventListener('change', function () { visSpraak(this.value); try { localStorage.setItem(SPRAAKLAGER, SPRAAK); } catch (e) { /* språket huskes ikke */ } vis.tilpasset = true; tegnAlt(); tegnForrige(); });
   /* På mobil ligger enhet, nivå og hjelp i en meny, og nedlastingen står fast nederst */
   var mobil = matchMedia('(max-width:760px)');
   function visMeny(paa) { $('meny').setAttribute('aria-expanded', String(paa)); $('topp').classList.toggle('meny', paa); }
@@ -26537,14 +26744,17 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   $('ordSok').addEventListener('input', visOrd);
   $('ordbok').addEventListener('click', function () { visOrd(); $('ordBoks').showModal(); });
   $('ordLukk').addEventListener('click', function () { $('ordBoks').close(); });
-  try { var lagret = localStorage.getItem(LAGER); if (lagret) state = lesDesignfil(lagret); } catch (e) { /* ødelagt eller utilgjengelig lager: start med standard */ }
+  var siste = ryddLager();
+  if (siste.length) { state.enhet = siste[0].design.enhet; state.nivaa = siste[0].design.nivaa; state.ui = siste[0].design.ui; if (foerste) state.ui.vislag.ark = false; standardBunn(state); } /* valgene for visning følger med, men ikke designet */
+  rentDesign = avtrykk(state); visForrige = siste.length > 0;
   var spraak = 'nb'; try { spraak = localStorage.getItem(SPRAAKLAGER) || 'nb'; } catch (e) { /* norsk */ }
   visSpraak(spraak);
   new ResizeObserver(function () { document.documentElement.style.setProperty('--topp', $('topp').offsetHeight + 'px'); }).observe($('topp'));
   kobleLerret(); koble3D(); kobleSim(); kobleRed();
   velgFane(faner[0]); /* Base er åpen ved oppstart, på alle skjermer */
   if (!hentOkt()) tegnAlt();
-  fraLenke(!!lagret);
+  tegnForrige();
+  fraLenke(avtrykk(state) !== rentDesign);
 })();
 </script>
 </body>
