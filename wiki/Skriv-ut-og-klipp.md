@@ -53,7 +53,7 @@ Delene ligger samlet så store som vinduet tillater. Trykk **A4** eller **A3** f
 
 - **Større tegning:** dra i kanten mellom tegningen og valgene, eller trykk «Fullskjerm».
 - **Trykk på en del:** delen vises stor, med mål, antall og merker under tegningen. Trykk en gang til for å se alle.
-- **Vis og skjul:** rutenett med tynne og tykke linjer, hva som vises, mål på linjene, tykkelse og linjeformat. «Tilbakestill til standard» setter alt tilbake.
+- **Visning:** rutenett med tynne og tykke linjer, hva som vises, mål på linjene, tykkelse og linjeformat. «Tilbakestill til standard» setter alt tilbake.
 - **Tilpass til:** hele arket eller én del.
 - **Målebånd:** trykk på to punkter.
 - **Angre og gjør om:** pilene, eller Ctrl+Z og Ctrl+Y.

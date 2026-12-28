@@ -1,5 +1,14 @@
 # Endringer
 
+## v0.50.0 (2026-12-28)
+
+- Nytt app-ikon: lommeboken med klaff, hvit på blå bunn.
+- Verktøyrad ved tegningen på telefon, også mens Base, Detaljer eller Eksport er åpen: angre, gjør om, zoom, tilpass, «Visning» og fullskjerm. «Visning» har rutenett, lag, mål, linjer, A4 og A3, målebånd og 3D, og kommer opp nedenfra så mønsteret synes.
+- Tegningen kan flyttes med to fingre mens du kniper.
+- Lagt på Hjem-skjermen: toppen skal ikke lenger bli uklar under statuslinjen, og raden nederst holder avstand til hjemlinjen.
+- Telefon som ligger: toppen er på én linje, og tegningen får høyden.
+- «Mine design» kan lagre alle designene i én fil og hente dem igjen.
+
 ## v0.49.0 (2026-12-28)
 
 - «Mine design» viser de 50 siste designene med bilde. De lagres av seg selv, og kan åpnes og slettes. Bytter du modell etter at du har endret noe, blir det gamle liggende som et eget design. Alt ligger bare i nettleseren på enheten, og boksen sier fra om at det kan forsvinne.

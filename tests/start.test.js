@@ -29,3 +29,11 @@ test('tegningen til skjermen har de samme delene uten ark og kontrollrute, og ut
 });
 
 test('arkgrensene er skjult til brukeren velger dem', () => { assert.equal(k.standardState().ui.vislag.ark, false); });
+
+test('alle designene kan lagres i én fil og hentes igjen, og et enkelt design er ikke en samling', () => {
+  const a = k.standardState(), b = k.standardState(); a.base.bredde = 150; b.designNavn = 'Snorepose til garn'; b.egetNavn = true;
+  const fil = k.lagSamling([{ tid: 5, design: a }, { tid: 7, design: b }]), l = k.lesSamling(fil);
+  assert.equal(l.length, 2); assert.equal(l[0].design.base.bredde, 150); assert.equal(l[1].tid, 7); assert.equal(l[1].design.designNavn, 'Snorepose til garn');
+  assert.equal(k.lesSamling(JSON.stringify(a)), null);
+  const oedelagt = JSON.parse(fil); oedelagt.design[0].design = { app: 'noe annet' }; assert.equal(k.lesSamling(JSON.stringify(oedelagt)).length, 1);
+});
