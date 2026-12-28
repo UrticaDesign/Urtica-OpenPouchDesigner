@@ -147,6 +147,6 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Pose av en brettet firkant, blader og ører i overkanten, og figurposer: kanin, katt, bjørn, jordbær, gulrot, kakifrukt og blomst. Former, mål og ansikter er egne
 - [x] Figurposer med eget omriss: hval, fisk, fugl, kylling, sitron, appelsin og onigiri. Kurv med pose inni. Former og mål er egne
 - [x] Rent startdesign, «Fortsett på forrige design», mønster som fyller vinduet, søk i modellene og «Nullstill pynt»
-- [ ] Større tegning og fullskjerm, fast rad nederst, «Mine design» med bilder, og kort omvisning
+- [x] Større tegning og fullskjerm, fast rad nederst, «Mine design» med bilder, og kort omvisning. Safari sletter lagrede data etter sju dager uten bruk: https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/
 - [x] Ny base: brettet kortlommebok
 - [x] Flere baser: snorepose og bøylelommebok (bøylen i Erfaren)

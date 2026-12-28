@@ -38,7 +38,7 @@ select,input[type=text]{padding:6px 8px;border:1px solid #a9b7c6;border-radius:6
 .last:hover{background:#0b6650}
 main{display:grid;grid-template-columns:auto minmax(0,1fr);height:calc(100vh - var(--topp,68px));min-height:480px}
 #panel{background:#fff;border-right:1px solid var(--linje);display:flex;flex-direction:column;min-height:0;width:160px}
-#panel.aapen{width:clamp(300px,32vw,380px)}
+#panel.aapen{width:var(--panelbredde,clamp(300px,32vw,380px))}
 .bolk{flex:none;display:flex;align-items:center;gap:10px;border:0;border-bottom:1px solid var(--linje);border-left:4px solid transparent;background:none;padding:12px 14px;text-align:left;font-weight:600;color:var(--ink)}
 .bolk::before{content:"";width:7px;height:7px;border:solid var(--blaa);border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none}
 .bolk[aria-expanded=true]::before{transform:rotate(45deg)}
@@ -244,7 +244,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
   .redigerer body{overflow:hidden}
   .redigerer main{height:calc(100vh - var(--topp,54px));height:calc(100dvh - var(--topp,54px))}
   .redigerer :is(.verktoy,#visvalg,#fakta){display:none}
-  .redigerer :is(#lerret,#treboks){height:36vh;min-height:150px;margin:6px 12px}
+  .redigerer :is(#lerret,#treboks){height:var(--tegnhoyde,36vh);min-height:150px;margin:6px 12px}
   .redigerer :is(#delinfo,#brostatus){margin-bottom:6px}
   .redigerer #panel{flex:1;min-height:0;overflow-y:auto}
   .redigerer .bolk[aria-expanded=true]{position:sticky;top:0;z-index:3}
@@ -354,10 +354,56 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
 .kort button span{overflow-wrap:break-word;hyphens:auto;max-width:100%}
 #utenpynt{width:100%;margin:0 0 10px}
 .lenke{justify-self:start;border:0;background:none;color:var(--blaa);text-decoration:underline;padding:4px 0}
-#forrige summary{cursor:pointer;font-size:.88rem;padding:6px 0}
-#forrige details .knapp{margin-top:6px}
 #delinfo{margin:0;background:#fff;border:1px solid var(--linje);border-radius:8px;padding:8px 12px;font-size:.88rem;display:grid;gap:2px;flex:none}
 #delinfo span{color:var(--myk)}
+
+/* kanten mellom valgene og tegningen */
+#visning{position:relative}
+#drarad{position:absolute;left:-7px;top:0;bottom:0;width:14px;z-index:3}
+#dra{height:100%;cursor:col-resize;touch-action:none;display:grid;place-items:center}
+#dra::before{content:"";width:4px;height:48px;border-radius:4px;background:#a9b7c6}
+#dra:hover::before,#dra:focus-visible::before{background:var(--blaa)}
+#full2,#bunnrad{display:none}
+#panel:not(.aapen)+#visning #drarad{display:none}
+.full :is(#topp,#panel,#fakta,#bunnrad,#drarad,#omvisning){display:none!important}
+.full body{overflow:hidden}
+html.full main{display:block;height:100vh;height:100dvh;min-height:0;padding:0}
+html.full #visning{display:flex;height:100%;padding:8px;gap:8px}
+html.full .verktoy{display:flex!important;padding:0;flex:none}
+html.full #visvalg:not([hidden]){display:grid!important}
+html.full :is(#lerret,#treboks,#simboks,#redboks){flex:1;height:auto;min-height:0;margin:0}
+html.full :is(#visvalg:not([hidden]),#brostatus:not([hidden]),#delinfo:not([hidden])){margin:0}
+@media (max-width:760px){
+  main{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+  #panel .bolk{display:none}
+  #bunnrad{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--linje);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 8px rgba(20,30,40,.08)}
+  #bunnrad button{border:0;border-top:3px solid transparent;background:none;min-height:54px;font-weight:600;font-size:.95rem;color:var(--ink)}
+  #bunnrad button[aria-expanded=true]{color:var(--blaa);border-top-color:var(--blaa);background:var(--blaa-lys)}
+  #bunnrad button:focus-visible{outline-offset:-3px}
+  #melding{bottom:calc(72px + env(safe-area-inset-bottom))}
+  #drarad{display:none;position:static;width:auto;flex:none;grid-template-columns:1fr auto;align-items:center;margin:-4px 12px 4px}
+  .redigerer #drarad{display:grid}
+  #dra{height:36px;cursor:row-resize;padding-left:90px}
+  #dra::before{width:56px;height:5px}
+  #full2{display:block;width:90px;min-height:36px;border:0;background:none;color:var(--blaa);font-size:.82rem;text-align:right;padding:0}
+}
+#omvisning{position:fixed;right:20px;bottom:20px;width:min(360px,calc(100vw - 24px));z-index:8;background:#fff;border:2px solid var(--blaa);border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(20,30,40,.25)}
+#omvisning h2{margin:2px 0 4px;font-size:1.05rem;outline:none}
+#omvisning p{margin:0 0 10px;font-size:.92rem}
+#omvisning small{color:var(--myk)}
+#omvisning .last{margin-left:auto;width:auto}
+.vises{outline:3px solid #d4380d;outline-offset:2px;border-radius:10px}
+/* på telefon ligger omvisningen over tegningen, så det den forteller om, vises under */
+@media (max-width:760px){#omvisning{right:12px;bottom:auto;top:calc(var(--topp,100px) + 6px)}#omvisning.nede{top:auto;bottom:calc(68px + env(safe-area-inset-bottom))}}
+#mineBoks{width:min(680px,calc(100vw - 24px));max-width:none}
+#mineListe{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+#mineListe>div{display:grid;align-content:start;justify-items:center}
+#mineListe .lenke{justify-self:center;min-height:36px}
+.mittkort{width:100%;display:grid;gap:4px;justify-items:center;align-content:end;padding:10px 6px;background:#fff;border:1px solid var(--linje);border-radius:10px;color:var(--ink);font-size:.85rem;min-height:150px}
+.mittkort svg{height:84px;width:100%}
+.mittkort strong{overflow-wrap:anywhere}
+.mittkort small{color:var(--myk)}
+.aapent .mittkort{border-color:var(--blaa);background:var(--blaa-lys)}
 </style>
 </head>
 <body class="nybegynner">
@@ -370,6 +416,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
     <label>Språk <select id="spraak"></select></label>
     <label>Enhet <select id="enhet"><option value="cm">cm</option><option value="mm">mm</option></select></label>
     <label>Nivå <select id="nivaa"><option value="nybegynner">Nybegynner</option><option value="erfaren">Erfaren</option></select></label>
+    <button type="button" class="knapp" id="mine">Mine design</button>
     <button type="button" class="knapp" id="ordbok">Fagordbok</button>
     <button type="button" class="knapp" id="om">Om og hjelp</button>
     <button type="button" class="knapp" id="pdf"></button>
@@ -463,6 +510,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
   </div>
   <div id="visning">
     <div class="verktoy">
+      <span class="gruppe" id="fullgruppe"><button type="button" class="knapp" id="full" aria-pressed="false">Fullskjerm</button></span>
       <span class="gruppe"><button type="button" class="knapp" id="tilbake" aria-label="Angre">↶</button>
       <button type="button" class="knapp" id="fram" aria-label="Gjør om">↷</button></span>
       <span class="gruppe"><button type="button" class="knapp" id="ut" aria-label="Zoom ut">−</button>
@@ -516,6 +564,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
       <canvas id="tretegning" tabindex="0" role="img" aria-label="Modellen i 3D. Snu den med piltastene."></canvas>
       <div class="trefot"><label for="aapning" id="aapningTekst">Åpne</label><input type="range" id="aapning" min="0" max="100" value="0"><span class="alltid">Dra i figuren for å snu den.</span></div>
     </div>
+    <div id="drarad"><div id="dra" role="separator" tabindex="0" aria-label="Dra for å gjøre tegningen større eller mindre"></div><button type="button" id="full2">Fullskjerm</button></div>
     <div id="fakta">
       <div><h2>Ferdig</h2><div id="ferdig"></div></div>
       <div><h2>Mål</h2><dl id="maal"></dl></div>
@@ -529,6 +578,17 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
     </div>
   </div>
 </main>
+<nav id="bunnrad" aria-label="Deler av verktøyet"><button type="button" data-for="fane1">Base</button><button type="button" data-for="fane2">Detaljer</button><button type="button" data-for="fane3">Eksport</button></nav>
+<section id="omvisning" aria-labelledby="omvisTittel" hidden><small id="omvisNr"></small><h2 id="omvisTittel" tabindex="-1"></h2><p id="omvisTekst"></p><div class="rad"><button type="button" class="knapp" id="omvisSlutt">Hopp over</button><button type="button" class="last" id="omvisNeste">Neste</button></div></section>
+<dialog id="mineBoks" aria-labelledby="mineTittel">
+  <h2 id="mineTittel">Mine design</h2>
+  <p>Designene lagres av seg selv mens du jobber. De 50 siste blir liggende.</p>
+  <p class="fraskrivelse">Designene ligger bare i denne nettleseren på denne enheten. De forsvinner hvis du sletter nettleserdata, og Safari kan slette dem når du ikke har brukt siden på en uke. Lagre designet som fil under Eksport hvis du vil ta vare på det.</p>
+  <button type="button" class="last" id="mineNytt">Nytt design</button>
+  <div id="mineListe"></div>
+  <p id="mineTom" hidden>Ingen design er lagret ennå. Et design lagres når du endrer noe.</p>
+  <button type="button" class="knapp" id="mineLukk">Lukk</button>
+</dialog>
 <dialog id="omBoks" aria-labelledby="omTittel">
   <h2 id="omTittel">Om Urtica OpenPouchDesigner</h2>
   <p><strong>Testversjon: Mønstrene er regnet ut og kontrollert, men ikke prøvesydd. Sy en prøve i billig stoff først.</strong></p>
@@ -568,6 +628,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
   <p>Rammene er største broderifelt. Mål fra <a href="https://www.thesewingstudio.co.uk/cdn/shop/files/janome-MC550e-specification.pdf" target="_blank" rel="noopener">Janome MC550E</a>, <a href="https://echidnasewing.com.au/article/machines/brother-machines-maximum-embroidery-field" target="_blank" rel="noopener">Brother</a>, <a href="https://bernina.com/hoops" target="_blank" rel="noopener">Bernina</a>, <a href="https://www.singer.com/collections/husqvarnaviking-embroidery-hoops" target="_blank" rel="noopener">Husqvarna Viking</a> og <a href="https://www.singer.com/collections/pfaff-embroidery-hoops" target="_blank" rel="noopener">Pfaff</a>.</p>
   <p>Krymping ved quilting: <a href="https://forum.apqs.com/topic/40164-shrinkage-when-quilting-batiks/" target="_blank" rel="noopener">APQS-forumet</a> oppgir ca. 1,5 % med 3,8 cm mellom sømmene og ca. 3 % når de er tettere, for tynt bomullsvatt. Brukere i <a href="https://www.quiltingboard.com/main-f1/quiltling-purse-t189509.html?nojs=1" target="_blank" rel="noopener">Quiltingboard</a> klipper vesker 2,5 til 5 cm for stort. Halvparten til for tykt vatt er vårt eget anslag. Tallene er erfaringer, ikke målinger, så sy en prøvelapp først. Om quilting og lagene: <a href="https://snl.no/quilting" target="_blank" rel="noopener">Store norske leksikon</a>.</p>
   <p>Programmet er fri programvare (GPL-3.0). Mønstrene du lager, er CC0 og kan brukes fritt.</p>
+  <button type="button" class="knapp" id="omvis">Vis omvisningen</button>
   <button type="button" class="knapp" id="lukk">Lukk</button>
 </dialog>
 <dialog id="delBoks" aria-labelledby="delTittel">
@@ -618,7 +679,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.48.0';
+var UOPD_VERSJON = 'v0.49.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -8980,7 +9041,11 @@ function byggTegning(state, deler, opts) {
     /* på skjermen kan navnet vises større enn på papiret */
     navn.forEach(function (q) { var f15 = Math.min(1.5, 0.85 * d.b.w / tekstBredde(q.str, q.size, true)); if (q.size >= 5 && !q.rot && ledig([Object.assign({}, q, { size: q.size * f15 })])) q.stor = f15;
       /* navnet på delen kan bli så stort som delen er bred. Da skjules den små teksten på skjermen. */
-      if (!q.fet) q.under = true; else if (navn.filter(function (r) { return r.fet; }).length === 1) q.rom = (2 * (q.rot ? Math.min(q.y - oy, oy + d.b.h - q.y) : Math.min(q.x - ox, ox + d.b.w - q.x)) - 6) / tekstBredde(q.str, q.size, true); });
+      if (!q.fet) { q.under = 1; return; }
+      var fete = navn.filter(function (r) { return r.fet; }), alt = fete.map(function (r) { return r.str; }).join(' ');
+      if (q !== fete[0]) { q.under = 2; return; } /* på skjermen står hele navnet i den første linjen, og appen deler det selv */
+      if (fete.length > 1) q.hele = alt;
+      q.rom = (2 * (q.rot ? Math.min(q.y - oy, oy + d.b.h - q.y) : Math.min(q.x - ox, ox + d.b.w - q.x)) - 6) / tekstBredde(alt, q.size, true); });
     tekster = tekster.concat(navn);
     if (state.ui.linjemaal) linjemaal(d).forEach(function (m) {
       var str = maalTekst(state, [m.l]), w = tekstBredde(str, S.merker) + 1, staa = Math.abs(m.e[1]) > 0.9, hb = staa ? 2 : w / 2, hh = staa ? w / 2 : 2, paa = tekster.slice(teksterFor).map(tekstRute);
@@ -9123,7 +9188,7 @@ function genererSVGFraTegning(tegning, opts) {
     if (!lagTekst) lagTekster = [];
     lagTekster.forEach(function (t) {
       /* Delnavn i fet skrift */
-      innhold += '<text x="' + fmt(t.x) + '" y="' + fmt(t.y) + '" font-family="' + (t.font || 'sans-serif') + '" font-size="' + t.size + '"' + (t.fet ? ' font-weight="bold"' : '') + (t.anker ? ' text-anchor="' + t.anker + '"' : '') + (opts.visArk && t.stor > 1 ? ' data-stor="' + t.stor.toFixed(2) + '"' : '') + (opts.visArk && t.rom ? ' data-rom="' + t.rom.toFixed(2) + '"' : '') + (opts.visArk && t.under ? ' data-under="1"' : '') + (t.rot ? ' transform="rotate(' + t.rot + ' ' + fmt(t.x) + ' ' + fmt(t.y) + ')"' : '') + ' fill="' + lo.farge + '" ' + kant + '>' + esc(t.str) + '</text>';
+      innhold += '<text x="' + fmt(t.x) + '" y="' + fmt(t.y) + '" font-family="' + (t.font || 'sans-serif') + '" font-size="' + t.size + '"' + (t.fet ? ' font-weight="bold"' : '') + (t.anker ? ' text-anchor="' + t.anker + '"' : '') + (opts.visArk && t.stor > 1 ? ' data-stor="' + t.stor.toFixed(2) + '"' : '') + (opts.visArk && t.rom ? ' data-rom="' + t.rom.toFixed(2) + '"' : '') + (opts.visArk && t.under ? ' data-under="' + t.under + '"' : '') + (opts.visArk && t.hele ? ' data-hele="' + esc(t.hele) + '"' : '') + (t.rot ? ' transform="rotate(' + t.rot + ' ' + fmt(t.x) + ' ' + fmt(t.y) + ')"' : '') + ' fill="' + lo.farge + '" ' + kant + '>' + esc(t.str) + '</text>';
     });
     var dash = (!dashSeg && lo.stil) ? ' stroke-dasharray="' + lo.stil + '"' : '';
     lagStr += '<g id="' + l.id + '" inkscape:groupmode="layer" inkscape:label="' + esc(l.label) + '" fill="none" stroke="' + lo.farge + '" stroke-width="' + (lo.bredde || l.bredde) + '"' + dash + '>' + innhold + '</g>';
@@ -11951,7 +12016,7 @@ ORDLISTER = {
 "Dekor": "Dekoration",
 "Tilbehør": "Tilbehør",
 "Skriv ut": "Udskriv",
-"Last ned mønsteret": "Download mønsteret",
+"Last ned mønsteret": "Hent mønstret",
 "Papir og innhold": "Papir og indhold",
 "Broderi og håndsøm": "Broderi og håndsyning",
 "Del og lagre": "Del og gem",
@@ -13518,7 +13583,38 @@ ORDLISTER = {
 "Ingen modeller passer til søket.": "Ingen modeller passer til søgningen.",
 "Nullstill pynt": "Nulstil pynt",
 "Pynten er tatt bort.": "Pynten er fjernet.",
-"Merker på delen:": "Mærker på delen:"
+"Merker på delen:": "Mærker på delen:",
+"Mine design": "Mine design",
+"Fullskjerm": "Fuldskærm",
+"Lukk fullskjerm": "Luk fuldskærm",
+"Dra for å gjøre tegningen større eller mindre": "Træk for at gøre tegningen større eller mindre",
+"Deler av verktøyet": "Dele af værktøjet",
+"Detaljer": "Detaljer",
+"Eksport": "Eksport",
+"Hopp over": "Spring over",
+"Neste": "Næste",
+"Designene lagres av seg selv mens du jobber.": "Designene gemmes af sig selv, mens du arbejder.",
+"De # siste blir liggende.": "De # seneste bliver liggende.",
+"Designene ligger bare i denne nettleseren på denne enheten.": "Designene ligger kun i denne browser på denne enhed.",
+"De forsvinner hvis du sletter nettleserdata, og Safari kan slette dem når du ikke har brukt siden på en uke.": "De forsvinder, hvis du sletter browserdata, og Safari kan slette dem, når du ikke har brugt siden i en uge.",
+"Lagre designet som fil under Eksport hvis du vil ta vare på det.": "Gem designet som fil under Eksport, hvis du vil beholde det.",
+"Nytt design": "Nyt design",
+"Ingen design er lagret ennå.": "Ingen design er gemt endnu.",
+"Et design lagres når du endrer noe.": "Et design gemmes, når du ændrer noget.",
+"Vis omvisningen": "Vis rundvisningen",
+"Det er ikke plass til flere design i nettleseren.": "Der er ikke plads til flere design i browseren.",
+"Slett noen under Mine design, eller lagre designet som fil.": "Slet nogle under Mine design, eller gem designet som fil.",
+"Se alle dine design": "Se alle dine design",
+"Åpent nå": "Åbent nu",
+"Slett for godt?": "Slet for altid?",
+"Velg en modell": "Vælg en model",
+"Trykk på en modell, så tegnes mønsteret med en gang.": "Tryk på en model, så tegnes mønstret med det samme.",
+"Juster målene": "Justér målene",
+"Skriv hvor stor den ferdige lommeboken skal være.": "Skriv, hvor stor den færdige pung skal være.",
+"Sømrommet legges til for deg.": "Sømrummet lægges til for dig.",
+"Trykk «Last ned PDF».": "Tryk «Hent PDF».",
+"Skriv ut i # %, og mål kontrollruten før du klipper.": "Print i # %, og mål kontrolruden, før du klipper.",
+"Steg # av #": "Trin # af #"
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -17433,7 +17529,38 @@ ORDLISTER = {
 "Ingen modeller passer til søket.": "Inga modeller matchar sökningen.",
 "Nullstill pynt": "Återställ dekor",
 "Pynten er tatt bort.": "Dekoren är borttagen.",
-"Merker på delen:": "Märken på delen:"
+"Merker på delen:": "Märken på delen:",
+"Mine design": "Mina designer",
+"Fullskjerm": "Helskärm",
+"Lukk fullskjerm": "Stäng helskärm",
+"Dra for å gjøre tegningen større eller mindre": "Dra för att göra ritningen större eller mindre",
+"Deler av verktøyet": "Verktygets delar",
+"Detaljer": "Detaljer",
+"Eksport": "Export",
+"Hopp over": "Hoppa över",
+"Neste": "Nästa",
+"Designene lagres av seg selv mens du jobber.": "Designerna sparas av sig själva medan du arbetar.",
+"De # siste blir liggende.": "De # senaste finns kvar.",
+"Designene ligger bare i denne nettleseren på denne enheten.": "Designerna finns bara i den här webbläsaren på den här enheten.",
+"De forsvinner hvis du sletter nettleserdata, og Safari kan slette dem når du ikke har brukt siden på en uke.": "De försvinner om du raderar webbläsardata, och Safari kan radera dem när du inte har använt sidan på en vecka.",
+"Lagre designet som fil under Eksport hvis du vil ta vare på det.": "Spara designen som fil under Export om du vill behålla den.",
+"Nytt design": "Ny design",
+"Ingen design er lagret ennå.": "Inga designer är sparade än.",
+"Et design lagres når du endrer noe.": "En design sparas när du ändrar något.",
+"Vis omvisningen": "Visa rundturen",
+"Det er ikke plass til flere design i nettleseren.": "Det finns inte plats för fler designer i webbläsaren.",
+"Slett noen under Mine design, eller lagre designet som fil.": "Ta bort några under Mina designer, eller spara designen som fil.",
+"Se alle dine design": "Se alla dina designer",
+"Åpent nå": "Öppen nu",
+"Slett for godt?": "Ta bort för gott?",
+"Velg en modell": "Välj en modell",
+"Trykk på en modell, så tegnes mønsteret med en gang.": "Tryck på en modell, så ritas mönstret direkt.",
+"Juster målene": "Justera måtten",
+"Skriv hvor stor den ferdige lommeboken skal være.": "Skriv hur stor den färdiga plånboken ska vara.",
+"Sømrommet legges til for deg.": "Sömsmånen läggs till åt dig.",
+"Trykk «Last ned PDF».": "Tryck på «Ladda ner PDF».",
+"Skriv ut i # %, og mål kontrollruten før du klipper.": "Skriv ut i # % och mät kontrollrutan innan du klipper.",
+"Steg # av #": "Steg # av #"
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -19781,7 +19908,7 @@ ORDLISTER = {
 "Dekor": "Dekor",
 "Tilbehør": "Zubehör",
 "Skriv ut": "Drucken",
-"Last ned mønsteret": "Schnitt herunterladen",
+"Last ned mønsteret": "Schnittmuster herunterladen",
 "Papir og innhold": "Papier und Inhalt",
 "Broderi og håndsøm": "Stickerei und Handnähen",
 "Del og lagre": "Teilen und speichern",
@@ -21348,7 +21475,38 @@ ORDLISTER = {
 "Ingen modeller passer til søket.": "Keine Modelle passen zur Suche.",
 "Nullstill pynt": "Verzierungen zurücksetzen",
 "Pynten er tatt bort.": "Die Verzierungen sind entfernt.",
-"Merker på delen:": "Markierungen auf dem Teil:"
+"Merker på delen:": "Markierungen auf dem Teil:",
+"Mine design": "Meine Entwürfe",
+"Fullskjerm": "Vollbild",
+"Lukk fullskjerm": "Vollbild beenden",
+"Dra for å gjøre tegningen større eller mindre": "Ziehen, um die Zeichnung größer oder kleiner zu machen",
+"Deler av verktøyet": "Teile des Werkzeugs",
+"Detaljer": "Details",
+"Eksport": "Export",
+"Hopp over": "Überspringen",
+"Neste": "Weiter",
+"Designene lagres av seg selv mens du jobber.": "Die Entwürfe werden beim Arbeiten von selbst gespeichert.",
+"De # siste blir liggende.": "Die letzten # bleiben erhalten.",
+"Designene ligger bare i denne nettleseren på denne enheten.": "Die Entwürfe liegen nur in diesem Browser auf diesem Gerät.",
+"De forsvinner hvis du sletter nettleserdata, og Safari kan slette dem når du ikke har brukt siden på en uke.": "Sie verschwinden, wenn du die Browserdaten löschst, und Safari kann sie löschen, wenn du die Seite eine Woche lang nicht benutzt hast.",
+"Lagre designet som fil under Eksport hvis du vil ta vare på det.": "Speichere den Entwurf unter Export als Datei, wenn du ihn behalten möchtest.",
+"Nytt design": "Neuer Entwurf",
+"Ingen design er lagret ennå.": "Noch keine Entwürfe gespeichert.",
+"Et design lagres når du endrer noe.": "Ein Entwurf wird gespeichert, sobald du etwas änderst.",
+"Vis omvisningen": "Rundgang zeigen",
+"Det er ikke plass til flere design i nettleseren.": "Im Browser ist kein Platz für weitere Entwürfe.",
+"Slett noen under Mine design, eller lagre designet som fil.": "Lösche einige unter Meine Entwürfe, oder speichere den Entwurf als Datei.",
+"Se alle dine design": "Alle deine Entwürfe ansehen",
+"Åpent nå": "Jetzt geöffnet",
+"Slett for godt?": "Endgültig löschen?",
+"Velg en modell": "Modell wählen",
+"Trykk på en modell, så tegnes mønsteret med en gang.": "Tippe auf ein Modell, und das Schnittmuster wird sofort gezeichnet.",
+"Juster målene": "Maße anpassen",
+"Skriv hvor stor den ferdige lommeboken skal være.": "Gib ein, wie groß die fertige Tasche sein soll.",
+"Sømrommet legges til for deg.": "Die Nahtzugabe wird für dich hinzugefügt.",
+"Trykk «Last ned PDF».": "Tippe auf «PDF laden».",
+"Skriv ut i # %, og mål kontrollruten før du klipper.": "Drucke mit # % und miss das Kontrollkästchen, bevor du zuschneidest.",
+"Steg # av #": "Schritt # von #"
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -25263,7 +25421,38 @@ ORDLISTER = {
 "Ingen modeller passer til søket.": "No models match the search.",
 "Nullstill pynt": "Reset decoration",
 "Pynten er tatt bort.": "The decoration has been removed.",
-"Merker på delen:": "Marks on the piece:"
+"Merker på delen:": "Marks on the piece:",
+"Mine design": "My designs",
+"Fullskjerm": "Full screen",
+"Lukk fullskjerm": "Exit full screen",
+"Dra for å gjøre tegningen større eller mindre": "Drag to make the drawing larger or smaller",
+"Deler av verktøyet": "Parts of the tool",
+"Detaljer": "Details",
+"Eksport": "Export",
+"Hopp over": "Skip",
+"Neste": "Next",
+"Designene lagres av seg selv mens du jobber.": "Your designs are saved automatically while you work.",
+"De # siste blir liggende.": "The last # are kept.",
+"Designene ligger bare i denne nettleseren på denne enheten.": "The designs are stored only in this browser on this device.",
+"De forsvinner hvis du sletter nettleserdata, og Safari kan slette dem når du ikke har brukt siden på en uke.": "They disappear if you delete browser data, and Safari may delete them when you have not used the page for a week.",
+"Lagre designet som fil under Eksport hvis du vil ta vare på det.": "Save the design as a file under Export if you want to keep it.",
+"Nytt design": "New design",
+"Ingen design er lagret ennå.": "No designs have been saved yet.",
+"Et design lagres når du endrer noe.": "A design is saved when you change something.",
+"Vis omvisningen": "Show the tour",
+"Det er ikke plass til flere design i nettleseren.": "There is no room for more designs in the browser.",
+"Slett noen under Mine design, eller lagre designet som fil.": "Delete some under My designs, or save the design as a file.",
+"Se alle dine design": "See all your designs",
+"Åpent nå": "Open now",
+"Slett for godt?": "Delete permanently?",
+"Velg en modell": "Choose a model",
+"Trykk på en modell, så tegnes mønsteret med en gang.": "Tap a model and the pattern is drawn right away.",
+"Juster målene": "Adjust the measurements",
+"Skriv hvor stor den ferdige lommeboken skal være.": "Enter how big the finished pouch should be.",
+"Sømrommet legges til for deg.": "The seam allowance is added for you.",
+"Trykk «Last ned PDF».": "Tap “Download PDF”.",
+"Skriv ut i # %, og mål kontrollruten før du klipper.": "Print at # % and measure the calibration square before you cut.",
+"Steg # av #": "Step # of #"
 }
 };
 /* KJERNE SLUTT */
@@ -25469,7 +25658,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     function knapper(type) {
       return valg.filter(function (id) { return MALER[id].base.type === type; }).map(function (id) {
         var b = el('button', { type: 'button', class: 'knapp', 'data-mal': id, tekst: t(MALER[id].navn) });
-        b.addEventListener('click', function () { state = brukMal(state, id); skjult = null; vis.tilpasset = true; tegnAlt(); });
+        b.addEventListener('click', function () { skift(function () { state = brukMal(state, id); }); skjult = null; vis.tilpasset = true; tegnAlt(); });
         return b;
       });
     }
@@ -25503,7 +25692,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   function visEtuier() {
     $('etuier').replaceChildren.apply($('etuier'), etuiForslag(state).map(function (f) {
       var b = el('button', { type: 'button', class: 'knapp', tekst: t(f.navn) + (f.maal ? ', ' + maalTekst(state, f.maal) : '') });
-      b.addEventListener('click', function () { state = brukForslag(state, f); skjult = null; vis.tilpasset = true; tegnAlt(); melding(t('Etuiet er lagt inn. Se over målene før du skriver ut.')); });
+      b.addEventListener('click', function () { skift(function () { state = brukForslag(state, f); }, true); skjult = null; vis.tilpasset = true; tegnAlt(); melding(t('Etuiet er lagt inn. Se over målene før du skriver ut.')); });
       return b;
     }));
   }
@@ -25684,13 +25873,32 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   /* ---------- Tidligere design ---------- */
   /* Hvert design ligger for seg i nettleseren (LISTE + id). Appen starter alltid med et rent design, og det rene designet lagres ikke
      før noe er endret. Slik blir et tidligere design aldri skrevet over av en ny start. */
-  var foerste = false, LISTE = LAGER + ':', MAKSLAGRET = 20, designId = nyId(), rentDesign = '', visForrige = false, trukket = '';
+  var foerste = false, LISTE = LAGER + ':', MAKSLAGRET = 50, designId = nyId(), rentDesign = '', uroert = '', fullt = false, visForrige = false, trukket = '';
   function nyId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   /* det som teller som designet: ikke nivå, enhet eller visning */
   function avtrykk(s) { return JSON.stringify([s.base, s.details, s.egetNavn ? s.designNavn : '']); }
-  function lagreLokalt() {
-    if (avtrykk(state) === rentDesign) return;
-    try { localStorage.setItem(LISTE + designId, JSON.stringify({ tid: Date.now(), design: state })); } catch (e) { /* privat nettleservindu: designet huskes ikke */ }
+  function lagreLokalt(s) {
+    s = s || state;
+    if (avtrykk(s) === rentDesign) return;
+    try { localStorage.setItem(LISTE + designId, JSON.stringify({ tid: Date.now(), design: s })); fullt = false; }
+    catch (e) { /* i et privat vindu huskes ikke designet. Er lageret fullt, sies det fra én gang. */
+      if (!fullt && tidligere().length) { fullt = true; melding(t('Det er ikke plass til flere design i nettleseren. Slett noen under Mine design, eller lagre designet som fil.')); }
+    }
+  }
+  /* Kalles når modellen byttes. Har du endret det du hadde, blir det liggende som et eget design under «Mine design», og det nye får egen plass.
+     behold: det nye lagres selv om du ikke endrer det (tilfeldige design og etui etter mål). */
+  function skift(bytt, behold) {
+    var gammel = JSON.parse(JSON.stringify(state)), foer = avtrykk(state), r = bytt(); /* kopi: byttBase endrer designet den får */
+    if (avtrykk(state) === foer) return r;
+    if (foer !== uroert) { lagreLokalt(gammel); designId = nyId(); }
+    uroert = avtrykk(state); rentDesign = behold ? '' : uroert;
+    return r;
+  }
+  function rensHistorie() { historie = { l: [], nr: -1, tid: 0 }; skjult = null; red.valgt = []; vis.del = 0; vis.tilpasset = true; }
+  function nyttRent() {
+    lagreLokalt(); var f = state;
+    state = standardState(); state.enhet = f.enhet; state.nivaa = f.nivaa; state.ui = f.ui; standardBunn(state);
+    designId = nyId(); rentDesign = uroert = avtrykk(state); visForrige = false; rensHistorie(); tegnAlt(); tegnForrige();
   }
   function tidligere() {
     var ut = [];
@@ -25701,7 +25909,9 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
         try { var o = JSON.parse(localStorage.getItem(n)); ut.push({ id: n.slice(LISTE.length), tid: Number(o.tid) || 0, design: lesDesignfil(JSON.stringify(o.design)) }); } catch (e) { /* kan ikke leses: vises ikke */ }
       }
     } catch (e) { /* uten lager */ }
-    return ut.sort(function (a, b) { return b.tid - a.tid; });
+    /* det samme designet kan ligge to ganger når noen har angret. Bare det nyeste vises. */
+    var sett = {};
+    return ut.sort(function (a, b) { return b.tid - a.tid; }).filter(function (o) { var a = avtrykk(o.design) + o.design.designNavn; if (sett[a]) return false; sett[a] = true; return true; });
   }
   /* Til og med v0.47.1 lå det ene designet i LAGER. Det flyttes til listen, og de eldste ut over MAKSLAGRET tas bort. */
   function ryddLager() {
@@ -25716,20 +25926,51 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   function tegnForrige() {
     var l = visForrige ? tidligere() : [], b = $('forrige');
     b.hidden = !l.length;
-    b.replaceChildren.apply(b, l.length ? [knapp(l[0], true)].concat(l.length > 1 ? [el('details', {}, [el('summary', { tekst: t('Eldre design') })].concat(l.slice(1).map(function (o) { return knapp(o); })))] : [], [el('button', { type: 'button', class: 'lenke', id: 'forrigeskjul', tekst: t('Skjul') })]) : []);
+    b.replaceChildren.apply(b, l.length ? [knapp(l[0])].concat(l.length > 1 ? [el('button', { type: 'button', class: 'lenke', id: 'forrigemine', tekst: t('Se alle dine design') })] : [], [el('button', { type: 'button', class: 'lenke', id: 'forrigeskjul', tekst: t('Skjul') })]) : []);
+    if (l.length > 1) $('forrigemine').addEventListener('click', visMine);
     if (l.length) $('forrigeskjul').addEventListener('click', function () { visForrige = false; tegnForrige(); huskSnart(); });
-    function knapp(o, foerst) {
-      var tekst = o.design.designNavn + ' v' + o.design.versjon.nr + (o.tid ? ' · ' + new Date(o.tid).toLocaleDateString('nb-NO', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '');
-      var e = foerst ? el('button', { type: 'button', class: 'knapp', id: 'fortsett' }, [el('strong', { tekst: t('Fortsett på forrige design') }), el('small', { tekst: tekst })]) : el('button', { type: 'button', class: 'knapp', tekst: tekst });
+    function knapp(o) {
+      var e = el('button', { type: 'button', class: 'knapp', id: 'fortsett' }, [el('strong', { tekst: t('Fortsett på forrige design') }), el('small', { tekst: o.design.designNavn + ' ' + naar(o) })]);
       e.addEventListener('click', function () { fortsett(o); });
       return e;
     }
+  }
+  function naar(o) { return 'v' + o.design.versjon.nr + (o.tid ? ' · ' + new Date(o.tid).toLocaleDateString('nb-NO', { day: '2-digit', month: '2-digit', year: 'numeric' }) : ''); }
+  /* ---------- Mine design ---------- */
+  function visMine() { lagreLokalt(); tegnMine(); visMeny(false); $('mineBoks').showModal(); }
+  function tegnMine() {
+    var l = tidligere(), her = avtrykk(state) !== rentDesign ? [{ id: designId, tid: Date.now(), design: state }] : [];
+    $('mineTom').hidden = her.length + l.length > 0;
+    $('mineListe').replaceChildren.apply($('mineListe'), her.concat(l).map(function (o) {
+      var bilde; try { bilde = figur(o.design, 90); } catch (e) { bilde = el('span'); }
+      var aapen = o.id === designId, aapne = el('button', { type: 'button', class: 'mittkort' }, [bilde, el('strong', { tekst: o.design.designNavn }), el('small', { tekst: aapen ? t('Åpent nå') : naar(o) })]);
+      if (aapen) { aapne.addEventListener('click', function () { $('mineBoks').close(); }); return el('div', { class: 'aapent' }, [aapne]); }
+      aapne.addEventListener('click', function () { $('mineBoks').close(); fortsett(o); });
+      var slett = el('button', { type: 'button', class: 'lenke', tekst: t('Slett'), 'aria-label': t('Slett') + ' ' + o.design.designNavn });
+      /* kan ikke angres, så det trengs to trykk */
+      slett.addEventListener('click', function () {
+        if (!slett.dataset.sikker) { slett.dataset.sikker = '1'; slett.textContent = t('Slett for godt?'); slett.setAttribute('aria-label', t('Slett for godt?') + ' ' + o.design.designNavn); return; }
+        slettLagret(o); tegnMine(); tegnForrige(); $('mineTittel').focus();
+      });
+      slett.addEventListener('blur', function () { delete slett.dataset.sikker; slett.textContent = t('Slett'); slett.setAttribute('aria-label', t('Slett') + ' ' + o.design.designNavn); });
+      return el('div', {}, [aapne, slett]);
+    }));
+  }
+  /* like design vises bare én gang, så alle de like slettes sammen */
+  function slettLagret(o) {
+    var a = avtrykk(o.design) + o.design.designNavn;
+    try {
+      Object.keys(localStorage).forEach(function (n) {
+        if (n.indexOf(LISTE) !== 0 || n === LISTE + designId) return;
+        try { var d = lesDesignfil(JSON.stringify(JSON.parse(localStorage.getItem(n)).design)); if (n === LISTE + o.id || avtrykk(d) + d.designNavn === a) localStorage.removeItem(n); } catch (e) { /* kan ikke leses: røres ikke */ }
+      });
+    } catch (e) { /* uten lager */ }
   }
   /* Angrelisten begynner på nytt, så ingen kan angre seg tilbake og skrive over designet */
   function fortsett(o) {
     lagreLokalt();
     var ui = state.ui, enhet = state.enhet;
-    state = o.design; state.ui = ui; state.enhet = enhet; designId = o.id; historie = { l: [], nr: -1, tid: 0 }; visForrige = false; rentDesign = ''; skjult = null; red.valgt = []; vis.tilpasset = true;
+    state = o.design; state.ui = ui; state.enhet = enhet; designId = o.id; visForrige = false; rentDesign = uroert = ''; rensHistorie();
     tegnAlt(); tegnForrige(); melding(t('Designet er åpnet.'));
   }
   /* En knapp som gir det minste målet som passer */
@@ -25796,7 +26037,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       function stoerst(r) { return s * Math.max(1, Math.min(Math.max(1, Number(e.dataset.stor) || 1, r), 12 / (s * vis.z))); }
       var ny = stoerst(rom), navn = e.dataset.rom && e.getAttribute('font-weight') === 'bold';
       /* et langt navn går over to linjer når det ellers blir for lite */
-      if (navn && ny * vis.z < 10 && ord.length > 1) {
+      if (navn && (ny * vis.z < 10 || rom < 1) && ord.length > 1) {
         var halv = 1, best = Infinity;
         for (var i = 1; i < ord.length; i++) { var m = Math.max(ord.slice(0, i).join(' ').length, ord.slice(i).join(' ').length); if (m < best) { best = m; halv = i; } }
         linjer = [ord.slice(0, halv).join(' '), ord.slice(halv).join(' ')]; ny = stoerst(rom * hele.length / best * 0.95);
@@ -25806,7 +26047,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
         e.replaceChildren.apply(e, linjer.map(function (l, i) { var u = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); u.setAttribute('x', e.getAttribute('x')); if (i) u.setAttribute('dy', '1.1em'); u.textContent = l; return u; }));
       }
       if (navn) dekket = linjer.length > 1 || ny > 1.02 * s * Math.max(1, Number(e.dataset.stor) || 1); /* et stort navn dekker linjene under */
-      e.setAttribute('font-size', ny.toFixed(2)); e.style.display = (ny * vis.z < 6.5 || (e.dataset.under && dekket)) && !e.closest('#layer-ark') ? 'none' : '';
+      e.setAttribute('font-size', ny.toFixed(2)); e.style.display = (ny * vis.z < 6.5 || e.dataset.under === '2' || (e.dataset.under && dekket)) && !e.closest('#layer-ark') ? 'none' : '';
       if (e.dataset.rom && !navn && !loddrett) e.setAttribute('dy', ny * 0.75 <= 9 ? 0 : (2 + 0.85 * ny).toFixed(2)); /* stor tekst får ikke plass over mållinjen, så den står under */
     });
     tegnRute(); tegnMaaling(); tegnPunkter();
@@ -25967,7 +26208,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       if (!o || typeof o.id !== 'string' || !Array.isArray(o.l) || o.l[o.nr] === undefined) return false;
       /* trinnene kan være lagret av en eldre versjon, så de kontrolleres som en designfil */
       var l = o.l.map(function (s) { return JSON.stringify(lesDesignfil(s)); });
-      state = JSON.parse(l[o.nr]); designId = o.id; rentDesign = String(o.rent); visForrige = !!o.forrige;
+      state = JSON.parse(l[o.nr]); designId = o.id; rentDesign = uroert = String(o.rent); visForrige = !!o.forrige;
       historie.l = l; historie.nr = o.nr;
       faner.forEach(function (b, i) { if ((b.getAttribute('aria-expanded') === 'true') !== (i === o.fane)) { if (i === o.fane || o.fane < 0) velgFane(b); } });
       tegnAlt();
@@ -26570,7 +26811,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     $('mottaEget').textContent = t('Du har allerede et design åpent:') + ' ' + state.designNavn + '. ' + t('Du kan angre etterpå.');
     $('mottaBoks').showModal();
   }
-  function brukMottatt() { lagreLokalt(); designId = nyId(); rentDesign = ''; state = mottatt; mottatt = null; $('navn').blur(); /* ellers blir det gamle navnet stående i feltet */ skjult = null; red.valgt = []; vis.tilpasset = true; tegnAlt(); melding(t('Det delte designet er åpnet.')); }
+  function brukMottatt() { lagreLokalt(); designId = nyId(); rentDesign = uroert = ''; state = mottatt; mottatt = null; $('navn').blur(); /* ellers blir det gamle navnet stående i feltet */ skjult = null; red.valgt = []; vis.tilpasset = true; tegnAlt(); melding(t('Det delte designet er åpnet.')); }
   function fraLenke(harEget) {
     if (!/[#&]d=/.test(location.hash)) return;
     lesKode(location.hash).then(function (s) { motta(s, harEget); }, function (e) { melding(t(e.message)); });
@@ -26617,11 +26858,13 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
         var d = el(faa ? 'div' : 'details', { class: faa ? '' : 'avdeling' }, (faa ? [] : [el('summary', { tekst: t(a.navn) })]).concat(a.tekst ? [el('p', { class: 'alltid', tekst: t(a.tekst) })] : [], [el('div', { class: 'kort' }, a.l.map(function (m) {
           var s = modellDesign(state, m), b = el('button', { type: 'button', 'data-base': m.type || '', 'data-modell': m.mal || m.type }, [m.type === 'snorepose' ? svgFra(POSEIKON) : figur(s, 46), el('span', { tekst: t(m.mal ? MALER[m.mal].navn : BASENAVN[m.type]) })]);
           b.addEventListener('click', function () {
+            skift(function () {
             if (m.mal) state = brukMal(state, m.mal);
             else if (!erModell(state, m, alle)) {
               if (state.base.type === m.type) state = nyttDesign(modellDesign(state, m), 'base', state);
               else if (utenTrukket(), byttBase(state, m.type)) melding(t('Målene passet ikke til denne modellen, så den starter med sine egne. Du kan angre.'));
             }
+            });
             skjult = null; vis.tilpasset = true; tegnAlt();
           });
           return b;
@@ -26651,8 +26894,8 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   }
   $('modellsok').addEventListener('input', silModeller);
   $('utenpynt').addEventListener('click', function () { state = utenPynt(state); skjult = null; red.valgt = []; tegnAlt(); melding(t('Pynten er tatt bort. Du kan angre.')); });
-  $('overrask').addEventListener('click', function () { state = overraskDesign(state); trukket = JSON.stringify(state.details.sashiko); skjult = null; vis.tilpasset = true; tegnAlt(); });
-  $('tilfeldig').addEventListener('click', function () { state = tilfeldigDesign(state); trukket = JSON.stringify(state.details.sashiko); skjult = null; vis.tilpasset = true; tegnAlt(); });
+  $('overrask').addEventListener('click', function () { skift(function () { state = overraskDesign(state); }, true); trukket = JSON.stringify(state.details.sashiko); skjult = null; vis.tilpasset = true; tegnAlt(); });
+  $('tilfeldig').addEventListener('click', function () { skift(function () { state = tilfeldigDesign(state); }, true); trukket = JSON.stringify(state.details.sashiko); skjult = null; vis.tilpasset = true; tegnAlt(); });
   var IKON = { skriver: 'M14 18V6h32v12M8 18h44v18h-8M16 36H8V18M16 30h28v14H16z', projektor: 'M8 8h22v12H8zM30 11l22-5M30 17l22 24M18 20l-8 24h42', plotter: 'M6 42h48M10 42V10h40v32M10 16h40M28 12h8v10l-4 6-4-6z', kutter: 'M10 8h34v34H10zM18 16h10M18 24h6M52 6l-14 22-2 8 7-4L56 10z' };
   function byggUtskrift() { Object.keys(UTSKRIFT).forEach(function (ut) {
     var b = el('button', { type: 'button', 'data-ut': ut }, [svgFra('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 50" aria-hidden="true" fill="none" stroke="#2563a8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="' + IKON[ut] + '"/></svg>'), el('span', { tekst: t(UTSKRIFT[ut]) })]);
@@ -26683,7 +26926,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     FELT.forEach(function (f) { if (VISES_IKKE.indexOf(f.sti) < 0) byggFelt(f); });
   }
   $('spraak').append.apply($('spraak'), Object.keys(SPRAAKNAVN).map(function (k) { return el('option', { value: k, lang: k, tekst: SPRAAKNAVN[k] }); }));
-  $('spraak').addEventListener('change', function () { visSpraak(this.value); try { localStorage.setItem(SPRAAKLAGER, SPRAAK); } catch (e) { /* språket huskes ikke */ } vis.tilpasset = true; tegnAlt(); tegnForrige(); });
+  $('spraak').addEventListener('change', function () { visSpraak(this.value); try { localStorage.setItem(SPRAAKLAGER, SPRAAK); } catch (e) { /* språket huskes ikke */ } vis.tilpasset = true; tegnAlt(); tegnForrige(); $('full').textContent = t(erFull() ? 'Lukk fullskjerm' : 'Fullskjerm'); if (!$('omvisning').hidden) visOmvisning(omvisNr); });
   /* På mobil ligger enhet, nivå og hjelp i en meny, og nedlastingen står fast nederst */
   var mobil = matchMedia('(max-width:760px)');
   function visMeny(paa) { $('meny').setAttribute('aria-expanded', String(paa)); $('topp').classList.toggle('meny', paa); }
@@ -26705,10 +26948,73 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       var paa = b === fane && b.getAttribute('aria-expanded') !== 'true';
       b.setAttribute('aria-expanded', String(paa)); $(b.getAttribute('aria-controls')).hidden = !paa;
       if (paa && b.id === 'fane3') setTimeout(function () { visUtskrift(); });
+      document.querySelector('#bunnrad [data-for=' + b.id + ']').setAttribute('aria-expanded', String(paa));
       if (b === fane) { $('panel').classList.toggle('aapen', paa); document.documentElement.classList.toggle('redigerer', paa); if (mobil.matches) { scrollTo(0, 0); $('panel').scrollTop = 0; if (paa) $('panel').scrollTop = b.offsetTop - $('panel').offsetTop; } }
     });
   }
   faner.forEach(function (b) { b.addEventListener('click', function () { velgFane(b); }); });
+  document.querySelectorAll('#bunnrad button').forEach(function (b) { b.addEventListener('click', function () { velgFane($(b.dataset.for)); }); });
+  $('mine').addEventListener('click', visMine);
+  $('mineLukk').addEventListener('click', function () { $('mineBoks').close(); });
+  $('mineNytt').addEventListener('click', function () { $('mineBoks').close(); nyttRent(); });
+
+  /* ---------- Større tegning ---------- */
+  function fullskjerm(paa) {
+    document.documentElement.classList.toggle('full', paa); $('full').setAttribute('aria-pressed', String(paa)); $('full').textContent = t(paa ? 'Lukk fullskjerm' : 'Fullskjerm');
+    scrollTo(0, 0); vis.tilpasset = true; tilpass(); if (paa) $('full').focus();
+  }
+  function erFull() { return document.documentElement.classList.contains('full'); }
+  $('full').addEventListener('click', function () { fullskjerm(!erFull()); });
+  $('full2').addEventListener('click', function () { fullskjerm(true); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && erFull() && !document.querySelector('dialog[open]')) fullskjerm(false); });
+  /* Kanten mellom tegningen og valgene: høyden på telefon, bredden på større skjermer. Hver har sin plass i nettleseren. */
+  var KANTLAGER = 'urtica-openpouchdesigner-kant', kant = {};
+  try { kant = JSON.parse(localStorage.getItem(KANTLAGER)) || {}; } catch (e) { /* standard */ }
+  function grense(v, a, b) { return Math.max(a, Math.min(Math.max(a, b), v)); }
+  function settKant(v) {
+    if (v !== undefined) kant[mobil.matches ? 'h' : 'b'] = v;
+    var r = document.documentElement.style;
+    if (kant.h > 0) r.setProperty('--tegnhoyde', (100 * grense(kant.h, 0.2, 0.62)).toFixed(1) + 'vh');
+    if (kant.b > 0) r.setProperty('--panelbredde', Math.round(grense(kant.b, 260, innerWidth * 0.6)) + 'px');
+    $('dra').setAttribute('aria-orientation', mobil.matches ? 'horizontal' : 'vertical');
+    $('dra').setAttribute('aria-valuenow', Math.round(100 * (mobil.matches ? $('lerret').offsetHeight / innerHeight : $('panel').offsetWidth / innerWidth)));
+  }
+  function huskKant() { try { localStorage.setItem(KANTLAGER, JSON.stringify(kant)); } catch (e) { /* huskes ikke */ } }
+  (function () {
+    var d = $('dra'), fra = null;
+    d.addEventListener('pointerdown', function (e) { fra = mobil.matches ? $('lerret').offsetHeight - e.clientY : $('panel').offsetWidth - e.clientX; d.setPointerCapture(e.pointerId); e.preventDefault(); d.focus({ preventScroll: true }); });
+    d.addEventListener('pointermove', function (e) { if (fra !== null) settKant(mobil.matches ? (e.clientY + fra) / innerHeight : e.clientX + fra); });
+    ['pointerup', 'pointercancel'].forEach(function (n) { d.addEventListener(n, function () { if (fra !== null) huskKant(); fra = null; }); });
+    d.addEventListener('keydown', function (e) {
+      var n = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key]; if (!n) return;
+      e.preventDefault(); settKant(mobil.matches ? $('lerret').offsetHeight / innerHeight + n * 0.04 : $('panel').offsetWidth + n * 24); huskKant();
+    });
+    d.addEventListener('dblclick', function () { kant = {}; document.documentElement.style.removeProperty('--tegnhoyde'); document.documentElement.style.removeProperty('--panelbredde'); huskKant(); });
+  })();
+  mobil.addEventListener('change', function () { settKant(); });
+
+  /* ---------- Kort omvisning første gang ---------- */
+  var OMVISLAGER = 'urtica-openpouchdesigner-omvisning', omvisNr = 0, OMVISNING = [
+    { mal: 'b-base', tittel: 'Velg en modell', tekst: 'Trykk på en modell, så tegnes mønsteret med en gang.' },
+    { mal: 'b-maal', tittel: 'Juster målene', tekst: 'Skriv hvor stor den ferdige lommeboken skal være. Sømrommet legges til for deg.' },
+    { mal: 'pdf', tittel: 'Last ned mønsteret', tekst: 'Trykk «Last ned PDF». Skriv ut i 100 %, og mål kontrollruten før du klipper.' }
+  ];
+  function visOmvisning(nr) {
+    document.querySelectorAll('.vises').forEach(function (e) { e.classList.remove('vises'); });
+    var o = OMVISNING[nr]; omvisNr = nr; $('omvisning').hidden = !o; $('omvisning').classList.toggle('nede', nr === OMVISNING.length - 1);
+    if (!o) { try { localStorage.setItem(OMVISLAGER, '1'); } catch (e) { /* vises igjen neste gang */ } return; }
+    if (erFull()) fullskjerm(false);
+    if ($('side1').hidden) velgFane($('fane1'));
+    var e = $(o.mal); if (e.tagName === 'DETAILS') e.open = true;
+    e.classList.add('vises');
+    $('omvisNr').textContent = t('Steg ' + (nr + 1) + ' av ' + OMVISNING.length); $('omvisTittel').textContent = t(o.tittel); $('omvisTekst').textContent = t(o.tekst);
+    $('omvisNeste').textContent = t(nr === OMVISNING.length - 1 ? 'Ferdig' : 'Neste'); $('omvisSlutt').hidden = nr === OMVISNING.length - 1;
+    /* bare panelet rulles, så resten av siden står stille */
+    var p = mobil.matches ? $('panel') : $('side1'); if (p.contains(e)) p.scrollTop += e.getBoundingClientRect().top - p.getBoundingClientRect().top - 8;
+  }
+  $('omvisNeste').addEventListener('click', function () { visOmvisning(omvisNr + 1); if (!$('omvisning').hidden) $('omvisTittel').focus({ preventScroll: true }); });
+  $('omvisSlutt').addEventListener('click', function () { visOmvisning(OMVISNING.length); });
+  $('omvis').addEventListener('click', function () { $('omBoks').close(); visOmvisning(0); $('omvisTittel').focus({ preventScroll: true }); });
   $('enhet').addEventListener('change', function () { state.enhet = this.value; tegnAlt(); });
   $('nivaa').addEventListener('change', function () { byttNivaa(this.value); visMeny(false); });
   $('navn').addEventListener('input', function () { state.egetNavn = this.value.trim() !== ''; state.designNavn = this.value; tegnAlt(); });
@@ -26746,14 +27052,17 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   $('ordLukk').addEventListener('click', function () { $('ordBoks').close(); });
   var siste = ryddLager();
   if (siste.length) { state.enhet = siste[0].design.enhet; state.nivaa = siste[0].design.nivaa; state.ui = siste[0].design.ui; if (foerste) state.ui.vislag.ark = false; standardBunn(state); } /* valgene for visning følger med, men ikke designet */
-  rentDesign = avtrykk(state); visForrige = siste.length > 0;
+  rentDesign = uroert = avtrykk(state); visForrige = siste.length > 0;
   var spraak = 'nb'; try { spraak = localStorage.getItem(SPRAAKLAGER) || 'nb'; } catch (e) { /* norsk */ }
   visSpraak(spraak);
   new ResizeObserver(function () { document.documentElement.style.setProperty('--topp', $('topp').offsetHeight + 'px'); }).observe($('topp'));
   kobleLerret(); koble3D(); kobleSim(); kobleRed();
-  velgFane(faner[0]); /* Base er åpen ved oppstart, på alle skjermer */
-  if (!hentOkt()) tegnAlt();
+  var medLenke = /[#&]d=/.test(location.hash);
+  settKant(); velgFane(faner[0]); /* Base er åpen ved oppstart, på alle skjermer */
+  var fortsatt = hentOkt(); if (!fortsatt) tegnAlt();
   tegnForrige();
+  /* bare for den som er her første gang, og aldri oppå et delt design. Uten lager kan appen ikke vite det, så da vises den ikke. */
+  try { if (!fortsatt && !medLenke && !siste.length && !localStorage.getItem(OMVISLAGER)) visOmvisning(0); } catch (e) { /* uten lager */ }
   fraLenke(avtrykk(state) !== rentDesign);
 })();
 </script>

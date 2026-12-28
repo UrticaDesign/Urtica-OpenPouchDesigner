@@ -46,7 +46,7 @@ Lag ditt eget mønster til en lommebok i full størrelse. Appen er gratis, treng
 4. **Detaljer:** velg lukking, lomme, stropp og dekor.
 5. **Eksport:** last ned mønsteret.
 
-Tegningen endrer seg mens du jobber, og appen sier fra hvis noe ikke får plass. Appen starter alltid med et rent design. Trykk «Fortsett på forrige design» øverst i Base for å hente fram det du jobbet med sist. De 20 siste designene huskes i nettleseren, men de forsvinner hvis du sletter nettleserdata. Bruk «Lagre designet som fil» hvis du vil ta vare på et design.
+Tegningen endrer seg mens du jobber, og appen sier fra hvis noe ikke får plass. Appen starter alltid med et rent design. Trykk «Fortsett på forrige design» øverst i Base for å hente fram det du jobbet med sist. Under «Mine design» ligger de 50 siste designene med bilde. De ligger bare i nettleseren på enheten din. De forsvinner hvis du sletter nettleserdata, og [Safari kan slette dem etter sju dager uten bruk](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/). Bruk «Lagre designet som fil» hvis du vil ta vare på et design.
 
 ## Nybegynner eller erfaren
 

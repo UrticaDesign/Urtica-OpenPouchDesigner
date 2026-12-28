@@ -1,5 +1,12 @@
 # Endringer
 
+## v0.49.0 (2026-12-28)
+
+- «Mine design» viser de 50 siste designene med bilde. De lagres av seg selv, og kan åpnes og slettes. Bytter du modell etter at du har endret noe, blir det gamle liggende som et eget design. Alt ligger bare i nettleseren på enheten, og boksen sier fra om at det kan forsvinne.
+- Større tegning: dra i kanten mellom tegningen og valgene, eller trykk «Fullskjerm». Størrelsen huskes.
+- På telefon ligger Base, Detaljer og Eksport i en fast rad nederst. Trykk en gang til for å lukke.
+- Kort omvisning første gang: velg modell, juster mål, last ned. Den kan hoppes over, og vises igjen fra «Om og hjelp».
+
 ## v0.48.0 (2026-12-28)
 
 - Appen starter alltid med et rent design, uten sashiko, broderi og pynt. Det du jobbet med sist, hentes fram med «Fortsett på forrige design». De 20 siste designene blir liggende i nettleseren, og et nytt design skriver aldri over et gammelt. Lastes siden på nytt mens du jobber, står alt som før.
