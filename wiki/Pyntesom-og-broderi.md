@@ -44,8 +44,20 @@ Sashiko, pyntesøm, broderimotiv og quilting kan sys i broderimaskin.
 
 1. Velg **Med broderimaskin** under **Detaljer → Symetode**, og velg broderirammen din.
 2. Skriv ut mønsteret. Kryss med nummer viser hvor midten av rammen skal stå, og pilen peker mot overkanten av rammen.
-3. Last ned broderifilene under **Eksport → Broderimaskin**. Velg DST, JEF eller begge. Pakk ut ZIP-filen. Hver fil har samme nummer som krysset.
+3. Last ned broderifilene under **Eksport → Broderimaskin**. Velg filformat (se tabellen under). Pakk ut ZIP-filen. Hver fil har samme nummer som krysset.
 4. Broder før du klipper ut delene, så stoffet fyller rammen.
+
+### Filformat
+
+| Format | Merker | Verdt å vite |
+|---|---|---|
+| DST | Tajima, leses av mange maskiner | Standard. Har stopp, men ikke farger |
+| JEF | Janome og Elna | Ikke kontrollert for rammer over 20 × 20 cm |
+| PES | Brother og Baby Lock | Versjon 1, som også eldre maskiner leser. Hver søm har sin egen farge |
+| VP3 | Husqvarna Viking og Pfaff | Hver søm har sin egen farge |
+| EXP | Melco og BERNINA | Har verken farger eller navn, så følg LES-MEG-filen |
+
+Er du usikker, velger du «Alle fem» og prøver formatet som står i håndboken til maskinen. 596 broderier er skrevet i alle fem formatene og lest tilbake med programmet pyembroidery, og alle stingene og stoppene stemte. Ingen av filene er prøvd i en maskin ennå.
 
 ### Still på stingene
 
@@ -56,7 +68,7 @@ Under **Eksport → Broderimaskin** stiller du på hver slags søm for seg, og s
 - **[Redwork](https://inkstitch.org/docs/stroke-tools/):** hver linje sys to ganger i ett løp, nesten uten hopp. Det er standard for sashiko.
 - **Stinglengde:** 2,5 mm er standard, som i Ink/Stitch.
 
-Quilting får egne filer, fordi stoffet krymper og må merkes på nytt etterpå. Filene er kontrollert med programmet pyembroidery, men ikke prøvd i en maskin. Sy en prøve først.
+Quilting får egne filer, fordi stoffet krymper og må merkes på nytt etterpå. Sy en prøve først.
 
 Kilder: [DST](https://edutechwiki.unige.ch/en/Embroidery_format_DST), [JEF](https://community.kde.org/Projects/Liberty/File_Formats/Janome_Embroidery_Format), [pyembroidery](https://github.com/EmbroidePy/pyembroidery) og [stinglengde hos Wilcom](https://docs.wilcom.com/embroiderystudio/28/en/OnlineHelp/Digitizing/stitches/stitches-4.htm).
 
