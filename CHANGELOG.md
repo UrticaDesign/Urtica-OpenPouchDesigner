@@ -1,5 +1,16 @@
 # Endringer
 
+## v0.48.0 (2026-12-28)
+
+- Appen starter alltid med et rent design, uten sashiko, broderi og pynt. Det du jobbet med sist, hentes fram med «Fortsett på forrige design». De 20 siste designene blir liggende i nettleseren, og et nytt design skriver aldri over et gammelt. Lastes siden på nytt mens du jobber, står alt som før.
+- Malene fiskepose, kinchaku og gamaguchi har ikke lenger sashiko fra start. Sashiko fra «Overrask meg» følger ikke med når du bytter modell.
+- Mønsteret fyller vinduet. Arkgrensene og kontrollruten vises når du velger A4 eller A3. Det som skrives ut, er det samme som før.
+- Navn og mål på delene er store nok til å leses på telefon. Liten tekst skjules til du zoomer inn, og et trykk på en del viser den stor, med tekst og merker under.
+- «Broderiklart» står under tegningen og dekker ikke mønsteret.
+- Navnet på designet har egen linje på telefon og stående nettbrett.
+- Modellene står i to eller tre kolonner, uten avdelinger i Nybegynner, og med søk i Erfaren.
+- Ny knapp: «Nullstill pynt» tar bort sashiko, pyntesøm og broderimotiv. Du kan angre.
+
 ## v0.47.1 (2026-12-27)
 
 - Rettet: klippelinjen krysset seg selv i trange hjørner på hjertet, tulipanen, fisken, monsteret, sitronen og hvalen, og lå for nær sømlinjen på den runde myntlommeboken. Sømrommet er nå fullt hele veien rundt på alle modeller.

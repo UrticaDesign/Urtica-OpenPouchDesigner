@@ -49,6 +49,9 @@ Skriv navnet på designet øverst. Navn, versjon og dato står på mønsteret, i
 
 ## Mønstervinduet
 
+Delene ligger samlet så store som vinduet tillater. Trykk **A4** eller **A3** for å se arkene og kontrollruten slik de skrives ut. Det som skrives ut, er likt uansett hva du ser på skjermen.
+
+- **Trykk på en del:** delen vises stor, med mål, antall og merker under tegningen. Trykk en gang til for å se alle.
 - **Vis og skjul:** rutenett med tynne og tykke linjer, hva som vises, mål på linjene, tykkelse og linjeformat. «Tilbakestill til standard» setter alt tilbake.
 - **Tilpass til:** hele arket eller én del.
 - **Målebånd:** trykk på to punkter.

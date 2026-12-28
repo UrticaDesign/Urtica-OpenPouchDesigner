@@ -77,6 +77,9 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - `utskriftRaad` er rådet om 100 % og kontrollruten. Det vises i Eksport, i boksen før nedlasting, på første side i PDF-en og i syveiledningen.
 - Sidepanelet: hvert verktøy er en `details.boks` med eget ikon i `BOKSIKON`. `visBokser` skriver valget under overskriften og skjuler bokser med `data-felt` som ikke har synlige felt. Ikke legg bokser inni bokser.
 - Base er åpen ved oppstart på alle skjermer. `huskOkt` og `hentOkt` (sessionStorage) gir panel, rulling og angreliste tilbake etter en ny lasting.
+- Start: appen åpner alltid med et rent design uten sashiko og pynt, og ingen mal skal ha det (`tests/start.test.js`). Hvert design ligger for seg i localStorage (`LISTE` + id), og `rentDesign` hindrer at et urørt design lagres. `hentOkt` gir designet tilbake etter en ny lasting.
+- Skjermen og utskriften er to tegninger: `tegning` er det som vises (`pakkSkjerm`, uten ark og kontrollrute når `vislag.ark` er av), og `trykk` det som skrives ut. Bruk `trykk` til alt som handler om ark. `plasser` gir lesbar størrelse på navn og mål (`stor`, `rom`) og skjuler liten tekst.
+- `utenPynt` nullstiller sashiko, pyntesøm og motiv.
 - Bruk `minstAv` og `storstAv`, aldri `Math.min.apply`: lange lister stopper appen, først i Safari.
 - Mobil (under 760 px): mønsteret øverst og Base, Detaljer og Eksport under hverandre. `plasserKnapper` flytter PDF-knappen ut av menyen, og klassen `redigerer` på `html` holder forhåndsvisningen synlig. App-ikonene ligger som data-URI i hodet, fra Urtica OpenPlot.
 - 3D (bare Erfaren): `figur3D` i kjernen bretter mønsteret til flater og linjer i rommet, `tegn3D` i appen tegner dem med dybdebuffer.
