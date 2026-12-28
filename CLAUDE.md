@@ -80,6 +80,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Bruk `minstAv` og `storstAv`, aldri `Math.min.apply`: lange lister stopper appen, først i Safari.
 - Mobil (under 760 px): mønsteret øverst og Base, Detaljer og Eksport under hverandre. `plasserKnapper` flytter PDF-knappen ut av menyen, og klassen `redigerer` på `html` holder forhåndsvisningen synlig. App-ikonene ligger som data-URI i hodet, fra Urtica OpenPlot.
 - 3D (bare Erfaren): `figur3D` i kjernen bretter mønsteret til flater og linjer i rommet, `tegn3D` i appen tegner dem med dybdebuffer.
+- Små modeller: basen `smaa`, og `base.smaa.slag` sier hvilken. Hver har egne mål i `base.smaa[slag]`, navnet i `SMAANAVN` og alt annet i `SMAA`: `bygg`, `steg`, og `flate` (figur og 3D, sett forfra) eller `kasse` (bokser uten lokk). `til` flytter punkter fra mønsteret til figuren.
 - Glidelås: `details.laas`. `laastype` gir typen som kan sys der låsen sitter, `laasBredde` det synlige (0 for usynlig, bruk den og ikke `synligBredde`), `laasTall` lengdene, `laasSteg` og `usynligSteg` teksten, `laasFot` trykkfoten. `leggTilLaasmerker` tegner merkene (`d.laas`, laget `layer-zipper`) langs kanten nærmest teksten «Glidelåsen sys langs denne kanten», så en ny base med glidelås trenger bare den teksten, `laasAapning` og `harHovedlaas`.
 - Venstre og høyre i skjemaet gjelder den ferdige lommeboken sett forfra. Klaffen er speilvendt på mønsteret.
 - En base melder kanter som sys sammen i `par`. Er de mer enn 0,5 mm ulike, får brukeren et varsel.

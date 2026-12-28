@@ -82,6 +82,10 @@ Glidelåsen kan gå rundt to sider (over toppen og ned høyre side) eller tre si
 
 Snoreposene har fått sin egen side: [Snoreposer](Snoreposer).
 
+## Små modeller (Erfaren)
+
+Mandelform, trekkspill av én strimmel, skål, kurv, pennebånd og flere har fått sin egen side: [Små modeller](Smaa-modeller).
+
 ## Bøylelommebok (Erfaren)
 
 Mål bøylen din: bredden, høyden ned til hengselet og avrundingen i hjørnene. Appen lager en kant som er like lang som bøylen, og svinger den ut ved hengselet. Prøv i et billig stoff først, for bøyler er ulike.

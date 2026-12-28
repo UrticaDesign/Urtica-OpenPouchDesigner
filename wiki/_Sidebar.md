@@ -10,6 +10,7 @@
 **Lommer og lukking**
 
 - [Lommer og skillevegger](Lommer)
+- [Små modeller](Smaa-modeller)
 - [Lukkinger](Lukkinger)
 - [Glidelås](Glidelaas)
 

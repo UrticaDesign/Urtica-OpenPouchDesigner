@@ -51,6 +51,9 @@ test('språk: ingen norsk tekst står igjen i skjema, syveiledning, mønster og 
     for (const f of fot) for (const m of merke) for (const type of ['spiral', 'usynlig']) L(['details.laas.fot', f], ['details.laas.maskin', m], ['details.laas.type', type], ['base.glidelaas.plass', f === 'standard' ? 'to' : 'midt']);
     for (const enhet of ['cm', 'mm']) for (const type of ['spiral', 'metall']) { L(['enhet', enhet], ['details.laas.type', type], ['details.laas.nr', '8']); L(['enhet', enhet], ['details.laas.meter', true], ['details.laas.type', type], ['base.glidelaas.endestykker', true]); L(['enhet', enhet], ['details.laas.type', type], ['details.laas.egen', true], ['details.laas.egenLengde', 60], ['base.glidelaas.plass', 'to']); }
     for (const type of ['spiral', 'metall']) for (const f of fot) ekstra.push(d(['base.type', 'boks'], ['details.laas.type', type], ['details.laas.fot', f]));
+    /* små modeller: ytterpunktene og alle valg, så også varslene er med */
+    for (const f of k.FELT.filter((f) => /^base\.smaa\.\w+\./.test(f.sti))) for (const v of f.type === 'valg' ? Object.keys(f.valg) : f.type === 'ja' ? [true, false] : [f.min, f.maks]) ekstra.push(d(['base.type', 'smaa'], ['base.smaa.slag', f.sti.split('.')[2]], [f.sti, v]));
+    ekstra.push(d(['details.blonde.paa', true]));
     for (const s of ekstra) {
       for (const f of k.FELT) if (f.varsel && f.gr === 'laas' && f.vis(s)) k.t(f.varsel(s));
       s.designNavn = 'X'; const m = k.bygg(s); m.varsler.forEach((v) => k.t(v)); m.info.forEach((v) => k.t(v[0]));

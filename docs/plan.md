@@ -128,9 +128,10 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Flere løpeganger (Erfaren): hemper, maljer eller knapphull, buet kanal, kanal på innsiden, blonde eller hullbånd, trådhemper. Hempebredden på 8 mm, avstanden på 3 cm og buen på 2 cm er egne forslag
 - [x] Kryssende klaffer, rund myntlommebok og liten boks med klaff. Alle mål og byggemåten er egne forslag: 2 mm luft fra klaffen til sidesømmen, 3 mm til bretten over kanten (5 mm med mellomlegg)
 - [ ] Fra tavlen, resten av den første delen (tre av dem er laget, se over): to klaffer som krysser hverandre, halvmåne med glidelås, rund myntlommebok med smal klaff, liten boks med klaff, stoffender på glidelåsen, nøkkelring, håndleddsrem og kantbånd
-- [ ] Fra tavlen, etter snoreposene: mandelform uten glidelås, etui av et parallellogram, trekkspill av én strimmel, skål som knappes sammen, mini uten søm, etui av trekant eller bukselomme, halvkule med glidelås, pennebånd og etui til perm, stoffboks med klaff, tannbørsteetui, lommeorganiser, toalettmappe, håndleddslomme, lommebok av baklomme, glidelås i spiral, overkant som slås ned, lomme med klart vindu, glidelås rundt hjørnet, blonder og merkelapper
+- [ ] Fra tavlen: halvkule med glidelås, glidelås i spiral og glidelås rundt hjørnet
 - [ ] Figurer fra tavlen: ugle, katt, fugl, fisk, blad, hjerte, tekopp og monster med glidelås som munn
 - [x] Snoreposer med figur
+- [x] Små modeller uten glidelås (`wiki/Smaa-modeller.md`), tannbørsteetui, stoffboks og blonde langs klaffen. Mål og byggemåte er egne forslag. Hullavstanden på 8 cm i ringpermer er ikke kontrollert mot kilde
 - [x] Glidelås: merker på mønsteret, typer, lengde, stoffender, drag og trykkføtter. Kildene står i `wiki/Glidelaas.md`. Tilleggene i lengden og målene på stoffender og drag er egne forslag. Ordene på de andre språkene er bare delvis kontrollert mot kilde
 - [x] Syeske med seks sider, heklet bunn, pose uten søm, rulletopp, nettingvindu, pinne som lukking og knapp som snorlås. Mål er egne, og ordene på de andre språkene er ikke kontrollert mot kilde
 - [x] «Overrask meg», applikasjon, forskjøvne biter i flere stoffer, sashiko over skjøtene, passpoal på skrå lomme og hempe til oppheng. Mål er egne

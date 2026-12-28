@@ -1,5 +1,13 @@
 # Endringer
 
+## v0.46.0 (2026-12-27)
+
+- 13 små modeller uten glidelås (Erfaren): mandelformet lommebok, etui med skrå søm, trekkspill av én strimmel, lommebok av en baklomme, lommebok uten søm, kortholder med vindu, lomme rundt håndleddet, skål som kneppes sammen, kurv med brettet kant, trekant til blyanter, pennebånd til bok, etui til ringperm og lommer til å henge opp.
+- Nye maler: toalettmappe til å henge opp, etui til tannbørste og stoffboks med klaff.
+- Blonde langs klaffen, med utregnet lengde.
+- Ny avdeling i Base: «Til bok, vegg og arm».
+- Skåler og kurver vises litt ovenfra i 3D.
+
 ## v0.45.0 (2026-12-27)
 
 - Glidelåsen er tegnet inn på mønsteret: tenner, start og stopp, midt, passmerker, stoffender og hvor glideren står. Merkene er med på skjermen, i PDF og i SVG (Erfaren).

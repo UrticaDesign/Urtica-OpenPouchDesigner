@@ -12,7 +12,7 @@ test('En delt kode gir nøyaktig samme design, for alle malene', async () => {
     assert.deepEqual(ren({ ...r, ui: 0, nivaa: 0 }), ren({ ...k.rensState(s), ui: 0, nivaa: 0 }), id);
     assert.deepEqual(ren(k.bygg(r).deler.map((d) => d.poly)), ren(k.bygg(s).deler.map((d) => d.poly)), id);
   }
-  assert.ok(lengst < 3000, 'lengste kode: ' + lengst);
+  assert.ok(lengst < 3200, 'lengste kode: ' + lengst);
 });
 
 test('Skadde, fremmede og for store koder avvises', async () => {
