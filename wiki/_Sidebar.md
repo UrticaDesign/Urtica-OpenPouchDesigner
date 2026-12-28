@@ -11,6 +11,7 @@
 
 - [Lommer og skillevegger](Lommer)
 - [Lukkinger](Lukkinger)
+- [Glidelås](Glidelaas)
 
 **Pynt og broderi**
 

@@ -42,7 +42,17 @@ test('språk: ingen norsk tekst står igjen i skjema, syveiledning, mønster og 
     const ekstra = Object.keys(k.MALER).map((m) => k.brukMal(start, m)).concat(valg('details.lukning.type').map((v) => d(['details.lukning.type', v], ['details.lukning.antall', 2])),
       valg('base.snorepose.loep').map((v, i) => d(['base.type', 'snorepose'], ['base.snorepose.loep', v], ['base.snorepose.vindu', i % 2 === 0], ['base.snorepose.snorer', 1 + i % 2])), valg('base.snorepose.ende').map((v) => d(['base.type', 'snorepose'], ['base.snorepose.ende', v])),
       valg('base.kome.bunn').map((v) => d(['base.type', 'kome'], ['base.kome.bunn', v], ['base.bredde', 60], ['base.hoyde', 110])));
+    /* glidelåsen: typer, plasseringer, føtter, drag og lengder */
+    const L = (...e) => ekstra.push(d(['base.type', 'glidelaas'], ['base.bredde', 160], ...e)), fot = valg('details.laas.fot'), drag = valg('details.laas.drag'), merke = valg('details.laas.maskin'); let nr = 0;
+    for (const plass of ['midt', 'kant', 'to', 'tre']) for (const type of valg('details.laas.type')) for (const ender of [false, true]) {
+      nr++; L(['base.glidelaas.plass', plass], ['details.laas.type', type], ['base.glidelaas.endestykker', ender], ['details.laas.endeform', nr % 4 < 2 ? 'brett' : 'sydd'], ['details.laas.fot', fot[nr % fot.length]], ['details.laas.drag', drag[nr % drag.length]], ['details.laas.maskin', merke[nr % merke.length]]);
+      L(['base.glidelaas.plass', plass], ['details.laas.type', type], ['base.glidelaas.endestykker', ender], ['base.glidelaas.ettStykke', false], ['details.laas.fot', fot[(nr + 2) % fot.length]], ['details.laas.egen', true], ['details.laas.egenLengde', [80, 120, 180, 300][nr % 4]], ['details.metode.sammen', nr % 3 ? 'maskin' : 'haand'], ['enhet', nr % 2 ? 'cm' : 'mm']);
+    }
+    for (const f of fot) for (const m of merke) for (const type of ['spiral', 'usynlig']) L(['details.laas.fot', f], ['details.laas.maskin', m], ['details.laas.type', type], ['base.glidelaas.plass', f === 'standard' ? 'to' : 'midt']);
+    for (const enhet of ['cm', 'mm']) for (const type of ['spiral', 'metall']) { L(['enhet', enhet], ['details.laas.type', type], ['details.laas.nr', '8']); L(['enhet', enhet], ['details.laas.meter', true], ['details.laas.type', type], ['base.glidelaas.endestykker', true]); L(['enhet', enhet], ['details.laas.type', type], ['details.laas.egen', true], ['details.laas.egenLengde', 60], ['base.glidelaas.plass', 'to']); }
+    for (const type of ['spiral', 'metall']) for (const f of fot) ekstra.push(d(['base.type', 'boks'], ['details.laas.type', type], ['details.laas.fot', f]));
     for (const s of ekstra) {
+      for (const f of k.FELT) if (f.varsel && f.gr === 'laas' && f.vis(s)) k.t(f.varsel(s));
       s.designNavn = 'X'; const m = k.bygg(s); m.varsler.forEach((v) => k.t(v)); m.info.forEach((v) => k.t(v[0]));
       k.genererPDF(k.byggTegning(s, m.deler, { papir: { w: 190, h: 277 }, kontrollrute: true }), { flislagt: true, format: 'A4', sy: k.syveiledning(s) });
     }

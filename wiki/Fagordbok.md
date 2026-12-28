@@ -92,6 +92,14 @@ Listen ligger også i appen, med søk.
 | Skjult glidelås | Skjult lynlås | Dold dragkedja | Nahtverdeckter Reißverschluss | Hidden / invisible zipper |
 | Dobbel glidelås | Dobbelt lynlås | Dubbel dragkedja | Doppelreißverschluss | Double zipper |
 | Glidelåshode / glider | Lynlås-skyder | Dragkedjelöpare | Reißverschluss-Schieber | Zipper pull / slider |
+| Glidelås på metervare | Lynlås i metermål | Dragkedja på metervara | Endlosreißverschluss | Zipper by the yard / continuous zipper |
+| Spiralglidelås (nylon) | Spirallynlås (nylon) | Spiraldragkedja / spiralblixtlås (nylon) | Spiralreißverschluss (Nylon) | Coil (nylon) zipper |
+| Stopper på glidelås | Stopper på lynlås | Stopp på dragkedja | Stopper am Reißverschluss | Zipper stop |
+| Drag til glideren | Træk til skyderen | Dragare till löparen | Anhänger für den Schieber | Zipper pull |
+| Trykkfot | Trykfod | Pressarfot | Nähfuß | Presser foot |
+| Glidelåsfot | Lynlåsfod | Dragkedjefot / blixtlåsfot | Reißverschlussfuß | Zipper foot |
+| Fot til usynlig glidelås | Fod til usynlig lynlås | Fot för osynlig dragkedja | Fuß für nahtverdeckte Reißverschlüsse | Invisible / concealed zipper foot |
+| Håndhjul | Håndhjul | Handhjul | Handrad | Handwheel |
 | Knapp | Knap | Knapp | Knopf | Button |
 | Knapphull | Knaphul | Knapphål | Knopfloch | Buttonhole |
 | Båndløkke | Båndstrop | Bandögla | Schlaufenknopfloch | Button loop |

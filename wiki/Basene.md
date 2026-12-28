@@ -64,7 +64,7 @@ Sidene kan være rette, skrå eller buede, og bunnen rett, buet eller spiss. Hj�
 
 Åpne alltid glidelåsen halvveis før du syr rundt, ellers får du ikke vendt lommeboken.
 
-Endestykker er små stoffbiter over endene av glidelåsen. De holder den ute av sidesømmen.
+Stoffender er små stoffbiter over endene av glidelåsen. De holder den ute av sidesømmen. Typer, lengde, forkorting og trykkføtter står på siden [Glidelås](Glidelaas).
 
 ## Maler og tilfeldig design
 

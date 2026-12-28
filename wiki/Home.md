@@ -21,6 +21,7 @@ Lag ditt eget mønster til en lommebok i full størrelse. Appen er gratis, treng
 
 - [Lommer og skillevegger](Lommer): vanlige, brettede og hemmelige lommer
 - [Lukkinger](Lukkinger): fra trykknapp til kohaze
+- [Glidelås](Glidelaas): typer, lengde, forkorting og trykkføtter
 
 **Pynt og broderi**
 

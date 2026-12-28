@@ -1,5 +1,14 @@
 # Endringer
 
+## v0.45.0 (2026-12-27)
+
+- Glidelåsen er tegnet inn på mønsteret: tenner, start og stopp, midt, passmerker, stoffender og hvor glideren står. Merkene er med på skjermen, i PDF og i SVG (Erfaren).
+- Ny boks «Glidelås» i Detaljer: type, nummer, metervare, lengde med regnestykke, stoffender og drag på glideren.
+- Har du en glidelås fra før, sier appen hvor mye den skal kortes, eller hvor lange stoffendene må være.
+- Hjelp til trykkføtter, med navn på føttene hos Janome, Brother og BERNINA.
+- Usynlig glidelås, med egen syrekkefølge.
+- Ny wikiside om glidelåser.
+
 ## v0.44.0 (2026-12-27)
 
 - Syeske med seks stive sider som felles helt ut (Erfaren).
