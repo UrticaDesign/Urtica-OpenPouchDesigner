@@ -1,5 +1,11 @@
 # Endringer
 
+## v0.55.0 (2026-12-28)
+
+- Appen heter nå UrticaOpenPouch. Navnet er byttet i appen, PDF-ene, eksportfilene, veiledningene og wikien, på alle språk. Før het den Urtica OpenPouchDesigner.
+- Ny adresse: https://urticadesign.github.io/UrticaOpenPouch/. Den gamle sender videre, også med designet i en delingslenke.
+- Lagrede design, designfiler og delingslenker fra før åpnes som før.
+
 ## v0.54.0 (2026-12-28)
 
 - Varianter står under hovedmodellen sin. Velg Snorepose, så ser du figurposene og de andre posene i «Slags snorepose». Liten boks og trekkspillommebok står under Brettet lommebok med klaff, og hussif er et valg under Rulleetui. Søket finner fortsatt alle.
