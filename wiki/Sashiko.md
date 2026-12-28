@@ -79,7 +79,7 @@ Mønsteret går 4 mm forbi sømlinjen. Da blir det ingen tom stripe langs kanten
 
 ## Sashikoark til håndsøm
 
-Syr du sashiko for hånd, følger det med et eget ark når du laster ned. Arket er i full størrelse, med bare stingene, sømlinjen og passmerker. Det har en syplan med rekkefølge og omtrentlig trådmengde.
+Syr du sashiko for hånd, følger det med et eget ark når du laster ned. Arket er i full størrelse, med bare stingene, sømlinjen og passmerker. Syplanen står til slutt i syveiledningen med rekkefølge og omtrentlig trådmengde.
 
 - **Vannløselig ark:** Skriv ut på arket, fest det på stoffet, sy gjennom og vask det bort.
 - **Mot lys:** Tegn av med en penn som kan vaskes ut. Det passer til lyst stoff.

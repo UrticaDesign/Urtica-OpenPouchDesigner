@@ -22,7 +22,7 @@
 
 ## Last ned
 
-Trykk **Last ned** øverst, eller under **Eksport**. Velg printer, projektor, penplotter eller vinylkutter. Du ser hva du får før du laster ned.
+Trykk **Last ned** øverst, eller under **Eksport**. Velg printer, projektor, penplotter eller vinylkutter. Du ser sidene og hvor mange det blir før du laster ned. Trykk på en side for å se den stor. Appen husker hva du valgte sist.
 
 | Skal til | Du får |
 |---|---|
@@ -30,7 +30,7 @@ Trykk **Last ned** øverst, eller under **Eksport**. Velg printer, projektor, pe
 | Projektor | Én PDF. Mønsteret er på første side |
 | Penplotter eller vinylkutter | SVG til mønsteret, og en PDF med syveiledning og sashikoark |
 
-Sashikoarket følger med når du syr sashiko for hånd, og broderifilene når noe sys i broderimaskin. Alt kan slås av hver for seg. Er det mer enn én fil, kommer de i en ZIP-fil. Trykk på den for å pakke den ut.
+Sashikoarket følger med når du syr sashiko for hånd, og broderifilene når noe sys i broderimaskin. Øverst i syveiledningen er det et lite kart over arkene og en handleliste. Syplanen til sashiko står til slutt. Alt kan slås av hver for seg. Er det mer enn én fil, kommer de i en ZIP-fil. Trykk på den for å pakke den ut.
 
 Trenger du bare én av filene, eller DXF, åpner du «Enkeltfiler og andre formater» under Eksport.
 
@@ -54,7 +54,7 @@ Under Eksport kan du lage det samme designet i opptil fem størrelser. Du velger
 1. Velg A4 eller A3, og last ned.
 2. Skriv ut i 100 % eller «Faktisk størrelse». Ikke velg «Tilpass til side».
 3. Mål kontrollruten før du klipper. Det er den grå firkanten ved siden av delene, eller inne i en del når arket er fullt. Den skal være nøyaktig 50 × 50 mm.
-4. Legg arkene etter oversiktskartet. Merkene 1A, 1B, 2A viser rad og kolonne. Kryssene i hjørnene skal ligge oppå hverandre.
+4. Legg arkene etter kartet øverst i syveiledningen. Merkene 1A, 1B, 2A viser rad og kolonne. Kryssene i hjørnene skal ligge oppå hverandre.
 
 ## Projektor
 

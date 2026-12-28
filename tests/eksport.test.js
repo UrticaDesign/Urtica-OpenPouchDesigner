@@ -25,7 +25,7 @@ for (const type of typer) for (const format of ['A4', 'A3', 'A2', null]) test(`$
   assert.ok(!/NaN|undefined/.test(pdf));
   /* hver adresse i xref peker på riktig objekt */
   pdf.split('xref\n')[1].split('\n').filter((l) => / n $/.test(l)).forEach((l, i) => assert.ok(pdf.startsWith(`${i + 1} 0 obj`, Number(l.slice(0, 10)))));
-  if (format) assert.equal(pdf.match(/\/Type \/Page /g).length, g.fliser.length + 1 + (g.kontroll ? 0 : 1));
+  if (format) assert.equal(pdf.match(/\/Type \/Page /g).length, g.fliser.length + (g.fliser.length > 1 ? 1 : 0) + (g.kontroll ? 0 : 1));
   const dxf = k.genererDXF(g, {});
   assert.ok(!/NaN|undefined/.test(dxf) && /AC1009/.test(dxf) && /EOF$/.test(dxf));
 });
@@ -48,12 +48,12 @@ test('kontrollruten ligger ved siden av delene når det er plass, uten å røre 
 });
 test('kontrollruten får eget ark bare når den ikke har plass', () => {
   const sider = (g) => k.genererPDF(g, { flislagt: true, format: 'A4' }).match(/\/Type \/Page /g).length - g.fliser.length;
-  assert.equal(sider(tegn(k.standardState(), 'A4')), 1); /* bare oversiktskartet */
+  assert.equal(sider(tegn(k.standardState(), 'A4')), 0); /* ett ark trenger ikke oversiktskart */
   const g = tegn(k.standardState(), 'A4');
   g.kontroll = null;
-  assert.equal(sider(g), 2);
+  assert.equal(sider(g), 1);
   const av = k.byggTegning(k.standardState(), k.bygg(k.standardState()).deler, { papir: k.arkFlate('A4'), kontrollrute: false });
-  assert.equal(sider(av), 1);
+  assert.equal(sider(av), 0);
 });
 test('lagret design gir samme mønster når det åpnes', () => {
   for (const id of Object.keys(k.MALER)) {
