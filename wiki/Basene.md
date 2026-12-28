@@ -6,6 +6,7 @@
 - [Kantbånd, merkelapp og stropp til nøkler](#kantbånd-merkelapp-og-stropp-til-nøkler)
 - [Kryssende klaffer og rund myntlommebok](#kryssende-klaffer-og-rund-myntlommebok)
 - [Brettet lommebok med klaff](#brettet-lommebok-med-klaff)
+- [Måneposen (Erfaren)](#måneposen-erfaren)
 - [Konvolutt-lommebok](#konvolutt-lommebok)
 - [Brettet kortlommebok](#brettet-kortlommebok)
 - [Lommebok med glidelås](#lommebok-med-glidelås)
@@ -47,6 +48,14 @@ Begge ligger i Erfaren. Målene er våre egne forslag, og modellene er ikke prø
 Ett langt stykke blir klaff, bakside og forside. Klaffen kan være rett, avrundet, spiss eller skrå. På en skrå klaff velger du en ferdig form, setter lengden på hver side i cm, og kan speilvende den. Du kan også dra i punktene på mønsteret. Venstre og høyre er på den ferdige lommeboken. Lukkingen sitter ute i spissen, eller midt på. Setter du lengden på en rett, avrundet eller spiss klaff til 0, får du en lommebok uten klaff.
 
 Med dybde får den bunn og sider. Sidene kan være ett stykke med baksiden, egne deler eller trekkspillsider som foldes flate.
+
+## Måneposen (Erfaren)
+
+En lommebok med klaff til bind og tamponger. Under «Hva skal oppi Måneposen?» velger du antall bind, størrelsen i pakningen, tykkelsen, antall tamponger, og om de har hylse. Målene på lommeboken regnes ut. Mål gjerne ett av dine egne, for størrelsen varierer mye.
+
+Bindene ligger i det store rommet. Tampongene står i en lomme på innsiden, som er delt med loddrette sømmer, og de er dekket av forsiden også når klaffen er åpen. Klaffen kan ha en måne, en rød dråpe eller en rød stjerne. Den kan broderes eller sys på som applikasjon.
+
+Målene bygger på bind i pakning fra [MFASCO](https://www.mfasco.com/products/make-a-first-aid-kit-make-a-kit-hygiene-supplies-sanitary-napkin-wrapped-folded-each) og [Men in Menstruation](https://meninmenstruation.wordpress.com/2010/04/21/u-by-kotex-overnight-pads-all-nighter-review/), og på tamponger fra dokumenter hos FDA ([K253719](https://www.accessdata.fda.gov/cdrh_docs/pdf25/K253719.pdf), [K091084](https://www.accessdata.fda.gov/cdrh_docs/pdf9/K091084.pdf)). Tykkelsen på 7 mm og luften rundt er våre egne anslag. Den er ikke prøvesydd.
 
 ## Konvolutt-lommebok
 

@@ -3,6 +3,8 @@
 <!-- innhold -->
 **På denne siden**
 
+- [Last ned](#last-ned)
+- [Halve deler mot stoffbretten](#halve-deler-mot-stoffbretten)
 - [Matchende sett](#matchende-sett)
 - [Printer](#printer)
 - [Projektor](#projektor)
@@ -18,7 +20,30 @@
 
 <!-- /innhold -->
 
-Under **Eksport** velger du hvor mønsteret skal ut: printer, projektor, penplotter eller vinylkutter. Syveiledningen følger med, og kan slås av.
+## Last ned
+
+Trykk **Last ned** øverst, eller under **Eksport**. Velg printer, projektor, penplotter eller vinylkutter. Du ser hva du får før du laster ned.
+
+| Skal til | Du får |
+|---|---|
+| Printer | Én PDF med mønster, syveiledning og sashikoark |
+| Projektor | Én PDF. Mønsteret er på første side |
+| Penplotter eller vinylkutter | SVG til mønsteret, og en PDF med syveiledning og sashikoark |
+
+Sashikoarket følger med når du syr sashiko for hånd, og broderifilene når noe sys i broderimaskin. Alt kan slås av hver for seg. Er det mer enn én fil, kommer de i en ZIP-fil. Trykk på den for å pakke den ut.
+
+Trenger du bare én av filene, eller DXF, åpner du «Enkeltfiler og andre formater» under Eksport.
+
+## Halve deler mot stoffbretten
+
+Slå på «Halve deler, til å legge mot stoffbretten» under Eksport. Da tegnes bare halve delen, og du bruker mindre papir.
+
+1. Brett stoffet dobbelt langs trådretningen.
+2. Legg kanten merket «Mot stoffbretten» helt inntil bretten. Et mellomrom gjør delen dobbelt så mye for bred.
+3. Klipp gjennom begge lagene, men ikke langs bretten.
+4. Brett ut, og før merkene over til den andre halvdelen. Vrengeåpningen skal bare være på den ene siden.
+
+Bare deler som er like på begge sider, kan være halve. Deler smalere enn 10 cm blir hele, og det blir også deler med broderi, quilting, pyntesøm eller sashiko på maskin. Kilder: [Ninne Laget](https://ninnelaget.no/wp-content/uploads/2020/04/NLD9002_ninneluer-oreklaffer_veiledning.pdf) (mot stoffbrett) og [Skaberlyst](https://skaberlyst.dk/den-absolut-vigtigste-ting-at-huske-naar-du-klipper-en-moensterdel-til-fold/) (mellomrommet teller dobbelt). Grensen på 10 cm er vårt eget forslag.
 
 ## Matchende sett
 
@@ -26,7 +51,7 @@ Under Eksport kan du lage det samme designet i opptil fem størrelser. Du velger
 
 ## Printer
 
-1. Velg A4 eller A3 og last ned PDF-en.
+1. Velg A4 eller A3, og last ned.
 2. Skriv ut i 100 % eller «Faktisk størrelse». Ikke velg «Tilpass til side».
 3. Mål kontrollruten før du klipper. Det er den grå firkanten ved siden av delene, eller inne i en del når arket er fullt. Den skal være nøyaktig 50 × 50 mm.
 4. Legg arkene etter oversiktskartet. Merkene 1A, 1B, 2A viser rad og kolonne. Kryssene i hjørnene skal ligge oppå hverandre.

@@ -1,5 +1,16 @@
 # Endringer
 
+## v0.53.0 (2026-12-28)
+
+- Nedlastingen er samlet på ett sted. Trykk «Last ned» øverst eller under Eksport, velg printer, projektor, penplotter eller vinylkutter, og se hva du får. Trengs det flere filer, kommer de i én ZIP-fil.
+- Syr du sashiko for hånd, følger sashikoarket og syplanen med automatisk. Broderes noe i maskin, følger broderifilene med. Syveiledningen, sashikoarket og broderifilene kan slås av hver for seg.
+- Enkeltfiler, DXF og samlet SVG ligger i en egen boks nederst under Eksport.
+- Halve mønsterdeler til å legge mot stoffbretten, som valg under Eksport. Kanten er merket, og syveiledningen forklarer hvordan. Deler som ikke er like på begge sider, og deler smalere enn 10 cm, blir hele.
+- Sashiko kan velges for hver del: klaff, bakside, forside, sider, bunn og andre deler. Hver del kan ha sitt eget mønster, eller ingen sashiko.
+- Ny mal: Måneposen, en lommebok med klaff til bind og tamponger (Erfaren). Du velger hvor mange av hver, og målene regnes ut. Klaffen kan ha måne, rød dråpe eller rød stjerne.
+- Nytt broderimotiv: dråpe.
+- Påsatte lommer kan deles i opptil seks smale rom med loddrette sømmer (Erfaren).
+
 ## v0.52.0 (2026-12-28)
 
 - Rettet: på rulleetuiet var merket for lommestykket tegnet ett sømrom for langt opp og til venstre. Nå følger det sømlinjen.
