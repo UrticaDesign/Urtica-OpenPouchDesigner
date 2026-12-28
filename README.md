@@ -1,12 +1,12 @@
-# Urtica OpenPouchDesigner
+# UrticaOpenPouch
 
 Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker uten nett, uten konto og uten eksterne biblioteker.
 
-**Versjon v0.54.0, testversjon.** Mønstrene er regnet ut og kontrollert på skjerm, men ikke prøvesydd. Broderifilene er ikke prøvd i maskin. Sy en prøve i rimelig stoff først, og kontroller målene på utskriften. Prøv broderifiler på en stoffrest, og følg med på maskinen mens den syr.
+**Versjon v0.55.0, testversjon.** Mønstrene er regnet ut og kontrollert på skjerm, men ikke prøvesydd. Broderifilene er ikke prøvd i maskin. Sy en prøve i rimelig stoff først, og kontroller målene på utskriften. Prøv broderifiler på en stoffrest, og følg med på maskinen mens den syr.
 
 ## Kom i gang
 
-1. Åpne [appen på nett](https://urticadesign.github.io/Urtica-OpenPouchDesigner/), eller last ned `Urtica_OpenPouchDesigner.html` og åpne filen i en nettleser.
+1. Åpne [appen på nett](https://urticadesign.github.io/UrticaOpenPouch/), eller last ned `UrticaOpenPouch.html` og åpne filen i en nettleser.
 2. Velg base og still inn målene. Under Eksport velger du printer, projektor, penplotter eller vinylkutter.
 3. Skriv ut i 100 %, og mål kontrollruten (50 × 50 mm) før du klipper.
 

@@ -241,7 +241,7 @@ test('forbeholdet om manglende testing står i syveiledningen, i LES-MEG og i ap
   assert.match(k.syveiledning(b).forbehold, /Broderifilene er ikke prøvd i maskin/);
   assert.match(k.broderiFiler(b, '20261228120000').at(-1).innhold, /Broderifilene er ikke prøvd i maskin/);
   assert.ok(k.syBlokk(k.syveiledning(s), 180).linjer.some((l) => l.str.includes('ikke prøvesydd')));
-  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'Urtica_OpenPouchDesigner.html'), 'utf8');
+  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'UrticaOpenPouch.html'), 'utf8');
   assert.match(html, /id="raadForbehold"/);
   for (const navn of ['README.md', 'wiki/Home.md', 'last-ned.html']) assert.match(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', navn), 'utf8'), /ikke prøvesydd[\s\S]*ikke prøvd i maskin/);
 });

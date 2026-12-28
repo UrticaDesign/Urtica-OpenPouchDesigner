@@ -1,10 +1,10 @@
-# Urtica OpenPouchDesigner
+# UrticaOpenPouch
 
 Lag ditt eget mønster til en lommebok i full størrelse. Appen er gratis, trenger ingen konto og virker uten nett.
 
-[![Last ned generatoren](https://raw.githubusercontent.com/wiki/UrticaDesign/Urtica-OpenPouchDesigner/last-ned-generatoren.png)](https://urticadesign.github.io/Urtica-OpenPouchDesigner/last-ned.html)
+[![Last ned generatoren](https://raw.githubusercontent.com/wiki/UrticaDesign/UrticaOpenPouch/last-ned-generatoren.png)](https://urticadesign.github.io/UrticaOpenPouch/last-ned.html)
 
-[Eller åpne den i nettleseren uten å laste ned](https://urticadesign.github.io/Urtica-OpenPouchDesigner/)
+[Eller åpne den i nettleseren uten å laste ned](https://urticadesign.github.io/UrticaOpenPouch/)
 
 > **Dette er en testversjon.** Mønstrene er regnet ut og kontrollert på skjerm, men ikke prøvesydd. Broderifilene er ikke prøvd i maskin. Sy en prøve i rimelig stoff først, og kontroller målene på utskriften. Prøv broderifiler på en stoffrest, og følg med på maskinen mens den syr.
 
@@ -60,4 +60,4 @@ Tegningen endrer seg mens du jobber, og appen sier fra hvis noe ikke får plass.
 
 Mønstrene regnes ut automatisk etter matematiske regler. Mål alltid kontrollruten før du klipper. Urtica Design gir ingen garanti for feilfrie mønstre, og er ikke ansvarlig for bortkastet stoff, skader på utstyr eller personskader.
 
-Programmet er fri programvare (GPL-3.0). Mønstrene du lager, er CC0 og kan brukes fritt. Meld feil under [Issues](https://github.com/UrticaDesign/Urtica-OpenPouchDesigner/issues).
+Programmet er fri programvare (GPL-3.0). Mønstrene du lager, er CC0 og kan brukes fritt. Meld feil under [Issues](https://github.com/UrticaDesign/UrticaOpenPouch/issues).

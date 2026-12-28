@@ -1,13 +1,14 @@
-# Urtica OpenPouchDesigner
+# UrticaOpenPouch
 
-Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kildekode og ferdig app. `index.html` sender bare videre.
+Mønstergenerator for lommebøker. `UrticaOpenPouch.html` er både kildekode og ferdig app. `index.html` sender bare videre.
 
 ## Faste regler
 
 - Én selvstendig HTML-fil som virker via `file://`. Ingen biblioteker, nettkall, `eval` eller `innerHTML`.
 - Skriv norsk til brukeren. Bruk «lommebok», aldri «pung».
 - All synlig tekst går gjennom `t()` med norsk tekst som nøkkel. Oversettelsene (da, sv, de, en) ligger i `ORDLISTER`: tall i nøkkelen er `#`, og ord som byttes inn, er `{}`. En ny tekst må inn i alle fire, ellers feiler `tests/sprak.test.js`. Komma er desimaltegn på alle språk.
-- Appen heter «Urtica OpenPouchDesigner» overalt. Navnet oversettes ikke.
+- Appen heter «UrticaOpenPouch» overalt, skrevet i ett ord. Navnet oversettes ikke. Det står i `APPNAVN`, og adressen i `APPADRESSE`.
+- Appen het Urtica OpenPouchDesigner til og med v0.54.0. `APP_ID` og nøklene i localStorage har fortsatt det gamle navnet og må ikke endres, ellers åpnes ikke gamle design. `Urtica_OpenPouchDesigner.html` sender til `UrticaOpenPouch.html` i samme mappe. Den gamle nettadressen sendes ikke videre (brukerens valg). Lag aldri et repo med det gamle navnet, for da slutter GitHubs videresending.
 - En D-ring sitter alltid i en stropp på lommeboken, aldri på hanken eller remmen.
 - Mål er alltid mm internt. cm er standard på skjermen, mm kan velges, tommer finnes ikke som enhet (bare i arknavnet 12 × 12 inch), og komma er desimaltegn.
 - Nivået Nybegynner har bare de enkleste modellene og ingen glidelås noe sted: klaff (flat), flat snorepose, lommetørkleetui, rulleetui med én rad lommer, og nålebok, og høyst én enkel lomme. `forNybegynner` gir endringene som trengs, og `ERFARENVALG` valgene som skjules. Japanske modeller finnes bare i Erfaren.
@@ -44,7 +45,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - `stoffliste` gir minste stoffstykke per del. Skjermen og syveiledningen bruker samme liste.
 - `biteRutenett` gir radene og skjøtene (`oppsett`, `stoffer`), og `sashikoVedSkjoet` klipper sashikoen til en stripe over dem. `leggTilApplikasjon` lager deler av de lukkede formene i motivet (`motivFormer`), og kjøres etter bitene. `overraskDesign` er knappen «Overrask meg».
 - `delIBiter` kjøres sist i `bygg` og deler ytterstoffet i et rutenett (`klippPoly` tåler innbuktede former). Hele delen blir stående til fôr og tilklipping, med `delt`, `biter` og `skjoeter`. Egne mønstre til bitene har `bit: true`.
-- Deling: `lagKode` og `lesKode` pakker hele designet i en kode (`UPD1-`), og `lesKode` går alltid gjennom `lesDesignfil`. Gamle koder skal alltid kunne åpnes (se `GAMMEL` i `tests/deling.test.js`). `delingsbase` i appen gir adressen til lenken. Fra filer og nettvisningen peker den til GitHub Pages (`DELINGSADRESSE`), så adressen må ikke endres.
+- Deling: `lagKode` og `lesKode` pakker hele designet i en kode (`UPD1-`), og `lesKode` går alltid gjennom `lesDesignfil`. Gamle koder skal alltid kunne åpnes (se `GAMMEL` i `tests/deling.test.js`). `delingsbase` i appen gir adressen til lenken. Fra filer og nettvisningen peker den til GitHub Pages (`APPADRESSE`), så adressen må ikke endres.
 - Broderi: `broderes` sier hva som sys i broderimaskin, `broderiPlan` fordeler det på plasseringer av rammen (`rammer` på mønsteret og på delene), `broderiLoep` lager forsting, beanstitch eller redwork (`redworkGraf`) etter `details.brosting`, `broderiOrdre` legger på hopp og festesting, og `lagDST`, `lagJEF`, `lagPES`, `lagVP3` og `lagEXP` skriver filene (`BRODERIFORMAT`). Nye sømtyper må ha tråd i både `JEF_TRAAD` og `PEC_TRAAD`, og naboer må ha ulik tråd, ellers stopper ikke maskinen. Midten av rammen er alltid midten av det som sys.
 - Simulering: `broderiSteg` gjør `broderiOrdre` om til steg og stopp i mm. Appen tegner dem på lerret (`sim`), og klassen `simulerer` gir dem plassen.
 - Tetthet: `broderiTetthet` teller stikk innen 0,5 mm, `broderiVurdering` gir grad og grunner, og `broderiForslag` prøver endringer uten å røre målene på lommeboken. Rammene står i `RAMMELISTE`.
