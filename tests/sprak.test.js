@@ -63,6 +63,18 @@ test('språk: ingen norsk tekst står igjen i skjema, syveiledning, mønster og 
       s.designNavn = 'X'; const m = k.bygg(s); m.varsler.forEach((v) => k.t(v)); m.info.forEach((v) => k.t(v[0]));
       k.genererPDF(k.byggTegning(s, m.deler, { papir: { w: 190, h: 277 }, kontrollrute: true }), { flislagt: true, format: 'A4', sy: k.syveiledning(s) });
     }
+    /* valg det ikke er plass til, og hemmelig lomme i siden, i begge enheter */
+    const smaa = ['cm', 'mm'].flatMap((enhet) => [[['base.bredde', 80], ['base.hoyde', 60], ['base.dybde', 30], ['base.klaff.hoyde', 40]], [['base.dybde', 25], ['base.klaff.vinger', 'paasatt'], ['details.sidelomme.paa', true], ['details.hemmelig.type', 'side']],
+      [['base.dybde', 45], ['base.klaff.vinger', 'paasatt'], ['details.hemmelig.type', 'side'], ['details.hemmelig.lukking', 'trykknapp']], [['base.dybde', 60], ['details.hemmelig.type', 'side'], ['details.hemmelig.lukking', 'borrelaas']],
+      [['base.klaff.hoyde', 40], ['details.hemmelig.type', 'klaffinn']], [['base.dybde', 20], ['details.hemmelig.type', 'bunn']], [['base.type', 'snorepose'], ['base.bredde', 90], ['base.hoyde', 90]], [['base.type', 'glidelaas'], ['base.bredde', 110], ['base.hoyde', 70]]].map((l) => d(['enhet', enhet], ...l)));
+    for (const s of smaa) {
+      const m = k.bygg(s); m.varsler.forEach((v) => k.t(v)); m.deler.forEach((q) => { k.t(q.navn); q.symboler.forEach((x) => x.tekst && k.t(x.tekst)); }); k.syrekkefolge(s).forEach((x) => k.t(x)); k.t(k.hemRaad(s));
+      for (const f of k.FELT) if ((f.valg || f.liten) && /^(base|details)\./.test(f.sti) && f.sti !== 'details.motiv.type' && (!f.vis || f.vis(s))) { const j = k.plassSjekk(s, f); while (!j.steg()); Object.values(j.svar).forEach((v) => k.t(v)); }
+    }
+    for (const x of ['Høyden på motivet er satt til 3,5 cm, så det får plass.', 'Høyden på motivet er satt til 35 mm, så det får plass.', 'Lommen er gjort mindre, så den får plass.', 'Ikke stor nok', 'grå valg', 'Behold den mindre avrundingen']) k.t(x);
+    /* deler som er større enn arket til penplotter og vinylkutter */
+    for (const ut of ['plotter', 'kutter']) { const s = d(['ui.utskrift', ut]); k.flett(s.base, k.MALER.veske.base); k.limRaad(s).split(/(?<=[.:]) /).forEach((x) => k.t(x)); k.byggTegning(s, k.bygg(s).deler, { papir: k.arkFlate(k.valgtArk(s)) }); }
+    for (const x of ['begge arkene', 'Større enn arket, og derfor delt i biter:', 'Er et valg grått, står det hva som må endres.', 'En del deles bare når den er større enn arket.', 'Du fortsetter der du var.', 'Et nytt design starter du under Mine design.']) k.t(x);
     const mangler = Object.keys(k.MANGLER);
     k.settSpraak('nb');
     assert.deepEqual(mangler, [], kode);

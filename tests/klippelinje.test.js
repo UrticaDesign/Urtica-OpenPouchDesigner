@@ -56,3 +56,28 @@ test('bretten i bunnen stopper ved de utklipte firkantene', () => {
 test('klippemerkene ved brettene holder seg innenfor klippelinjen', () => {
   for (const r of [5, 10]) { const d = { hakk: [], brettStreker: [[[0, 0], [100, 0]]], dalStreker: [] }, l = k.broderiKantmerker(d, Math.min(6, r - 1)); assert.equal(l.length, 2); assert.ok(Math.abs(l[0][1][0]) <= r - 1 + 1e-6); }
 });
+
+test('hakk begynner på klippelinjen og krysser ikke hverandre, og hjørner som går innover, har ett rett klipp', () => {
+  const side = (a, b, c) => kr(mi(b, a), mi(c, a)), krysser = (a, b, c, d) => side(a, b, c) * side(a, b, d) < -1e-6 && side(c, d, a) * side(c, d, b) < -1e-6;
+  const kant = (p, l) => Math.min(...l.map((a, i) => avstand(p, a, l[(i + 1) % l.length]))), lag = k.hakkStreker;
+  let navn = '';
+  k.hakkStreker = function (state, om, s, bredde, klipp) {
+    const ut = lag(state, om, s, bredde, klipp), n = om.pkt.length;
+    ut.forEach((h, i) => {
+      assert.ok(kant(h[0], klipp) < 0.35 && (h.length < 3 || kant(h[2], klipp) < 0.35), navn + ': et hakk ligger løst');
+      for (let j = i + 1; j < ut.length; j++) for (let a = 1; a < h.length; a++) for (let b = 1; b < ut[j].length; b++) assert.ok(!krysser(h[a - 1], h[a], ut[j][b - 1], ut[j][b]), navn + ': to hakk krysser hverandre');
+    });
+    if (s > 3) om.pkt.forEach((p, i) => {
+      const e = mi(p, om.pkt[(i + n - 1) % n]), f = mi(om.pkt[(i + 1) % n], p);
+      if (Math.atan2(kr(e, f), e[0] * f[0] + e[1] * f[1]) < -0.35) assert.equal(ut.filter(h => h.length === 2 && Math.abs(Math.hypot(...mi(h[1], p)) - 2) < 1.1).length, 1, navn + ': hjørnet mangler klippet');
+    });
+    return ut;
+  };
+  try {
+    for (const id of Object.keys(k.MALER)) for (const r of [6, 10]) {
+      const s = k.lag(['nivaa', 'erfaren']), m = k.MALER[id]; k.flett(s.base, m.base); if (m.details) k.flett(s.details, m.details); s.base.soemrom = r; navn = id + ' ' + r; k.bygg(s);
+    }
+    /* målene fra den runde myntlommeboken der hakkene krysset hverandre i hjørnet ved klaffen */
+    const s = k.lag(['nivaa', 'erfaren']); k.flett(s.base, k.MALER.rundmynt.base); Object.assign(s.base.rund, { diameter: 139, utsnitt: 11, bredde: 77, lengde: 75, radius: 33 }); navn = 'rund myntlommebok'; k.bygg(s);
+  } finally { k.hakkStreker = lag; }
+});
