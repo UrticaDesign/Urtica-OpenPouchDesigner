@@ -29,6 +29,7 @@ Snoren kan komme ut i sidene eller gjennom hull midt på. Endene kan ha knute, p
 - **Pose med kiler:** 4, 6 eller 8 like kiler som møtes i bunnen. Hver kile kan ha sitt eget stoff.
 - **Pose av en rynket sirkel:** ett rundt stykke med fôr, som snoren rynker sammen.
 - **Pose av en brettet firkant:** en firkant med fôr. De fire hjørnene brettes ut så fôret synes, og snoren går i brettene.
+- **Slags snorepose:** velg Snorepose under Base, så kommer figurposene og de andre posene i en egen boks.
 - **Figurposer:** snoreposer med blader eller ører i overkanten: kanin, katt, bjørn, jordbær, gulrot, kakifrukt og blomst. De samme valgene ligger under «Pynt i overkanten» på en vanlig snorepose.
 - **Flere figurposer:** hval, fisk, fugl, kylling, sitron, appelsin og onigiri. Formen velges under «Bunnen på posen», og vinger, finner, nebb og haler under «Pynt i sidene».
 - **Kurv med pose inni:** en stiv kurv av stoff med to hanker, og en snorepose nedi. Kurven er 4 mm bredere enn posen.

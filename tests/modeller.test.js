@@ -207,7 +207,7 @@ test('Nybegynner: ingen glidelås, og bare de enkleste modellene', () => {
 });
 test('avdelingene har alle modellene, og hver mal finnes', () => {
   const s = k.standardState(); s.nivaa = 'erfaren';
-  const alle = k.AVDELINGER.flatMap((a) => a.l);
+  const alle = k.alleModeller();
   for (const type of Object.keys(k.BASENAVN)) assert.ok(alle.some((m) => m.type === type || (type === 'smaa' && m.mal)), type);
   for (const slag of Object.keys(k.SMAA)) assert.ok(alle.some((m) => m.mal && (k.MALER[m.mal].base.smaa || {}).slag === slag), slag);
   for (const m of alle) { const d = k.modellDesign(s, m); assert.deepEqual([...k.bygg(d).varsler], [], m.mal || m.type); }

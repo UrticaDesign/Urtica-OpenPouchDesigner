@@ -1,5 +1,17 @@
 # Endringer
 
+## v0.54.0 (2026-12-28)
+
+- Varianter står under hovedmodellen sin. Velg Snorepose, så ser du figurposene og de andre posene i «Slags snorepose». Liten boks og trekkspillommebok står under Brettet lommebok med klaff, og hussif er et valg under Rulleetui. Søket finner fortsatt alle.
+- Én syveiledning: syplanen til sashiko står til slutt i syveiledningen, uten setninger som alt er nevnt.
+- Handleliste øverst i syveiledningen med stoff, lukking, snor, glidelås og tråd, og ruter å krysse av i. Stoffmålet er ett stykke som alle delene får plass på.
+- Kartet over arkene er lite og står øverst i syveiledningen, i stedet for på en egen side.
+- Sashikostingene er svake på mønsteret når de følger med på eget ark, så teksten kan leses.
+- Overskriften på sashikoarket er kortere og går klar av papirkanten.
+- Før du laster ned, ser du sidene slik de blir, og hvor mange det er. Trykk på en side for å se den stor.
+- Appen husker om du sist valgte printer, projektor, penplotter eller vinylkutter.
+- Det står «Lagret» ved navnet når designet er lagret i nettleseren.
+
 ## v0.53.0 (2026-12-28)
 
 - Nedlastingen er samlet på ett sted. Trykk «Last ned» øverst eller under Eksport, velg printer, projektor, penplotter eller vinylkutter, og se hva du får. Trengs det flere filer, kommer de i én ZIP-fil.

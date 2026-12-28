@@ -56,6 +56,6 @@ test('rulleetui: lommen ligger langs sømlinjen, og de spesielle rullene er valg
     for (const x of d.symboler.filter((x) => x.poly)) { const X = x.poly.map((p) => p[0]), Y = x.poly.map((p) => p[1]); naer(Math.min(...X), d.soem.x, id); naer(Math.max(...X), d.soem.x + d.soem.w, id); naer(Math.max(...Y), d.soem.y + d.soem.h, id); }
   }
   assert.equal(til.les(erf(['base.type', 'rull'], ['base.rull.t1', { antall: 5, lengde: 100, tykk: 4 }])), 'egne');
-  const alle = [...k.AVDELINGER].flatMap((a) => [...a.l]), gammel = k.brukMal(k.standardState(), 'heklerull'); assert.ok(!alle.some((m) => ['heklerull', 'pinnerull', 'verktoyrull'].includes(m.mal)));
+  const alle = [...k.alleModeller()], gammel = k.brukMal(k.standardState(), 'heklerull'); assert.ok(!alle.some((m) => ['heklerull', 'pinnerull', 'verktoyrull'].includes(m.mal)));
   const lest = k.lesDesignfil(JSON.stringify(gammel)); assert.equal(lest.navnFra, 'heklerull'); assert.ok(k.erModell(lest, { type: 'rull' }, alle)); assert.equal(til.les(lest), 'heklerull');
 });

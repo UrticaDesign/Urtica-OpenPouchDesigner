@@ -482,6 +482,13 @@ html.installert.full main{height:calc(100dvh - max(env(safe-area-inset-top),12px
 #side3 #hoved{width:100%;margin:0 0 10px;min-height:44px}
 #kuttmotiv h3{margin:12px 0 4px;font-size:.95rem}
 #lastBoks .sjekk{min-height:36px}
+#lagret{color:var(--myk);font-size:.76rem;white-space:nowrap}
+#varianter h3{margin:12px 0 6px;font-size:.84rem}#varianter .kort:first-child{margin-top:0}
+.sidestripe{display:flex;gap:10px;overflow-x:auto;width:0;min-width:100%;box-sizing:border-box;padding:4px 2px 8px;margin:8px 0}
+.sidestripe button{flex:none;border:1px solid var(--linje,#ccd9e6);border-radius:8px;background:#fff;padding:5px;color:inherit;font:inherit;font-size:.74rem;display:grid;gap:4px;justify-items:center;cursor:pointer}
+.sidestripe button[aria-pressed=true]{border-color:#2563a8;box-shadow:0 0 0 1px #2563a8}
+.sidestripe :is(canvas,svg){height:112px;width:auto;max-width:160px;display:block;background:#fff}
+#lastStor{text-align:center}#lastStor :is(canvas,svg){width:100%;height:auto;max-height:70vh;object-fit:contain;border:1px solid #ccd9e6;border-radius:6px;background:#fff}
 </style>
 </head>
 <body class="nybegynner">
@@ -489,7 +496,7 @@ html.installert.full main{height:calc(100dvh - max(env(safe-area-inset-top),12px
 <header id="topp">
   <div id="logo"></div>
   <div id="tittel"><h1>Urtica OpenPouchDesigner</h1><div class="versjon" id="versjon"></div></div>
-  <label id="navnfelt"><span>Navn</span> <input type="text" id="navn" maxlength="60" size="16"><output id="versjonsmerke" title="Versjon av designet"></output></label>
+  <label id="navnfelt"><span>Navn</span> <input type="text" id="navn" maxlength="60" size="16"><output id="versjonsmerke" title="Versjon av designet"></output><span id="lagret" role="status"></span></label>
   <button type="button" class="knapp" id="meny" aria-expanded="false" aria-controls="valg"><span>Meny</span><small id="menynivaa"></small></button>
   <div class="topp" id="valg">
     <label>Språk <select id="spraak"></select></label>
@@ -509,6 +516,7 @@ html.installert.full main{height:calc(100dvh - max(env(safe-area-inset-top),12px
       <div id="forrige" hidden></div>
       <h3 class="delt">Modell</h3>
       <details class="boks" id="b-base" open><summary><span class="ikon"></span><span class="btekst"><h2>Velg base</h2><small class="naa"></small></span></summary><div class="innhold"><button type="button" class="knapp" id="overrask">Overrask meg</button><input type="search" id="modellsok" placeholder="Søk i modellene" aria-label="Søk i modellene" autocomplete="off" hidden><div id="baser"></div><p class="alltid" id="modelltreff" hidden>Ingen modeller passer til søket.</p><p class="hint">Her er de enkleste modellene. Alt med glidelås, dybde, bøyle eller mange lag, og de japanske modellene, finner du når du velger nivået Erfaren.</p></div></details>
+      <details class="boks" id="b-variant" open hidden><summary><span class="ikon"></span><span class="btekst"><h2></h2><small class="naa"></small></span></summary><div class="innhold" id="varianter"></div></details>
       <details class="boks" id="b-maler"><summary><span class="ikon"></span><span class="btekst"><h2>Maler</h2><small class="naa"></small></span></summary><div class="innhold"><div id="maler" class="malliste"></div><details id="andre"><summary><span>Andre maler</span> (<span id="andretall"></span>)</summary><div id="andremaler"></div></details><button type="button" class="knapp" id="tilfeldig">Tilfeldig design på denne basen</button></div></details>
       <details class="boks" id="b-maane" open data-felt><summary><span class="ikon"></span><span class="btekst"><h2>Hva skal oppi Måneposen?</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-maane"></div></div></details>
       <details class="boks" id="b-ting"><summary><span class="ikon"></span><span class="btekst"><h2>Mål en gjenstand, og få et etui som passer</h2><small class="naa"></small></span></summary><div class="innhold"><div id="gr-ting"></div><p class="alltid" id="tingrad">Velg et etui. Målene fylles inn, og du kan endre dem etterpå.</p><div id="etuier"></div></div></details>
@@ -745,6 +753,8 @@ html.installert.full main{height:calc(100dvh - max(env(safe-area-inset-top),12px
   <h3>Dette får du</h3>
   <p id="lastMoenster"></p>
   <div id="gr-lastned"></div>
+  <div id="lastSider" class="sidestripe" role="group" aria-label="Sidene i nedlastingen"></div>
+  <div id="lastStor" hidden></div>
   <p id="lastSamlet" role="status"></p>
   <p id="lastRaad"></p>
   <p class="merk" id="lastForbehold"></p>
@@ -774,7 +784,7 @@ html.installert.full main{height:calc(100dvh - max(env(safe-area-inset-top),12px
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.53.0';
+var UOPD_VERSJON = 'v0.54.0';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -2796,14 +2806,34 @@ function flett(maal, kilde) {
 /* Modellene i Base, i avdelinger. type er en base med sine egne startmål, og mal er en ferdig mal.
    En modell kan stå i flere avdelinger. */
 var AVDELINGER = [
-  { navn: 'Lommebøker', l: [{ type: 'klaff' }, { type: 'konvolutt' }, { type: 'glidelaas' }, { type: 'kort' }, { type: 'kryss' }, { type: 'rund' }, { mal: 'maanepose', erfaren: true }, { mal: 'miniboks' }, { mal: 'trekkspill' }, { mal: 'strimmel' }, { mal: 'mandel' }, { mal: 'baklomme' }, { mal: 'utensoem' }, { mal: 'rundthjoernet' }, { mal: 'origamilommebok' }, { type: 'boeyle' }] },
-  { navn: 'Poser', l: [{ type: 'snorepose' }, { mal: 'krysspose' }, { mal: 'kilepose' }, { mal: 'sirkelpose' }, { mal: 'brettetpose' }, { mal: 'kurvpose' }, { mal: 'fjaerpose' }, { mal: 'rullepose' }, { mal: 'vindupose' }, { mal: 'heklepose' }, { mal: 'filtpose' }, { mal: 'trekantpose' }, { mal: 'spiralpose' }, { mal: 'halvkule' }] },
-  { navn: 'Figurposer', erfaren: true, l: [{ mal: 'kaninpose' }, { mal: 'kattepose' }, { mal: 'bjoernepose' }, { mal: 'fuglepose' }, { mal: 'kyllingpose' }, { mal: 'hvalpose' }, { mal: 'fiskepose' }, { mal: 'jordbaerpose' }, { mal: 'gulrotpose' }, { mal: 'kakipose' }, { mal: 'sitronpose' }, { mal: 'appelsinpose' }, { mal: 'onigiripose' }, { mal: 'blomsterpose' }, { mal: 'tulipanpose' }, { mal: 'laashjerte' }, { mal: 'laasblad' }, { mal: 'laastekopp' }, { mal: 'laasugle' }, { mal: 'laasmonster' }] },
+  { navn: 'Lommebøker', l: [{ type: 'klaff' }, { type: 'konvolutt' }, { type: 'glidelaas' }, { type: 'kort' }, { type: 'kryss' }, { type: 'rund' }, { mal: 'maanepose', erfaren: true }, { mal: 'strimmel' }, { mal: 'mandel' }, { mal: 'baklomme' }, { mal: 'utensoem' }, { mal: 'rundthjoernet' }, { mal: 'origamilommebok' }, { type: 'boeyle' }] },
+  { navn: 'Poser', l: [{ type: 'snorepose' }, { mal: 'trekantpose' }, { mal: 'spiralpose' }, { mal: 'halvkule' }] },
+  { navn: 'Figurer med glidelås', erfaren: true, l: [{ mal: 'laashjerte' }, { mal: 'laasblad' }, { mal: 'laastekopp' }, { mal: 'laasugle' }, { mal: 'laasmonster' }] },
   { navn: 'Etuier og bokser', l: [{ mal: 'lommetoerkle' }, { type: 'rull' }, { type: 'omslag' }, { type: 'boks' }, { mal: 'parallell' }, { mal: 'trekantrull' }, { mal: 'tannboerste', erfaren: true }, { mal: 'toalettmappe' }, { mal: 'stoffboks' }, { mal: 'skaal' }, { mal: 'kurv' }] },
   { navn: 'Til bok, vegg og arm', l: [{ mal: 'pennebaand' }, { mal: 'permetui' }, { mal: 'idlomme' }, { mal: 'organiser' }, { mal: 'haandleddslomme' }] },
-  { navn: 'Sy og reparere', l: [{ mal: 'naalebok' }, { mal: 'hussif' }, { type: 'skrin' }, { mal: 'seksside' }] },
+  { navn: 'Sy og reparere', l: [{ mal: 'naalebok' }, { type: 'skrin' }, { mal: 'seksside' }] },
   { navn: 'Japanske modeller', erfaren: true, tekst: 'Azuma-bukuro er ett langt stykke som brettes og sys til en pose. Kinchaku er en snorepose som ble båret i beltet i Edo-tiden. Gamaguchi er en bøylelommebok, og hører til tiden fra Meiji. Shingen-bukuro er en rund snorepose til yukata. Sukiyabukuro holder det du trenger til teseremonien. Tabako-ire ble båret i beltet med tobakk i. Hakoseko var en papirlommebok, brukt av kvinner ved hoffet og i samuraifamilier.', l: [{ type: 'azuma' }, { type: 'kome' }, { mal: 'shingen' }, { mal: 'kinchaku' }, { mal: 'sukiyabukuro' }, { mal: 'tabakoire' }, { type: 'hakoseko' }, { mal: 'gamaguchi' }] }
 ];
+/* Varianter av en modell. De står i en egen boks når modellen er valgt, og ikke i listen over modeller. */
+var VARIANTER = {
+  klaff: { navn: 'Slags lommebok', l: [['', ['miniboks', 'trekkspill']]] },
+  snorepose: { navn: 'Slags snorepose', l: [['Andre poser', ['krysspose', 'kilepose', 'sirkelpose', 'brettetpose', 'kurvpose', 'fjaerpose', 'rullepose', 'vindupose', 'heklepose', 'filtpose', 'tulipanpose']],
+    ['Figurer', ['kaninpose', 'kattepose', 'bjoernepose', 'fuglepose', 'kyllingpose', 'hvalpose', 'fiskepose', 'jordbaerpose', 'gulrotpose', 'kakipose', 'sitronpose', 'appelsinpose', 'onigiripose', 'blomsterpose']]] }
+};
+/* Variantene som finnes på nivået som er valgt, gruppert */
+function varianter(state, type) {
+  return !VARIANTER[type] ? [] : VARIANTER[type].l.map(function (g) {
+    return { navn: g[0], l: g[1].filter(function (id) { return state.nivaa === 'erfaren' || !trengerErfaren(brukMal(state, id)); }) };
+  }).filter(function (g) { return g.l.length; });
+}
+/* Alle modeller og varianter i én liste */
+function alleModeller() {
+  return AVDELINGER.flatMap(function (a) { return a.l; }).concat(Object.keys(VARIANTER).flatMap(function (n) { return VARIANTER[n].l.flatMap(function (g) { return g[1].map(function (id) { return { mal: id }; }); }); }));
+}
+/* Hovedmodellen til designet når det er en modell med varianter, ellers '' */
+function hovedmodell(s) {
+  return Object.keys(VARIANTER).filter(function (n) { return erModell(s, { type: n }, alleModeller()) || VARIANTER[n].l.some(function (g) { return g[1].some(function (id) { return erModell(s, { mal: id }, []); }); }); })[0] || '';
+}
 function modellDesign(state, m) {
   if (m.mal) return brukMal(state, m.mal);
   var s = standardState(); s.nivaa = state.nivaa; s.base.type = m.type;
@@ -8257,6 +8287,43 @@ function utskriftRaad(state) {
   if (state.ui.utskrift !== 'skriver') return '';
   return state.ui.kontrollrute ? 'Skriv ut i 100 %, og mål kontrollruten (5 × 5 cm) før du klipper.' : 'Skriv ut i 100 %, og mål en av mållinjene med linjal før du klipper.';
 }
+/* Det som må kjøpes eller finnes fram. Mål som bare beskriver lommeboken, er ikke med. */
+var IKKEKJOEP = /^(Ferdig|Utbrettet|Fra overkanten|Bunnen|Lukket|Åp|Rullet|Krysset|Kurven|Firkanten|Bredde|Sirkelen|Den |Kanten|Kant som|Hull langs|Høyde|Søm langs|De skrå|Hele strimmelen|Knappen,|Spalte|Vindu|Rundt|Lommen,|Flat|Dybde|Hver|Stripen|Avstand|Strimmelen|Største|Båndet, rundt|Fold i bunnen|Nålepute|Merkelapp|Glidelås, lengde på tennene|Forsterkning)/;
+/* Ett stykke stoff som alle delene får plass på: delene legges i rader, de høyeste først */
+function stoffstykke(rader) {
+  var l = [], W = 0;
+  rader.forEach(function (r) { for (var i = 0; i < r.antall; i++) l.push(r.maal); W = Math.max(W, r.maal[0]); });
+  W = Math.max(W, 500); l.sort(function (a, b) { return b[1] - a[1]; });
+  var x = 0, y = 0, h = 0, bredest = 0;
+  l.forEach(function (m) { if (x && x + m[0] > W) { y += h; x = h = 0; } if (!x) h = m[1]; x += m[0]; bredest = Math.max(bredest, x); });
+  return [Math.ceil(bredest / 10) * 10, Math.ceil((y + h) / 10) * 10];
+}
+function handleliste(state, sting) {
+  var m = bygg(state), grupper = {}, ut = [];
+  stoffliste(state, m).forEach(function (r) { var k = r.ytter && state.details.biter.type !== 'ingen' ? 'Ytterstoff' : r.stoff; (grupper[k] = grupper[k] || []).push(r); });
+  Object.keys(grupper).forEach(function (k) { ut.push(t(k) + ': ' + maalTekst(state, stoffstykke(grupper[k]))); });
+  /* lukkinger som ikke har mål, telles på merkene. Skal delen klippes flere ganger, er ikke antallet sikkert. */
+  [['Trykknapp', /^Trykknapp$/], ['Knapp', /^Knapp$/], ['Borrelås', /^Borrelås$/], ['Hekte og malje', /^Hekte, på fôret$/]].forEach(function (q) {
+    var n = 0, usikker = false;
+    m.deler.forEach(function (d) { d.symboler.forEach(function (y) { if (q[1].test(y.tekst || '')) { n++; if (d.antall.ytter > 1 || d.antall.for > 1) usikker = true; } }); });
+    if (n) ut.push(t(q[0]) + (usikker ? ', ' + t('én til hvert merke') : ': ' + n + ' ' + t('stk')));
+  });
+  m.info.forEach(function (i) { if (!IKKEKJOEP.test(i[0])) ut.push(t(i[0]) + ': ' + maalTekst(state, i[1])); });
+  ut.push(t('Sytråd'));
+  if (sting) ut.push(t('Sashikotråd: omtrent ' + sashikoMeter(state) + ' m') + ', ' + t('og en sashikonål'));
+  if (harBroderi(state)) ut.push(t('Broderitråd og stabilisator til rammen'));
+  return ut;
+}
+function sashikoMeter(state) {
+  var s = sashikoArkState(state), d = s.details.sashiko;
+  return Math.ceil(sashikoDeler(s, false).reduce(function (sum, x) { return sum + redworkGraf(x.sashiko).kanter.reduce(function (n, e) { return n + linjeLengde(e.p); }, 0) * (erHito(s) ? 2 : 1) * d.traad * TRAADTILLEGG * x.antall.ytter / 1000; }, 0));
+}
+/* Setningene i syplanen som ikke alt står i syveiledningen, så de to blir én */
+function samletPlan(plan, steg) {
+  var har = {}; function del(x) { return x.split(/(?<=[.:]) /); }
+  steg.forEach(function (x) { del(x).forEach(function (q) { har[q] = true; }); });
+  return Object.assign({}, plan, { steg: plan.steg.map(function (x) { return del(x).filter(function (q) { return !har[q]; }).join(' '); }).filter(function (x) { return x && !/^[^ ]+, [^ ]+( [^ ]+)?\.$/.test(x); }) });
+}
 function syveiledning(state) {
   var m = bygg(state);
   return {
@@ -8268,7 +8335,7 @@ function syveiledning(state) {
       }).join(', ') + (d && d.klippTillegg ? '. ' + t(d.klippTillegg) : '');
     }),
     maal: m.info.map(function (i) { return t(i[0]) + ': ' + maalTekst(state, i[1]); }).join('. ') + '. ' + t('Sømrom') + ': ' + maalTekst(state, [state.base.soemrom]) + '.',
-    utskrift: utskriftRaad(state),
+    utskrift: utskriftRaad(state), handle: handleliste(state, sashikoForHaand(state)),
     forbehold: FORBEHOLD.moenster + (harBroderi(state) ? ' ' + FORBEHOLD.broderi : ''),
     brett: m.deler.some(function (d) { return d.brettStreker.length || d.dalStreker.length; }) ? brettforklaring(state) : '',
     steg: syrekkefolge(state)
@@ -10263,11 +10330,23 @@ function pdfSideOps(tegning, prosj, sideHoydeMm, klippRekt, skala, inkluderTekst
 }
 
 /* Syveiledningen som linjer med y-plass, brutt til bredden. h er samlet høyde. */
+var SYBREDDE = 1.11; /* delTekst regner bokstavene bredere enn de er i Helvetica. Kontrollert mot målene i PDF-en. */
 function syBlokk(sy, bredde, faktor) {
   var ut = [], y = 0;
+  /* to kolonner med ruter å krysse av i */
+  function avkryss(liste) {
+    var size = 3.5 * (faktor || 1);
+    for (var i = 0; i < liste.length; i += 2) {
+      var par = [liste[i], liste[i + 1] || ''].map(function (s) { return s ? delTekst(s, size, false, 'sans-serif', bredde / 2 - 8) : []; }), n = Math.max(par[0].length, par[1].length), rad = [];
+      par.forEach(function (l, k) { l.forEach(function (str, j) { rad.push({ x: k * bredde / 2 + 5, y: y + size * 1.35 * (j + 1) + 0.8, str: str, size: size, fet: false, rute: !j }); }); });
+      rad.sort(function (a, b) { return a.y - b.y; }).forEach(function (l, j) { l.ny = !j; ut.push(l); });
+      y += n * size * 1.35 + 0.8;
+    }
+  }
+  function nummer(liste) { liste.forEach(function (st, i) { avsnitt((i + 1) + '. ' + t(st), 3.5, false, 0.6); }); }
   function avsnitt(str, size, fet, luft) {
     size *= faktor || 1;
-    delTekst(str, size, fet, 'sans-serif', bredde - 5).forEach(function (l, i) {
+    delTekst(str, size, fet, 'sans-serif', (bredde - 5) * SYBREDDE).forEach(function (l, i) {
       y += size * 1.35 + (i ? 0 : luft);
       ut.push({ x: i && /^\d+\. /.test(str) ? 5 : 0, y: y, str: l, size: size, fet: fet, ny: !i });
     });
@@ -10276,22 +10355,26 @@ function syBlokk(sy, bredde, faktor) {
   avsnitt(sy.maal, 3.5, false, 1);
   if (sy.utskrift) avsnitt(t(sy.utskrift), 3.5, true, 1);
   if (sy.forbehold) avsnitt(t(sy.forbehold), 3, true, 0.5);
+  if (sy.handle) { avsnitt(t('Dette trenger du'), 3.8, true, 2); avkryss(sy.handle); }
   avsnitt(t(sy.delerTittel || 'Klipp (minste stoffstykke, med sømrom)'), 3.8, true, 2);
   sy.deler.forEach(function (d) { avsnitt(d, 3.5, false, 0); });
   avsnitt(t('Sy'), 3.8, true, 2);
   if (sy.brett) avsnitt(t(sy.brett), 3.5, false, 0);
-  sy.steg.forEach(function (st, i) { avsnitt((i + 1) + '. ' + t(st), 3.5, false, 0.6); });
+  nummer(sy.steg);
+  if (sy.plan) { avsnitt(sy.plan.tittel, 3.8, true, 2.5); avsnitt(sy.plan.maal, 3.5, false, 0); sy.plan.deler.forEach(function (d) { avsnitt(d, 3.5, false, 0); }); nummer(sy.plan.steg); }
   return { linjer: ut, h: y + 3 };
 }
 function syOps(blokk, x, y, sideHoyde) {
-  return blokk.linjer.map(function (l) { return pdfTekstOp(x + l.x, y + l.y, l.str, l.size, sideHoyde, l.fet ? 'F2' : 'F1'); }).join('');
+  function mm(v) { return (v * PDF_PT).toFixed(2); }
+  return blokk.linjer.map(function (l) { return (l.rute ? '0.2 0.2 0.2 RG 0.6 w [] 0 d\n' + mm(x + l.x - 4.6) + ' ' + mm(sideHoyde - y - l.y - 0.4) + ' 3 3 re S\n'.replace('3 3', mm(3) + ' ' + mm(3)) : '') + pdfTekstOp(x + l.x, y + l.y, l.str, l.size, sideHoyde, l.fet ? 'F2' : 'F1'); }).join('');
 }
 /* Syveiledningen delt på så mange sider den trenger. Et avsnitt deles ikke. */
-function sySider(blokk, hoyde) {
+function sySider(blokk, hoyde, foerste) { /* foerste: høyden på den første siden, når det står noe over */
+  var full = hoyde; if (foerste) hoyde = foerste;
   var ut = [], topp = 0, side = [], avsnitt = [];
   function legg() {
     if (!avsnitt.length) return;
-    if (side.length && avsnitt[avsnitt.length - 1].y - topp > hoyde) { ut.push(side); side = []; topp = avsnitt[0].y - avsnitt[0].size * 1.35; }
+    if (side.length && avsnitt[avsnitt.length - 1].y - topp > hoyde) { ut.push(side); side = []; hoyde = full; topp = avsnitt[0].y - avsnitt[0].size * 1.35; }
     avsnitt.forEach(function (l) { side.push(Object.assign({}, l, { y: l.y - topp })); });
     avsnitt = [];
   }
@@ -10338,30 +10421,57 @@ function byggPDFSider(tegning, innst) {
       [[PDF_MARG, PDF_MARG], [papir.w - PDF_MARG, PDF_MARG], [PDF_MARG, papir.h - PDF_MARG], [papir.w - PDF_MARG, papir.h - PDF_MARG]].forEach(function (hj) {
         ops += korsOps(hj[0], hj[1], 4, papir.h);
       });
-      flisSider.push({ w: papir.w, h: papir.h, ops: ops, merkelapp: flisMerk(c, r2) });
+      flisSider.push({ w: papir.w, h: papir.h, ops: ops, merkelapp: flisMerk(c, r2), kol: c, rad: r2, slag: 'moenster' });
     }
   }
 
   /* Sidetall på alle utskriftsark, nederst i margen (utenfor mønsteret):
      oversiktskart = side 1, deretter flisene, kalibrering til slutt. */
   /* Syveiledningen står på oversiktskartet når det er plass, ellers på en egen side */
-  var blokk = innst.sy ? syBlokk(innst.sy, ix) : null, syPaaKart = false;
-  if (blokk && innst.oversiktskart !== false) syPaaKart = iy - 20 - ((tegning.deler.length + 4) * 4.5 + 8) - blokk.h >= 90;
-  var egneSy = blokk && !syPaaKart ? sySider(blokk, papir.h - 2 * PDF_MARG - 8) : [];
-  var antSider = egneSy.length + (innst.oversiktskart !== false ? 1 : 0) + flisSider.length + (egenSide ? 1 : 0);
+  var blokk = innst.sy ? syBlokk(innst.sy, ix) : null, syH = iy - 8;
+  var lite = blokk && innst.oversiktskart !== false ? liteKart() : null; /* er det en syveiledning, står kartet lite øverst i den og trenger ikke egen side */
+  if (blokk && sySider(blokk, syH, lite ? syH - lite.h : 0).length > 1) { var tett = syBlokk(innst.sy, ix, 0.92); if (sySider(tett, syH, lite ? syH - lite.h : 0).length < sySider(blokk, syH, lite ? syH - lite.h : 0).length) blokk = tett; }
+  var egneSy = blokk ? sySider(blokk, syH, lite ? syH - lite.h : 0) : [], stortKart = innst.oversiktskart !== false && !lite && flisSider.length > 1; /* ett ark trenger ikke kart */
+  var antSider = egneSy.length + (stortKart ? 1 : 0) + flisSider.length + (egenSide ? 1 : 0);
   var sideNr = 0, sideFoer = innst.sideFoer || 0, sideSum = innst.sideSum || antSider;
 
+  /* hvilke ark en del ligger på, for eksempel 1A-2B */
+  function flisSpenn(d) {
+    function i(v, n, maks) { return Math.min(maks - 1, Math.max(0, Math.floor(v / n))); }
+    var y0 = d.pos.y + tegning.tittelHoyde, fra = flisMerk(i(d.pos.x - 0.01, ix, kol), i(y0 - 0.01, iy, rad)), til = flisMerk(i(d.pos.x + d.b.w + 0.01, ix, kol), i(y0 + d.b.h + 0.01, iy, rad));
+    return fra === til ? fra : fra + '-' + til;
+  }
+  function kontrollNotat() {
+    if (!tegning.kontroll) return egenSide ? 'Kontrollruten fikk ikke plass på arkene med mønster, og står på siste side.' : 'Kontrollruten er slått av. Skriv ut i 100 %, og mål en av mållinjene med linjal.';
+    var kf = tegning.fliser.filter(function (f) { return tegning.kontroll.x >= f.x && tegning.kontroll.x < f.x + f.w && tegning.kontroll.y >= f.y && tegning.kontroll.y < f.y + f.h; })[0];
+    return 'Kontrollruten (50 x 50 mm, grå strek) står på ark ' + kf.merke + '. Skriv ut i 100 %, og mål den før du klipper.';
+  }
+  function liteKart() {
+    var s = Math.min(70 / tegning.arkW, (flisSider.length > 1 ? 52 : 34) / tegning.arkH), kw = tegning.arkW * s, x0 = PDF_MARG + kw + 8, y = 4, linjer = [];
+    function p(q) { return [PDF_MARG + q[0] * s, PDF_MARG + 5 + q[1] * s]; }
+    function skriv(str, size, fet) { delTekst(str, size, fet, 'sans-serif', ix - kw - 10).forEach(function (l, i) { linjer.push([x0 + (i ? 3 : 0), y, l, size, fet]); y += size * 1.35; }); }
+    skriv(t('Slik ligger delene på arkene'), 3.8, true);
+    tegning.deler.forEach(function (d) { skriv(t(d.navn) + ': ' + t('ark') + ' ' + flisSpenn(d) + (d.snudd ? ', ' + t('snudd') : ''), 3.2); });
+    skriv(t(kontrollNotat()), 3.2);
+    if (flisSider.length > 1) skriv(t('Klipp mønsterarkene, og lim dem sammen etter koordinatene (1A, 2B ...).'), 3.2);
+    var ops = pdfSideOps(tegning, p, papir.h, null, s, false).ops;
+    flisSider.forEach(function (f) {
+      var a = p([f.kol * ix, f.rad * iy]), b = p([Math.min((f.kol + 1) * ix, tegning.arkW), Math.min((f.rad + 1) * iy, tegning.arkH)]), mm = function (v) { return (v * PDF_PT).toFixed(2); };
+      ops += '0.6 0.6 0.6 RG 0.5 w [] 0 d\n' + mm(a[0]) + ' ' + mm(papir.h - b[1]) + ' ' + mm(b[0] - a[0]) + ' ' + mm(b[1] - a[1]) + ' re S\n' + pdfTekstOp(a[0] + 1.2, a[1] + 4, f.merkelapp, 3.4, papir.h, 'F2');
+    });
+    ops += linjer.map(function (l) { return pdfTekstOp(l[0], PDF_MARG + 5 + l[1], l[2], l[3], papir.h, l[4] ? 'F2' : 'F1'); }).join('');
+    return { ops: ops, h: Math.max(tegning.arkH * s + 2, y) + 1 };
+  }
+
   /* Side 1: oversiktskart (monteringskart) med deloversikt i tekst */
-  if (innst.oversiktskart !== false) {
+  if (stortKart) {
     var delerPa = tegning.deler || [];
     var notater = [];
     if (!tegning.maalSjekk) notater.push('Målesjekken er slått av: delenes mål står i deloversikten.');
-    if (tegning.kontroll) { var kf = tegning.fliser.filter(function (f) { return tegning.kontroll.x >= f.x && tegning.kontroll.x < f.x + f.w && tegning.kontroll.y >= f.y && tegning.kontroll.y < f.y + f.h; })[0]; notater.push('Kontrollruten (50 x 50 mm, grå strek) står på ark ' + kf.merke + '. Skriv ut i 100 %, og mål den før du klipper.'); }
-    else if (egenSide) notater.push('Kontrollruten fikk ikke plass på arkene med mønster, og står på siste side.');
-    else notater.push('Kontrollruten er slått av. Skriv ut i 100 %, og mål en av mållinjene med linjal.');
+    notater.push(kontrollNotat());
     var nLinjer = delerPa.length + notater.length + 1;
-    var listeHoyde = (nLinjer + 1) * 4.5 + 8, syHoyde = syPaaKart ? blokk.h : 0;
-    var s = Math.min(ix / tegning.arkW, (iy - 20 - listeHoyde - syHoyde) / tegning.arkH);
+    var listeHoyde = (nLinjer + 1) * 4.5 + 8;
+    var s = Math.min(ix / tegning.arkW, (iy - 20 - listeHoyde) / tegning.arkH);
     if (s <= 0) s = Math.min(ix / tegning.arkW, (iy - 20) / tegning.arkH);
     var oversikt = pdfSideOps(tegning, function (p) { return [PDF_MARG + p[0] * s, PDF_MARG + 10 + p[1] * s]; }, papir.h, null, s, false);
     var oOps = oversikt.ops +
@@ -10389,15 +10499,10 @@ function byggPDFSider(tegning, innst) {
     }
     /* Deloversikt: navn, klippestørrelse og hvilke fliser hver del ligger på */
     var yTekst = papir.h - PDF_MARG - listeHoyde + 6;
-    if (syPaaKart) oOps += syOps(blokk, PDF_MARG, papir.h - PDF_MARG - listeHoyde - syHoyde, papir.h);
     oOps += pdfTekstOp(PDF_MARG, yTekst, t('Deloversikt (klippestørrelse):'), 4, papir.h);
     yTekst += 4.5;
     delerPa.forEach(function (d) {
-      var cf = Math.min(kol - 1, Math.max(0, Math.floor((d.pos.x - 0.01) / ix)));
-      var ct = Math.min(kol - 1, Math.max(0, Math.floor((d.pos.x + d.b.w + 0.01) / ix)));
-      var rf = Math.min(rad - 1, Math.max(0, Math.floor((d.pos.y + tegning.tittelHoyde - 0.01) / iy)));
-      var rt = Math.min(rad - 1, Math.max(0, Math.floor((d.pos.y + tegning.tittelHoyde + d.b.h + 0.01) / iy)));
-      var span = (cf === ct && rf === rt) ? flisMerk(cf, rf) : flisMerk(cf, rf) + '-' + flisMerk(ct, rt);
+      var span = flisSpenn(d);
       oOps += pdfTekstOp(PDF_MARG, yTekst, t(d.navn) + ': ' + iEnhet({ enhet: tegning.enhet }, fmtMaal((d.maal || d.b).w) + ' × ' + fmtMaal((d.maal || d.b).h) + ' mm') + (d.snudd ? ', ' + t('snudd') : '') + ', ' + t('flis') + ' ' + span + ' (' + t(d.klippTekst || 'Klipp ' + d.klippAntall + 'x') + ')', 3.5, papir.h);
       yTekst += 4.5;
     });
@@ -10413,17 +10518,20 @@ function byggPDFSider(tegning, innst) {
     sider.push({ w: papir.w, h: papir.h, ops: oOps, oversikt: true });
   }
 
+  function leggArk() {
   flisSider.forEach(function (fs) {
     sideNr++;
     fs.ops += pdfTekstOp(PDF_MARG, papir.h - 4, t('Side ' + (sideNr + sideFoer) + ' av ' + sideSum), 3, papir.h);
     sider.push(fs);
   });
-
-  egneSy.forEach(function (b) {
-    var egen = { w: papir.w, h: papir.h, ops: syOps(b, PDF_MARG, PDF_MARG + 5, papir.h) };
+  }
+  if (!lite) leggArk();
+  egneSy.forEach(function (b, nr) {
+    var egen = { w: papir.w, h: papir.h, slag: 'sy', ops: (lite && !nr ? lite.ops : '') + syOps(b, PDF_MARG, PDF_MARG + 5 + (lite && !nr ? lite.h : 0), papir.h) };
     egen.ops += pdfTekstOp(PDF_MARG, papir.h - 4, t('Side ' + (++sideNr + sideFoer) + ' av ' + sideSum), 3, papir.h);
     sider.push(egen);
   });
+  if (lite) leggArk();
 
   /* Siste side: kalibrering med 1:1-kontrollrute */
   if (egenSide) {
@@ -10445,7 +10553,7 @@ function byggPDFSider(tegning, innst) {
     sider.push({ w: papir.w, h: papir.h, ops: kOps, kalibrering: true });
   }
   /* øverst i margen på første side, utenfor mønsteret */
-  if (innst.raad) (innst.merke ? flisSider : sider.slice(0, 1)).forEach(function (q) { q.ops += pdfTekstOp(PDF_MARG, PDF_MARG - 2, t(innst.raad), 4, papir.h, 'F2'); });
+  if (innst.raad) (innst.merke ? flisSider : sider.slice(0, 1)).forEach(function (q) { var str = t(innst.raad); q.ops += pdfTekstOp(PDF_MARG + 6, PDF_MARG - 2, str, Math.min(4, 4 * (ix - 12) / tekstBredde(str, 4)), papir.h, 'F2'); });
 
   return sider;
 }
@@ -10477,14 +10585,18 @@ function sirkelOps(cx, cy, r, sideHoydeMm) {
 }
 
 /* innst.mer er flere tegninger i samme PDF, som [tegning, innst]. Da går sidetallene gjennom hele filen. */
-function genererPDF(tegning, innst) {
+/* Sidene i PDF-en, før de skrives til en fil. Forhåndsvisningen tegner de samme sidene. */
+function pdfSider(tegning, innst) {
   var bolker = (tegning ? [[tegning, innst || { flislagt: false, format: 'A4' }]] : innst.sy ? [[null, innst]] : []).concat(innst && innst.mer || []);
   function lag(b, tillegg) { return b[0] ? byggPDFSider(b[0], Object.assign({}, b[1], tillegg)) : syAleine(b[1].sy); }
   var antall = bolker.length > 1 ? bolker.map(function (b) { return lag(b, {}).length; }) : [], sum = antall.reduce(function (n, v) { return n + v; }, 0), foer = 0, sider = [];
   bolker.forEach(function (b, i) { sider = sider.concat(lag(b, sum ? { sideFoer: foer, sideSum: sum } : {}).map(function (q, nr) { q.egenLogo = !!b[0] && !b[1].flislagt && !nr; return q; })); foer += antall[i] || 0; });
-  var objekter = [], barn = [], neste = 9;
+  sider.forEach(function (side) { if (!side.egenLogo) side.ops += margLogoOps(side.w, side.h); }); /* hele mønsteret på én side har logoen i tegningen */
+  return sider;
+}
+function genererPDF(tegning, innst) {
+  var sider = pdfSider(tegning, innst), objekter = [], barn = [], neste = 9;
   sider.forEach(function (side) {
-    if (!side.egenLogo) side.ops += margLogoOps(side.w, side.h); /* hele mønsteret på én side har logoen i tegningen */
     var pNr = neste++, iNr = neste++;
     barn.push(pNr + ' 0 R');
     objekter[pNr] = '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + (side.w * PDF_PT).toFixed(2) + ' ' + (side.h * PDF_PT).toFixed(2) + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R /F4 6 0 R /F5 7 0 R /F6 8 0 R >> >> /Contents ' + iNr + ' 0 R >>';
@@ -10588,6 +10700,8 @@ function utskriftTegning(state) {
   var f = valgtArk(state), ui = state.ui, proj = ui.utskrift === 'projektor';
   var g = byggTegning(state, bygg(state).deler, { papir: arkFlate(f, ui.utskrift === 'kutter' ? ui.kuttMarg : undefined), tett: ui.utskrift === 'plotter', maalSjekk: ui.maalSjekk, kontrollrute: ui.kontrollrute, mork: proj && ui.projFarge === 'mork', strek: proj ? ui.projStrek : 0, grid: proj && ui.projRuter ? 50 : 0 });
   g.format = f;
+  /* stingene er svake på mønsteret når de står tydelig på et eget ark, så teksten kan leses */
+  if (ui.utskrift === 'skriver' && ui.medSashiko && sashikoForHaand(state)) g.lagOppsett['layer-sashiko'] = Object.assign({}, g.lagOppsett['layer-sashiko'], { farge: '#ecc4d8', bredde: 0.2 });
   return g;
 }
 function erPlotter(state) { return state.ui.utskrift === 'plotter' || state.ui.utskrift === 'kutter'; }
@@ -10595,7 +10709,7 @@ function erPlotter(state) { return state.ui.utskrift === 'plotter' || state.ui.u
 function sashikoArket(state) {
   var ui = state.ui, f = ui.utskrift === 'projektor' || (ui.utskrift === 'skriver' && ui.papir === 'hel') ? null : ui.utskrift === 'skriver' && ui.papir === 'a3' ? 'A3' : 'A4';
   var g = sashikoTegning(state, { papir: f && arkFlate(f), format: f, speil: ui.sashSpeil });
-  return [g, { flislagt: !!f, format: f || 'A4', oversiktskart: false, merke: 'S', raad: f ? 'Sashikoark. ' + (utskriftRaad(state) || 'Skriv ut i 100 %.') : '', sy: sashikoPlan(state, ui.sashSpeil) }];
+  return [g, { flislagt: !!f, format: f || 'A4', oversiktskart: false, merke: 'S', raad: f ? 'Sashikoark. Skriv ut i 100 %.' : '', sy: sashikoPlan(state, ui.sashSpeil) }];
 }
 function pdfBytes(tekst) { var b = new Uint8Array(tekst.length); for (var i = 0; i < tekst.length; i++) b[i] = tekst.charCodeAt(i) & 255; return b; }
 /* Navnet uten stammen, og innholdet, for ett ark til penplotter eller vinylkutter. Uten f er alt i én fil. */
@@ -10610,15 +10724,24 @@ function nedlastInnhold(state) {
   return { sy: ui.syveiledning, sashiko: ui.medSashiko && sashikoForHaand(state) && m.deler.some(function (d) { return d.sashiko && d.sashiko.length; }), broderi: ui.medBroderi && !!(m.rammer || []).length };
 }
 /* Alle filene for det som er valgt. Printer og projektor får alt på papir i én PDF. */
-function samletNedlasting(state, tid) {
-  var med = nedlastInnhold(state), g = utskriftTegning(state), filer = [], sy = med.sy ? syveiledning(state) : null, mer = med.sashiko ? [sashikoArket(state)] : [];
+/* Det som skal ut, før det blir filer: SVG-er til plotter og kutter, og argumentene til PDF-en */
+function nedlastPlan(state) {
+  var med = nedlastInnhold(state), g = utskriftTegning(state), sy = med.sy ? syveiledning(state) : null, mer = med.sashiko ? [sashikoArket(state)] : [], ut = { med: med, svg: [], pdf: null, slutt: '' };
+  if (sy && mer.length) { sy.plan = samletPlan(mer[0][1].sy, sy.steg); mer[0][1].sy = null; } /* én syveiledning, med syplanen til slutt */
   if (erPlotter(state)) {
-    (g.format ? g.fliser : [null]).forEach(function (f) { filer.push(plotterFil(state, g, f)); });
+    ut.svg = (g.format ? g.fliser : [null]).map(function (f) { return plotterFil(state, g, f); });
     if (sy && g.delt.length) sy.utskrift = limRaad(state);
-    if (sy || mer.length) filer.push({ slutt: (sy ? '-' + t('syveiledning') : '') + (mer.length ? '-' + t('sashikoark') : '') + '.pdf', type: 'application/pdf', innhold: pdfBytes(genererPDF(null, { sy: sy, mer: mer })) });
-  } else filer.push({ slutt: (state.ui.utskrift === 'projektor' ? '-' + t('projektor') : '-' + (g.format || 'helside').toLowerCase()) + '.pdf', type: 'application/pdf',
-    innhold: pdfBytes(genererPDF(g, { flislagt: !!g.format, format: g.format || 'A4', oversiktskart: state.ui.oversiktskart, raad: utskriftRaad(state), sy: sy, mer: mer })) });
-  if (med.broderi) broderiFiler(state, tid).forEach(function (f) { filer.push({ navn: t('broderi') + '/' + f.navn, innhold: f.innhold }); });
+    if (sy || mer.length) { ut.pdf = [null, { sy: sy, mer: mer }]; ut.slutt = (sy ? '-' + t('syveiledning') : '') + (mer.length ? '-' + t('sashikoark') : ''); }
+  } else {
+    ut.pdf = [g, { flislagt: !!g.format, format: g.format || 'A4', oversiktskart: state.ui.oversiktskart, raad: utskriftRaad(state), sy: sy, mer: mer }];
+    ut.slutt = state.ui.utskrift === 'projektor' ? '-' + t('projektor') : '-' + (g.format || 'helside').toLowerCase();
+  }
+  return ut;
+}
+function samletNedlasting(state, tid) {
+  var p = nedlastPlan(state), filer = p.svg.slice();
+  if (p.pdf) filer.push({ slutt: p.slutt + '.pdf', type: 'application/pdf', innhold: pdfBytes(genererPDF(p.pdf[0], p.pdf[1])) });
+  if (p.med.broderi) broderiFiler(state, tid).forEach(function (f) { filer.push({ navn: t('broderi') + '/' + f.navn, innhold: f.innhold }); });
   return filer;
 }
 
@@ -14798,7 +14921,28 @@ ORDLISTER = {
 "Hishi, ruter.": "Hishi, ruder.",
 "Masu, målebeger.": "Masu, målebægre.",
 "Kagome, flettverk.": "Kagome, fletværk.",
-"Yabane, pilfjær.": "Yabane, pilefjer."
+"Yabane, pilfjær.": "Yabane, pilefjer.",
+"Sytråd": "Sytråd",
+"Sashikotråd: omtrent # m": "Sashikotråd: cirka # m",
+"og en sashikonål": "og en sashikonål",
+"én til hvert merke": "én til hvert mærke",
+"Hekte og malje": "Hægte og malle",
+"Dette trenger du": "Det skal du bruge",
+"Slik ligger delene på arkene": "Sådan ligger delene på arkene",
+"Broderitråd og stabilisator til rammen": "Broderitråd og stabilisator til rammen",
+"Slags lommebok": "Slags pung",
+"Slags snorepose": "Slags snorepose",
+"Andre poser": "Andre poser",
+"Figurer med glidelås": "Figurer med lynlås",
+"Utskriften blir 1 side.": "Udskriften bliver 1 side.",
+"Utskriften blir # sider.": "Udskriften bliver # sider.",
+"Lagret": "Gemt",
+"Ikke lagret": "Ikke gemt",
+"Designet er lagret i denne nettleseren.": "Designet er gemt i denne browser.",
+"Du finner det under Mine design.": "Du finder det under Mine design.",
+"Nettleseren kan ikke lagre designet.": "Browseren kan ikke gemme designet.",
+"Lagre det som fil.": "Gem det som fil.",
+"Sidene i nedlastingen": "Siderne i downloaden"
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -18974,7 +19118,28 @@ ORDLISTER = {
 "Hishi, ruter.": "Hishi, romber.",
 "Masu, målebeger.": "Masu, måttlådor.",
 "Kagome, flettverk.": "Kagome, flätverk.",
-"Yabane, pilfjær.": "Yabane, pilfjädrar."
+"Yabane, pilfjær.": "Yabane, pilfjädrar.",
+"Sytråd": "Sytråd",
+"Sashikotråd: omtrent # m": "Sashikotråd: ungefär # m",
+"og en sashikonål": "och en sashikonål",
+"én til hvert merke": "en till varje markering",
+"Hekte og malje": "Hake och hyska",
+"Dette trenger du": "Det här behöver du",
+"Slik ligger delene på arkene": "Så ligger delarna på arken",
+"Broderitråd og stabilisator til rammen": "Broderitråd och stabilisering till ramen",
+"Slags lommebok": "Typ av plånbok",
+"Slags snorepose": "Typ av dragskopåse",
+"Andre poser": "Andra påsar",
+"Figurer med glidelås": "Figurer med dragkedja",
+"Utskriften blir 1 side.": "Utskriften blir 1 sida.",
+"Utskriften blir # sider.": "Utskriften blir # sidor.",
+"Lagret": "Sparad",
+"Ikke lagret": "Inte sparad",
+"Designet er lagret i denne nettleseren.": "Designen är sparad i den här webbläsaren.",
+"Du finner det under Mine design.": "Du hittar den under Mina designer.",
+"Nettleseren kan ikke lagre designet.": "Webbläsaren kan inte spara designen.",
+"Lagre det som fil.": "Spara den som fil.",
+"Sidene i nedlastingen": "Sidorna i nedladdningen"
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -23150,7 +23315,28 @@ ORDLISTER = {
 "Hishi, ruter.": "Hishi, Rauten.",
 "Masu, målebeger.": "Masu, Messkästchen.",
 "Kagome, flettverk.": "Kagome, Flechtwerk.",
-"Yabane, pilfjær.": "Yabane, Pfeilfedern."
+"Yabane, pilfjær.": "Yabane, Pfeilfedern.",
+"Sytråd": "Nähgarn",
+"Sashikotråd: omtrent # m": "Sashiko-Garn: etwa # m",
+"og en sashikonål": "und eine Sashiko-Nadel",
+"én til hvert merke": "je eine pro Markierung",
+"Hekte og malje": "Haken und Öse",
+"Dette trenger du": "Das brauchst du",
+"Slik ligger delene på arkene": "So liegen die Teile auf den Blättern",
+"Broderitråd og stabilisator til rammen": "Stickgarn und Stickvlies für den Rahmen",
+"Slags lommebok": "Art der Tasche",
+"Slags snorepose": "Art des Zugbeutels",
+"Andre poser": "Andere Beutel",
+"Figurer med glidelås": "Figuren mit Reißverschluss",
+"Utskriften blir 1 side.": "Der Ausdruck hat 1 Seite.",
+"Utskriften blir # sider.": "Der Ausdruck hat # Seiten.",
+"Lagret": "Gespeichert",
+"Ikke lagret": "Nicht gespeichert",
+"Designet er lagret i denne nettleseren.": "Der Entwurf ist in diesem Browser gespeichert.",
+"Du finner det under Mine design.": "Du findest ihn unter Meine Entwürfe.",
+"Nettleseren kan ikke lagre designet.": "Der Browser kann den Entwurf nicht speichern.",
+"Lagre det som fil.": "Speichere ihn als Datei.",
+"Sidene i nedlastingen": "Seiten im Download"
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -25587,7 +25773,7 @@ ORDLISTER = {
 "Målene på mønstrene, rekkene i kaki no hana og de ferdige linjemønstrene er våre egne forslag.": "The measurements of the patterns, the rows in kaki no hana and the ready-made line patterns are our own suggestions.",
 "Pyntesøm langs kanten": "Decorative stitching along the edge",
 "Border": "Borders",
-"Figurer": "Figures",
+"Figurer": "Shapes",
 "Tre rader": "Three rows",
 "Kraftig søm (beanstitch)": "Bold line (bean stitch)",
 "Satengsøm": "Satin stitch",
@@ -27326,7 +27512,28 @@ ORDLISTER = {
 "Hishi, ruter.": "Hishi, diamonds.",
 "Masu, målebeger.": "Masu, measuring boxes.",
 "Kagome, flettverk.": "Kagome, woven bamboo.",
-"Yabane, pilfjær.": "Yabane, arrow feathers."
+"Yabane, pilfjær.": "Yabane, arrow feathers.",
+"Sytråd": "Sewing thread",
+"Sashikotråd: omtrent # m": "Sashiko thread: about # m",
+"og en sashikonål": "and a sashiko needle",
+"én til hvert merke": "one for each mark",
+"Hekte og malje": "Hook and eye",
+"Dette trenger du": "What you need",
+"Slik ligger delene på arkene": "How the pieces lie on the sheets",
+"Broderitråd og stabilisator til rammen": "Embroidery thread and stabiliser for the hoop",
+"Slags lommebok": "Type of pouch",
+"Slags snorepose": "Type of drawstring bag",
+"Andre poser": "Other bags",
+"Figurer med glidelås": "Shapes with a zipper",
+"Utskriften blir 1 side.": "The printout is 1 page.",
+"Utskriften blir # sider.": "The printout is # pages.",
+"Lagret": "Saved",
+"Ikke lagret": "Not saved",
+"Designet er lagret i denne nettleseren.": "The design is saved in this browser.",
+"Du finner det under Mine design.": "You will find it under My designs.",
+"Nettleseren kan ikke lagre designet.": "The browser cannot save the design.",
+"Lagre det som fil.": "Save it as a file.",
+"Sidene i nedlastingen": "Pages in the download"
 }
 };
 /* KJERNE SLUTT */
@@ -27635,7 +27842,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   }
 
   /* ---------- Boksene i sidepanelet ---------- */
-  var BOKSIKON = { 'b-maane': 'M15 4a8 8 0 1 0 5 12a7 7 0 0 1-5-12z', 'b-laas': 'M12 3v9M9 4h2M13 6h2M9 8h2M13 10h2M9 12h6l1 5H8zM12 17v4',
+  var BOKSIKON = { 'b-variant': 'M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM16.5 13v6M13.5 16h6', 'b-maane': 'M15 4a8 8 0 1 0 5 12a7 7 0 0 1-5-12z', 'b-laas': 'M12 3v9M9 4h2M13 6h2M9 8h2M13 10h2M9 12h6l1 5H8zM12 17v4',
     'b-base': 'M4 9h16v10H4zM4 9l8 6 8-6', 'b-maler': 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', 'b-ting': 'M3 8h18v8H3zM7 8v4M11 8v3M15 8v4M19 8v3', 'b-maal': 'M4 4v16M20 4v16M4 12h16M8 9l-4 3 4 3M16 9l4 3-4 3', 'b-form': 'M4 20V10a8 6 0 0 1 16 0v10z',
     innholddel: 'M6 20V8l2-4 2 4v12zM14 20V6h4v14z', 'b-soem': 'M4 6h16M4 18h16M12 6v5M9 18l3-5 3 5', 'b-lukking': 'M12 5a7 7 0 1 0 .01 0M9.5 10v.01M14.5 10v.01M9.5 14v.01M14.5 14v.01', 'b-lomme': 'M4 4h16v16H4zM8 11h8v6H8z', 'b-utelomme': 'M4 4h16v16H4zM4 12h16',
     veggdel: 'M4 6v14h16V6M9.5 8v12M14.5 8v12', 'b-stoff': 'M4 7l8-3 8 3-8 3zM4 12l8 3 8-3M4 17l8 3 8-3', 'b-biter': 'M4 4h9v7H4zM13 4h7v11h-7zM4 11h9v9H4zM13 15h7v5h-7z', 'b-metode': 'M4 20h16M6 20V7h12v4h-3v5M9 7V4M15 16v2', 'b-sashiko': 'M3 18a5 5 0 0 1 9 0M12 18a5 5 0 0 1 9 0M7.5 10a5 5 0 0 1 9 0',
@@ -27660,6 +27867,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     if (d.id === 'b-base') { var b = $('baser').querySelector('[aria-pressed=true] span'); return b ? b.textContent : t(BASENAVN[state.base.type]); }
     if (d.id === 'b-maal') return maalTxt(l.filter(function (x) { return x.f.type === 'mm' && lesFelt(x.f) > 0; }).map(function (x) { return lesFelt(x.f); }));
     if (d.id === 'b-ting') return '';
+    if (d.id === 'b-variant') { var v = $('varianter').querySelector('[aria-pressed=true] span'); return v ? v.textContent : ''; }
     if (d.id === 'b-ut') return t(UTSKRIFT[ui.utskrift]);
     if (d.id === 'b-bro') return ui.broderiFormat === 'alle' ? t(BRODERIFORMAT.alle) : broderiFormater(state).join(', ').toUpperCase();
     if (d.id === 'b-pynt') l = l.filter(function (x) { return /^details\.(pynt|motiv)\.type$/.test(x.f.sti); });
@@ -27793,9 +28001,9 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   function avtrykk(s) { return JSON.stringify([s.base, s.details, s.egetNavn ? s.designNavn : '']); }
   function lagreLokalt(s) {
     s = s || state;
-    if (avtrykk(s) === rentDesign) return;
-    try { localStorage.setItem(LISTE + designId, JSON.stringify({ tid: Date.now(), design: s })); fullt = false; }
-    catch (e) { /* i et privat vindu huskes ikke designet. Er lageret fullt, sies det fra én gang. */
+    if (avtrykk(s) === rentDesign) { $('lagret').textContent = ''; return; }
+    try { localStorage.setItem(LISTE + designId, JSON.stringify({ tid: Date.now(), design: s })); fullt = false; $('lagret').textContent = '· ' + t('Lagret'); $('lagret').title = t('Designet er lagret i denne nettleseren. Du finner det under Mine design.'); }
+    catch (e) { $('lagret').textContent = '· ' + t('Ikke lagret'); $('lagret').title = t('Nettleseren kan ikke lagre designet. Lagre det som fil.'); /* i et privat vindu huskes ikke designet. Er lageret fullt, sies det fra én gang. */
       if (!fullt && tidligere().length) { fullt = true; melding(t('Det er ikke plass til flere design i nettleseren. Slett noen under Mine design, eller lagre designet som fil.')); }
     }
   }
@@ -28710,11 +28918,56 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     else last(stamme + '.zip', lagZip(filer.map(function (f) { return { navn: f.navn || stamme + f.slutt, innhold: f.innhold }; })), 'application/zip');
   }
   /* Det samme vinduet åpnes fra knappen øverst og fra Eksport */
+  /* Tegner en PDF-side på et lerret. Den kan bare det pdfSider bruker: streker, buer, flater og tekst. */
+  function tegnSide(side, hoyde) {
+    var pt = 72 / 25.4, W = side.w * pt, H = side.h * pt, k = hoyde * Math.min(2, window.devicePixelRatio || 1) / H, c = document.createElement('canvas'), x = c.getContext('2d'), st = [], strek = '#000', fyll = '#000', font = '', pos = [1, 0, 0, 1, 0, 0], kant = false;
+    c.width = Math.max(1, Math.round(W * k)); c.height = Math.max(1, Math.round(H * k));
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.setTransform(k, 0, 0, -k, 0, H * k); x.beginPath();
+    function farge(n) { return 'rgb(' + n.map(function (v) { return Math.round(v * 255); }).join(',') + ')'; }
+    (side.ops.match(/\((?:\\.|[^\\)])*\)|\[[^\]]*\]|[^\s]+/g) || []).forEach(function (o) {
+      if (/^[-\d.(\[\/]/.test(o)) { st.push(o); return; }
+      var n = st.map(Number), s0 = st; st = [];
+      if (o === 'RG') strek = farge(n); else if (o === 'rg') fyll = farge(n);
+      else if (o === 'w') x.lineWidth = Math.max(n[0], 0.7 / k);
+      else if (o === 'd') x.setLineDash(s0[0].slice(1, -1).split(' ').filter(Boolean).map(Number));
+      else if (o === 'm') x.moveTo(n[0], n[1]); else if (o === 'l') x.lineTo(n[0], n[1]); else if (o === 'c') x.bezierCurveTo(n[0], n[1], n[2], n[3], n[4], n[5]); else if (o === 'h') x.closePath();
+      else if (o === 're') x.rect(n[0], n[1], n[2], n[3]);
+      else if (o === 'S') { x.strokeStyle = strek; x.stroke(); x.beginPath(); }
+      else if (o === 'f' || o === 'f*') { x.fillStyle = fyll; x.fill(o === 'f' ? 'nonzero' : 'evenodd'); x.beginPath(); }
+      else if (o === 'Tr') kant = n[0] === 1; else if (o === 'Q') kant = false;
+      else if (o === 'Tf') font = (/[246]/.test(s0[0]) ? 'bold ' : '') + s0[1] + 'px ' + (/[34]/.test(s0[0]) ? 'serif' : /[56]/.test(s0[0]) ? 'monospace' : 'Helvetica,Arial,sans-serif');
+      else if (o === 'Tm') pos = n;
+      else if (o === 'Tj') {
+        var str = s0[0].slice(1, -1).replace(/\\(.)/g, '$1'); x.save(); x.transform.apply(x, pos); x.scale(1, -1); x.font = font;
+        if (kant) { x.strokeStyle = strek; x.lineJoin = 'round'; x.strokeText(str, 0, 0); } else { x.fillStyle = fyll; x.fillText(str, 0, 0); }
+        x.restore();
+      }
+    });
+    return c;
+  }
+  /* Sidene slik de blir. Trykk på en side for å se den stor. */
+  function visSider() {
+    var p = nedlastPlan(state), pdf = p.pdf ? pdfSider(p.pdf[0], p.pdf[1]) : [], alle = p.svg.map(function (f) { return { navn: t('Ark'), lag: function () { return svgFra(f.innhold); } }; }).concat(pdf.map(function (q) { return { navn: t('Side'), lag: function (h) { return tegnSide(q, h); } }; })), nr = {};
+    $('lastStor').hidden = true; $('lastStor').replaceChildren();
+    $('lastSider').replaceChildren.apply($('lastSider'), alle.map(function (a) {
+      nr[a.navn] = (nr[a.navn] || 0) + 1;
+      var navn = a.navn + ' ' + nr[a.navn], b = el('button', { type: 'button', 'aria-pressed': 'false' }, [a.lag(112), el('span', { tekst: navn })]);
+      b.addEventListener('click', function () {
+        var paa = b.getAttribute('aria-pressed') !== 'true';
+        $('lastSider').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', String(paa));
+        $('lastStor').hidden = !paa; $('lastStor').replaceChildren.apply($('lastStor'), paa ? [a.lag(900)] : []);
+      });
+      return b;
+    }));
+    return { pdf: pdf.length, svg: p.svg.length };
+  }
   function aapneLastNed() { visLastNed(); $('lastBoks').showModal(); $('lastJa').focus(); }
   function visLastNed() {
     var med = nedlastInnhold(state), plotter = erPlotter(state), n = trykk.fliser ? trykk.fliser.length : 1, ut = state.ui.utskrift, flere = med.broderi || (plotter && (n > 1 || med.sy || med.sashiko));
     $('lastMoenster').textContent = t('Mønsteret') + ': ' + (trykk.format ? n + ' ' + t('ark') + ' ' + (ut === 'kutter' ? maalTxt([305, 305]) : trykk.format) : t('alt på én side'));
     $('lastSamlet').textContent = t(!flere ? (plotter ? 'Du får én SVG.' : 'Du får én PDF med alt.') : 'Du får én ZIP-fil med alt. Trykk på den for å pakke den ut.') + (trykk.format && ut === 'skriver' ? ' ' + t('Papiret bytter du under Eksport.') : '');
+    var ant = visSider();
+    if (ut === 'skriver') $('lastMoenster').textContent += '. ' + t(ant.pdf === 1 ? 'Utskriften blir 1 side.' : 'Utskriften blir ' + ant.pdf + ' sider.');
     var raad = utskriftRaad(state) || (plotter ? 'Filene er i full størrelse, så ikke skaler dem.' : 'Åpne PDF-en i fullskjerm. Still inn projektoren til rutene er 5 × 5 cm på bordet.');
     $('lastRaad').textContent = t(raad);
     $('lastForbehold').textContent = t(FORBEHOLD.moenster) + (med.broderi ? ' ' + t(FORBEHOLD.broderi) : '');
@@ -28824,35 +29077,50 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   var POSEIKON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 46" aria-hidden="true" fill="#e8f2fb" stroke="#2563a8" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M22 15C10 22 8 32 11 40q1 4 5 4h28q4 0 5-4c3-8 1-18-11-25z"/><path d="M22 15L16 4l5 2 4-3 5 3 5-3 4 3 5-2-6 11z"/><path fill="none" d="M21 15h18M26 18l-1 6M30 18v8M34 18l1 6M21 15C12 14 9 18 5 25M39 15c9-1 12 3 16 10"/><circle cx="5" cy="27" r="2"/><circle cx="55" cy="27" r="2"/></svg>';
   /* Avdelingene lages på nytt bare når nivået eller språket skifter. Avdelingen med valgt modell åpnes. */
   var valgtModell = '';
+  function modellknapp(m) {
+    var s = modellDesign(state, m), b = el('button', { type: 'button', 'data-base': m.type || '', 'data-modell': m.mal || m.type }, [m.type === 'snorepose' ? svgFra(POSEIKON) : figur(s, 46), el('span', { tekst: t(m.mal ? MALER[m.mal].navn : BASENAVN[m.type]) })]);
+    if (m.type === 'rull') b.dataset.sok = Object.keys(RULLTIL).map(function (n) { return t(RULLTIL[n]).toLowerCase(); }).join(' ');
+    b.addEventListener('click', function () {
+      skift(function () {
+      if (m.mal) state = brukMal(state, m.mal);
+      else if (!erModell(state, m, alleModeller())) {
+        if (state.base.type === m.type) state = nyttDesign(modellDesign(state, m), 'base', state);
+        else if (utenTrukket(), byttBase(state, m.type)) melding(t('Målene passet ikke til denne modellen, så den starter med sine egne. Du kan angre.'));
+      }
+      });
+      skjult = null; vis.tilpasset = true; tegnAlt();
+    });
+    return b;
+  }
+  /* Variantene av modellen som er valgt, i en egen boks */
+  function byggVarianter() {
+    var type = hovedmodell(state), boks = $('varianter'), grupper = type ? varianter(state, type) : [], for_ = grupper.length ? type + state.nivaa : '';
+    $('b-variant').hidden = !for_;
+    if (boks.dataset.for !== for_) {
+      boks.dataset.for = for_;
+      $('b-variant').querySelector('h2').textContent = for_ ? t(VARIANTER[type].navn) : '';
+      boks.replaceChildren.apply(boks, for_ ? [el('div', { class: 'kort' }, [modellknapp({ type: type })].concat(grupper[0].navn ? [] : grupper[0].l.map(function (id) { return modellknapp({ mal: id }); })))].concat(grupper.filter(function (g) { return g.navn; }).flatMap(function (g) {
+        return [el('h3', { tekst: t(g.navn) }), el('div', { class: 'kort' }, g.l.map(function (id) { return modellknapp({ mal: id }); }))];
+      })) : []);
+    }
+    boks.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(erModell(state, b.dataset.base ? { type: b.dataset.base } : { mal: b.dataset.modell }, alleModeller()))); });
+  }
   function byggBaser() {
-    var alle = AVDELINGER.flatMap(function (a) { return a.l; }), boks = $('baser');
+    byggVarianter();
+    var alle = alleModeller(), hoved = hovedmodell(state), boks = $('baser');
     if (boks.dataset.for !== state.nivaa) {
       boks.dataset.for = state.nivaa; valgtModell = '';
       var avd = avdelinger(state), faa = avd.reduce(function (n, a) { return n + a.l.length; }, 0) <= 12;
       if (faa) avd = [{ navn: '', l: avd.flatMap(function (a) { return a.l; }).filter(function (m, i, l) { return l.findIndex(function (x) { return x.mal === m.mal && x.type === m.type; }) === i; }) }];
       $('modellsok').hidden = faa; $('modellsok').value = '';
       boks.replaceChildren.apply(boks, avd.map(function (a) {
-        var d = el(faa ? 'div' : 'details', { class: faa ? '' : 'avdeling' }, (faa ? [] : [el('summary', { tekst: t(a.navn) })]).concat(a.tekst ? [el('p', { class: 'alltid', tekst: t(a.tekst) })] : [], [el('div', { class: 'kort' }, a.l.map(function (m) {
-          var s = modellDesign(state, m), b = el('button', { type: 'button', 'data-base': m.type || '', 'data-modell': m.mal || m.type }, [m.type === 'snorepose' ? svgFra(POSEIKON) : figur(s, 46), el('span', { tekst: t(m.mal ? MALER[m.mal].navn : BASENAVN[m.type]) })]);
-          if (m.type === 'rull') b.dataset.sok = Object.keys(RULLTIL).map(function (n) { return t(RULLTIL[n]).toLowerCase(); }).join(' ');
-          b.addEventListener('click', function () {
-            skift(function () {
-            if (m.mal) state = brukMal(state, m.mal);
-            else if (!erModell(state, m, alle)) {
-              if (state.base.type === m.type) state = nyttDesign(modellDesign(state, m), 'base', state);
-              else if (utenTrukket(), byttBase(state, m.type)) melding(t('Målene passet ikke til denne modellen, så den starter med sine egne. Du kan angre.'));
-            }
-            });
-            skjult = null; vis.tilpasset = true; tegnAlt();
-          });
-          return b;
-        }))]));
+        var d = el(faa ? 'div' : 'details', { class: faa ? '' : 'avdeling' }, (faa ? [] : [el('summary', { tekst: t(a.navn) })]).concat(a.tekst ? [el('p', { class: 'alltid', tekst: t(a.tekst) })] : [], [el('div', { class: 'kort' }, a.l.reduce(function (l, m) { /* variantene vises bare i søket */ return l.concat(modellknapp(m), m.type && VARIANTER[m.type] ? varianter(state, m.type).flatMap(function (g) { return g.l; }).map(function (id) { var b = modellknapp({ mal: id }); b.dataset.variant = m.type; b.hidden = true; return b; }) : []); }, []))]));
         return d;
       }));
     }
     var valgt = '';
     boks.querySelectorAll('button').forEach(function (b) {
-      var m = b.dataset.base ? { type: b.dataset.base } : { mal: b.dataset.modell }, paa = erModell(state, m, alle);
+      var m = b.dataset.base ? { type: b.dataset.base } : { mal: b.dataset.modell }, paa = !b.dataset.variant && (erModell(state, m, alle) || (!!hoved && m.type === hoved));
       b.setAttribute('aria-pressed', String(paa)); if (paa) valgt = b.dataset.modell;
     });
     if (valgt !== valgtModell) {
@@ -28865,7 +29133,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     var q = $('modellsok').value.trim().toLowerCase(), treff = 0;
     $('baser').querySelectorAll('details').forEach(function (d) {
       var hele = d.querySelector('summary').textContent.toLowerCase().indexOf(q) >= 0, n = 0;
-      d.querySelectorAll('button').forEach(function (b) { b.hidden = !!q && !hele && (b.textContent.toLowerCase() + ' ' + (b.dataset.sok || '')).indexOf(q) < 0; if (!b.hidden) n++; });
+      d.querySelectorAll('button').forEach(function (b) { b.hidden = b.dataset.variant ? !q || b.textContent.toLowerCase().indexOf(q) < 0 : !!q && !hele && (b.textContent.toLowerCase() + ' ' + (b.dataset.sok || '')).indexOf(q) < 0; if (!b.hidden) n++; });
       d.hidden = !n; treff += n; d.open = q ? n > 0 : !!d.querySelector('[aria-pressed=true]');
     });
     $('modelltreff').hidden = !q || treff > 0;
@@ -28875,9 +29143,13 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   $('overrask').addEventListener('click', function () { skift(function () { state = overraskDesign(state); }, true); trukket = JSON.stringify(state.details.sashiko); skjult = null; vis.tilpasset = true; tegnAlt(); });
   $('tilfeldig').addEventListener('click', function () { skift(function () { state = tilfeldigDesign(state); }, true); trukket = JSON.stringify(state.details.sashiko); skjult = null; vis.tilpasset = true; tegnAlt(); });
   var IKON = { skriver: 'M14 18V6h32v12M8 18h44v18h-8M16 36H8V18M16 30h28v14H16z', projektor: 'M8 8h22v12H8zM30 11l22-5M30 17l22 24M18 20l-8 24h42', plotter: 'M6 42h48M10 42V10h40v32M10 16h40M28 12h8v10l-4 6-4-6z', kutter: 'M10 8h34v34H10zM18 16h10M18 24h6M52 6l-14 22-2 8 7-4L56 10z' };
+  /* Der mønsteret skal ut, huskes til neste gang, også når designet ikke er endret */
+  var UTLAGER = 'urtica-openpouchdesigner-ut';
+  function huskUt() { try { localStorage.setItem(UTLAGER, state.ui.utskrift); } catch (e) { /* huskes da ikke */ } }
+  function hentUt() { try { var ut = localStorage.getItem(UTLAGER); if (Object.keys(UTSKRIFT).indexOf(ut) >= 0) state.ui.utskrift = ut; } catch (e) { /* uten lager: printer */ } }
   function byggUtskrift() { document.querySelectorAll('.utvalg').forEach(function (hvor) { Object.keys(UTSKRIFT).forEach(function (ut) {
     var b = el('button', { type: 'button', 'data-ut': ut }, [svgFra('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 50" aria-hidden="true" fill="none" stroke="#2563a8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="' + IKON[ut] + '"/></svg>'), el('span', { tekst: t(UTSKRIFT[ut]) })]);
-    b.addEventListener('click', function () { state.ui.utskrift = ut; vis.tilpasset = true; tegnAlt(); });
+    b.addEventListener('click', function () { state.ui.utskrift = ut; vis.tilpasset = true; tegnAlt(); huskUt(); });
     hvor.append(b);
   }); }); }
   /* Teksten som står i selve HTML-en, med den norske som nøkkel */
@@ -29036,6 +29308,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   $('ordLukk').addEventListener('click', function () { $('ordBoks').close(); });
   var siste = ryddLager();
   if (siste.length) { state.enhet = siste[0].design.enhet; state.nivaa = siste[0].design.nivaa; state.ui = siste[0].design.ui; if (foerste) state.ui.vislag.ark = false; standardBunn(state); } /* valgene for visning følger med, men ikke designet */
+  hentUt();
   rentDesign = uroert = avtrykk(state); visForrige = siste.length > 0;
   var spraak = 'nb'; try { spraak = localStorage.getItem(SPRAAKLAGER) || 'nb'; } catch (e) { /* norsk */ }
   visSpraak(spraak);
@@ -29045,7 +29318,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   /* lagt på Hjem-skjermen: iOS legger et uklart felt under statuslinjen, se #toppstripe i stilen */
   if (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) document.documentElement.classList.add('installert');
   settKant(); velgFane(faner[0]); /* Base er åpen ved oppstart, på alle skjermer */
-  var fortsatt = hentOkt(); if (!fortsatt) tegnAlt();
+  var fortsatt = hentOkt(), utFoer = state.ui.utskrift; hentUt(); if (!fortsatt || state.ui.utskrift !== utFoer) tegnAlt();
   tegnForrige();
   /* bare for den som er her første gang, og aldri oppå et delt design. Uten lager kan appen ikke vite det, så da vises den ikke. */
   try { if (!fortsatt && !medLenke && !siste.length && !localStorage.getItem(OMVISLAGER)) visOmvisning(0); } catch (e) { /* uten lager */ }

@@ -81,6 +81,10 @@ test('språk: ingen norsk tekst står igjen i skjema, syveiledning, mønster og 
     for (const m of Object.keys(k.SASHIKOPAA).filter((v) => v !== 'samme' && v !== 'nei')) nye.push(d(['details.sashiko.motiv', 'asanoha'], ['details.sashiko.flate', 'valgte'], ['details.sashiko.paa.klaff', m]));
     for (const s of nye) { k.syrekkefolge(s).forEach((x) => k.t(x)); if (k.harSashiko(s)) k.sashikoPlan(s, false).steg.forEach((x) => k.t(x)); k.t(k.halvRaad(s)); if (s.details.maane.paa) k.t(k.maaneRaad(s)); k.stoffliste(s, k.bygg(s)).forEach((r) => { k.t(r.del); k.t(r.stoff); }); }
     for (const ut of ['skriver', 'projektor', 'plotter', 'kutter']) k.samletNedlasting(d(['ui.utskrift', ut], ['details.halve', true], ['details.sashiko.motiv', 'asanoha']), '20261228000000');
+    /* handleliste, varianter og avdelinger */
+    for (const v of Object.keys(k.LUKKENAVN)) k.handleliste(d(['details.lukning.type', v]), true);
+    k.handleliste(d(['details.sashiko.motiv', 'asanoha'], ['details.metode.dekor', 'broderi']));
+    Object.values(k.VARIANTER).forEach((v) => { k.t(v.navn); v.l.forEach((g) => k.t(g[0])); }); k.AVDELINGER.forEach((a) => k.t(a.navn));
     const mangler = Object.keys(k.MANGLER);
     k.settSpraak('nb');
     assert.deepEqual(mangler, [], kode);
