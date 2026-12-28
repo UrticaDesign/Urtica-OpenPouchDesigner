@@ -20,7 +20,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 
 - Mellom `/* KJERNE START */` og `/* KJERNE SLUTT */`: `FELT` (alle innstillinger, grenser og når de vises), én funksjon per base (`byggKlaff`, `byggKonvolutt`, `byggGlidelaas`, `byggRundt` for glidelås rundt kanten, `byggKort`, `byggSnorepose`, `byggBoeyle`, `byggRull`, `byggBoks`, `byggKome`, `byggOmslag`, `byggSkrin`, `byggAzuma`, `byggHakoseko`, `byggKryss`, `byggRund`), `leggTilDetaljer` (lommer, stropp), `lagDel` (omriss, klippelinje, hakk) og eksporten fra OpenBagDesigner v0.6.38. Ingen DOM her.
 - Etter kjernen: `FAGORDBOK` og skjermbildet. `docs/fagordbok.md` har samme ord, så endre begge.
-- Omriss går med klokken, y peker ned. `lagOmriss` tar hjørner `[x, y, radius]`.
+- Omriss går med klokken, y peker ned. `lagOmriss` tar hjørner `[x, y, radius]`. `klippekant` lager klippelinjen og fjerner sløyfene i hjørner som går innover (`tests/klippelinje.test.js`), så bruk den og ikke `utvid` til klippelinjer.
 - En ny innstilling: legg den i `standardState()` og `FELT`. Skjema, lagring og kontroll av designfiler følger da med.
 - Glidelåsbasen: `lagKropp` former fire kanter hver for seg, og `glidelaasMaal` gir målene som mønster, figur og tekst deler.
 - Sashiko: `SASHIKO` har motivene, og hver del melder `flater` (forside, bakside, klaff) med `snu` når de står på hodet på mønsteret. `details.metode` er symetoden.

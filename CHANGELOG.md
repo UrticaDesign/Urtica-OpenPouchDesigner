@@ -1,5 +1,11 @@
 # Endringer
 
+## v0.47.1 (2026-12-27)
+
+- Rettet: klippelinjen krysset seg selv i trange hjørner på hjertet, tulipanen, fisken, monsteret, sitronen og hvalen, og lå for nær sømlinjen på den runde myntlommeboken. Sømrommet er nå fullt hele veien rundt på alle modeller.
+- Rettet: kurven utenpå snoreposen kunne få negativ høyde når posen er lav. Nå kommer det et varsel i stedet.
+- Rettet: bretten i bunnen stopper ved de utklipte firkantene, og merkene til ITH holder seg i sømrommet også når det er 5 mm.
+
 ## v0.47.0 (2026-12-27)
 
 - Figurer med glidelås på forsiden (Erfaren): hjerte, løvblad, tekopp med øre, ugle og monster med glidelåsmunn.

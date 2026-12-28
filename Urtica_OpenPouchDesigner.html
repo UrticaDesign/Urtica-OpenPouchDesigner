@@ -589,7 +589,7 @@ dialog textarea{width:100%;box-sizing:border-box;font:.85rem/1.4 ui-monospace,mo
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.47.0';
+var UOPD_VERSJON = 'v0.47.1';
 var APP_ID = 'urtica-openpouchdesigner';
 
 /* All synlig tekst går gjennom t(), med norsk tekst som nøkkel. ORDLISTER har én liste per språk.
@@ -2695,39 +2695,47 @@ function lagOmriss(hj) {
   return { pkt: fjernDoble(pkt), buer: buer, hjorner: hjorner, innover: innover };
 }
 /* Klippelinjen: omrisset flyttet s mm ut. Svært spisse hjørner kappes. */
-function utvid(p, s) {
-  var ut = [];
+function utvid(p, s, innover, ut) {
+  ut = ut || [];
   p.forEach(function (a, i) {
     var e1 = enhetsvektor(minus(a, p[(i + p.length - 1) % p.length])), e2 = enhetsvektor(minus(p[(i + 1) % p.length], a));
     var n1 = utover(e1), n2 = utover(e2), halv = Math.sqrt((1 + prikk(n1, n2)) / 2);
+    if (innover && innover(a, e1, e2, n1, n2, halv, Math.min(lengde(a, p[(i + p.length - 1) % p.length]), lengde(a, p[(i + 1) % p.length])))) return;
     if (halv > 1 / 2.6 || kryss(e1, e2) < 0) { ut.push(pluss(a, pluss(n1, n2, 1), s / (2 * halv * halv))); return; }
     var u = enhetsvektor(pluss(n1, n2, 1)), v = [-u[1], u[0]], x = kappBredde(halv, s, 2.2 * s);
     ut.push(pluss(pluss(a, u, 2.2 * s), v, -x), pluss(pluss(a, u, 2.2 * s), v, x));
   });
   return ut;
 }
-/* Der en fold møter en bue, krysser klippelinjen seg selv i små sløyfer. De klippes av i krysset. */
-function utenSloeyfer(p, maks) {
-  function treff(a, b, c, d) {
+/* I hjørner og buer som går innover, krysser den forskjøvne linjen seg selv. Den deles i kryssene, og stykkene som ligger nærmere sømlinjen enn sømrommet, tas bort. */
+function klippekant(soem, s) {
+  soem = fjernDoble(soem);
+  var p = [];
+  utvid(soem, s, function (a, e1, e2, n1, n2, halv, l) {
+    /* langs en slak kurve møtes linjene like ved. Ellers går de helt fram, så krysset alltid finnes. */
+    if (kryss(e1, e2) >= 0 || (halv > 0.97 && s * Math.sqrt(1 - halv * halv) / halv < 0.45 * l)) return false;
+    p.push(pluss(a, n1, s), a, pluss(a, n2, s)); return true;
+  }, p);
+  p = fjernDoble(p);
+  var n = p.length, kutt = p.map(function () { return []; }), treff = false, i, j;
+  for (i = 0; i < n; i++) for (j = i + 2; j < n; j++) {
+    if (i === 0 && j === n - 1) continue;
+    var a = p[i], b = p[i + 1], c = p[j], d = p[(j + 1) % n];
+    if (Math.max(a[0], b[0]) < Math.min(c[0], d[0]) || Math.max(c[0], d[0]) < Math.min(a[0], b[0]) || Math.max(a[1], b[1]) < Math.min(c[1], d[1]) || Math.max(c[1], d[1]) < Math.min(a[1], b[1])) continue;
     var u = minus(b, a), v = minus(d, c), k = kryss(u, v), w = minus(c, a), t = kryss(w, v) / k, r = kryss(w, u) / k;
-    return Math.abs(k) > 1e-9 && t > 1e-6 && t < 1 - 1e-6 && r > 1e-6 && r < 1 - 1e-6 ? pluss(a, u, t) : null;
+    if (Math.abs(k) < 1e-9 || t < 0 || t > 1 || r < 0 || r > 1) continue;
+    treff = true; kutt[i].push([t, pluss(a, u, t)]); kutt[j].push([r, pluss(a, u, t)]);
   }
-  p = p.slice();
-  for (var i = 0; i < p.length; i++) {
-    for (var j = i + 2, vei = 0; j < i + p.length - 1 && vei < maks; j++) {
-      var n = p.length, a = p[i], b = p[(i + 1) % n], c = p[j % n], d = p[(j + 1) % n];
-      vei += lengde(p[(j - 1) % n], c);
-      var x = vei < maks ? treff(a, b, c, d) : null;
-      if (!x) continue;
-      var bort = {};
-      for (var q = i + 1; q <= j; q++) bort[q % n] = true;
-      bort[(i + 1) % n] = false; p[(i + 1) % n] = x;
-      p = p.filter(function (e, nr) { return !bort[nr]; });
-      i = Math.max(-1, i - 2);
-      break;
-    }
+  if (!treff) return p;
+  function naer(q) {
+    return soem.some(function (a, i) { var e = minus(soem[(i + 1) % soem.length], a), l = prikk(e, e), t = l ? Math.max(0, Math.min(1, prikk(minus(q, a), e) / l)) : 0; return lengde(q, pluss(a, e, t)) < s - 0.05; });
   }
-  return p;
+  var ut = [];
+  p.forEach(function (a, i) {
+    var pkt = [a].concat(kutt[i].sort(function (x, y) { return x[0] - y[0]; }).map(function (x) { return x[1]; }), [p[(i + 1) % n]]);
+    for (var q = 0; q + 1 < pkt.length; q++) if (lengde(pkt[q], pkt[q + 1]) > 0.005 && !naer(pluss(pkt[q], minus(pkt[q + 1], pkt[q]), 0.5))) ut.push(pkt[q], pkt[q + 1]);
+  });
+  return fjernDoble(ut);
 }
 /* halv bredde på stoffet i et hjørne, L mm utenfor sømmen */
 function kappBredde(sinHalv, s, L) { return (s - L * sinHalv) / Math.sqrt(1 - sinHalv * sinHalv); }
@@ -2793,8 +2801,7 @@ function klippTekst(state, ytter, forAnt, enkel) {
 }
 /* Én mønsterdel, flyttet så klippelinjen starter i (0, 0) */
 function lagDel(state, o) {
-  var s = state.base.soemrom, om = o.omriss || lagOmriss(o.hjorner), klipp = o.klipp || utvid(om.pkt, s);
-  if (o.folder) klipp = utenSloeyfer(klipp, 6 * s);
+  var s = state.base.soemrom, om = o.omriss || lagOmriss(o.hjorner), klipp = o.klipp || (s ? klippekant(om.pkt, s) : om.pkt);
   var hakk = o.klipp ? [] : hakkStreker(state, om, s, o.hakkBredde || state.base.bredde);
   if (o.vreng) hakk = hakk.concat(o.vreng.streker);
   var x0 = minstAv(klipp.map(function (p) { return p[0]; })), y0 = minstAv(klipp.map(function (p) { return p[1]; }));
@@ -5092,7 +5099,9 @@ function vinduMaal(s) {
   return plass.b < 30 || plass.h < 30 ? null : { w: Math.min(p.vindubredde, plass.b), h: Math.min(p.vinduhoyde, plass.h), y: y };
 }
 function kanKurv(s) { return s.base.type === 'snorepose' && !poseForm(s) && !poseFold(s); }
-function harKurv(s) { return kanKurv(s) && s.base.snorepose.kurv; }
+function harKurv(s) { return kanKurv(s) && s.base.snorepose.kurv && kurvPlass(s) >= 40; }
+/* høyden over hjørnene som kurven kan ha under snoren */
+function kurvPlass(s) { return s.base.hoyde - poseLoep(s).y2 - 10 - (poseDybde(s) ? Math.min(s.base.snorepose.firkant, 0.4 * Math.min(s.base.bredde, s.base.hoyde)) + KURVLUFT / 2 : 0); }
 function kurvMaal(s) {
   var c = poseDybde(s) ? Math.min(s.base.snorepose.firkant, 0.4 * Math.min(s.base.bredde, s.base.hoyde)) : 0;
   return { w: s.base.bredde + KURVLUFT, h: Math.min(s.base.snorepose.kurvhoyde, s.base.hoyde - poseLoep(s).y2 - 10), c: c ? c + KURVLUFT / 2 : 0, hank: Math.max(120, s.base.bredde) };
@@ -5102,7 +5111,7 @@ function kurvDeler(s, varsler) {
   if (vr.l < 30) varsler.push('Kurven er for lav til vrengeåpningen. Gjør den høyere.');
   var hj = klipp ? [[0, 0], [w, 0], [w, h - c], [w - c, h - c], [w - c, h + c], [w, h + c], [w, 2 * h], [0, 2 * h], [0, h + c], [c, h + c], [c, h - c], [0, h - c]] : [[0, 0], [w, 0], [w, 2 * h], [0, 2 * h]], hs = [];
   [0.25, 0.75].forEach(function (x) { [[-r, 0], [2 * h, 2 * h + r]].forEach(function (y) { hs.push([[w * x, y[0]], [w * x, y[1]]]); }); });
-  return [lagDel(s, { id: 'kurv', navn: 'Kurv', ytter: 1, forAnt: 1, hjorner: hj, loepStreker: hs, vreng: vr, vrengTekst: 'I fôret:', hakkBredde: w, brett: [[[0, h], [w, h]]], soemStreker: c && !klipp ? [[[w + r, h - c], [w - c, h - c], [w - c, h + c], [w + r, h + c]], [[-r, h - c], [c, h - c], [c, h + c], [-r, h + c]]] : [],
+  return [lagDel(s, { id: 'kurv', navn: 'Kurv', ytter: 1, forAnt: 1, hjorner: hj, loepStreker: hs, vreng: vr, vrengTekst: 'I fôret:', hakkBredde: w, brett: [klipp ? [[c, h], [w - c, h]] : [[0, h], [w, h]]], soemStreker: c && !klipp ? [[[w + r, h - c], [w - c, h - c], [w - c, h + c], [w + r, h + c]], [[-r, h - c], [c, h - c], [c, h + c], [-r, h + c]]] : [],
     tekst: { x: 4, y: 8, w: w - 8, h: Math.max(20, h - c - 14) } }), remse(s, 'kurvhank', 'Hank til kurven', 2, KURVHANK, m.hank)];
 }
 /* Gir figuren en ramme rundt alt som er lagt til, så venstre kant er 0 */
@@ -5202,7 +5211,7 @@ function byggSnorepose(state) {
   else if (vr.l < b.vrengeaapning - 0.01) varsler.push('Vrengeåpningen er kortet ned til ' + Math.round(vr.l) + ' mm, så den holder seg unna hjørnene.');
   if (p.firkant > c + 0.5 && c) varsler.push('Firkantene er større enn det er plass til, og er gjort mindre.');
   var hoved = { id: 'hoveddel', navn: 'Forside og bakside i ett', ytter: 1, forAnt: 1, hjorner: hj, soemStreker: streker, loepStreker: loep, vreng: vr, vrengTekst: rom < 70 ? 'I fôret:' : 'Vrengeåpning, bare i fôret,', hakkBredde: W,
-    flater: [{ n: 'forside', r: [0, 0, W, h] }, { n: 'bakside', r: [0, h + F, W, L], snu: true }], brett: F ? [[[0, h], [W, h]], dal([[0, h + F / 2], [W, h + F / 2]]), [[0, h + F], [W, h + F]]] : [[[0, h], [W, h]]],
+    flater: [{ n: 'forside', r: [0, 0, W, h] }, { n: 'bakside', r: [0, h + F, W, L], snu: true }], brett: F ? [[[0, h], [W, h]], dal([[0, h + F / 2], [W, h + F / 2]]), [[0, h + F], [W, h + F]]] : [klipp ? [[c, h], [W - c, h]] : [[0, h], [W, h]]],
     symboler: (km || harPunkter(state) ? [] : harRulle(state) ? [y2 - 4, L - y2 + 7] : y2 ? [y1 + (p.kanal + 3) / 2, L - y1 - (p.kanal - 3) / 2] : []).map(function (y) { return { type: 'tekst', p: [W / 2, y - (bue ? (y < h ? 1 : -1) * bue.h : 0)], tekst: harRulle(state) ? 'Rulles ned hit' : foran || st ? 'Løpegang' : W < 130 ? 'Løpegang, åpen i sidene' : 'Løpegang. Åpen i sidene, bare i ytterstoffet', midt: true }; })
       .concat(km ? km.x.flatMap(function (x) { var tk = { baand: 'Bånd, på utsiden', kanal: 'Kanal sys inn her', fjaer: 'Kanal sys inn her', inni: 'Kanal, på fôret', hullbaand: 'Hullbånd, på utsiden' }[p.loep]; return km.b < tekstBredde(tk, 3.4) + 4 ? [] : (!egen ? [y1 + (p.kanal + 3) / 2, L - y1 - (p.kanal - 3) / 2] : [5, L - 2.5]).map(function (y) { return { type: 'tekst', p: [(x[0] + x[1]) / 2, y], tekst: tk, midt: true }; }); }) : [])
       .concat(harPunkter(state) ? [lg.over ? 0 : lg.snor, L - (lg.over ? 0 : lg.snor)].flatMap(function (y) { return snorpunkter(state).map(function (x, i, l) { return { type: p.loep === 'hull' ? 'hull' : 'kryss', p: [x, y], tekst: i === Math.floor(l.length / 2) ? { hemper: 'Hempe festes her', hull: 'Hull til snoren', traad: 'Trådhempe, på utsiden' }[p.loep] : '' }; }); }) : [])
@@ -5230,6 +5239,7 @@ function byggSnorepose(state) {
     deler.push(lagDel(state, { id: 'belegg', navn: 'Belegg til vinduet', ytter: 1, forAnt: 0, enkel: true, hjorner: vh, klipp: vh, soemStreker: [[[vk, vk], [vi.w + vk, vk], [vi.w + vk, vi.h + vk], [vk, vi.h + vk], [vk, vk]]], tekst: { x: vk + 3, y: vk + 3, w: vi.w - 6, h: vi.h - 6 } }));
   }
   if (harKurv(state)) deler = deler.concat(kurvDeler(state, varsler));
+  else if (kanKurv(state) && p.kurv) varsler.push('Posen er for lav til en kurv utenpå. Gjør den høyere.');
   /* navnet på delen skal ikke dekke båndene */
   if (km && !egen) km.x.forEach(function (x) { (form ? [y1] : [y1, L - y2]).forEach(function (y) { (form ? deler.slice(0, 2) : [del]).forEach(function (del) { del.merkelapper.push({ x: x[0] - del.start[0], y: y - del.start[1], w: x[1] - x[0], h: y2 - y1 }); }); }); });
   /* kanalen er dobbel og sys inn i overkanten, ett stykke foran og ett bak */
@@ -6764,10 +6774,10 @@ function finnRamme(state, deler) {
 /* Hakk, korte streker der bretten møter kanten, og kryss der lukkingen skal sitte */
 function broderiMerker(del) { return broderiKantmerker(del).concat(broderiKryss(del)); }
 /* alt i sømrommet: hakk, vrengeåpning og enden av brettelinjene */
-function broderiKantmerker(del) {
+function broderiKantmerker(del, s) {
   var ut = del.hakk.slice();
   del.brettStreker.concat(del.dalStreker).forEach(function (l) {
-    [[l[0], l[1]], [l[1], l[0]]].forEach(function (e) { var u = enhetsvektor(minus(e[0], e[1])); ut.push([e[0], pluss(e[0], u, 6)]); });
+    [[l[0], l[1]], [l[1], l[0]]].forEach(function (e) { var u = enhetsvektor(minus(e[0], e[1])); ut.push([e[0], pluss(e[0], u, s)]); });
   });
   return ut;
 }
@@ -6871,7 +6881,7 @@ function ithLag(state, del) {
     legg.push({ navn: 'Fôr', poly: utvid(del.poly, 10) });
     sy('slutt', [sluttsoem(del)]);
     /* merkene kommer til slutt, så de synes på fôret når alt klippes ut */
-    if (i.hakk || d.bro.hakk) sy('kantmerker', broderiKantmerker(del));
+    if (i.hakk || d.bro.hakk) sy('kantmerker', broderiKantmerker(del, Math.min(6, state.base.soemrom - 1)));
     if (d.bro.klippelinje) sy('klippelinje', [del.poly.concat([del.poly[0]])]);
   }
   return ut;
@@ -13439,7 +13449,8 @@ ORDLISTER = {
 "Klipp # cm snor.": "Klip # cm snor.",
 "Klipp # mm snor.": "Klip # mm snor.",
 "Klipp glidelåsen # cm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Klip lynlåsen # cm uden for sømmen i begge ender, og sy kantbånd over de rå kanter.",
-"Klipp glidelåsen # mm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Klip lynlåsen # mm uden for sømmen i begge ender, og sy kantbånd over de rå kanter."
+"Klipp glidelåsen # mm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Klip lynlåsen # mm uden for sømmen i begge ender, og sy kantbånd over de rå kanter.",
+"Posen er for lav til en kurv utenpå.": "Posen er for lav til en kurv udenpå."
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -17345,7 +17356,8 @@ ORDLISTER = {
 "Klipp # cm snor.": "Klipp # cm snöre.",
 "Klipp # mm snor.": "Klipp # mm snöre.",
 "Klipp glidelåsen # cm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Klipp dragkedjan # cm utanför sömmen i båda ändar, och sy kantband över de råa kanterna.",
-"Klipp glidelåsen # mm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Klipp dragkedjan # mm utanför sömmen i båda ändar, och sy kantband över de råa kanterna."
+"Klipp glidelåsen # mm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Klipp dragkedjan # mm utanför sömmen i båda ändar, och sy kantband över de råa kanterna.",
+"Posen er for lav til en kurv utenpå.": "Påsen är för låg för en korg utanpå."
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -21251,7 +21263,8 @@ ORDLISTER = {
 "Klipp # cm snor.": "Schneide # cm Kordel ab.",
 "Klipp # mm snor.": "Schneide # mm Kordel ab.",
 "Klipp glidelåsen # cm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Schneide den Reißverschluss an beiden Enden # cm außerhalb der Naht ab, und nähe Schrägband über die offenen Kanten.",
-"Klipp glidelåsen # mm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Schneide den Reißverschluss an beiden Enden # mm außerhalb der Naht ab, und nähe Schrägband über die offenen Kanten."
+"Klipp glidelåsen # mm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Schneide den Reißverschluss an beiden Enden # mm außerhalb der Naht ab, und nähe Schrägband über die offenen Kanten.",
+"Posen er for lav til en kurv utenpå.": "Der Beutel ist zu niedrig für einen Korb außen herum."
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -25157,7 +25170,8 @@ ORDLISTER = {
 "Klipp # cm snor.": "Cut # cm of cord.",
 "Klipp # mm snor.": "Cut # mm of cord.",
 "Klipp glidelåsen # cm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Trim the zipper # cm beyond the seam at both ends, and sew binding over the raw edges.",
-"Klipp glidelåsen # mm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Trim the zipper # mm beyond the seam at both ends, and sew binding over the raw edges."
+"Klipp glidelåsen # mm utenfor sømmen i begge ender, og sy kantbånd over de rå kantene.": "Trim the zipper # mm beyond the seam at both ends, and sew binding over the raw edges.",
+"Posen er for lav til en kurv utenpå.": "The pouch is too low for an outer basket."
 }
 };
 /* KJERNE SLUTT */
