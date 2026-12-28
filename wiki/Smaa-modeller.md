@@ -13,6 +13,12 @@ Alle ligger i Erfaren. Målene og byggemåten er våre egne forslag, og ingen av
 | Lomme rundt håndleddet | Et elastisk rør som brettes dobbelt. Åpningen ligger mot armen. |
 | Skål som kneppes sammen | Ligger flat til du klemmer sammen hjørnene. |
 | Kurv med brettet kant | Overkanten brettes ned, så fôret synes. |
+| Figur med glidelås | Hjerte, løvblad, tekopp, ugle eller monster. Forsiden er delt i to, med glidelåsen imellom. |
+| Lommebok med glidelås rundt hjørnet | Glidelåsen går langs overkanten og ned langs høyre side, så lommeboken åpnes helt. |
+| Pose av glidelås i spiral | Én lang strimmel med glidelås langs begge sidene. Når den dras igjen, blir strimmelen til en pose. |
+| Halvkule med glidelås | Fire kiler og en rund bunn, med glidelåsen over toppen. |
+| Tulipanpose | Fire blader rundt en firkantet bunn. Snoren går gjennom åtte hull. |
+| Origamilommebok | En firkant med fôr brettes som et papirkrus. Den bakerste spissen blir klaffen. |
 | Trekant til blyanter | Rulles sammen fra lommen mot spissen. |
 | Pennebånd til bok | Et stykke med hemper på et bredt strikk rundt permen. |
 | Etui til ringperm | Stripe med to eller fire maljer. |
@@ -23,4 +29,7 @@ Alle ligger i Erfaren. Målene og byggemåten er våre egne forslag, og ingen av
 - **Trekkspill:** hver lomme gir fire lag stoff til i sidene. Bruk tynt stoff.
 - **Pennebånd:** strikken regnes 8 % kortere enn veien rundt boken. Er strikken din stiv, gjør du den litt lengre.
 - **Lomme rundt håndleddet:** røret er 10 % mindre enn håndleddet. Prøv med ditt eget stoff først.
+- **Glidelås i spiral:** bruk metervare. Glideren tas av mens du syr, og settes på igjen etterpå. Tre runder på en pose på 10 × 17 cm trenger omtrent 63 cm mellom endene.
+- **Glidelås rundt hjørnet:** hjørnet er alltid rundet, for en glidelås kan ikke brettes skarpt. Jo større avrunding, jo lettere.
+- **Halvkule:** sømrommene dekkes med kantbånd på innsiden, for alle delene sys med fôret lagt på først.
 - **Ringperm:** hullene står 8 cm fra hverandre til å begynne med. Mål ringene i permen din.

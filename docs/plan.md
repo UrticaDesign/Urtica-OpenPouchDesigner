@@ -128,8 +128,9 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Flere løpeganger (Erfaren): hemper, maljer eller knapphull, buet kanal, kanal på innsiden, blonde eller hullbånd, trådhemper. Hempebredden på 8 mm, avstanden på 3 cm og buen på 2 cm er egne forslag
 - [x] Kryssende klaffer, rund myntlommebok og liten boks med klaff. Alle mål og byggemåten er egne forslag: 2 mm luft fra klaffen til sidesømmen, 3 mm til bretten over kanten (5 mm med mellomlegg)
 - [ ] Fra tavlen, resten av den første delen (tre av dem er laget, se over): to klaffer som krysser hverandre, halvmåne med glidelås, rund myntlommebok med smal klaff, liten boks med klaff, stoffender på glidelåsen, nøkkelring, håndleddsrem og kantbånd
-- [ ] Fra tavlen: halvkule med glidelås, glidelås i spiral og glidelås rundt hjørnet
-- [ ] Figurer fra tavlen: ugle, katt, fugl, fisk, blad, hjerte, tekopp og monster med glidelås som munn
+- [x] Fra tavlen: halvkule med glidelås, glidelås i spiral og glidelås rundt hjørnet (basen `smaa`). Formlene er egne og ikke prøvesydd: kilen er π/4 · R · sin(s/R) bred til hver side, og spiralstrimmelen er omkretsen ganger høyden delt på lengden av glidelåsen
+- [x] Figurer fra tavlen: ugle, blad, hjerte, tekopp og monster med glidelås som munn. Katt, fugl og fisk finnes som snoreposer
+- [x] Tulipanpose og origamilommebok (brettet som et papirkrus)
 - [x] Snoreposer med figur
 - [x] Små modeller uten glidelås (`wiki/Smaa-modeller.md`), tannbørsteetui, stoffboks og blonde langs klaffen. Mål og byggemåte er egne forslag. Hullavstanden på 8 cm i ringpermer er ikke kontrollert mot kilde
 - [x] Glidelås: merker på mønsteret, typer, lengde, stoffender, drag og trykkføtter. Kildene står i `wiki/Glidelaas.md`. Tilleggene i lengden og målene på stoffender og drag er egne forslag. Ordene på de andre språkene er bare delvis kontrollert mot kilde

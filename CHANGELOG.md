@@ -1,5 +1,11 @@
 # Endringer
 
+## v0.47.0 (2026-12-27)
+
+- Figurer med glidelås på forsiden (Erfaren): hjerte, løvblad, tekopp med øre, ugle og monster med glidelåsmunn.
+- Lommebok med glidelås rundt hjørnet, pose der glidelåsen går i spiral, og halvkule med glidelås over toppen. Alle har merker til glidelåsen, utregnet lengde og syveiledning.
+- Tulipanpose av fire blader som kan legges helt flat, og origamilommebok av én firkant.
+
 ## v0.46.0 (2026-12-27)
 
 - 13 små modeller uten glidelås (Erfaren): mandelformet lommebok, etui med skrå søm, trekkspill av én strimmel, lommebok av en baklomme, lommebok uten søm, kortholder med vindu, lomme rundt håndleddet, skål som kneppes sammen, kurv med brettet kant, trekant til blyanter, pennebånd til bok, etui til ringperm og lommer til å henge opp.

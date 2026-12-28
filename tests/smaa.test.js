@@ -4,7 +4,7 @@ const lag = (slag, valg = {}, ...mer) => k.lag(['nivaa', 'erfaren'], ['base.type
 const slag = Object.keys(k.SMAA);
 
 test('små modeller: alle bygges uten varsler, med tekst, figur og 3D', () => {
-  assert.equal(slag.length, 13);
+  assert.equal(slag.length, 19);
   for (const n of slag) {
     const s = lag(n), m = k.bygg(s);
     assert.equal(m.varsler.length, 0, n + ': ' + m.varsler);
@@ -85,4 +85,71 @@ test('blonde: følger kanten på klaffen, og finnes ikke med kantbånd', () => {
   naer(k.blondeLengde(s), 120 + 2 * 60, 'to sider og bunnen');
   assert.ok(k.syrekkefolge(s).some((t) => t.includes('blonden')));
   k.settSti(s, 'base.kant.type', 'baand'); assert.ok(!k.harBlonde(s));
+});
+
+const pkt = (l, m = 'avstand') => { let s = 0; for (let i = 1; i < l.length; i++) s += Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]); return s; };
+/* lengden på sømlinjen mellom de to endene av glidelåsen, målt med klokken */
+const laasvei = (d) => { const v = d.laasvei[0], n = d.soemPoly.length, i0 = naermest(d.soemPoly, v.a), i1 = naermest(d.soemPoly, v.b), l = [d.soemPoly[i0]]; for (let i = i0; i !== i1;) { i = (i + 1) % n; l.push(d.soemPoly[i]); } return pkt(l); };
+const naermest = (poly, p) => poly.reduce((b, q, i) => Math.hypot(q[0] - p[0], q[1] - p[1]) < Math.hypot(poly[b][0] - p[0], poly[b][1] - p[1]) ? i : b, 0);
+
+test('figur med glidelås: forsiden i to deler og låsen er like høy som baksiden, i alle former', () => {
+  for (const form of Object.keys(k.FIGURFORM)) {
+    const [bredde, hoyde, laas] = k.FIGURSTART[form], s = lag('figur', { form, bredde, hoyde, laas }), m = k.bygg(s), [o, n, b] = m.deler;
+    assert.equal(m.varsler.length, 0, form + m.varsler);
+    naer(o.soem.h + n.soem.h + k.laasBredde(s), b.soem.h, form); naer(b.soem.w, bredde, form); naer(b.soem.h, hoyde, form);
+    assert.ok(m.deler.every((d, i) => i > 2 || (d.antall.ytter === 1 && d.antall.for === 1)));
+    assert.ok(k.laasAapning(s) > 100 && k.laasAapning(s) <= bredde + 1, form);
+  }
+});
+
+test('hjerte: de to buene går over i rette kanter, og hakket ligger midt på', () => {
+  const p = k.figurOmriss('hjerte', 160, 145).pkt, y = (x) => Math.min(...p.filter((q) => Math.abs(q[0] - x) < 3).map((q) => q[1]));
+  naer(y(0.265 * 160), 0, 'toppen av buen'); assert.ok(y(80) > 15); naer(Math.max(...p.map((q) => q[1])), 145, 'spiss');
+  naer(Math.min(...p.map((q) => q[0])), 0, 'venstre'); naer(Math.max(...p.map((q) => q[0])), 160, 'høyre');
+});
+
+test('glidelås rundt hjørnet: låsen er to rette stykker og en kvart sirkel, og delene ligger like langt fra den', () => {
+  const s = lag('hjoerne', { bredde: 210, hoyde: 140, kant: 35, radius: 30 }), [y, i] = k.bygg(s).deler, l = 145 + 75 + Math.PI * 15, v = k.laasBredde(s) / 2;
+  assert.equal(k.laasAapning(s), Math.ceil(l)); 
+  naer(laasvei(y), l + Math.PI / 2 * v + 0, 'ytre'); naer(laasvei(i), l - Math.PI / 2 * v, 'indre');
+});
+
+test('glidelås i spiral: arealet er røret uten glidelåsen, og endene går rundt posen', () => {
+  for (const runder of [1, 3, 6]) {
+    const W = 100, H = 200, s = lag('spiral', { bredde: W, hoyde: H, runder }), d = k.bygg(s).deler[0], L = Math.hypot(runder * 2 * W, H);
+    assert.equal(k.laasAapning(s), Math.ceil(L));
+    let a = 0; d.soemPoly.forEach((p, i) => { const q = d.soemPoly[(i + 1) % d.soemPoly.length]; a += (p[0] * q[1] - q[0] * p[1]) / 2; });
+    assert.ok(Math.abs(Math.abs(a) + L * k.laasBredde(s) - 2 * W * H) < 5, 'areal ' + a);
+    /* skråkanten og glidelåsen fyller til sammen en runde */
+    const ende = d.soem.h * Math.hypot(L, 0) / H; naer(ende + k.laasBredde(s) * L / H, 2 * W, 'ende');
+  }
+});
+
+test('halvkule: fire kiler og glidelåsen fyller kanten rundt bunnen, og låsen går over toppen', () => {
+  for (const D of [80, 130, 260]) {
+    const s = lag('halvkule', { diameter: D }), m = k.bygg(s), d = m.deler[0], v = k.laasBredde(s), y = Math.max(...d.soemPoly.map((p) => p[1])), xs = d.soemPoly.filter((p) => Math.abs(p[1] - y) < 0.01).map((p) => p[0]);
+    naer(4 * (Math.max(...xs) - Math.min(...xs)) + 2 * v, Math.PI * D, 'kanten'); assert.equal(d.antall.ytter, 4);
+    assert.ok(k.laasAapning(s) > Math.PI * D / 2, 'lengre enn buen, for kanten av kilen er buet'); assert.ok(m.deler[1].soem.w - D < 0.1);
+  }
+});
+
+test('modeller med glidelås: buede låser kan ikke være plast eller usynlige, og merkene ligger på delene', () => {
+  assert.equal(k.laasUtelukket(lag('hjoerne')).length, 2); assert.equal(k.laasUtelukket(lag('figur')).length, 1);
+  for (const [n, antall] of [['figur', 2], ['hjoerne', 2], ['spiral', 1], ['halvkule', 1]]) assert.equal(k.bygg(lag(n)).deler.filter((d) => d.laas && d.laas.length).length, antall, n);
+});
+
+test('tulipanpose: fire like blader, og snoren er lang nok til at posen kan ligge flat', () => {
+  const m = k.bygg(lag('tulipan', { bunn: 80, blad: 150 })), d = m.deler[0], h = d.symboler.filter((s) => s.type === 'hull').map((s) => s.p);
+  naer(d.soem.w, 380, 'bredde'); naer(d.soem.h, 380, 'høyde'); assert.equal(h.length, 8);
+  const c = [d.soem.x + 190, d.soem.y + 190]; h.sort((a, b) => Math.atan2(a[1] - c[1], a[0] - c[0]) - Math.atan2(b[1] - c[1], b[0] - c[0]));
+  assert.ok(m.info[2][1][0] >= pkt([...h, h[0]]) + 250); h.forEach((p) => naer(Math.hypot(p[0] - c[0], p[1] - c[1]), Math.hypot(h[0][0] - c[0], h[0][1] - c[1]), 'like langt ut'));
+});
+
+test('origami: hjørnet lander på kanten i høyde med bretten, og knappen treffer motstykket', () => {
+  const s = lag('origami', { bredde: 170 }), m = k.origamiMaal(s), D = m.D, t = m.t, sp = (p, a, b) => { const e = [b[0] - a[0], b[1] - a[1]], l = e[0] ** 2 + e[1] ** 2, u = ((p[0] - a[0]) * e[0] + (p[1] - a[1]) * e[1]) / l; return [2 * (a[0] + u * e[0]) - p[0], 2 * (a[1] + u * e[1]) - p[1]]; };
+  naer(m.S, D / Math.SQRT2, 'side'); naer(D - 2 * t, 170, 'overkant');
+  const q = sp([D, 0], [m.x, 0], [D - t, t]); naer(q[0], t, 'x'); naer(q[1], t, 'h');
+  const d = k.bygg(s).deler[0], til = (p) => { const x = p[0] - d.soem.x, y = p[1] - d.soem.y; return [(x + m.S - y) / Math.SQRT2, (m.S - x - y) / Math.SQRT2]; };
+  const [a, b] = d.symboler.filter((x) => x.type === 'knapp').map((x) => til(x.p)), ned = [a[0], 2 * t - a[1]], treff = sp(b, [m.x, 0], [D - t, t]);
+  naer(ned[0], treff[0], 'knapp x'); naer(ned[1], treff[1], 'knapp h');
 });
