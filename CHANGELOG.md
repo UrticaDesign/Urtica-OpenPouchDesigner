@@ -3,8 +3,8 @@
 ## v0.55.0 (2026-12-28)
 
 - Appen heter nå UrticaOpenPouch. Navnet er byttet i appen, PDF-ene, eksportfilene, veiledningene og wikien, på alle språk. Før het den Urtica OpenPouchDesigner.
-- Ny adresse: https://urticadesign.github.io/UrticaOpenPouch/. Den gamle sender videre, også med designet i en delingslenke.
-- Lagrede design, designfiler og delingslenker fra før åpnes som før.
+- Ny adresse: https://urticadesign.github.io/UrticaOpenPouch/. Den gamle adressen virker ikke lenger.
+- Lagrede design og designfiler fra før åpnes som før. En gammel delingslenke virker når du bytter Urtica-OpenPouchDesigner med UrticaOpenPouch i adressen.
 
 ## v0.54.0 (2026-12-28)
 
