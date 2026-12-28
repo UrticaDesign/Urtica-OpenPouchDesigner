@@ -208,7 +208,8 @@ test('Nybegynner: ingen glidelås, og bare de enkleste modellene', () => {
 test('avdelingene har alle modellene, og hver mal finnes', () => {
   const s = k.standardState(); s.nivaa = 'erfaren';
   const alle = k.AVDELINGER.flatMap((a) => a.l);
-  for (const type of Object.keys(k.BASENAVN)) assert.ok(alle.some((m) => m.type === type), type);
+  for (const type of Object.keys(k.BASENAVN)) assert.ok(alle.some((m) => m.type === type || (type === 'smaa' && m.mal)), type);
+  for (const slag of Object.keys(k.SMAA)) assert.ok(alle.some((m) => m.mal && (k.MALER[m.mal].base.smaa || {}).slag === slag), slag);
   for (const m of alle) { const d = k.modellDesign(s, m); assert.deepEqual([...k.bygg(d).varsler], [], m.mal || m.type); }
   assert.equal(k.avdelinger(s).at(-1).navn, 'Japanske modeller');
 });
@@ -345,4 +346,13 @@ test('kantbånd: delene klippes på kanten, uten vrengeåpning og hakk, og bånd
   const i = k.bygg(k.lag(['nivaa', 'erfaren'], ['base.kant.type', 'baand'])).info.find((x) => x[0] === 'Kantbånd, lengde')[1][0];
   const rund = 2 * 20 * (2 - Math.PI / 2); assert.equal(i, Math.ceil((120 + 2 * 90 + 2 * 60 + 120 - rund + 80) / 10) * 10);
   assert.ok(!k.harKantbaand(k.lag(['base.type', 'konvolutt'], ['base.kant.type', 'baand'])));
+});
+test('Overrask meg: aldri varsler, og bare modeller som hører til nivået', () => {
+  let x = 7; const r = () => (x = (x * 16807) % 2147483647) / 2147483647;
+  for (const nivaa of ['nybegynner', 'erfaren']) { const s = k.standardState(), sett = new Set(); s.nivaa = nivaa; for (let i = 0; i < 40; i++) { const q = k.overraskDesign(s, r); assert.equal(k.bygg(q).varsler.length, 0, q.navnFra); assert.equal(q.nivaa, nivaa); if (nivaa === 'nybegynner') assert.ok(!k.trengerErfaren(q)); sett.add(q.base.type); } assert.ok(sett.size >= 4, nivaa); }
+});
+test('passpoal: strimmelen er like lang som den skrå åpningen, og finnes bare på skrå lommer', () => {
+  const s = k.lag(['nivaa', 'erfaren'], ['base.bredde', 150], ['details.utelomme.type', 'innerlomme'], ['details.utelomme.form', 'skraa'], ['details.utelomme.passpoal', true]), m = k.bygg(s), d = m.deler.find((q) => q.id === 'utelomme-passpoalsnor'), S = k.lommeHjorner(s, 'utelomme', k.lommeMaal(s, 'utelomme'));
+  assert.ok(Math.abs(d.soem.w - Math.hypot(S[1][0] - S[0][0], S[1][1] - S[0][1])) < 0.01); assert.ok(Math.abs(d.soem.h - 3 * Math.PI) < 0.01); assert.match(k.syrekkefolge(s).join(' '), /rundt snoren/);
+  s.details.utelomme.form = 'rett'; assert.ok(!k.bygg(s).deler.some((q) => /passpoalsnor/.test(q.id)));
 });

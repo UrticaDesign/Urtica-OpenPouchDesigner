@@ -1,5 +1,65 @@
 # Endringer
 
+## v0.47.1 (2026-12-27)
+
+- Rettet: klippelinjen krysset seg selv i trange hjørner på hjertet, tulipanen, fisken, monsteret, sitronen og hvalen, og lå for nær sømlinjen på den runde myntlommeboken. Sømrommet er nå fullt hele veien rundt på alle modeller.
+- Rettet: kurven utenpå snoreposen kunne få negativ høyde når posen er lav. Nå kommer det et varsel i stedet.
+- Rettet: bretten i bunnen stopper ved de utklipte firkantene, og merkene til ITH holder seg i sømrommet også når det er 5 mm.
+
+## v0.47.0 (2026-12-27)
+
+- Figurer med glidelås på forsiden (Erfaren): hjerte, løvblad, tekopp med øre, ugle og monster med glidelåsmunn.
+- Lommebok med glidelås rundt hjørnet, pose der glidelåsen går i spiral, og halvkule med glidelås over toppen. Alle har merker til glidelåsen, utregnet lengde og syveiledning.
+- Tulipanpose av fire blader som kan legges helt flat, og origamilommebok av én firkant.
+
+## v0.46.0 (2026-12-27)
+
+- 13 små modeller uten glidelås (Erfaren): mandelformet lommebok, etui med skrå søm, trekkspill av én strimmel, lommebok av en baklomme, lommebok uten søm, kortholder med vindu, lomme rundt håndleddet, skål som kneppes sammen, kurv med brettet kant, trekant til blyanter, pennebånd til bok, etui til ringperm og lommer til å henge opp.
+- Nye maler: toalettmappe til å henge opp, etui til tannbørste og stoffboks med klaff.
+- Blonde langs klaffen, med utregnet lengde.
+- Ny avdeling i Base: «Til bok, vegg og arm».
+- Skåler og kurver vises litt ovenfra i 3D.
+
+## v0.45.0 (2026-12-27)
+
+- Glidelåsen er tegnet inn på mønsteret: tenner, start og stopp, midt, passmerker, stoffender og hvor glideren står. Merkene er med på skjermen, i PDF og i SVG (Erfaren).
+- Ny boks «Glidelås» i Detaljer: type, nummer, metervare, lengde med regnestykke, stoffender og drag på glideren.
+- Har du en glidelås fra før, sier appen hvor mye den skal kortes, eller hvor lange stoffendene må være.
+- Hjelp til trykkføtter, med navn på føttene hos Janome, Brother og BERNINA.
+- Usynlig glidelås, med egen syrekkefølge.
+- Ny wikiside om glidelåser.
+
+## v0.44.0 (2026-12-27)
+
+- Syeske med seks stive sider som felles helt ut (Erfaren).
+- Pose med heklet bunn og topp av stoff. Appen regner ut omkretsen og antall masker (Erfaren).
+- Pose uten søm, i filt. Vinylkutteren klipper hullene også (Erfaren).
+- Rulletopp med klikkspenne og vindu av netting på snoreposen (Erfaren).
+- Pinne gjennom en løkke som lukking på klaffen, og knapp som lås på snoren (Erfaren).
+
+## v0.43.0 (2026-12-27)
+
+- «Overrask meg» gir en tilfeldig modell som lar seg sy, på nivået du har valgt.
+- Broderimotiver kan lages som applikasjon, med egne mønsterdeler (Erfaren).
+- Stoffbiter kan ligge forskjøvet som murstein og fordeles på opptil fire stoffer.
+- Sashiko kan sys bare over skjøtene mellom bitene.
+- Passpoal langs åpningen på skrå lommer (Erfaren), og hempe til oppheng på snoreposen.
+
+## v0.42.0 (2026-12-27)
+
+- Nye figurposer (Erfaren): hval, fisk, fugl, kylling, sitron, appelsin og onigiri.
+- Snorepose: tre nye former nederst (fiskehale, tupp som på en sitron, bredest nederst) og pynt i sidene (vinger, finner, nebb og stjert, hvalhale).
+- Kurv av stoff utenpå snoreposen, med to hanker.
+- Figurposene har egen avdeling i Base, og hver modell har sin egen tegning på knappen.
+- Tre nye ansikter som broderimotiv.
+- Wikien ligger i `wiki/` og kopieres til GitHub når den endres på main.
+
+## v0.41.0 (2026-12-27)
+
+- Snorepose: pynt i overkanten i Erfaren. Blader som står opp eller henger ned, og ører til kanin, katt og bjørn.
+- Nye modeller under Poser i Erfaren: kanin, katt, bjørn, jordbær, gulrot, kakifrukt, blomst, og pose av en brettet firkant.
+- Tre ansikter som broderimotiv (Erfaren).
+
 ## v0.40.0 (2026-12-27)
 
 - To nye modeller under Poser i Erfaren: pose med 4, 6 eller 8 kiler, og pose av en rynket sirkel.

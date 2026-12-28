@@ -40,3 +40,18 @@ test('biter: quilting før klipping gir biter til det grovklippede målet', () =
   const uten = k.bygg(delt(2, 1)).deler[0].biter[0].maal[1], m = k.bygg(s).deler[0];
   assert.ok(m.biter[0].maal[1] > uten);
 });
+test('biter: forskjøvet oppsett fyller delen, og med tre stoffer ligger like stoffer aldri kant i kant', () => {
+  for (const [oppsett, stoffer] of [['ruter', 2], ['ruter', 3], ['forskjoevet', 3], ['forskjoevet', 4]]) for (const kol of [2, 3, 5]) {
+    const s = delt(kol, 4, ['details.biter.oppsett', oppsett], ['details.biter.stoffer', stoffer]), d = k.bygg(s).deler[0], g = k.biteRutenett(s, d);
+    nær(d.biter.reduce((n, b) => n + areal(b.soem) * b.antall, 0) / areal(d.poly), 1, oppsett + kol, 0.005);
+    const stoff = {}; d.biter.forEach((b) => b.navn.replace(/^Bit(er)? /, '').split(', ').filter((n) => /^[A-Z]\d/.test(n)).forEach((n) => { stoff[n] = /stoff (\d)/.exec(b.navn)[1]; }));
+    const rute = g.rader.flatMap((r, j) => [...r.x, 1e4].map((x, i) => ({ n: String.fromCharCode(65 + j) + (i + 1), j, a: i ? r.x[i - 1] : -1e4, b: x })));
+    for (const p of rute) for (const q of rute) if ((q.j === p.j && q.a === p.b) || (q.j === p.j + 1 && Math.min(p.b, q.b) - Math.max(p.a, q.a) > 0.01)) assert.notEqual(stoff[p.n], stoff[q.n], [oppsett, stoffer, p.n, q.n].join());
+  }
+});
+test('biter: sashiko over skjøtene holder seg innenfor stripen', () => {
+  const s = delt(2, 3, ['nivaa', 'erfaren'], ['base.type', 'snorepose'], ['base.bredde', 200], ['base.hoyde', 260], ['details.sashiko.motiv', 'shippo'], ['details.sashiko.skjoet', true], ['details.sashiko.skjoetbredde', 30]), d = k.bygg(s).deler[0];
+  assert.ok(d.sashiko.length > 5); const l = k.biteRutenett(s, d).skjoeter, uten = k.bygg(k.lag(['nivaa', 'erfaren'], ['base.type', 'snorepose'], ['base.bredde', 200], ['base.hoyde', 260], ['details.sashiko.motiv', 'shippo'])).deler[0];
+  const sum = (l) => l.reduce((n, q) => n + k.linjeLengde(q), 0); assert.ok(sum(d.sashiko) < 0.7 * sum(uten.sashiko));
+  d.sashiko.flat().forEach((p) => assert.ok(l.some((a) => (Math.abs(p[0] - a[0][0]) < 15.1 && a[0][0] === a[1][0]) || (Math.abs(p[1] - a[0][1]) < 15.1 && a[0][1] === a[1][1])), p.join()));
+});

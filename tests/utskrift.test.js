@@ -172,6 +172,8 @@ test('broderimotiv: riktig høyde, inne på flaten, unna lukkingen og med sashik
   for (const type of Object.keys(k.BASENAVN)) for (const motiv of Object.keys(k.MOTIV)) for (const flate of UT_FLATER.slice(1)) {
     const hva = [type, motiv, flate].join(), m = k.bygg(sash(type, 'kikko', ['details.motiv.type', motiv], ['details.motiv.stoerrelse', 25], ['details.motiv.flate', flate]));
     const med1 = m.deler.filter((d) => d.motiv.length);
+    /* ansiktene er brede og laget til figurposene. Der de ikke får plass, skal det komme et varsel */
+    if (/^ansikt/.test(motiv) && type !== 'snorepose' && !med1.length) { assert.ok(m.varsler.some((v) => /Broderimotivet får ikke plass/.test(v)), hva); continue; }
     assert.equal(med1.length, 1, hva);
     const d = med1[0], p = d.motiv.flat(), y = p.map((q) => q[1]), x = p.map((q) => q[0]);
     assert.ok(Math.abs(Math.max(...y) - Math.min(...y) - 25) < 1e-6, hva);

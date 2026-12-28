@@ -128,9 +128,14 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Flere løpeganger (Erfaren): hemper, maljer eller knapphull, buet kanal, kanal på innsiden, blonde eller hullbånd, trådhemper. Hempebredden på 8 mm, avstanden på 3 cm og buen på 2 cm er egne forslag
 - [x] Kryssende klaffer, rund myntlommebok og liten boks med klaff. Alle mål og byggemåten er egne forslag: 2 mm luft fra klaffen til sidesømmen, 3 mm til bretten over kanten (5 mm med mellomlegg)
 - [ ] Fra tavlen, resten av den første delen (tre av dem er laget, se over): to klaffer som krysser hverandre, halvmåne med glidelås, rund myntlommebok med smal klaff, liten boks med klaff, stoffender på glidelåsen, nøkkelring, håndleddsrem og kantbånd
-- [ ] Fra tavlen, etter snoreposene: mandelform uten glidelås, etui av et parallellogram, trekkspill av én strimmel, skål som knappes sammen, mini uten søm, etui av trekant eller bukselomme, halvkule med glidelås, pennebånd og etui til perm, stoffboks med klaff, tannbørsteetui, lommeorganiser, toalettmappe, håndleddslomme, lommebok av baklomme, glidelås i spiral, overkant som slås ned, lomme med klart vindu, glidelås rundt hjørnet, blonder og merkelapper
-- [ ] Figurer fra tavlen: ugle, katt, fugl, fisk, blad, hjerte, tekopp og monster med glidelås som munn
-- [ ] Snoreposer med figur
+- [x] Fra tavlen: halvkule med glidelås, glidelås i spiral og glidelås rundt hjørnet (basen `smaa`). Formlene er egne og ikke prøvesydd: kilen er π/4 · R · sin(s/R) bred til hver side, og spiralstrimmelen er omkretsen ganger høyden delt på lengden av glidelåsen
+- [x] Figurer fra tavlen: ugle, blad, hjerte, tekopp og monster med glidelås som munn. Katt, fugl og fisk finnes som snoreposer
+- [x] Tulipanpose og origamilommebok (brettet som et papirkrus)
+- [x] Snoreposer med figur
+- [x] Små modeller uten glidelås (`wiki/Smaa-modeller.md`), tannbørsteetui, stoffboks og blonde langs klaffen. Mål og byggemåte er egne forslag. Hullavstanden på 8 cm i ringpermer er ikke kontrollert mot kilde
+- [x] Glidelås: merker på mønsteret, typer, lengde, stoffender, drag og trykkføtter. Kildene står i `wiki/Glidelaas.md`. Tilleggene i lengden og målene på stoffender og drag er egne forslag. Ordene på de andre språkene er bare delvis kontrollert mot kilde
+- [x] Syeske med seks sider, heklet bunn, pose uten søm, rulletopp, nettingvindu, pinne som lukking og knapp som snorlås. Mål er egne, og ordene på de andre språkene er ikke kontrollert mot kilde
+- [x] «Overrask meg», applikasjon, forskjøvne biter i flere stoffer, sashiko over skjøtene, passpoal på skrå lomme og hempe til oppheng. Mål er egne
 - [ ] Rulletopp og fjærbøyle, sammen med snoreposene
 - [x] Hemmelige lommer, seks slag. Byggemåtene og målene er egne forslag
 - [x] Snorepose med skjult bunnfold og lommer rundt innsiden. Kontroll: 13 × 14 cm med 6 cm fold gir 36 × 15 cm ytterstoff
@@ -139,6 +144,7 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Snorepose, bunn og snor: runde hjørner, spiss, rund bunnplate, snor ut foran, og perle, dusk eller stoffkule. Målene (24 mm mellom hullene, sirkel på 5 cm til kulen) er egne forslag
 - [x] Pose av ett kryss (42 × 42 cm med armer på 14 cm er kontrollmålet) og snorepose med buet sidestykke. Løpegangen på 15 mm og sidestykket på 6 cm er egne forslag
 - [x] Pose med kiler (rette sider og en halvkule nederst) og pose av en rynket sirkel (diameteren er bredden pluss to ganger høyden). Formlene er egne
-- [ ] Snorepose satt sammen av valg: brettet firkant, og topp
+- [x] Pose av en brettet firkant, blader og ører i overkanten, og figurposer: kanin, katt, bjørn, jordbær, gulrot, kakifrukt og blomst. Former, mål og ansikter er egne
+- [x] Figurposer med eget omriss: hval, fisk, fugl, kylling, sitron, appelsin og onigiri. Kurv med pose inni. Former og mål er egne
 - [x] Ny base: brettet kortlommebok
 - [x] Flere baser: snorepose og bøylelommebok (bøylen i Erfaren)
