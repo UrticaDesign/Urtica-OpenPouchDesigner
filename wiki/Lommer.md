@@ -22,12 +22,13 @@ En skrå påsatt lomme kan ha passpoal langs åpningen (Erfaren): en tynn snor i
 
 ## Hemmelige lommer
 
-Under Detaljer finner du Hemmelig lomme. Bare de som passer til modellen, vises.
+Under Detaljer finner du Hemmelig lomme. Bare de som passer til modellen, vises. Er modellen for liten til en av dem, er den grå og sier hvilket mål som må til.
 
 - **Bak en vanlig lomme** (også i Nybegynner): en flat lomme til, gjemt bak en påsatt lomme.
 - **Åpning i sidesømmen**: et stykke av sømmen er åpent, og fører inn mellom fôret og ytterstoffet.
 - **Under klaffen**: åpningen er øverst på forsiden og dekkes når klaffen er lukket.
 - **Inne i klaffen**: selve klaffen er en flat lomme.
+- **I siden**: en flat lomme på innsiden av siden, til høyre, til venstre eller på begge. Den trenger en lommebok med klaff og minst 4 cm dybde, og minst 6 cm hvis et bankkort skal ligge der. Den finnes ikke på trekkspillsider, som skal foldes.
 - **Dobbel bunn**: en løs bunn skjuler et flatt rom. Den trenger en modell med dybde eller en snorepose med bunn.
 - **Skjult glidelås i fôret**: tryggest og vanskeligst.
 

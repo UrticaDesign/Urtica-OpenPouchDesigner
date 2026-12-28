@@ -193,7 +193,7 @@ test('syskrin til trådrulle: stripen er like lang som kanten den sys til, og lu
 });
 test('Nybegynner: ingen glidelås, og bare de enkleste modellene', () => {
   const s = k.standardState(), vist = [...k.avdelinger(s)].flatMap((a) => [...a.l].map((m) => m.mal || m.type));
-  assert.deepEqual([...vist], ['klaff', 'snorepose', 'lommetoerkle', 'rull', 'naalebok', 'heklerull', 'pinnerull']);
+  assert.deepEqual([...vist], ['klaff', 'snorepose', 'lommetoerkle', 'rull', 'naalebok']);
   for (const m of k.avdelinger(s).flatMap((a) => a.l)) { const d = k.modellDesign(s, m); assert.ok(!/glidelås/i.test(k.syrekkefolge(d).join(' ') + JSON.stringify(k.bygg(d).info))); }
   for (const id of Object.keys(k.MALER)) if (!k.trengerErfaren(k.brukMal(s, id))) assert.ok(!/glidelås/i.test(k.syrekkefolge(k.brukMal(s, id)).join(' ')), id);
   for (const [L, W, T] of [[160, 80, 10], [200, 100, 40], [90, 60, 5]]) { Object.assign(s.ui.ting, { lengde: L, bredde: W, tykkelse: T }); assert.ok(k.etuiForslag(s).every((f) => !/glidelås/i.test(f.navn))); }

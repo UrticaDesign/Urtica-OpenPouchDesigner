@@ -1,5 +1,23 @@
 # Endringer
 
+## v0.52.0 (2026-12-28)
+
+- Rettet: på rulleetuiet var merket for lommestykket tegnet ett sømrom for langt opp og til venstre. Nå følger det sømlinjen.
+- Valg som trenger mer plass enn delen har, er grå og sier hvilket mål som må til. Det gjelder lommer, hemmelige lommer, lukkinger, broderimotiver og former. Broderimotiver og lommer som får plass når de er mindre, gjøres mindre når du velger dem.
+- Blir et valg for lite fordi du endrer målene etterpå, sier appen fra i stedet for å ta det bort.
+- Hemmelig lomme i siden, på høyre side, venstre side eller begge, for lommebok med klaff og dybde.
+- Borrelåsen og trykknappen på den hemmelige lommen i klaffen sys på før lommen festes.
+- Rulleetui til heklenåler, strikkepinner, blyanter, pensler og verktøy er valg under Rulleetui. Gamle design og lenker åpnes som før.
+- Omvisningen dekker ikke lenger syveiledningen på nettbrett, har et lukkekryss og vises bare én gang.
+- Navnet på en del dekker ikke merkene på den. På små deler står det over delen.
+- Når avrundingen er for stor, kan du beholde den mindre avrundingen i stedet for å endre bredden.
+- Verktøyene over tegningen får plass på én linje på nettbrett.
+- Rettet: hakk ved hjørner som går innover, krysset hverandre eller lå løst fra kanten. Nå er det ett rett klipp inn mot hjørnet, og det stopper 2 mm før sømmen (3 mm i løs vev). Det gjelder alle modeller.
+- Rettet: designet du holder på med, kommer tilbake når fanen er lukket eller nettleseren har tømt den, for eksempel når en PDF åpnes over appen på iPad. Det gjelder de siste to timene. Eldre design ligger under «Mine design».
+- Penplotter og vinylkutter: en del deles bare når den er større enn arket. Da får den biter med lapp på 1 cm, stiplet limelinje og passmerker, så de kan limes eller teipes sammen. Limelinjen ligger i eget lag.
+- Arket til vinylkutteren vises som 30,5 × 30,5 cm.
+- Urtica design-logoen er liten og grå. Den står i margen på hvert ark i PDF-en, og i et eget lag i filene til penplotter, projektor og DXF. I filen til vinylkutter står navnet i filinfoen, så logoen ikke blir skåret.
+
 ## v0.51.0 (2026-12-28)
 
 - Broderifiler i PES (Brother og Baby Lock), VP3 (Husqvarna Viking og Pfaff) og EXP (Melco og BERNINA), i tillegg til DST og JEF. Du kan også laste ned alle fem samlet.

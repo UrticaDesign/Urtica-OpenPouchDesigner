@@ -1,5 +1,7 @@
 # Rulleetui og hussif
 
+Velg Rulleetui, og så hva rullen er til: heklenåler, strikkepinner, blyanter, pensler, verktøy eller sysaker (hussif). Da fylles målene inn, og du kan endre dem etterpå. I Nybegynner vises bare de enkleste.
+
 Skriv inn hvor mange ting du har, hvor lange og hvor tykke de er. Appen regner ut bredden på hver kanal, lommehøyden, klaffen og båndet.
 
 - **Lommer:** ett lommestykke med loddrette sømmer. Overkanten kan være skrå.

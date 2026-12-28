@@ -81,3 +81,17 @@ test('design med dybde åpnes på nivået Erfaren', () => {
   assert.equal(nivaa(['base.type', 'konvolutt']), 'erfaren');
   assert.equal(k.FELT.find((f) => f.sti === 'base.dybde').avansert, true);
 });
+test('logoen er med på hvert ark og i hver tegning, i margen eller i sitt eget lag', () => {
+  const s = k.standardState(), tegn2 = (o) => k.byggTegning(s, k.bygg(s).deler, o), g = tegn2({ papir: k.arkFlate('A4') }), logo = k.margLogoOps(210, 297);
+  const pdf = k.genererPDF(g, { flislagt: true, format: 'A4', sy: k.syveiledning(s) });
+  assert.equal(pdf.split(logo).length - 1, pdf.match(/\/Type \/Page /g).length);
+  assert.equal(k.genererPDF(null, { sy: k.syveiledning(s) }).split(logo).length - 1, k.genererPDF(null, { sy: k.syveiledning(s) }).match(/\/Type \/Page /g).length);
+  const m = k.margLogo(210, 297, 10); assert.ok(m.y >= 287 && m.y + m.h <= 293 && m.x > 150 && m.x + m.h * k.URTICA_LOGO.w / 100 <= 200);
+  assert.equal(g.lagLinjer['layer-branding'].length, 0);
+  const plotter = k.flisTegning(g, 'A4', g.fliser[0]); assert.equal(plotter.lagLinjer['layer-branding'].length, k.URTICA_LOGO.polys.length);
+  const hel = tegn2({ papir: null }); assert.equal(hel.lagLinjer['layer-branding'].length, k.URTICA_LOGO.polys.length);
+  assert.ok(/layer-branding/.test(k.genererDXF(hel, {}).split('ENTITIES')[1]));
+  /* vinylkutter: bare klippelinjen, og navnet i filinfoen, så logoen ikke skjæres */
+  const kutt = k.flisTegning(g, 'A4', g.fliser[0], 6.5, true); assert.equal(kutt.lagLinjer['layer-branding'].length, 0);
+  assert.ok(k.genererSVGFraTegning(kutt, {}).includes('<title>Urtica design'));
+});
