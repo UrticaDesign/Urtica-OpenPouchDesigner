@@ -10,6 +10,8 @@ Fôret og ytterstoffet kan ha hver sine lommer. Velg type under Detaljer, og vel
 | Brettet lomme | En fold i selve stoffet. Stoffstykket blir to ganger lommehøyden lengre. Finnes på lommeboken med klaff |
 | Passpolert lomme | En åpning med kanter av stoff, med eller uten egen lommepose |
 
+En påsatt lomme kan deles i opptil seks smale rom med loddrette sømmer (Erfaren), for eksempel til penner eller tamponger.
+
 Lommene kan lukkes med trykknapp, knapp, løkke rundt en knapp, borrelås eller glidelås. Lukkingen settes på før lommen sys fast.
 
 Uten lommepose går en passpolert åpning rett inn mellom ytterstoffet og fôret. Da er hele flaten en hemmelig lomme.

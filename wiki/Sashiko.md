@@ -3,6 +3,7 @@
 <!-- innhold -->
 **På denne siden**
 
+- [Mønster på hver del](#mønster-på-hver-del)
 - [Linjer du bestemmer selv](#linjer-du-bestemmer-selv)
 - [Hitomezashi](#hitomezashi)
 - [Slik syr du](#slik-syr-du)
@@ -12,7 +13,7 @@
 
 <!-- /innhold -->
 
-Du finner sashiko under **Detaljer**. Velg motiv, og om det skal være på hele ytterstoffet, baksiden, forsiden eller klaffen.
+Du finner sashiko under **Detaljer**. Velg motiv, og om det skal være på hele ytterstoffet, baksiden, forsiden eller klaffen, eller velges for hver del.
 
 | Motiv | Betyr |
 |---|---|
@@ -29,6 +30,10 @@ Du finner sashiko under **Detaljer**. Velg motiv, og om det skal være på hele 
 | Masu | Målebeger |
 | Kagome | Flettverk |
 | Yabane | Pilfjær |
+
+## Mønster på hver del
+
+Velg «Velg for hver del». Da kan klaffen, baksiden, forsiden, sidene, bunnen og andre deler ha samme mønster, sitt eget mønster eller ingen sashiko. Bare delene modellen har, vises. En side med brettet lomme kan ikke ha sashiko. Syveiledningen og syplanen nevner hvert mønster.
 
 ## Linjer du bestemmer selv
 
@@ -74,11 +79,11 @@ Mønsteret går 4 mm forbi sømlinjen. Da blir det ingen tom stripe langs kanten
 
 ## Sashikoark til håndsøm
 
-Under Eksport finner du et eget ark i full størrelse, med bare stingene, sømlinjen og passmerker. PDF-en har en syplan med rekkefølge og omtrentlig trådmengde.
+Syr du sashiko for hånd, følger det med et eget ark når du laster ned. Arket er i full størrelse, med bare stingene, sømlinjen og passmerker. Det har en syplan med rekkefølge og omtrentlig trådmengde.
 
 - **Vannløselig ark:** Skriv ut på arket, fest det på stoffet, sy gjennom og vask det bort.
 - **Mot lys:** Tegn av med en penn som kan vaskes ut. Det passer til lyst stoff.
-- **Strykepenn:** Slå på «Speilvend», tegn over linjene og press med varmt strykejern.
-- **Penplotter:** Slå på «Bare stingene i SVG-en». Prøv på en stoffrest først.
+- **Strykepenn:** Slå på «Speilvend sashikoarket» under Eksport, tegn over linjene og press med varmt strykejern.
+- **Penplotter:** Slå på «Bare stingene når sashikoarket lastes ned som SVG», og last ned SVG-en under «Enkeltfiler og andre formater». Prøv på en stoffrest først.
 
 Metodene er beskrevet hos [Embroiderers' Guild of America](https://egausa.org/5-easy-methods-to-transfer-embroidery-patterns-to-fabric/). Løkken på vrangen er fra [Purl Soho](https://www.purlsoho.com/create/sashiko/). Penplotter, speilvending og trådmengden er egne forslag.
