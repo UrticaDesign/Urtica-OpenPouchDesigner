@@ -1,5 +1,10 @@
 # Endringer
 
+## v0.50.1 (2026-12-28)
+
+- Tydeligere forbehold om manglende testing: mønstrene er ikke prøvesydd, og broderifilene er ikke prøvd i maskin.
+- Syveiledningen bruker litt mindre skrift når det sparer et ark.
+
 ## v0.50.0 (2026-12-28)
 
 - Nytt app-ikon: lommeboken med klaff, hvit på blå bunn.

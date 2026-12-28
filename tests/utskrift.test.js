@@ -232,3 +232,16 @@ test('arkene: delene ligger samlet uten tomme ark imellom, og uten å overlappe'
     g.deler.forEach((a, i) => g.deler.forEach((b, j) => { if (i < j) assert.ok(a.pos.x >= b.pos.x + b.b.w || b.pos.x >= a.pos.x + a.b.w || a.pos.y >= b.pos.y + b.b.h || b.pos.y >= a.pos.y + a.b.h, mal + ' ' + f); }));
   }
 });
+
+test('forbeholdet om manglende testing står i syveiledningen, i LES-MEG og i appen', () => {
+  const s = k.standardState();
+  assert.match(k.syveiledning(s).forbehold, /ikke prøvesydd/);
+  assert.doesNotMatch(k.syveiledning(s).forbehold, /Broderifilene/);
+  const b = k.lag(['details.metode.motiv', 'broderi'], ['details.motiv.type', 'hjerte']);
+  assert.match(k.syveiledning(b).forbehold, /Broderifilene er ikke prøvd i maskin/);
+  assert.match(k.broderiFiler(b, '20261228120000').at(-1).innhold, /Broderifilene er ikke prøvd i maskin/);
+  assert.ok(k.syBlokk(k.syveiledning(s), 180).linjer.some((l) => l.str.includes('ikke prøvesydd')));
+  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'Urtica_OpenPouchDesigner.html'), 'utf8');
+  assert.match(html, /id="raadForbehold"/);
+  for (const navn of ['README.md', 'wiki/Home.md', 'last-ned.html']) assert.match(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', navn), 'utf8'), /ikke prøvesydd[\s\S]*ikke prøvd i maskin/);
+});

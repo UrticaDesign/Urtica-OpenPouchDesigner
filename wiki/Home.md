@@ -6,7 +6,7 @@ Lag ditt eget mønster til en lommebok i full størrelse. Appen er gratis, treng
 
 [Eller åpne den i nettleseren uten å laste ned](https://urticadesign.github.io/Urtica-OpenPouchDesigner/)
 
-**Dette er en testversjon.** Mønstrene er ikke prøvesydd. Sy en prøve i billig stoff først.
+> **Dette er en testversjon.** Mønstrene er regnet ut og kontrollert på skjerm, men ikke prøvesydd. Broderifilene er ikke prøvd i maskin. Sy en prøve i rimelig stoff først, og kontroller målene på utskriften. Prøv broderifiler på en stoffrest, og følg med på maskinen mens den syr.
 
 ## Innhold
 

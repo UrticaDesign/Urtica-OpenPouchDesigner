@@ -74,6 +74,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Snorepose med skjult fold: `poseFold` er folden, `poseLommer` lommene rundt innsiden.
 - Brettede lommer: `brettListe` gir foldene, `brettVei` veien langs stoffet, `brettUt` omrisset og `brettedeDeler` ytterstoff og fôr hver for seg. Fôret tegnes da fra retten, speilvendt mot ytterstoffet.
 - Skillevegger: `sideMaal` er trekkspillsiden, `veggdeler` veggene.
+- `FORBEHOLD` er forbeholdet om manglende testing. Det vises før nedlasting (`medRaad`), i syveiledningen, i LES-MEG, under Base og Om, og står også i README, `wiki/Home.md` og `last-ned.html`. Endre alle stedene samlet når noe er prøvesydd.
 - `utskriftRaad` er rådet om 100 % og kontrollruten. Det vises i Eksport, i boksen før nedlasting, på første side i PDF-en og i syveiledningen.
 - Sidepanelet: hvert verktøy er en `details.boks` med eget ikon i `BOKSIKON`. `visBokser` skriver valget under overskriften og skjuler bokser med `data-felt` som ikke har synlige felt. Ikke legg bokser inni bokser.
 - Base er åpen ved oppstart på alle skjermer. `huskOkt` og `hentOkt` (sessionStorage) gir panel, rulling og angreliste tilbake etter en ny lasting.

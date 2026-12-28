@@ -32,7 +32,7 @@ Sashiko og quilting stopper 3 mm fra motivet. Får det ikke plass, sier appen fr
 
 Under **Symetode** velger du håndsøm, symaskin eller broderimaskin, hver for seg for pyntesømmen og motivet.
 
-Motivene og målene er egne forslag, og er ikke prøvesydd.
+Motivene og målene er egne forslag, og er ikke prøvesydd. Broderifilene er ikke prøvd i maskin.
 
 ## Applikasjon (Erfaren)
 
