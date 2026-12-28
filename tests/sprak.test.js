@@ -57,9 +57,9 @@ test('språk: ingen norsk tekst står igjen i skjema, syveiledning, mønster og 
     /* broderirammen med glidelås */
     const ithl = [[], [['details.for.paa', false], ['details.laas.meter', true]], [['details.fester.plass', 'begge'], ['details.fester.ring', 'dring'], ['details.merke.side', 'hoyre']], [['details.metode.dekor', 'broderi'], ['details.sashiko.motiv', 'kikko'], ['details.bro.farger', true], ['details.bro.hakk', true]], [['base.bredde', 400]], [['details.hemmelig.type', 'soem']], [['details.ith.stropp', false], ['details.fester.plass', 'hoyre'], ['details.stropp.type', 'haandsoem']]].map((e) => d(['base.type', 'glidelaas'], ['details.ith.paa', true], ...e));
     ekstra.push(...ithl);
-    for (const s of ithl) { k.broderiFiler(s, '20261227120000'); k.FELT.forEach((f) => { if (f.varsel && f.vis(s)) k.t(f.varsel(s)); }); for (const r of k.bygg(s).rammer) { k.t(r.del.navn); k.broderiSteg(s, r).stopp.forEach((q) => { k.t(q.tekst); q.legg.forEach((l) => k.t(l.navn)); }); } }
+    for (const s of ithl) { k.broderiFiler(s, '20261227120000'); k.FELT.forEach((f) => { if (f.varsel && (!f.vis || f.vis(s))) k.t(f.varsel(s)); }); for (const r of k.bygg(s).rammer) { k.t(r.del.navn); k.broderiSteg(s, r).stopp.forEach((q) => { k.t(q.tekst); q.legg.forEach((l) => k.t(l.navn)); }); } }
     for (const s of ekstra) {
-      for (const f of k.FELT) if (f.varsel && f.gr === 'laas' && f.vis(s)) k.t(f.varsel(s));
+      for (const f of k.FELT) if (f.varsel && f.gr === 'laas' && (!f.vis || f.vis(s))) k.t(f.varsel(s));
       s.designNavn = 'X'; const m = k.bygg(s); m.varsler.forEach((v) => k.t(v)); m.info.forEach((v) => k.t(v[0]));
       k.genererPDF(k.byggTegning(s, m.deler, { papir: { w: 190, h: 277 }, kontrollrute: true }), { flislagt: true, format: 'A4', sy: k.syveiledning(s) });
     }
@@ -75,6 +75,12 @@ test('språk: ingen norsk tekst står igjen i skjema, syveiledning, mønster og 
     /* deler som er større enn arket til penplotter og vinylkutter */
     for (const ut of ['plotter', 'kutter']) { const s = d(['ui.utskrift', ut]); k.flett(s.base, k.MALER.veske.base); k.limRaad(s).split(/(?<=[.:]) /).forEach((x) => k.t(x)); k.byggTegning(s, k.bygg(s).deler, { papir: k.arkFlate(k.valgtArk(s)) }); }
     for (const x of ['begge arkene', 'Større enn arket, og derfor delt i biter:', 'Er et valg grått, står det hva som må endres.', 'En del deles bare når den er større enn arket.', 'Du fortsetter der du var.', 'Et nytt design starter du under Mine design.']) k.t(x);
+    /* halve deler, sashiko per del, Måneposen og samlet nedlasting */
+    const nye = ['cm', 'mm'].flatMap((enhet) => [[0, 2], [3, 0], [8, 6]].flatMap(([bind, tampong], i) => { const s = k.brukMal(d(['enhet', enhet]), 'maanepose'); Object.assign(s.details.maane, { bind, tampong }); k.settMaane(s); k.settMaanePynt(s, ['maane', 'draape', 'stjerne'][i]); const l = JSON.parse(JSON.stringify(s)); l.base.bredde -= 10; return [s, l]; }));
+    nye.push(d(['details.halve', true]), d(['details.halve', true], ['details.sashiko.motiv', 'asanoha'], ['details.metode.dekor', 'maskin']), d(['details.halve', true], ['details.biter.type', 'rutenett']));
+    for (const m of Object.keys(k.SASHIKOPAA).filter((v) => v !== 'samme' && v !== 'nei')) nye.push(d(['details.sashiko.motiv', 'asanoha'], ['details.sashiko.flate', 'valgte'], ['details.sashiko.paa.klaff', m]));
+    for (const s of nye) { k.syrekkefolge(s).forEach((x) => k.t(x)); if (k.harSashiko(s)) k.sashikoPlan(s, false).steg.forEach((x) => k.t(x)); k.t(k.halvRaad(s)); if (s.details.maane.paa) k.t(k.maaneRaad(s)); k.stoffliste(s, k.bygg(s)).forEach((r) => { k.t(r.del); k.t(r.stoff); }); }
+    for (const ut of ['skriver', 'projektor', 'plotter', 'kutter']) k.samletNedlasting(d(['ui.utskrift', ut], ['details.halve', true], ['details.sashiko.motiv', 'asanoha']), '20261228000000');
     const mangler = Object.keys(k.MANGLER);
     k.settSpraak('nb');
     assert.deepEqual(mangler, [], kode);
