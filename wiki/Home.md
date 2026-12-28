@@ -48,6 +48,10 @@ Lag ditt eget mønster til en lommebok i full størrelse. Appen er gratis, treng
 
 Tegningen endrer seg mens du jobber, og appen sier fra hvis noe ikke får plass. Appen starter alltid med et rent design. Trykk «Fortsett på forrige design» øverst i Base for å hente fram det du jobbet med sist. Under «Mine design» ligger de 50 siste designene med bilde. De ligger bare i nettleseren på enheten din. De forsvinner hvis du sletter nettleserdata, og [Safari kan slette dem etter sju dager uten bruk](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/). Bruk «Lagre designet som fil» hvis du vil ta vare på et design.
 
+### Appen på Hjem-skjermen
+
+Åpne siden i Safari, trykk Del og «Legg til på Hjem-skjerm». Appen henter nye versjoner selv når den startes på nytt med nett. [Ikonet oppdateres ikke av seg selv, og designene i appen slettes når du fjerner den](https://dzone.com/articles/ios-pwa-installation). Trykk derfor «Lagre alle i én fil» under «Mine design» før du fjerner appen, og «Hent fra fil» når du har lagt den til igjen. [Grensen på sju dager gjelder ikke for apper på Hjem-skjermen](https://webkit.org/tracking-prevention/).
+
 ## Nybegynner eller erfaren
 
 **Nybegynner** har bare de enkleste modellene: lommebok med klaff, flat snorepose, etui til papirlommetørklær, rulleetui med én rad lommer, og nålebok. Der er det ingen glidelås. **Erfaren** har alt: glidelås, dybde, bøyle, mange lommer, de japanske modellene og 3D-visning. Bytter du til Nybegynner, sier appen fra om det som tas bort, og du får det tilbake når du velger Erfaren igjen.

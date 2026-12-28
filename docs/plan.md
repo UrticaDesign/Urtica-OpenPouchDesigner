@@ -147,6 +147,7 @@ Neste steg er glidelås i rammen, med linjer som viser hvor låsen skal ligge og
 - [x] Pose av en brettet firkant, blader og ører i overkanten, og figurposer: kanin, katt, bjørn, jordbær, gulrot, kakifrukt og blomst. Former, mål og ansikter er egne
 - [x] Figurposer med eget omriss: hval, fisk, fugl, kylling, sitron, appelsin og onigiri. Kurv med pose inni. Former og mål er egne
 - [x] Rent startdesign, «Fortsett på forrige design», mønster som fyller vinduet, søk i modellene og «Nullstill pynt»
+- [x] App-ikon med lommeboken, verktøyrad på telefon, og alle design i én fil. Uklart felt øverst i installerte apper på iOS 26: en fast, dekkende stripe over 10 px, se https://charlesnagy.info/it/ios26-pwa-status-bar og https://quran-app.online/en/blog/ios-status-bar-blur
 - [x] Større tegning og fullskjerm, fast rad nederst, «Mine design» med bilder, og kort omvisning. Safari sletter lagrede data etter sju dager uten bruk: https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/
 - [x] Ny base: brettet kortlommebok
 - [x] Flere baser: snorepose og bøylelommebok (bøylen i Erfaren)

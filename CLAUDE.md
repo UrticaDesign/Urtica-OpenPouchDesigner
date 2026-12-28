@@ -80,6 +80,7 @@ Mønstergenerator for lommebøker. `Urtica_OpenPouchDesigner.html` er både kild
 - Start: appen åpner alltid med et rent design uten sashiko og pynt, og ingen mal skal ha det (`tests/start.test.js`). Hvert design ligger for seg i localStorage (`LISTE` + id), og `rentDesign` hindrer at et urørt design lagres. `hentOkt` gir designet tilbake etter en ny lasting.
 - Alle bytter av modell skal gå gjennom `skift`, så et endret design blir liggende under «Mine design» (`tegnMine`). `uroert` er avtrykket rett etter byttet. Nettleseren kan slette designene, så appen skal si det.
 - På telefon er `#bunnrad` knappene til Base, Detaljer og Eksport, og `.bolk` er skjult. `settKant` er kanten som kan dras, klassen `full` på `html` er fullskjerm, og `OMVISNING` er stegene i omvisningen.
+- Lagt på Hjem-skjermen får `html` klassen `installert`. `#toppstripe` må være fast, dekkende og høyere enn 10 px, ellers gjør iOS toppen uklar. `plasserVerktoy` flytter det som brukes sjelden, til Visning på telefon. `lagSamling` og `lesSamling` er alle designene i én fil.
 - Skjermen og utskriften er to tegninger: `tegning` er det som vises (`pakkSkjerm`, uten ark og kontrollrute når `vislag.ark` er av), og `trykk` det som skrives ut. Bruk `trykk` til alt som handler om ark. `plasser` gir lesbar størrelse på navn og mål (`stor`, `rom`) og skjuler liten tekst.
 - `utenPynt` nullstiller sashiko, pyntesøm og motiv.
 - Bruk `minstAv` og `storstAv`, aldri `Math.min.apply`: lange lister stopper appen, først i Safari.
