@@ -1,5 +1,13 @@
 # Endringer
 
+## v0.58.0 (2026-12-31)
+
+- Skålen som kneppes sammen kan ha bunn som rektangel, kvadrat, trekant til tolvkant eller sirkel. Avrundingen av hjørnene kan endres, og på en sirkel velger du hvor mange steder kanten klemmes sammen.
+- Skålen og de andre små modellene har de samme lukkingene: trykknapp, knapp og knapphull, knapp og hempe av stoff eller snor, magnetlås, borrelås og knytebånd. Syveiledningen og handlelisten følger valget.
+- Knapp og hempe, sydd av stoff eller laget av snor, er nye lukkinger på lommebok med klaff og konvolutt.
+- Lukkingen kan flyttes lenger inn fra kanten og til siden, og flere lukkinger kan settes tettere eller lenger fra hverandre. Motstykket, tegningen og 3D-modellen følger med.
+- Handlelisten teller alle knappene når det er flere.
+
 ## v0.57.0 (2026-12-31)
 
 - Vrengeåpningen kan flyttes langs kanten, og lengden kan være opptil 200 mm. Merket på mønsteret og sømmene i broderirammen følger med. Den holder seg unna hjørner, løpeganger og bretter.

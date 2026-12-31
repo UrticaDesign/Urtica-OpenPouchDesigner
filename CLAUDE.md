@@ -113,6 +113,8 @@ Mønstergenerator for lommebøker. `UrticaOpenPouch.html` er både kildekode og 
 - Små modeller: basen `smaa`, og `base.smaa.slag` sier hvilken. Hver har egne mål i `base.smaa[slag]`, navnet i `SMAANAVN` og alt annet i `SMAA`: `bygg`, `steg`, og `flate` (figur og 3D, sett forfra) eller `kasse` (bokser uten lokk). `til` flytter punkter fra mønsteret til figuren. Modeller med glidelås har `laas` (lengden på åpningen), og `buet` når låsen må være myk. Delene får merkene med `medLaasvei` (start og slutt på sømlinjen, med klokken).
 - Glidelås: `details.laas`. `laastype` gir typen som kan sys der låsen sitter, `laasBredde` det synlige (0 for usynlig, bruk den og ikke `synligBredde`), `laasTall` lengdene, `laasSteg` og `usynligSteg` teksten, `laasFot` trykkfoten. `leggTilLaasmerker` tegner merkene (`d.laas`, laget `layer-zipper`) langs kanten nærmest teksten «Glidelåsen sys langs denne kanten», så en ny base med glidelås trenger bare den teksten, `laasAapning` og `harHovedlaas`.
 - Venstre og høyre i skjemaet gjelder den ferdige lommeboken sett forfra. Klaffen er speilvendt på mønsteret.
+- Skål: `skaalMaal` gir omriss, brett og `par` (de to punktene som møtes) for alle formene, `skaalMaksRadius` største avrunding, `skaalRom` skålen i rommet, brukt av både figuren (`skaalFigur`) og 3D.
+- Lukkinger på små modeller: `SMAALUKK`, `smaaLukking` (merker, deler og info), `smaaLukkeSteg` (teksten) og `smaaLukketegn` (figur og 3D). `details.lukning.inn`, `.side` og `.spenn` flytter lukkingen på alle baser (`kanFlytteLukking`). `teller` på et merke er det handlelisten teller.
 - En base melder kanter som sys sammen i `par`. Er de mer enn 0,5 mm ulike, får brukeren et varsel.
 
 ## Tester

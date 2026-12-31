@@ -16,7 +16,7 @@ test('små modeller: alle bygges uten varsler, med tekst, figur og 3D', () => {
 
 test('små modeller: ytterpunktene av hvert mål gir gyldige deler', () => {
   for (const f of k.FELT.filter((f) => f.sti.startsWith('base.smaa.') && f.sti !== 'base.smaa.slag')) {
-    const n = f.sti.split('.')[2], verdier = f.type === 'valg' ? Object.keys(f.valg) : f.type === 'ja' ? [true, false] : [f.min, f.maks];
+    const n = f.sti.split('.')[2], verdier = f.valg ? Object.keys(f.valg) : f.type === 'ja' ? [true, false] : [f.min, f.maks];
     for (const v of verdier) {
       const s = lag(n); k.settSti(s, f.sti, v);
       const m = k.bygg(s); k.syrekkefolge(s); k.ferdigFigur(s); k.figur3D(s, 0);
