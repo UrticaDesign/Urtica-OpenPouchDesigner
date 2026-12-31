@@ -1,5 +1,14 @@
 # Endringer
 
+## v0.60.1 (2026-12-31)
+
+- Rettet: på bjørn og frosk med glidelås krysset sømlinjen seg selv ved ørene, også med startmålene. Kanin i brede og lave mål hadde samme feil. Har du skrevet ut bjørn eller frosk før, bør du skrive ut mønsteret på nytt.
+- Rettet: et hjerte som var mye bredere enn høyt, stoppet appen. Hjerte og blad tegnes nå i det nærmeste målet formen tåler, og appen sier fra.
+- Rettet: bøylelommeboken sier fra når den ikke kan bli så smal som du vil.
+- Rettet: «Ferdig mål» på den mandelformede lommeboken viser hele bredden. Skålen viser «Bunnen og høyden på sidene», og posen med rund bunnplate viser også bredden når den ligger flatt.
+- Rettet: 3D-modellen av skålen blir aldri større enn stoffet.
+- Kryssende klaffer følger med når lommeboken blir smal.
+
 ## v0.60.0 (2026-12-31)
 
 - Bredde og høyde kan låses til hverandre på alle modeller som har begge målene. Endrer du det ene, følger det andre med i samme forhold. Låsen virker i verktøyboksene, i tabellen og når du drar i punktene på mønsteret.

@@ -153,3 +153,12 @@ test('origami: hjørnet lander på kanten i høyde med bretten, og knappen treff
   const [a, b] = d.symboler.filter((x) => x.type === 'knapp').map((x) => til(x.p)), ned = [a[0], 2 * t - a[1]], treff = sp(b, [m.x, 0], [D - t, t]);
   naer(ned[0], treff[0], 'knapp x'); naer(ned[1], treff[1], 'knapp h');
 });
+test('ferdig mål er det delene måler, og 3D av skålen er ikke større enn stoffet', () => {
+  const g = (...e) => k.lag(['nivaa', 'erfaren'], ...e), bredde = (s) => { const x = k.bygg(s).deler[0].soemPoly.map((p) => p[0]); return Math.max(...x) - Math.min(...x); };
+  for (const ned of [40, 90, 130]) { const s = g(['base.type', 'smaa'], ['base.smaa.slag', 'mandel'], ['base.smaa.mandel.ned', ned]); assert.ok(Math.abs(k.bygg(s).info[0][1][0] - bredde(s)) < 0.1, String(ned)); }
+  for (const b of [40, 105]) assert.match(k.bygg(g(['base.type', 'boeyle'], ['base.bredde', b])).varsler.join(), /smalere enn bøylen/);
+  for (const form of ['rektangel', 'trekant', 'sirkel']) for (const flytt of [0, 30, 60]) {
+    const s = g(['base.type', 'smaa'], ['base.smaa.slag', 'skaal'], ['base.smaa.skaal.form', form], ['base.smaa.skaal.flytt', flytt]), m = k.skaalMaal(s), x = k.figur3D(s, 0).flater.flatMap((f) => [...f.p]).map((p) => p[0]);
+    assert.ok(Math.max(...x) - Math.min(...x) <= m.W + 0.6, form + flytt);
+  }
+});

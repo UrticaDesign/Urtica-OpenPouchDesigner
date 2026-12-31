@@ -42,6 +42,9 @@ module.exports = (kode) => test('språk: ingen norsk tekst står igjen i skjema,
     /* små modeller: ytterpunktene og alle valg, så også varslene er med */
     for (const f of k.FELT.filter((f) => /^base\.smaa\.\w+\./.test(f.sti))) for (const v of f.valg ? Object.keys(f.valg) : f.type === 'ja' ? [true, false] : [f.min, f.maks]) ekstra.push(d(['base.type', 'smaa'], ['base.smaa.slag', f.sti.split('.')[2]], [f.sti, v]));
     ekstra.push(d(['details.blonde.paa', true]));
+    /* mål som formen ikke tåler */
+    for (const enhet of ['cm', 'mm']) { ekstra.push(d(['enhet', enhet], ['base.type', 'smaa'], ['base.smaa.slag', 'figur'], ['base.smaa.figur.form', 'hjerte'], ['base.smaa.figur.bredde', 260], ['base.smaa.figur.hoyde', 90])); ekstra.push(d(['enhet', enhet], ['base.type', 'boeyle'], ['base.bredde', 60])); }
+    ekstra.push(d(['base.type', 'snorepose'], ['base.snorepose.bunn', 'sitron'], ['base.bredde', 45]));
     /* komebukuro i alle former, i to deler og i ett stykke */
     for (const form of Object.keys(k.GEOFORM)) for (const [bunn, topp] of [['firkant', 'hemper'], ['kryss', 'loep']]) ekstra.push(d(['base.type', 'kome'], ['base.kome.form', form], ['base.kome.bunn', bunn], ['base.kome.topp', topp], ['base.kome.runding', form === 'femkant' ? 50 : 0], ['base.bredde', form === 'tolvkant' ? 60 : 150]));
     /* skålen klemt sammen med hver lukking, i hjørner og rundt en sirkel, og lukkinger som er flyttet for langt */
