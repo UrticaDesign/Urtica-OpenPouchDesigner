@@ -2,7 +2,7 @@
 
 Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker uten nett, uten konto og uten eksterne biblioteker.
 
-**Versjon v0.59.0, testversjon.** Mønstrene er regnet ut og kontrollert på skjerm, men ikke prøvesydd. Broderifilene er ikke prøvd i maskin. Sy en prøve i rimelig stoff først, og kontroller målene på utskriften. Prøv broderifiler på en stoffrest, og følg med på maskinen mens den syr.
+**Versjon v0.60.0, testversjon.** Mønstrene er regnet ut og kontrollert på skjerm, men ikke prøvesydd. Broderifilene er ikke prøvd i maskin. Sy en prøve i rimelig stoff først, og kontroller målene på utskriften. Prøv broderifiler på en stoffrest, og følg med på maskinen mens den syr.
 
 ## Kom i gang
 
@@ -28,7 +28,7 @@ Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker ut
 - **Måneposen:** lommebok med klaff til bind og tamponger. Målene regnes ut av det som skal oppi (Erfaren).
 - **Brettet kortlommebok:** én til fire kortlommer på hver side, med eller uten seddelrom.
 
-Målene endres i verktøyboksene, i tabellen under mønsteret eller ved å dra i punktene på mønsteret, og 3D-modellen følger med.
+Målene endres i verktøyboksene, i tabellen under mønsteret eller ved å dra i punktene på mønsteret, og 3D-modellen følger med. Bredde og høyde kan låses til hverandre.
 
 Du kan også måle en gjenstand og få forslag til et etui som passer.
 

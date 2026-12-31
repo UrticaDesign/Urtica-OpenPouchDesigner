@@ -1,5 +1,12 @@
 # Endringer
 
+## v0.60.0 (2026-12-31)
+
+- Bredde og høyde kan låses til hverandre på alle modeller som har begge målene. Endrer du det ene, følger det andre med i samme forhold. Låsen virker i verktøyboksene, i tabellen og når du drar i punktene på mønsteret.
+- Ny type glidelås: gjenbrukt bukseglidelås. Du måler lengde og bredde selv, med en tegning som viser hva som skal måles. Appen sier om den passer, skal kortes eller må forlenges med stoffender. Syveiledningen forklarer hvordan den sprettes av og gjøres klar.
+- Stoffendene (tappene) kan lages på fire måter: én bit brettet over enden (den letteste, og standard), et ferdig bånd, én bit foldet rundt enden, eller to biter sydd på og vendt. De får samme bredde som glidelåsen din.
+- Har du glidelåsen fra før, og den er lang nok, står den ikke lenger på handlelisten.
+
 ## v0.59.0 (2026-12-31)
 
 - Komebukuroen har fått geometriske former: kvadrat (standard), rektangel, trekant til tolvkant og sirkel. Hjørnene på bunnen kan avrundes, fra skarp mangekant til sirkel. Formen gjelder både posen med egen bunn og posen i ett stykke. Listen som før het «Bunn», heter nå «Slags pose».

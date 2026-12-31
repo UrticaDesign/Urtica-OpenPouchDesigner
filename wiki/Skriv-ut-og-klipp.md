@@ -98,6 +98,7 @@ Urtica design-logoen er liten og grå. I PDF-en og på arkene til penplotteren s
 Delene ligger samlet så store som vinduet tillater. Trykk **A4** eller **A3** for å se arkene og kontrollruten slik de skrives ut. Det som skrives ut, er likt uansett hva du ser på skjermen.
 
 - **Endre målene:** skriv i verktøyboksene, skriv i tabellen under mønsteret, eller dra i de grønne punktene på mønsteret. Alle tre endrer de samme målene, og 3D-modellen følger med. På telefon ligger tabellen under tegningen når Base, Detaljer og Eksport er lukket.
+- **Behold formen:** slå på «Lås bredde og høyde til hverandre». Da følger høyden med når du endrer bredden, og omvendt. Andre mål, som klaffen, endres ikke.
 - **Større tegning:** dra i kanten mellom tegningen og valgene, eller trykk «Fullskjerm».
 - **Trykk på en del:** delen vises stor, med mål, antall og merker under tegningen. Trykk en gang til for å se alle.
 - **Visning:** rutenett med tynne og tykke linjer, hva som vises, og en snarvei til linjestilen. «Tilbakestill til standard» setter alt tilbake.
