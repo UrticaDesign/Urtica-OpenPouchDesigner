@@ -91,7 +91,7 @@ module.exports = (kode) => test('språk: ingen norsk tekst står igjen i skjema,
     k.MAALGRUPPER.forEach((g) => k.t(g[1]));
     for (const e of [['base.type', 'klaff'], ['base.type', 'kome'], ['base.type', 'snorepose']]) k.grepPunkter(d(e)).forEach((g) => k.t(g.navn));
     for (const slag of ['figur', 'skaal']) k.grepPunkter(d(['base.type', 'smaa'], ['base.smaa.slag', slag])).forEach((g) => k.t(g.navn));
-    for (const x of ['Dra for å endre målet', 'Appen regner ut', 'Endre målene her eller i verktøyboksene.', 'Mønsteret og 3D-modellen følger med.', 'Du kan også dra i de grønne punktene på mønsteret.']) k.t(x);
+    for (const x of ['Dra for å endre målet', 'Appen regner ut', 'Endre målene her eller i verktøyboksene. Mønsteret og 3D-modellen følger med.', 'Du kan også dra i de grønne punktene på mønsteret.']) k.t(x);
     const mangler = Object.keys(k.MANGLER);
     k.settSpraak('nb');
     assert.deepEqual(mangler, [], kode);
