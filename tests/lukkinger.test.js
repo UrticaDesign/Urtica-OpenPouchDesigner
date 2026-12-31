@@ -50,3 +50,26 @@ test('valgt lukking står i syveiledningen på alle små modeller som kan ha den
     if (v !== 'ingen') assert.match(steg, ord[v], f.sti + ' ' + v); else assert.doesNotMatch(steg, /trykknapp|knapphull|hempe|magnetlås|knytebånd/i, f.sti);
   }
 });
+const EGNE = [['base.kryss.lukking', ['base.type', 'kryss']], ['base.rund.lukking', ['base.type', 'rund']], ['base.skrin.lukking', ['base.type', 'skrin']], ['base.kort.lukk', ['base.type', 'kort']], ['base.omslag.nlukk', ['base.type', 'omslag'], ['base.omslag.slag', 'naalebok']], ['base.omslag.blukk', ['base.type', 'omslag'], ['base.omslag.slag', 'bok']]];
+test('kryssende klaffer, rund, skrin, nålebok, bokomslag og kortlommebok: valgt lukking står i veiledningen og på handlelisten, uten varsler', () => {
+  const ord = { trykknapp: /rykknapp/, knapp: /knapphull/i, stoffhempe: /hempe/i, loekke: /hempe|strikken/i, snorhempe: /snor/i, magnet: /agnetlås/, borrelaas: /borrelås/, knyte: /nytebånd/, stropp: /stropp.*trykknapp/i };
+  for (const [sti, ...e] of EGNE) for (const v of valg(sti)) {
+    const s = d(...e, [sti, v]), steg = k.syrekkefolge(s).slice(0, -1).join(' '), navn = sti + ' ' + v;
+    assert.deepEqual([...k.bygg(s).varsler], [], navn);
+    if (v === 'ingen') assert.doesNotMatch(steg, /trykknapp|knapphull|hempe|magnetlås|knytebånd|Sy knappen/i, navn); else assert.match(steg, ord[v], navn);
+    if (/hempe|loekke|^knapp$/.test(v)) assert.equal(tall(s, 'Knapp'), 'Knapp: ' + (sti.includes('kryss') ? 2 : 1) + ' stk', navn);
+    for (const l of [0, 1]) for (const f of k.figur3D(s, l).linjer) f.p.forEach((p) => assert.ok(p.every(isFinite), navn));
+  }
+});
+test('lukkingen kan flyttes på de samme modellene og på rulleetuiet, og sier fra når den kommer utenfor', () => {
+  const plass = (s) => JSON.stringify(k.bygg(s).deler.map((x) => [...x.symboler].filter((y) => y.grep === 'lukk' || /^(Knapp|Motstykke|Knytebånd|Trykknapp)$/.test(y.tekst)).map((y) => y.p)));
+  for (const [sti, ...e] of [...EGNE, ['details.lukning.type', ['base.type', 'rull']]]) for (const v of valg(sti).filter((x) => x !== 'ingen')) {
+    if (sti === 'details.lukning.type' && !['knyte', 'strikk', 'pinneknapp', 'spenne'].includes(v)) continue;
+    for (const [m, u] of [['details.lukning.inn', 5], ['details.lukning.side', 8]]) {
+      const s = d(...e, [sti, v]), t = d(...e, [sti, v], [m, u]);
+      if (k.FELT.some((f) => (f.sti === m || (m.endsWith('side') && f.sti === 'lukkvalg.langs')) && f.vis(s))) assert.notEqual(plass(s), plass(t), sti + v + m);
+    }
+  }
+  for (const e of [[['base.type', 'rund']], [['base.type', 'kort'], ['base.kort.lukk', 'loekke']], [['base.type', 'rull']]]) assert.match(k.bygg(d(...e, ['details.lukning.side', 150])).varsler.join(), /utenfor kanten/);
+});
+test('gamle design med løkke på syskrinet får hempe', () => { assert.equal(k.egenLukk(d(['base.type', 'skrin'], ['base.skrin.lukking', 'loekke'])), 'stoffhempe'); });

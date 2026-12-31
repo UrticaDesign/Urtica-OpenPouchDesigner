@@ -5,6 +5,7 @@
 
 - [Pyntesøm](#pyntesøm)
 - [Broderimotiv](#broderimotiv)
+- [Plass til merke, applikasjon, broderi eller vinyl](#plass-til-merke-applikasjon-broderi-eller-vinyl)
 - [Broderimaskin](#broderimaskin)
 - [Broderiramme](#broderiramme)
 - [Er designet broderiklart?](#er-designet-broderiklart)
@@ -37,6 +38,21 @@ Motivene og målene er egne forslag, og er ikke prøvesydd. Broderifilene er ikk
 ## Applikasjon (Erfaren)
 
 Velg «Lag motivet som applikasjon», så får hver lukkede form sin egen mønsterdel, speilvendt og uten sømrom. Formene festes med limvev, og du syr rundt kanten for hånd eller med sikksakk. Valget finnes når motivet sys for hånd eller med symaskin.
+
+## Plass til merke, applikasjon, broderi eller vinyl
+
+Skal du pynte med noe du lager selv, setter du av en plass på mønsteret. Boksen ligger under Detaljer.
+
+- Velg hva plassen er til, og om den er på forsiden, baksiden eller klaffen. Sidene som ikke er store nok, står med beskjed.
+- Velg rute eller oval, og skriv bredde og høyde. Flytt plassen i boksen, i tabellen eller ved å dra i punktet på mønsteret.
+- Du kan ha to plasser.
+- Pynten festes på ytterstoffet før lommeboken sys sammen. Syveiledningen sier når.
+
+**Varmeoverføringsvinyl (HTV):** mange typer skal skjæres speilvendt, og da står det på pakken. Følg varmen og tiden som står på pakken, for den er ulik fra merke til merke. Press stoffet i 2–3 sekunder først, og ha et ark eller pressetøy mellom.
+
+Kilde: [Siser, veiledning for varmeoverføringsvinyl](https://uscutter.com/content/PDFs/Siser-heat-transfer-vinyl-instructions-2024.pdf) (forpressing, dekkark, varme og tid).
+
+Pose av glidelås i spiral og origamilommeboken har ingen hel side, så der finnes ikke valget.
 
 ## Broderimaskin
 

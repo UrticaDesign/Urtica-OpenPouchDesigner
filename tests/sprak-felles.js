@@ -42,6 +42,13 @@ module.exports = (kode) => test('språk: ingen norsk tekst står igjen i skjema,
     /* små modeller: ytterpunktene og alle valg, så også varslene er med */
     for (const f of k.FELT.filter((f) => /^base\.smaa\.\w+\./.test(f.sti))) for (const v of f.valg ? Object.keys(f.valg) : f.type === 'ja' ? [true, false] : [f.min, f.maks]) ekstra.push(d(['base.type', 'smaa'], ['base.smaa.slag', f.sti.split('.')[2]], [f.sti, v]));
     ekstra.push(d(['details.blonde.paa', true]));
+    /* plass til pynt, på alle flater og med alt den kan være til, også der den ikke får plass */
+    for (const p of ['plass', 'plass2']) { const f = (n) => 'details.' + p + '.' + n; for (const til of valg(f('til'))) ekstra.push(d([f('til'), til]), d([f('til'), til], [f('side'), 200])); for (const flate of valg(f('flate'))) for (const t of ['klaff', 'boks', 'kome', 'kort']) ekstra.push(d(['base.type', t], [f('til'), 'merke'], [f('flate'), flate], [f('form'), 'rund'])); }
+    ekstra.push(d(['base.type', 'smaa'], ['base.smaa.slag', 'origami'], ['details.plass.til', 'htv']));
+    /* lukkinger på kryssende klaffer, rund, skrin, nålebok, bokomslag, kort og rulleetui, også flyttet for langt */
+    for (const [sti, ...e] of [['base.kryss.lukking', ['base.type', 'kryss']], ['base.rund.lukking', ['base.type', 'rund']], ['base.rund.lukking', ['base.type', 'rund'], ['base.kant.type', 'baand']], ['base.skrin.lukking', ['base.type', 'skrin']], ['base.kort.lukk', ['base.type', 'kort']], ['base.omslag.nlukk', ['base.type', 'omslag'], ['base.omslag.slag', 'naalebok']], ['base.omslag.blukk', ['base.type', 'omslag'], ['base.omslag.slag', 'bok']]])
+      for (const v of valg(sti)) for (const x of [[], ['details.lukning.inn', 60], ['details.lukning.side', 150]]) ekstra.push(d(...e, [sti, v], ...(x.length ? [x] : [])));
+    ekstra.push(d(['base.type', 'rull'], ['details.lukning.side', 150]));
     /* mål som formen ikke tåler */
     for (const enhet of ['cm', 'mm']) { ekstra.push(d(['enhet', enhet], ['base.type', 'smaa'], ['base.smaa.slag', 'figur'], ['base.smaa.figur.form', 'hjerte'], ['base.smaa.figur.bredde', 260], ['base.smaa.figur.hoyde', 90])); ekstra.push(d(['enhet', enhet], ['base.type', 'boeyle'], ['base.bredde', 60])); }
     ekstra.push(d(['base.type', 'snorepose'], ['base.snorepose.bunn', 'sitron'], ['base.bredde', 45]));
