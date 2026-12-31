@@ -789,7 +789,7 @@ html.installert.full main{height:calc(100dvh - max(env(safe-area-inset-top),12px
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.57.0';
+var UOPD_VERSJON = 'v0.58.0';
 var APPNAVN = 'UrticaOpenPouch';
 /* Der den offentlige utgaven ligger. Delingslenker peker hit, så adressen må virke så lenge noen har en slik lenke.
    Til og med v0.54.0 var den /Urtica-OpenPouchDesigner/Urtica_OpenPouchDesigner.html. Den adressen virker ikke lenger. Koden etter #d= gjør det. */
@@ -846,19 +846,25 @@ function settSpraak(kode) { SPRAAK = SPRAAKNAVN[kode] ? kode : 'nb'; }
 
 var BASENAVN = { klaff: 'Brettet lommebok med klaff', kryss: 'Lommebok med kryssende klaffer', rund: 'Rund myntlommebok', konvolutt: 'Konvolutt-lommebok', glidelaas: 'Lommebok med glidelås', kort: 'Brettet kortlommebok', snorepose: 'Snorepose', rull: 'Rulleetui', omslag: 'Etui til pass og notatbok', boeyle: 'Bøylelommebok', boks: 'Boks med glidelås', kome: 'Komebukuro', skrin: 'Syskrin til trådrulle', azuma: 'Azuma-bukuro', hakoseko: 'Hakoseko', smaa: 'Små modeller' };
 var ERFARENBASER = ['konvolutt', 'glidelaas', 'kort', 'boeyle', 'boks', 'kome', 'skrin', 'azuma', 'hakoseko', 'kryss', 'rund', 'smaa']; /* baser med dybde, glidelås, mange lag eller hjørner som må møtes nøyaktig */
-var LUKKENAVN = { ingen: 'Uten lukking', trykknapp: 'Trykknapp', knapp: 'Knapp og knapphull', borrelaas: 'Borrelås', snor: 'Snor eller bånd rundt', knyte: 'Knytebånd', strikkloekke: 'Strikkløkke rundt en knapp', strikk: 'Bredt strikk rundt hele', innstikk: 'Klaffen stikkes inn i en stropp', pinneknapp: 'Avlang knapp med snorløkke (pinneknapp)', hekter: 'Hekter', magnet: 'Magnetlås', magnetskjult: 'Skjult magnet', spenne: 'Stropp med spenne', dring: 'Stropp med to D-ringer', vridelaas: 'Vridelås', snoering: 'Snøring', kohaze: 'Kohaze, japanske hekter', pinne: 'Pinne gjennom en løkke' };
+var LUKKENAVN = { ingen: 'Uten lukking', trykknapp: 'Trykknapp', knapp: 'Knapp og knapphull', borrelaas: 'Borrelås', snor: 'Snor eller bånd rundt', knyte: 'Knytebånd', strikkloekke: 'Strikkløkke rundt en knapp', stoffhempe: 'Knapp og hempe av stoff', snorhempe: 'Knapp og hempe av snor', strikk: 'Bredt strikk rundt hele', innstikk: 'Klaffen stikkes inn i en stropp', pinneknapp: 'Avlang knapp med snorløkke (pinneknapp)', hekter: 'Hekter', magnet: 'Magnetlås', magnetskjult: 'Skjult magnet', spenne: 'Stropp med spenne', dring: 'Stropp med to D-ringer', vridelaas: 'Vridelås', snoering: 'Snøring', kohaze: 'Kohaze, japanske hekter', pinne: 'Pinne gjennom en løkke' };
 /* Klar: så langt må midten av lukkingen være fra kanten av klaffen. Magnetlås er 19 mm i diameter (Prym) og trenger 6 mm fri kant (Sew4Home),
    vridelås 38 × 26 mm (Korps). Bort: så langt nedenfor klaffen motstykket sitter, våre egne forslag. */
 var LUKKE = {
   klar: { magnet: 16, magnetskjult: 16, vridelaas: 20 },
-  bort: { knyte: 12, strikkloekke: 14, pinneknapp: 20, spenne: 35, dring: 35 },
+  bort: { knyte: 12, strikkloekke: 14, stoffhempe: 14, snorhempe: 14, pinneknapp: 20, spenne: 35, dring: 35 },
   erfaren: ['magnet', 'magnetskjult', 'spenne', 'dring', 'vridelaas', 'snoering', 'kohaze', 'pinne'],
-  flere: ['trykknapp', 'knapp', 'knyte', 'strikkloekke', 'pinneknapp', 'hekter', 'magnet', 'magnetskjult', 'spenne', 'dring', 'snoering', 'kohaze', 'pinne'],
-  konvolutt: ['ingen', 'trykknapp', 'knapp', 'borrelaas', 'snor', 'knyte', 'strikkloekke', 'strikk', 'pinneknapp', 'hekter', 'magnet', 'magnetskjult', 'vridelaas', 'kohaze'],
+  flere: ['trykknapp', 'knapp', 'knyte', 'strikkloekke', 'stoffhempe', 'snorhempe', 'pinneknapp', 'hekter', 'magnet', 'magnetskjult', 'spenne', 'dring', 'snoering', 'kohaze', 'pinne'],
+  konvolutt: ['ingen', 'trykknapp', 'knapp', 'borrelaas', 'snor', 'knyte', 'strikkloekke', 'stoffhempe', 'snorhempe', 'strikk', 'pinneknapp', 'hekter', 'magnet', 'magnetskjult', 'vridelaas', 'kohaze'],
   utenKlaff: ['ingen', 'trykknapp', 'knapp', 'borrelaas', 'snor', 'knyte', 'magnet', 'magnetskjult'],
   rull: ['knyte', 'strikk', 'pinneknapp', 'spenne']
 };
 var MAGNET = 19, VRIDELAAS = [38, 26], PINNEKNAPP = [48, 20], PINNE = [90, 7], PINNELOEKKE = [8, 60], /* lengde og tykkelse på pinnen, bredde og lengde på løkken: egne forslag */ KOHAZE = [13, 16], STROPPSTR = 20, INNSTIKK = 25;
+var HEMPE = [6, 70]; /* bredde og lengde på en hempe av stoff: egne forslag */
+/* Lukkingene på de små modellene. Klaffen, eller overkanten når det ikke er noen klaff. */
+var SMAALUKK = { trykknapp: 'Trykknapp', knapp: 'Knapp og knapphull', stoffhempe: 'Knapp og hempe av stoff', snorhempe: 'Knapp og hempe av snor', magnet: 'Magnetlås', borrelaas: 'Borrelås', knyte: 'Knytebånd', ingen: 'Uten lukking' };
+function harSmaalukk(s) { return s.base.type === 'smaa' && !!s.base.smaa[s.base.smaa.slag].lukk && s.base.smaa[s.base.smaa.slag].lukk !== 'ingen'; }
+/* Lukkingen kan flyttes: lenger inn fra kanten, til siden, og nærmere eller lenger fra hverandre */
+function kanFlytteLukking(s) { return harSmaalukk(s) || ((s.base.type === 'konvolutt' || (s.base.type === 'klaff' && klaffMaal(s).K > 0)) && ['ingen', 'strikk', 'innstikk'].indexOf(lukketype(s)) < 0); }
 function lukkevalg(s) { return s.base.type === 'rull' ? LUKKE.rull : s.base.type === 'konvolutt' ? LUKKE.konvolutt : harKlaff(s) ? Object.keys(LUKKENAVN) : LUKKE.utenKlaff; }
 /* Lukkingen som brukes. Passer ikke valget på basen, blir det trykknapp, og knytebånd på et rulleetui. */
 function lukketype(s) { var l = lukkevalg(s), v = s.details.lukning.type; return l.indexOf(v) >= 0 ? v : l[0] === 'ingen' ? 'trykknapp' : l[0]; }
@@ -921,13 +927,13 @@ function standardState() {
       smaa: { slag: 'mandel',
         mandel: { lengde: 140, opp: 28, ned: 55, lukk: 'trykknapp' },
         parallell: { bredde: 90, hoyde: 180, skraa: 70, lukk: 'trykknapp' },
-        strimmel: { bredde: 115, hoyde: 95, lommer: 3, trinn: 10, klaff: 60 },
-        skaal: { lengde: 130, bredde: 90, kant: 40, lukk: 'trykknapp' },
+        strimmel: { bredde: 115, hoyde: 95, lommer: 3, trinn: 10, klaff: 60, lukk: 'trykknapp' },
+        skaal: { form: 'rektangel', lengde: 130, bredde: 90, kant: 40, radius: 10, klem: 6, lukk: 'trykknapp', flytt: 0 },
         utensoem: { bredde: 100, hoyde: 75, klaff: 55 },
         trekant: { lengde: 190, lomme: 70, spiss: 170 },
-        baklomme: { gammel: true, over: 145, under: 125, side: 125, spiss: 150, klaff: 60 },
+        baklomme: { gammel: true, over: 145, under: 125, side: 125, spiss: 150, klaff: 60, lukk: 'trykknapp' },
         pennebaand: { hoyde: 210, tykk: 15, penn: 11, antall: 4, panel: 110, strikk: 40 },
-        permetui: { bredde: 200, hoyde: 130, klaff: 60, hull: '2', avstand: 80 },
+        permetui: { bredde: 200, hoyde: 130, klaff: 60, hull: '2', avstand: 80, lukk: 'trykknapp' },
         organiser: { bredde: 260, rader: 3, lommer: 3, radhoyde: 120, netting: false, mappe: false },
         haandledd: { rundt: 165, hoyde: 80, strekk: 10, overlapp: 30, lomme: 90 },
         kurv: { bredde: 160, dybde: 110, hoyde: 110, brett: 45 },
@@ -949,7 +955,7 @@ function standardState() {
     details: {
       halve: false, maane: { paa: false, bind: 3, stoerrelse: 'vanlig', bredde: 90, hoyde: 90, tykk: 7, tampong: 3, hylse: true },
       filt: 'isoli', for: { paa: true }, stivhet: { type: 'ingen', soemrom: 'uten' },
-      lukning: { type: 'trykknapp', antall: 1, snorvei: 'rundt', omganger: 2 },
+      lukning: { type: 'trykknapp', antall: 1, snorvei: 'rundt', omganger: 2, inn: 0, side: 0, spenn: 100 },
       lomme: lommevalg('bakside'), lomme2: lommevalg('forside'), lomme3: lommevalg('klaff'), utelomme: lommevalg('bakside'), utelomme2: lommevalg('forside'), utelomme3: lommevalg('klaff'), vegglomme: lommevalg('bakside'), sidelomme: { paa: false, hoyde: 60, stikk: 'aapning' },
       vegg: { antall: 0, form: 'rett', bue: 15, bunn: false },
       fester: { plass: 'ingen', ring: 'dring', bredde: 15, ut: 12, fra: 10, forsoem: 5, begge: false },
@@ -1422,7 +1428,7 @@ function harIthSlutt(s) { return harIth(s) && (laasMidt(s) || s.details.ith.slut
 /* Kantbånd rundt kanten i stedet for å sy og vende. Går på de flate basene som ellers sys rett mot rett hele veien rundt. */
 function kanKantes(s) { return (s.base.type === 'klaff' && s.base.dybde === 0 && !harBrettet(s)) || s.base.type === 'rund'; }
 function harKantbaand(s) { return kanKantes(s) && s.base.kant.type === 'baand'; }
-function kanVrengkant(s) { return erSmaa('skaal')(s); } /* deler som sys rundt hele kanten på én gang */
+function kanVrengkant(s) { return erSmaa('skaal')(s) && s.base.smaa.skaal.form !== 'sirkel'; } /* deler som sys rundt hele kanten på én gang */
 function ikkeKantbaand(s) { return !harKantbaand(s); }
 /* Med kantbånd klippes delene uten sømrom */
 function kantState(s) { return harKantbaand(s) ? Object.assign({}, s, { base: Object.assign({}, s.base, { soemrom: 0 }) }) : s; }
@@ -2195,20 +2201,24 @@ var FELT = [
   { gr: 'form', sti: 'base.smaa.mandel.lengde', navn: 'Lengde fra spiss til spiss', type: 'mm', min: 80, maks: 260, vis: erSmaa('mandel') },
   { gr: 'form', sti: 'base.smaa.mandel.ned', navn: 'Høyde under spissene', type: 'mm', min: 25, maks: 130, vis: erSmaa('mandel') },
   { gr: 'form', sti: 'base.smaa.mandel.opp', navn: 'Høyde over spissene', type: 'mm', min: 10, maks: 80, hint: 'Den øverste buen er åpningen.', vis: erSmaa('mandel') },
-  { gr: 'form', sti: 'base.smaa.mandel.lukk', navn: 'Lukking', type: 'valg', valg: { trykknapp: 'Trykknapp', magnet: 'Magnetlås', ingen: 'Uten lukking' }, vis: erSmaa('mandel') },
+  { gr: 'lukking', sti: 'base.smaa.mandel.lukk', navn: 'Lukking', type: 'valg', valg: SMAALUKK, vis: erSmaa('mandel') },
   { gr: 'form', sti: 'base.smaa.parallell.bredde', navn: 'Bredde', type: 'mm', min: 50, maks: 300, vis: erSmaa('parallell') },
   { gr: 'form', sti: 'base.smaa.parallell.hoyde', navn: 'Høyde', type: 'mm', min: 60, maks: 300, vis: erSmaa('parallell') },
   { gr: 'form', sti: 'base.smaa.parallell.skraa', navn: 'Hvor skrå sømmen er', type: 'mm', min: 40, maks: 300, dynMaks: function (s) { return s.base.smaa.parallell.bredde; }, hint: 'Så langt flytter sømmen seg sidelengs fra bunnen til overkanten.', vis: erSmaa('parallell') },
-  { gr: 'form', sti: 'base.smaa.parallell.lukk', navn: 'Lukking', type: 'valg', valg: { trykknapp: 'Trykknapp', magnet: 'Magnetlås', ingen: 'Uten lukking' }, vis: erSmaa('parallell') },
+  { gr: 'lukking', sti: 'base.smaa.parallell.lukk', navn: 'Lukking', type: 'valg', valg: SMAALUKK, vis: erSmaa('parallell') },
   { gr: 'form', sti: 'base.smaa.strimmel.bredde', navn: 'Bredde', type: 'mm', min: 60, maks: 250, vis: erSmaa('strimmel') },
   { gr: 'form', sti: 'base.smaa.strimmel.hoyde', navn: 'Høyde', type: 'mm', min: 60, maks: 200, vis: erSmaa('strimmel') },
   { gr: 'form', sti: 'base.smaa.strimmel.lommer', navn: 'Antall lommer', type: 'tall', min: 2, maks: 4, hint: 'Hver lomme gir fire lag stoff til i sidene.', vis: erSmaa('strimmel') },
   { gr: 'form', sti: 'base.smaa.strimmel.trinn', navn: 'Hver lomme er lavere med', type: 'mm', min: 5, maks: 20, vis: erSmaa('strimmel') },
   { gr: 'form', sti: 'base.smaa.strimmel.klaff', navn: 'Høyde på klaffen', type: 'mm', min: 35, maks: 150, vis: erSmaa('strimmel') },
+  { gr: 'lukking', sti: 'base.smaa.strimmel.lukk', navn: 'Lukking', type: 'valg', valg: SMAALUKK, vis: erSmaa('strimmel') },
+  { gr: 'form', sti: 'base.smaa.skaal.form', navn: 'Formen på bunnen', type: 'figur', valg: GEOFORM, bilde: geoIkon, vis: erSmaa('skaal') },
   { gr: 'form', sti: 'base.smaa.skaal.lengde', navn: 'Lengde på bunnen', type: 'mm', min: 60, maks: 300, vis: erSmaa('skaal') },
-  { gr: 'form', sti: 'base.smaa.skaal.bredde', navn: 'Bredde på bunnen', type: 'mm', min: 60, maks: 300, vis: erSmaa('skaal') },
+  { gr: 'form', sti: 'base.smaa.skaal.bredde', navn: 'Bredde på bunnen', type: 'mm', min: 60, maks: 300, vis: function (s) { return erSmaa('skaal')(s) && s.base.smaa.skaal.form === 'rektangel'; } },
+  { gr: 'form', sti: 'base.smaa.skaal.radius', navn: 'Avrunding av hjørnene', type: 'mm', min: 0, maks: 120, dynMaks: skaalMaksRadius, vis: function (s) { return erSmaa('skaal')(s) && s.base.smaa.skaal.form !== 'sirkel'; } },
+  { gr: 'form', sti: 'base.smaa.skaal.klem', navn: 'Antall steder kanten klemmes sammen', type: 'tall', min: 3, maks: 12, vis: function (s) { return erSmaa('skaal')(s) && s.base.smaa.skaal.form === 'sirkel'; } },
   { gr: 'form', sti: 'base.smaa.skaal.kant', navn: 'Høyde på sidene', type: 'mm', min: 25, maks: 90, vis: erSmaa('skaal') },
-  { gr: 'form', sti: 'base.smaa.skaal.lukk', navn: 'Hjørnene holdes med', type: 'valg', valg: { trykknapp: 'Trykknapper', knyte: 'Knytebånd' }, vis: erSmaa('skaal') },
+  { gr: 'lukking', sti: 'base.smaa.skaal.lukk', navn: 'Hjørnene holdes med', type: 'valg', valg: { trykknapp: 'Trykknapper', knapp: 'Knapp og knapphull', stoffhempe: 'Knapp og hempe av stoff', snorhempe: 'Knapp og hempe av snor', magnet: 'Magnetlås', borrelaas: 'Borrelås', knyte: 'Knytebånd' }, vis: erSmaa('skaal') },
   { gr: 'form', sti: 'base.smaa.utensoem.bredde', navn: 'Bredde', type: 'mm', min: 70, maks: 200, vis: erSmaa('utensoem') },
   { gr: 'form', sti: 'base.smaa.utensoem.hoyde', navn: 'Høyde', type: 'mm', min: 50, maks: 160, vis: erSmaa('utensoem') },
   { gr: 'form', sti: 'base.smaa.utensoem.klaff', navn: 'Klaff med tunge', type: 'mm', min: 40, maks: 120, vis: erSmaa('utensoem') },
@@ -2221,6 +2231,7 @@ var FELT = [
   { gr: 'form', sti: 'base.smaa.baklomme.side', navn: 'Høyde på sidene', type: 'mm', min: 80, maks: 220, vis: erSmaa('baklomme') },
   { gr: 'form', sti: 'base.smaa.baklomme.spiss', navn: 'Høyde til spissen', type: 'mm', min: 85, maks: 240, hint: 'Fra overkanten til spissen midt på.', vis: erSmaa('baklomme') },
   { gr: 'form', sti: 'base.smaa.baklomme.klaff', navn: 'Høyde på klaffen', type: 'mm', min: 35, maks: 150, vis: erSmaa('baklomme') },
+  { gr: 'lukking', sti: 'base.smaa.baklomme.lukk', navn: 'Lukking', type: 'valg', valg: SMAALUKK, vis: erSmaa('baklomme') },
   { gr: 'form', sti: 'base.smaa.pennebaand.hoyde', navn: 'Høyde på boken', type: 'mm', min: 100, maks: 350, vis: erSmaa('pennebaand') },
   { gr: 'form', sti: 'base.smaa.pennebaand.tykk', navn: 'Tykkelse på boken', type: 'mm', min: 5, maks: 60, vis: erSmaa('pennebaand') },
   { gr: 'form', sti: 'base.smaa.pennebaand.penn', navn: 'Tykkelse på pennen', type: 'mm', min: 6, maks: 30, vis: erSmaa('pennebaand') },
@@ -2232,6 +2243,7 @@ var FELT = [
   { gr: 'form', sti: 'base.smaa.permetui.klaff', navn: 'Høyde på klaffen', type: 'mm', min: 35, maks: 150, vis: erSmaa('permetui') },
   { gr: 'form', sti: 'base.smaa.permetui.hull', navn: 'Hull til permen', type: 'valg', valg: { 2: 'To hull', 4: 'Fire hull' }, vis: erSmaa('permetui') },
   { gr: 'form', sti: 'base.smaa.permetui.avstand', navn: 'Avstand mellom hullene', type: 'mm', min: 40, maks: 120, hint: 'Mål avstanden mellom ringene i permen din.', vis: erSmaa('permetui') },
+  { gr: 'lukking', sti: 'base.smaa.permetui.lukk', navn: 'Lukking', type: 'valg', valg: SMAALUKK, vis: erSmaa('permetui') },
   { gr: 'form', sti: 'base.smaa.organiser.mappe', navn: 'Kan brettes sammen til en mappe', type: 'ja', hint: 'Lommene kommer på innsiden, og mappen lukkes med knytebånd.', vis: erSmaa('organiser') },
   { gr: 'form', sti: 'base.smaa.organiser.bredde', navn: 'Bredde', type: 'mm', min: 120, maks: 500, vis: erSmaa('organiser') },
   { gr: 'form', sti: 'base.smaa.organiser.rader', navn: 'Rader med lommer', type: 'tall', min: 1, maks: 5, vis: erSmaa('organiser') },
@@ -2267,7 +2279,7 @@ var FELT = [
   { gr: 'form', sti: 'base.smaa.tulipan.bunn', navn: 'Bunnen, bredde og lengde', type: 'mm', min: 50, maks: 140, vis: erSmaa('tulipan') },
   { gr: 'form', sti: 'base.smaa.tulipan.blad', navn: 'Høyde på bladene', type: 'mm', min: 90, maks: 220, vis: erSmaa('tulipan') },
   { gr: 'form', sti: 'base.smaa.origami.bredde', navn: 'Bredde øverst', type: 'mm', min: 110, maks: 280, vis: erSmaa('origami'), hint: 'Resten av målene følger av brettingen.' },
-  { gr: 'form', sti: 'base.smaa.origami.lukk', navn: 'Lukking', type: 'valg', valg: { trykknapp: 'Trykknapp', magnet: 'Magnetlås', ingen: 'Uten lukking' }, vis: erSmaa('origami') },
+  { gr: 'lukking', sti: 'base.smaa.origami.lukk', navn: 'Lukking', type: 'valg', valg: SMAALUKK, vis: erSmaa('origami') },
   { gr: 'form', sti: 'base.azuma.side', navn: 'Bredde på stripen', type: 'mm', min: 120, maks: 450, vis: erBase('azuma'), hint: 'Stripen er alltid tre ganger så lang som den er bred.' },
   { gr: 'form', sti: 'base.skrin.diameter', navn: 'Diameter på trådrullen', type: 'mm', min: 15, maks: 100, vis: erBase('skrin'), hint: 'Mål tvers over enden, der rullen er bredest.' },
   { gr: 'form', sti: 'base.skrin.lengde', navn: 'Lengde på trådrullen', type: 'mm', min: 20, maks: 200, vis: erBase('skrin') },
@@ -2344,6 +2356,10 @@ var FELT = [
 
   { gr: 'lukking', sti: 'details.lukning.type', navn: 'Lukking', type: 'valg', valg: LUKKENAVN, skjulValg: skjulLukking, vis: function (s) { return ['klaff', 'konvolutt', 'rull'].indexOf(s.base.type) >= 0; } },
   { gr: 'lukking', sti: 'details.lukning.antall', navn: 'Antall', type: 'valg', tall: true, valg: { 1: '1', 2: '2', 3: '3' }, vis: function (s) { return s.base.type === 'klaff' && LUKKE.flere.indexOf(lukketype(s)) >= 0; } },
+  { gr: 'lukking', sti: 'details.lukning.inn', navn: 'Lukkingen, lenger inn fra kanten', type: 'mm', min: 0, maks: 60, vis: function (s) { return kanFlytteLukking(s) && (s.base.type === 'smaa' || lukketype(s) !== 'snor'); }, hint: '0 er så nær kanten som den kan sitte.' },
+  { gr: 'lukking', sti: 'details.lukning.side', navn: 'Lukkingen, flytt mot høyre', type: 'mm', min: -150, maks: 150, vis: function (s) { return kanFlytteLukking(s) && !erSmaa('skaal')(s) && !erSmaa('origami')(s) && !erSmaa('mandel')(s); }, hint: 'Minus flytter mot venstre. Sett fra forsiden når den er ferdig.' },
+  { gr: 'lukking', sti: 'details.lukning.spenn', navn: 'Avstand mellom lukkingene, i prosent', type: 'tall', min: 40, maks: 150, vis: function (s) { return kanFlytteLukking(s) && s.base.type !== 'smaa' && lukkeantall(s) > 1; }, hint: '100 er jevnt fordelt over klaffen.' },
+  { gr: 'lukking', sti: 'base.smaa.skaal.flytt', navn: 'Lenger fra hjørnet', type: 'mm', min: -15, maks: 60, vis: erSmaa('skaal'), hint: 'Jo lenger fra hjørnet, desto mer samles kanten.' },
   { gr: 'lukking', sti: 'details.lukning.snorvei', navn: 'Snoren går', type: 'valg', valg: { rundt: 'Rundt hele lommeboken', knapp: 'Rundt en knapp på forsiden' }, vis: function (s) { return harKlaff(s) && lukketype(s) === 'snor'; } },
   { gr: 'lukking', sti: 'details.lukning.omganger', navn: 'Antall ganger rundt', type: 'valg', tall: true, valg: { 1: '1', 2: '2', 3: '3', 4: '4' }, vis: function (s) { return harKlaff(s) && lukketype(s) === 'snor' && s.details.lukning.snorvei === 'rundt'; }, hint: 'Lengden på snoren regnes ut. Den står under Mål ved siden av tegningen.' },
   { gr: 'stoff', sti: 'details.for.paa', navn: 'Fôr', type: 'ja', vis: erBase('glidelaas') },
@@ -5064,21 +5080,26 @@ function byggKlaff(state) {
   var luk = Object.assign({}, state.details.lukning, { type: lukketype(state) }), symboler = [], omriss = lagOmriss(hj).pkt, n = lukkeantall(state), d = 15, navn = LUKKENAVN[luk.type], ekstra = lukkedeler(state, m.B), nyLuk = ['ingen', 'trykknapp', 'knapp', 'borrelaas', 'snor'].indexOf(luk.type) < 0;
   /* er klaffen lengst et sted mellom sidene, sitter én lukking der */
   var lukkX = n === 1 && m.K > 0 && erSkraa(state) ? fx + skraaLukkX(state, luk.type === 'borrelaas' ? Math.max(20, m.w * 0.4) : 0) : m.B / 2;
+  /* flyttet dit brukeren vil. Klaffen er speilvendt på mønsteret, så høyre på den ferdige er venstre her. */
+  var midtX = fx + m.w / 2, plassX = function (x) { return midtX + (x - midtX) * luk.spenn / 100 - luk.side; }, inn = luk.inn;
+  if (m.K > 0) lukkX -= luk.side;
   var toppMidt = 0; /* klaffens kant ved lukkingen */
   while (m.K > 0 && toppMidt < m.K && !innenforPoly(omriss, lukkX, toppMidt + 0.1)) toppMidt += 0.1;
   if (nyLuk && m.K > 0) {
     var xl = [], hull = luk.type === 'snoering' ? n + 1 : n;
-    for (var q = 1; q <= hull; q++) xl.push(hull === 1 ? lukkX : fx + m.w * q / (hull + 1));
+    for (var q = 1; q <= hull; q++) xl.push(hull === 1 ? lukkX : plassX(fx + m.w * q / (hull + 1)));
     var toppVed = function (x) { var y = 0; while (y < m.K && !innenforPoly(omriss, x, y + 0.1)) y += 0.1; return y; };
     var klar = Math.max(LUKKE.klar[luk.type] || 11, pyntPlass(state) + 5), dyp = toppMidt + 11;
     while (dyp < m.K && !xl.every(function (x) { return innenforPoly(omriss, x, dyp) && avstandTilOmriss([x, dyp], omriss) >= klar; })) dyp += 1;
+    if (inn && dyp + inn > m.K - 8) dyp = m.K; else dyp += inn;
     var sett = lukkemerker(state, { x: xl, topp: xl.map(toppVed), dyp: dyp, kant: function (t) { return m.yE - (m.K - t) - skraa; }, B: m.B, slutt: m.yE, fold: m.yF, brett: m.K, bak: [m.B / 2, m.yB + m.H / 2] });
     symboler = symboler.concat(sett.symboler); varsler = varsler.concat(sett.varsler); d = sett.d;
   } else if (luk.type !== 'ingen') {
     if (m.K > 0) {
       var xs = [];
-      for (var i = 1; i <= n; i++) xs.push(n === 1 ? lukkX : fx + m.w * i / (n + 1));
+      for (var i = 1; i <= n; i++) xs.push(n === 1 ? lukkX : plassX(fx + m.w * i / (n + 1)));
       while (d < m.K && !xs.every(function (x) { return innenforPoly(omriss, x, d) && avstandTilOmriss([x, d], omriss) >= Math.max(11, pyntPlass(state) + 5); })) d += 1;
+      if (inn && d + inn > m.K - 8) d = m.K; else d += inn;
       var ned = m.K - d - skraa, yFor = m.yE - ned;
       if (luk.type === 'snor') d = 15;
       else if (d >= m.K) { varsler.push('Lukkingen får ikke plass på klaffen. Gjør klaffen lengre eller bredere, eller velg færre.'); }
@@ -5096,8 +5117,8 @@ function byggKlaff(state) {
           var bw = Math.max(20, m.w * 0.4);
           symboler.push({ type: 'felt', p: [x, d + 5], w: bw, h: 20, tekst: 'Borrelås' }, { type: 'felt', p: [x, yFor + 5], w: bw, h: 20, tekst: 'Borrelås, motstykke' });
         } else {
-          symboler.push({ type: luk.type === 'knapp' ? 'knapphull' : 'knapp', p: [x, d], tekst: nr ? '' : luk.type === 'knapp' ? 'Knapphull' : navn },
-            { type: 'knapp', p: [x, yFor], tekst: nr ? '' : luk.type === 'knapp' ? 'Knapp' : navn + ', motstykke' });
+          symboler.push({ type: luk.type === 'knapp' ? 'knapphull' : 'knapp', p: [x, d], tekst: nr ? '' : luk.type === 'knapp' ? 'Knapphull' : navn, teller: luk.type === 'knapp' ? '' : navn },
+            { type: 'knapp', p: [x, yFor], tekst: nr ? '' : luk.type === 'knapp' ? 'Knapp' : navn + ', motstykke', teller: luk.type === 'knapp' ? 'Knapp' : '' });
         }
       });
     } else {
@@ -5195,20 +5216,22 @@ function byggKonvolutt(state) {
   var hoyre = sa ? [[1.5 * B - sa, H / 2 - sh], [1.5 * B - sa, H / 2 + sh]] : [[1.5 * B, H / 2]];
   var venstre = sa ? [[-B / 2 + sa, H / 2 + sh], [-B / 2 + sa, H / 2 - sh]] : [[-B / 2, H / 2]];
   var hj = [[0, 0]].concat(topp, [[B, 0]], hoyre, [[B, H], [B / 2, by], [0, H]], venstre), omriss = lagOmriss(hj).pkt;
-  var symboler = [], luk = Object.assign({}, state.details.lukning, { type: lukketype(state) }), d = 8, ekstra = lukkedeler(state, B);
+  var symboler = [], luk = Object.assign({}, state.details.lukning, { type: lukketype(state) }), d = 8, ekstra = lukkedeler(state, B), mx = B / 2 - luk.side;
   if (['ingen', 'trykknapp', 'knapp', 'borrelaas', 'snor'].indexOf(luk.type) < 0) {
     var ts = k.toppform === 'avkortet' ? topp[0][1] : ty, klar = Math.max(LUKKE.klar[luk.type] || 11, pyntPlass(state) + 5);
-    while (ts < 0 && !innenforPoly(omriss, B / 2, ts + 0.1)) ts += 0.1;
-    var dyp = ts + 11; while (dyp < 0 && avstandTilOmriss([B / 2, dyp], omriss) < klar) dyp += 1;
-    var sett = lukkemerker(state, { x: [B / 2], topp: [ts], dyp: dyp, kant: function (t) { return 2 * H + t; }, B: B, slutt: by, fold: H, brett: 0, bak: [B / 2, H / 2], inni: function (p) { return innenforPoly(omriss, p[0], p[1]) && avstandTilOmriss(p, omriss) > 8; } });
+    while (ts < 0 && !innenforPoly(omriss, mx, ts + 0.1)) ts += 0.1;
+    var dyp = ts + 11; while (dyp < 0 && avstandTilOmriss([mx, dyp], omriss) < klar) dyp += 1;
+    dyp += luk.inn;
+    var sett = lukkemerker(state, { x: [mx], topp: [ts], dyp: dyp, kant: function (t) { return 2 * H + t; }, B: B, slutt: by, fold: H, brett: 0, bak: [B / 2, H / 2], inni: function (p) { return innenforPoly(omriss, p[0], p[1]) && avstandTilOmriss(p, omriss) > 8; } });
     symboler = sett.symboler; varsler = varsler.concat(sett.varsler);
-  } else if (luk.type === 'snor') symboler.push({ type: 'kryss', p: k.toppform === 'avkortet' ? [B / 2, topp[0][1]] : topp[0].slice(0, 2), tekst: 'Snor festes i spissen' });
+  } else if (luk.type === 'snor') symboler.push({ type: 'kryss', p: k.toppform === 'avkortet' ? [mx, topp[0][1]] : topp[0].slice(0, 2), tekst: 'Snor festes i spissen' });
   else if (luk.type !== 'ingen') {
-    while (d < H / 2 + e && !(innenforPoly(omriss, B / 2, ty + d) && avstandTilOmriss([B / 2, ty + d], omriss) >= 11)) d += 1;
+    while (d < H / 2 + e && !(innenforPoly(omriss, mx, ty + d) && avstandTilOmriss([mx, ty + d], omriss) >= 11)) d += 1;
+    d += luk.inn;
     /* brettet ned treffer punktet bunnklaffen her */
     var u = 2 * H + ty + d;
-    symboler.push({ type: luk.type === 'knapp' ? 'knapphull' : 'knapp', p: [B / 2, ty + d], tekst: luk.type === 'knapp' ? 'Knapphull' : LUKKENAVN[luk.type] }, { type: 'knapp', p: [B / 2, u], tekst: (luk.type === 'knapp' ? 'Knapp' : LUKKENAVN[luk.type] + ', motstykke') });
-    if (!innenforPoly(omriss, B / 2, u) || avstandTilOmriss([B / 2, u], omriss) < 10) varsler.push('Lukkingen treffer for nær kanten av bunnklaffen. La toppklaffen gå lenger forbi midten, eller øk overlappen.');
+    symboler.push({ type: luk.type === 'knapp' ? 'knapphull' : 'knapp', p: [mx, ty + d], tekst: luk.type === 'knapp' ? 'Knapphull' : LUKKENAVN[luk.type] }, { type: 'knapp', p: [mx, u], tekst: (luk.type === 'knapp' ? 'Knapp' : LUKKENAVN[luk.type] + ', motstykke') });
+    if (!innenforPoly(omriss, mx, u) || avstandTilOmriss([mx, u], omriss) < 10) varsler.push('Lukkingen treffer for nær kanten av bunnklaffen. La toppklaffen gå lenger forbi midten, eller øk overlappen.');
   }
   symboler = symboler.concat(detaljmerker(state, { x: 0, y: 0, w: B, h: H }, [10 + state.details.fester.bredde / 2, B - 10 - state.details.fester.bredde / 2].map(function (x) { return { p: [x, state.details.fester.fra + state.details.fester.ut / 2 + 4], inn: [0, 1], paa: true }; }), { x: 12, y: 12, w: B - 24, h: H - 24 }));
   var vr = vrengeMerke([B, H], [B / 2, by], b.vrengeaapning, b.soemrom);
@@ -5902,7 +5925,7 @@ function byggSnorepose(state) {
    på forsiden som ligger under punktet t på klaffen, og y synker nedover forsiden */
 function lukkemerker(state, g) {
   var type = lukketype(state), ut = { symboler: [], varsler: [], d: 12 }, S = ut.symboler, trang = false;
-  function sett(o, nr) { if (nr) o.tekst = ''; S.push(Object.assign({ lukking: true }, o)); }
+  function sett(o, nr) { o.teller = o.tekst; if (nr) o.tekst = ''; S.push(Object.assign({ lukking: true }, o)); }
   if (type === 'strikk') { sett({ type: 'felt', p: g.bak, w: 25, h: 20, tekst: 'Strikk festes her' }); return ut; }
   if (type === 'innstikk') {
     /* klaffen går 1 cm forbi stroppen, og stroppen skal ikke sitte helt oppe ved åpningen */
@@ -5913,12 +5936,13 @@ function lukkemerker(state, g) {
   }
   if (LUKKE.bort[type]) {
     g.x.forEach(function (x, nr) {
-      var y = g.kant(g.topp[nr]) - LUKKE.bort[type];
+      var y = g.kant(g.topp[nr]) - LUKKE.bort[type] - state.details.lukning.inn;
       if (y < g.fold + 8 || (g.inni && !g.inni([x, y]))) trang = true;
-      sett({ type: 'kryss', p: [x, g.topp[nr]], tekst: { knyte: 'Knytebånd festes i sømmen her', strikkloekke: 'Strikkløkke festes i sømmen her', pinneknapp: 'Snorløkke festes i sømmen her', spenne: 'Stropp festes i sømmen her', dring: 'Stropp festes i sømmen her' }[type] }, nr);
+      sett({ type: 'kryss', p: [x, g.topp[nr]], tekst: { knyte: 'Knytebånd festes i sømmen her', strikkloekke: 'Strikkløkke festes i sømmen her', stoffhempe: 'Hempe festes i sømmen her', snorhempe: 'Hempe festes i sømmen her', pinneknapp: 'Snorløkke festes i sømmen her', spenne: 'Stropp festes i sømmen her', dring: 'Stropp festes i sømmen her' }[type] }, nr);
       if (y >= g.fold + 8) sett(type === 'knyte' ? { type: 'kryss', p: [x, y], tekst: 'Knytebånd sys på her' } : type === 'spenne' || type === 'dring' ? { type: 'felt', p: [x, y], w: STROPPSTR, h: 15, tekst: type === 'spenne' ? 'Spenne sys på her' : 'Stropp med to D-ringer sys på her' } : { type: 'knapp', p: [x, y], tekst: type === 'pinneknapp' ? 'Avlang knapp' : 'Knapp' }, nr);
     });
     if (trang) ut.varsler.push('Det er ikke plass til motstykket nedenfor klaffen. Gjør klaffen kortere.');
+    if (g.B && state.details.lukning.side && (minstAv(g.x) < 12 || storstAv(g.x) > g.B - 12)) ut.varsler.push('Lukkingen kommer utenfor kanten. Flytt den nærmere midten.');
     return ut;
   }
   if (g.dyp >= g.brett) { ut.varsler.push('Lukkingen får ikke plass på klaffen. Gjør klaffen lengre eller bredere, eller velg færre.'); return ut; }
@@ -5954,6 +5978,8 @@ function lukkedeler(state, B) {
     L.push(type === 'spenne' ? ['Spenne' + stk + ', bredde innvendig', [STROPPSTR]] : ['D-ring, ' + 2 * n + ' stk, rett side innvendig', [STROPPSTR]]);
   }
   if (type === 'knyte') L.push(['Knytebånd, ' + 2 * n + ' stk', [250 + s]]);
+  if (type === 'stoffhempe') ut.deler.push(remse(state, 'hempe', 'Hempe til knappen', n, HEMPE[0], HEMPE[1] + state.details.lukning.inn));
+  if (type === 'snorhempe') L.push(['Snor til hempe' + stk, [70 + 2 * s + state.details.lukning.inn]]);
   if (type === 'strikkloekke') L.push(['Strikk til løkke' + stk, [70 + 2 * s]]);
   if (type === 'pinneknapp') L.push(['Avlang knapp' + stk + ', for eksempel', PINNEKNAPP], ['Snor til løkke' + stk, [90 + 2 * s]]);
   if (type === 'strikk') L.push(['Strikk til lukkingen', [Math.ceil(0.9 * 2 * (b.hoyde + b.dybde) / 5) * 5 + 20]]);
@@ -5966,6 +5992,7 @@ function lukkedeler(state, B) {
   return ut;
 }
 /* foer: før lagene sys sammen. kant: det som skal inn i sømmen på klaffen. etter: når lommeboken er vendt. */
+var HEMPETEKST = ['Hempen: brett langsidene inn mot midten på strimmelen, brett den dobbelt på langs, og stikk langs kanten.', 'Prøv at løkken går over knappen før du syr videre.'];
 function lukkeSteg(state) {
   var type = lukketype(state), K = harKlaff(state) || state.base.type === 'konvolutt', ut = { foer: [], kant: [], etter: [] }, i = ut.foer, k = ut.kant, e = ut.etter;
   if (type === 'magnet') i.push('Stryk en bit stabilisator på vrangen der hver del av magnetlåsen skal sitte.', (K ? 'Sett den ene delen i fôret på klaffen og den andre i ytterstoffet på forsiden.' : 'Sett delene i fôret, én på hver side av åpningen.') + ' Stikk spissene gjennom stoffet, legg på skiven og bøy dem flatt.');
@@ -5976,6 +6003,11 @@ function lukkeSteg(state) {
   if (type === 'knyte') {
     if (K) { i.push('Sy det ene knytebåndet på ytterstoffet på forsiden ved merket.'); k.push('Legg det andre knytebåndet ved merket på klaffens kant, med enden i sømrommet og resten inn mot midten.'); }
     else k.push('Legg knytebåndene ved merkene i åpningen, med endene i sømrommet og resten inn mot midten.');
+  }
+  if (type === 'stoffhempe') i.push(HEMPETEKST[0]);
+  if (type === 'stoffhempe' || type === 'snorhempe') {
+    k.push((type === 'snorhempe' ? 'Legg snoren' : 'Legg hempen') + ' dobbelt, og fest endene i sømrommet på klaffens kant ved merket. Løkken skal ligge inn mot midten.', HEMPETEKST[1]);
+    e.push('Sy knappen på forsiden ved merket.');
   }
   if (type === 'strikkloekke' || type === 'pinneknapp') {
     k.push((type === 'pinneknapp' ? 'Legg snoren' : 'Legg strikken') + ' dobbelt, og fest endene i sømrommet på klaffens kant ved merket. Løkken skal ligge inn mot midten.');
@@ -6451,6 +6483,44 @@ function bueOver(x0, x1, y, opp) {
   return opp > 0 ? bueHjorner([m, y - h + R], R, -Math.PI / 2 - f, -Math.PI / 2 + f) : bueHjorner([m, y + h - R], R, Math.PI / 2 - f, Math.PI / 2 + f);
 }
 function smaaKnapp(p, tekst) { return { type: 'knapp', p: p, tekst: tekst }; }
+/* Lukkingen på en liten modell. ved(t, x) er et punkt t inn fra kanten av klaffen og x til høyre på den ferdige, og mot(t, x) er punktet det treffer.
+   Uten klaff ligger de to rett overfor hverandre ved åpningen. fra er minste avstand fra kanten. */
+function smaaLukking(state, type, g) {
+  var l = state.details.lukning, x = g.fast ? 0 : l.side, t = (g.fra || 13) + l.inn, s = state.base.soemrom, ut = { ved: [], mot: [], deler: [], info: [], varsler: [], t: t, x: x, p: null }, A = g.ved(t, x), M = g.mot(t, x);
+  if (type === 'ingen') return ut;
+  if (type === 'stoffhempe' || type === 'snorhempe' || type === 'knyte') {
+    var bort = 14 + l.inn; M = g.mot(g.klaff ? -bort : bort, x);
+    ut.ved.push({ type: 'kryss', p: g.ved(0, x), tekst: type === 'knyte' ? 'Knytebånd' : 'Hempe' });
+    ut.mot.push(type === 'knyte' ? { type: 'kryss', p: M, tekst: 'Knytebånd' } : smaaKnapp(M, 'Knapp'));
+    if (type === 'stoffhempe') ut.deler.push(remse(state, 'hempe', 'Hempe til knappen', 1, HEMPE[0], HEMPE[1] + l.inn));
+    else ut.info.push(type === 'knyte' ? ['Knytebånd, 2 stk', [250 + s]] : ['Snor til hempe, 1 stk', [70 + 2 * s + l.inn]]);
+  } else if (type === 'borrelaas') {
+    ut.ved.push({ type: 'felt', p: A, w: 25, h: 15, tekst: 'Borrelås' }); ut.mot.push({ type: 'felt', p: M, w: 25, h: 15, tekst: 'Borrelås, motstykke' });
+  } else if (type === 'knapp') { ut.ved.push({ type: 'knapphull', p: A, tekst: 'Knapphull' }); ut.mot.push(smaaKnapp(M, 'Knapp')); }
+  else { ut.ved.push(smaaKnapp(A, type === 'magnet' ? 'Magnetlås' : 'Trykknapp')); ut.mot.push(smaaKnapp(M, 'Motstykke')); }
+  if (Math.abs(x) > g.maksX) ut.varsler.push('Lukkingen kommer utenfor kanten. Flytt den nærmere midten.');
+  if (l.inn && g.maksT && t > g.maksT) ut.varsler.push('Klaffen er for kort til å ha lukkingen så langt inn. Flytt lukkingen nærmere kanten.');
+  return ut;
+}
+/* Stegene til lukkingen: foer kommer før ytterstoff og fôr sys sammen, etter når alt annet er sydd */
+function smaaLukkeSteg(type, klaff, vanlig) {
+  var paa = klaff ? 'på klaffen' : 'på den ene siden', mot = klaff ? 'på forsiden' : 'på den andre siden';
+  if (type === 'ingen') return { foer: [], etter: [] };
+  if (type === 'stoffhempe' || type === 'snorhempe') return { foer: (type === 'stoffhempe' ? [HEMPETEKST[0]] : []).concat([(type === 'snorhempe' ? 'Legg snoren' : 'Legg hempen') + ' dobbelt, og fest endene i sømrommet ved krysset ' + paa + ', med løkken inn mot midten.', HEMPETEKST[1]]), etter: ['Sy knappen ' + mot + ' ved merket.'] };
+  if (type === 'knyte') return { foer: ['Fest det ene knytebåndet i sømrommet ved krysset ' + paa + ', med båndet inn mot midten.'], etter: ['Sy det andre knytebåndet ' + mot + ' ved krysset.'] };
+  if (type === 'borrelaas') return { foer: ['Sy den ene delen av borrelåsen på fôret ' + paa + ', og den andre ' + (klaff ? 'på ytterstoffet ' : 'på fôret ') + mot + ', ved merkene. Gjør det før ytterstoff og fôr sys sammen.'], etter: [] };
+  if (type === 'knapp') return { foer: [], etter: ['Sy knapphullet ' + paa + ' gjennom alle lagene, og klipp det opp. Sy knappen ' + mot + ' ved merket.'] };
+  return { foer: [], etter: [type === 'magnet' ? vanlig.replace('trykknappen', 'magnetlåsen').replace('Trykknappene', 'Magnetlåsene').replace('trykknappene', 'magnetlåsene') : vanlig] };
+}
+/* Lukkingen slik den ses på figuren og i 3D, rundt punktet på forsiden */
+function smaaLukketegn(type, x, y, kant) {
+  if (type === 'ingen') return [];
+  if (type === 'borrelaas') return [[[x - 12, y - 7], [x + 12, y - 7], [x + 12, y + 7], [x - 12, y + 7], [x - 12, y - 7]]];
+  if (type === 'knapp') return [sirkelLinje(x, y, 5), [[x, y - 8], [x, y + 8]]];
+  if (type === 'stoffhempe' || type === 'snorhempe') return [sirkelLinje(x, y, 5), [[x - 4, kant], [x - 6, y], [x, y + 7], [x + 6, y], [x + 4, kant]]];
+  if (type === 'knyte') return [[[x, kant], [x - 4, y], [x - 14, y - 6], [x - 14, y + 5], [x, y], [x + 14, y - 6], [x + 14, y + 5], [x, y], [x - 9, y + 22]], [[x, y], [x + 9, y + 22]]];
+  return [sirkelLinje(x, y, 3.5)];
+}
 var VEND = 'Klipp hjørnene som merket, og klipp hakk i buene. Vend gjennom åpningen, og press.';
 var RETT = 'Legg ytterstoff og fôr rett mot rett. Sy rundt på sømlinjen, og la vrengeåpningen stå.';
 
@@ -6483,53 +6553,165 @@ function haandleddMaal(s) { var q = s.base.smaa.haandledd, W = Math.round(q.rund
 function kurvstoffMaal(s) { var q = s.base.smaa.kurv, c = q.dybde / 2; return { W: q.bredde + q.dybde, c: c, cuff: q.brett, y: q.brett + q.hoyde, H: q.brett + q.hoyde + c }; }
 function idMaal(s) { var q = s.base.smaa.idlomme, st = q.vei === 'staa', kb = st ? q.kort : q.lang, kh = st ? q.lang : q.kort, luft = 4, kant = 10; return { B: kb + luft + 2 * kant, H: kh + luft + kant + 14, x: kant + luft / 2 + 3, y: 14 + luft / 2 + 3, w: kb - 6, h: kh - 6 }; }
 
+/* Skålen: bunnen er en geometrisk form, og sidene er like høye hele veien rundt. par er de to punktene som møtes der kanten klemmes sammen,
+   i hvert hjørne eller jevnt rundt en sirkel. Hvert punkt har plassen p og punktet rett ut på kanten. */
+function skaalMaal(state, radius) {
+  var q = state.base.smaa.skaal, h = q.kant, e = 13 + state.details.lukning.inn, a = q.flytt, r = radius === undefined ? q.radius : radius, varsler = [], par = [], brett = [], sider = [], maksR = 120, om, vreng, W, L, i, n, bunn, knapper = ['knyte', 'stoffhempe', 'snorhempe'].indexOf(q.lukk) < 0;
+  if (q.form === 'sirkel') {
+    var R = q.lengde / 2, Y = R + h, c = [Y, Y]; n = q.klem; W = L = 2 * Y; bunn = [h, h, W - h, L - h]; om = lagOmriss([[0, 0, Y], [W, 0, Y], [W, W, Y], [0, W, Y]]);
+    var paa = function (ra, v) { return [c[0] + ra * Math.cos(v), c[1] + ra * Math.sin(v)]; }, dv = function (u) { return (Math.PI * u / n + a) / (R + u); };
+    for (i = 0; i < n; i++) { var v = -Math.PI / 2 + 2 * Math.PI * (i + 0.5) / n, d = dv(h - e), dk = dv(h); par.push([{ p: paa(R + h - e, v + d), kant: paa(Y, v + dk) }, { p: paa(R + h - e, v - d), kant: paa(Y, v - dk) }]); sider.push({ v: v }); }
+    brett.push(kurve(function (t) { return paa(R, 2 * Math.PI * t); }, 72));
+    var bred = Math.PI / n * 0.85; vreng = kurve(function (t) { return paa(Y, Math.PI / 2 - bred + 2 * bred * t); }, 24);
+  } else {
+    var g = geoOmriss(q.form, q.lengde, q.form === 'rektangel' ? q.bredde : q.lengde, 0, q.form !== 'rektangel'), Q = g.hj.map(function (p) { return [p[0], p[1]]; }), N, ytre, foerst = 0; n = Q.length;
+    Q.forEach(function (p, j) { if (p[1] + 0.001 * p[0] < Q[foerst][1] + 0.001 * Q[foerst][0] - 1e-6) foerst = j; }); Q = Q.slice(foerst).concat(Q.slice(0, foerst)); /* begynner øverst til venstre */
+    N = Q.map(function (p, j) { return utover(enhetsvektor(minus(Q[(j + 1) % n], p))); });
+    ytre = Q.map(function (p, j) { var u = N[(j + n - 1) % n], w = N[j]; return pluss(p, pluss(u, w, 1), h / (1 + prikk(u, w))); });
+    var b = polyRamme(ytre), fl = function (p) { return [p[0] - b[0], p[1] - b[1]]; };
+    Q = Q.map(fl); ytre = ytre.map(fl); W = b[2] - b[0]; L = b[3] - b[1];
+    maksR = 0.499 * minstAv(ytre.map(function (p, j) { return lengde(p, ytre[(j + 1) % n]); })) / Math.tan(Math.PI / n); r = Math.min(r, maksR); /* to buer møtes midt på siden */
+    om = lagOmriss(ytre.map(function (p) { return [p[0], p[1], r]; }));
+    var ut = function (p, nn) { var t = 0; while (t < h && innenforPoly(om.pkt, p[0] + nn[0] * (t + 0.25), p[1] + nn[1] * (t + 0.25))) t += 0.25; return pluss(p, nn, Math.min(h, t + 0.125 > h - 0.3 ? h : t)); };
+    Q.forEach(function (p, j) {
+      var neste = Q[(j + 1) % n], f = (j + n - 1) % n, e1 = enhetsvektor(minus(neste, p)), e0 = enhetsvektor(minus(p, Q[f])), A = pluss(p, e1, a), B = pluss(p, e0, -a);
+      par.push([{ p: pluss(A, N[j], h - e), kant: ut(A, N[j]) }, { p: pluss(B, N[f], h - e), kant: ut(B, N[f]) }]);
+      sider.push({ a: p, b: neste, e: e1, n: N[j], l: lengde(p, neste) });
+      if (q.form !== 'rektangel' && q.form !== 'kvadrat') brett.push([p, neste]);
+    });
+    if (!brett.length) brett = [[[0, h], [W, h]], [[0, L - h], [W, L - h]], [[h, 0], [h, L]], [[W - h, 0], [W - h, L]]];
+    var nederst = sider.reduce(function (x, y) { return y.n[1] > x.n[1] + 1e-6 ? y : x; });
+    var kutt = Math.max(0, r - h) * Math.tan(Math.PI / n); /* avrundingen kan nå inn på siden */
+    vreng = [pluss(pluss(nederst.a, nederst.n, h), nederst.e, kutt), pluss(pluss(nederst.b, nederst.n, h), nederst.e, -kutt)];
+    bunn = polyRamme(Q);
+  }
+  /* en trykknapp er omtrent 12 mm bred og trenger litt fri kant. Mot kanten rett ut er det alltid plass når e er minst 13. */
+  var fri = minstAv(par.map(function (x) { return knapper ? Math.min(avstandTilOmriss(x[0].p, om.pkt), avstandTilOmriss(x[1].p, om.pkt)) : 20; })), mellom = lengde(par[0][0].p, par[0][1].p);
+  if (fri < 9) varsler.push('Lukkingen kommer for nær kanten. Gjør avrundingen mindre.');
+  if (h - e < 6) varsler.push('Sidene er for lave til å ha lukkingen så langt inn. Gjør sidene høyere.');
+  else if (knapper && mellom < 13) varsler.push('Det er ikke plass til to knapper ved siden av hverandre i hjørnet. Gjør sidene høyere, eller flytt dem lenger fra hjørnet.');
+  if (par.length && a * 2 + 14 > (sider[0].l || Infinity)) varsler.push('Lukkingene er for nær hverandre på sidene. Flytt dem nærmere hjørnet.');
+  return { om: om, W: W, L: L, par: par, brett: brett, sider: sider, vreng: vreng, varsler: varsler, fri: fri, maksR: maksR, e: e, bunn: bunn, l: bunn[2] - bunn[0], b: bunn[3] - bunn[1] };
+}
+/* Største avrunding som lar lukkingen sitte på stoffet */
+function skaalMaksRadius(s) {
+  if (s.base.smaa.skaal.form === 'sirkel') return 120;
+  for (var r = Math.min(120, Math.floor(skaalMaal(s).maksR)); r > 10; r -= 2) if (skaalMaal(s, r).fri >= 9) return r;
+  return 10;
+}
+/* Skålen i rommet når den er klemt sammen: sidene står rett opp, og stoffet i hjørnene danner ører. reist er 1 når den er ferdig og 0 når den ligger flat.
+   Punkter er [x, dybde, høyde], med forkanten nederst på mønsteret i dybde 0. Ørene følger avrundingen på mønsteret. */
+function skaalRom(state, reist) {
+  var q = state.base.smaa.skaal, h = q.kant, m = skaalMaal(state), sider = [], oerer = [], knapper = [], v = Math.PI / 2 * reist, c = Math.cos(v), s = Math.sin(v), opp = h - m.e, a = q.flytt, bunn;
+  function gulv(p) { return [p[0] - h, m.L - h - p[1]]; }
+  function pkt(p, n, u) { var g = gulv(pluss(p, n, u * c)); return [g[0], g[1], u * s]; }
+  function oere(p, ut, linje) { /* linje er kanten av øret som [ut, opp] */
+    var g = gulv(p); if (reist < 0.35) return;
+    oerer.push([[g[0], g[1], 0]].concat(linje.map(function (x) { return [g[0] + ut[0] * x[0], g[1] - ut[1] * x[0], x[1] * s]; }))); knapper.push({ p: [g[0], g[1], opp * s], ut: [ut[0], -ut[1]] });
+  }
+  if (q.form === 'sirkel') {
+    var R = q.lengde / 2, C = [R + h, R + h], F = 48, ret = function (w) { return [Math.cos(w), Math.sin(w)]; };
+    for (var i = 0; i < F; i++) { var n0 = ret(2 * Math.PI * i / F), n1 = ret(2 * Math.PI * (i + 1) / F); sider.push({ p: [pkt(pluss(C, n0, R), n0, 0), pkt(pluss(C, n1, R), n1, 0), pkt(pluss(C, n1, R), n1, h), pkt(pluss(C, n0, R), n0, h)], glatt: true }); }
+    bunn = sider.map(function (x) { return x.p[0]; });
+    m.sider.forEach(function (x) { var n = ret(x.v), b = Math.PI * h / q.klem + a; oere(pluss(C, n, R), n, [[a, 0], [a, h], [b, h]]); });
+  } else {
+    var antall = m.sider.length;
+    m.sider.forEach(function (x, j) {
+      sider.push({ p: [pkt(x.a, x.n, 0), pkt(x.b, x.n, 0), pkt(x.b, x.n, h), pkt(x.a, x.n, h)], side: x });
+      var f = m.sider[(j + antall - 1) % antall].n, midt = enhetsvektor(pluss(x.n, f, 1)), halv = Math.acos(Math.max(-1, Math.min(1, prikk(x.n, f)))) / 2, linje = [];
+      for (var k = 0; k <= 10; k++) { var w = halv * k / 10, r = [x.n[0] * Math.cos(w) - x.e[0] * Math.sin(w), x.n[1] * Math.cos(w) - x.e[1] * Math.sin(w)], d = 0; while (innenforPoly(m.om.pkt, x.a[0] + r[0] * (d + 0.5), x.a[1] + r[1] * (d + 0.5)) && d < 3 * h) d += 0.5; linje.push([a + d * Math.sin(w), d * Math.cos(w)]); }
+      oere(x.a, midt, linje);
+    });
+    bunn = sider.map(function (x) { return x.p[0]; });
+  }
+  /* der lukkingen sitter når den er åpen: punktet på siden, retningen bort fra bunnen og hvilken av de to den er */
+  var loese = [], paaSide = function (p, n, i) { var x = pkt(pluss(p, n, -opp), n, opp); loese.push({ p: x, n: n, i: i }); };
+  if (reist < 0.35) m.par.forEach(function (par, j) { par.forEach(function (x, i) {
+    if (q.form === 'sirkel') { var n = enhetsvektor(minus(x.p, [q.lengde / 2 + h, q.lengde / 2 + h])); paaSide(x.p, n, i); } else paaSide(x.p, m.sider[i ? (j + m.sider.length - 1) % m.sider.length : j].n, i);
+  }); });
+  return { bunn: bunn, sider: sider, oerer: oerer, knapper: knapper, loese: loese, vinkel: v, m: m, h: h };
+}
+/* Skålen skrått forfra, som de andre boksene */
+function skaalFigur(state, q) {
+  var r = skaalRom(state, 1), t = q.lukk, dy = 0.35, dx = 0.28, P = function (p) { return [p[0] + p[1] * dx, -p[1] * dy - p[2]]; }, topp = r.sider.map(function (x) { return P(x.p[3]); }), flater = [topp], hel = [], alle, x0, y0;
+  function foran(l) { var s = 0; l.forEach(function (a, i) { var b = l[(i + 1) % l.length]; s += a[0] * b[1] - b[0] * a[1]; }); return s; }
+  /* bare sidene som vender mot den som ser, bakerst først */
+  var synlige = r.sider.map(function (x) { return { l: x.p.map(P), d: x.p[0][1] + x.p[1][1], glatt: x.glatt }; }).filter(function (x) { return foran(x.l) * foran(r.sider.map(function (y) { return P(y.p[0]); })) > 0; }).sort(function (a, b) { return b.d - a.d; });
+  if (synlige.length && synlige[0].glatt) { var l = synlige.map(function (x) { return x.l; }).sort(function (a, b) { return a[0][0] - b[0][0]; }), nede = [], oppe = []; l.forEach(function (x) { nede.push(x[0], x[1]); oppe.push(x[3], x[2]); }); var paaX = function (a, b) { return a[0] - b[0]; }; flater.push(nede.sort(paaX).concat(oppe.sort(paaX).reverse())); }
+  else synlige.forEach(function (x) { flater.push(x.l); });
+  r.oerer.forEach(function (l, i) { if (r.knapper[i].ut[1] < 0.35) { flater.push(l.map(P)); var k = P(sum3(r.knapper[i].p, [r.knapper[i].ut[0], r.knapper[i].ut[1], 0], 5)); if (t !== 'knyte') hel.push(sirkelLinje(k[0], k[1], 3.5)); else hel.push([[k[0], k[1]], [k[0] - 6, k[1] - 7], [k[0] - 6, k[1] + 6], [k[0], k[1]], [k[0] + 6, k[1] - 7], [k[0] + 6, k[1] + 6], [k[0], k[1]]]); } });
+  alle = [].concat.apply([], flater); x0 = minstAv(alle.map(function (p) { return p[0]; })); y0 = minstAv(alle.map(function (p) { return p[1]; }));
+  var fl = function (l) { return l.map(function (p) { return [p[0] - x0, p[1] - y0]; }); };
+  return { b: storstAv(alle.map(function (p) { return p[0]; })) - x0, h: storstAv(alle.map(function (p) { return p[1]; })) - y0, flater: flater.map(fl), hel: hel.map(fl), stiplet: [] };
+}
 var SMAA = {
   mandel: {
     bygg: function (state, q) {
-      var m = mandelMaal(state), vr = { l: 0, streker: [] }, bue = [], n = 40, L = m.L, R = (L * L / 4 + q.ned * q.ned) / (2 * q.ned), f = 2 * Math.atan2(2 * q.ned, L), varsler = [];
+      var m = mandelMaal(state), vr = { l: 0, streker: [] }, bue = [], n = 40, L = m.L, R = (L * L / 4 + q.ned * q.ned) / (2 * q.ned), f = 2 * Math.atan2(2 * q.ned, L), varsler = [], lu = smaaLukking(state, q.lukk, { fast: true, ved: function (t, x) { return [L / 2 - x, t]; }, mot: function (t, x) { return [L / 2 - x, t]; }, maksX: L / 2 - 25 });
+      varsler = lu.varsler;
       for (var i = 0; i <= n; i++) { var v = Math.PI / 2 - f + 2 * f * i / n; bue.push([L / 2 + R * Math.cos(v), m.y + q.ned - R + R * Math.sin(v)]); }
       vr = vrengeLangs(bue, Math.min(state.base.vrengeaapning, 0.4 * linjeLengde(bue)), state.base.soemrom);
       if (q.opp > q.ned) varsler.push('Åpningen er høyere enn selve lommeboken. Da faller toppen fremover.');
-      return { varsler: varsler, par: [], info: [['Ferdig mål', [L, m.H]], ['Søm langs bunnen, fra spiss til spiss', [linjeLengde(bue)]]], deler: [lagDel(state, { id: 'halvdel', navn: 'Halvdel', ytter: 2, forAnt: 2, omriss: m.om, vreng: vr, hakkBredde: L,
-        symboler: (q.lukk === 'ingen' ? [] : [smaaKnapp([L / 2, 13], q.lukk === 'magnet' ? 'Magnetlås' : 'Trykknapp')]).concat([{ type: 'kryss', p: [0, m.y], tekst: '' }, { type: 'kryss', p: [L, m.y], tekst: 'Sømmen går hit' }]), flater: [{ n: 'forside bakside', r: [L * 0.12, m.y, L * 0.88, m.y + q.ned * 0.7] }], tekst: { x: L * 0.2, y: m.y + 3, w: L * 0.6, h: Math.max(10, q.ned * 0.6) } })] };
+      return { varsler: varsler, par: [], info: [['Ferdig mål', [L, m.H]], ['Søm langs bunnen, fra spiss til spiss', [linjeLengde(bue)]]].concat(lu.info), deler: [lagDel(state, { id: 'halvdel', navn: 'Halvdel', ytter: 2, forAnt: 2, omriss: m.om, vreng: vr, hakkBredde: L,
+        symboler: lu.ved.concat(['stoffhempe', 'snorhempe', 'knyte', 'knapp'].indexOf(q.lukk) >= 0 ? lu.mot : []).concat([{ type: 'kryss', p: [0, m.y], tekst: '' }, { type: 'kryss', p: [L, m.y], tekst: 'Sømmen går hit' }]), flater: [{ n: 'forside bakside', r: [L * 0.12, m.y, L * 0.88, m.y + q.ned * 0.7] }], tekst: { x: L * 0.2, y: m.y + 3, w: L * 0.6, h: Math.max(10, q.ned * 0.6) } })].concat(lu.deler) };
     },
-    steg: function (s, q) { return [RETT + ' Gjør det samme med begge halvdelene.', VEND + ' Sy igjen åpningene for hånd.'].concat(q.lukk === 'ingen' ? [] : ['Sett inn lukkingen midt i overkanten, én del på hver halvdel.'], ['Legg halvdelene med fôret mot hverandre. Sy dem sammen for hånd langs den nederste buen, fra spiss til spiss. Fest godt i spissene.', 'Klem på de to spissene for å åpne.']); },
-    flate: function (s, q) { var m = mandelMaal(s), p = m.om.pkt; return { b: m.L, h: m.H, foran: p, bak: p, hel: q.lukk === 'ingen' ? [] : [sirkelLinje(m.L / 2, 13, 3.5)], stiplet: [], til: { foran: samme2, bak: samme2 } }; }
+    steg: function (s, q) { return smaaLukkeSteg(q.lukk, false, '').foer.concat([RETT + ' Gjør det samme med begge halvdelene.', VEND + ' Sy igjen åpningene for hånd.']).concat(smaaLukkeSteg(q.lukk, false, 'Sett inn trykknappen ved merket i overkanten, én del på hver halvdel.').etter, ['Legg halvdelene med fôret mot hverandre. Sy dem sammen for hånd langs den nederste buen, fra spiss til spiss. Fest godt i spissene.', 'Klem på de to spissene for å åpne.']); },
+    flate: function (s, q) { var m = mandelMaal(s), p = m.om.pkt; return { b: m.L, h: m.H, foran: p, bak: p, hel: smaaLukketegn(q.lukk, m.L / 2, 13 + s.details.lukning.inn, 0), stiplet: [], til: { foran: samme2, bak: samme2 } }; }
   },
   parallell: {
     bygg: function (state, q) {
-      var W = q.bredde, H = q.hoyde, d = Math.min(q.skraa, W), lang = Math.hypot(d, H), vr = vrengeMerke([2 * W, H], [0, H], state.base.vrengeaapning, state.base.soemrom), k = q.lukk === 'ingen' ? [] : [smaaKnapp([d / 2 + W, 13], q.lukk === 'magnet' ? 'Magnetlås' : 'Trykknapp'), smaaKnapp([d / 2 + 2 * W, 13], 'Motstykke')];
-      return { varsler: [], par: [{ navn: 'De to skrå kantene', a: lang, b: lang }], info: [['Ferdig mål', [W, H]], ['De skrå kantene', [lang]]], deler: [lagDel(state, { id: 'hoveddel', navn: 'Parallellogram', ytter: 1, forAnt: 1, hjorner: [[d, 0], [d + 2 * W, 0], [2 * W, H], [0, H]], hakkBredde: W, vreng: vr, vrengTekst: 'Vrengeåpning, bare i fôret,',
-        brett: [d / 2 + W / 2, d / 2 + 1.5 * W].map(function (x) { return [[x, 0], [x, H]]; }), symboler: k, flater: [{ n: 'bakside', r: [d / 2 + W / 2, 0, d / 2 + 1.5 * W, H] }], tekst: { x: d / 2 + W / 2 + 4, y: 26, w: W - 8, h: H - 60 } })] };
+      var W = q.bredde, H = q.hoyde, d = Math.min(q.skraa, W), lang = Math.hypot(d, H), vr = vrengeMerke([2 * W, H], [0, H], state.base.vrengeaapning, state.base.soemrom), lu = smaaLukking(state, q.lukk, { ved: function (t, x) { return [d / 2 + W - x, t]; }, mot: function (t, x) { var a = d / 2 + 2 * W + x; return [a > 2 * W + d * (1 - t / H) - 6 ? a - 2 * W : a, t]; }, maksX: W / 2 - 14 }), k = lu.ved.concat(lu.mot);
+      return { varsler: lu.varsler, par: [{ navn: 'De to skrå kantene', a: lang, b: lang }], info: [['Ferdig mål', [W, H]], ['De skrå kantene', [lang]]].concat(lu.info), deler: [lagDel(state, { id: 'hoveddel', navn: 'Parallellogram', ytter: 1, forAnt: 1, hjorner: [[d, 0], [d + 2 * W, 0], [2 * W, H], [0, H]], hakkBredde: W, vreng: vr, vrengTekst: 'Vrengeåpning, bare i fôret,',
+        brett: [d / 2 + W / 2, d / 2 + 1.5 * W].map(function (x) { return [[x, 0], [x, H]]; }), symboler: k, flater: [{ n: 'bakside', r: [d / 2 + W / 2, 0, d / 2 + 1.5 * W, H] }], tekst: { x: d / 2 + W / 2 + 4, y: 26, w: W - 8, h: H - 60 } })].concat(lu.deler) };
     },
-    steg: function (s, q) { return ['Legg de to skrå kantene på ytterstoffet rett mot rett, og sy dem sammen. Stoffet vrir seg til et rør, og sømmen går på skrå rundt det.', 'Press sømrommet fra hverandre. Legg røret flatt med brettelinjene ytterst, så den skrå sømmen ligger midt på forsiden. Sy over bunnen.', 'Sy fôret på samme måte, men la vrengeåpningen i bunnen stå.', 'Stikk ytterposen inn i fôret, rett mot rett og sidebrett mot sidebrett. Sy rundt overkanten.', 'Vend gjennom fôret, og sy igjen åpningen. Skyv fôret ned, og stikk rundt overkanten.'].concat(q.lukk === 'ingen' ? [] : ['Sett inn lukkingen midt i overkanten, én del på hver side.']); },
-    flate: function (s, q) { var W = q.bredde, H = q.hoyde, d = Math.min(q.skraa, W), r = rektHj(0, 0, W, H); return { b: W, h: H, foran: r, bak: r, hel: [[[W / 2 + d / 2, 0], [W / 2 - d / 2, H]]].concat(q.lukk === 'ingen' ? [] : [sirkelLinje(W / 2, 13, 3.5)]), stiplet: [],
+    steg: function (s, q) { var lu = smaaLukkeSteg(q.lukk, false, 'Sett inn trykknappen ved merkene i overkanten, én del på hver side.'); return ['Legg de to skrå kantene på ytterstoffet rett mot rett, og sy dem sammen. Stoffet vrir seg til et rør, og sømmen går på skrå rundt det.', 'Press sømrommet fra hverandre. Legg røret flatt med brettelinjene ytterst, så den skrå sømmen ligger midt på forsiden. Sy over bunnen.', 'Sy fôret på samme måte, men la vrengeåpningen i bunnen stå.'].concat(lu.foer, ['Stikk ytterposen inn i fôret, rett mot rett og sidebrett mot sidebrett. Sy rundt overkanten.', 'Vend gjennom fôret, og sy igjen åpningen. Skyv fôret ned, og stikk rundt overkanten.'], lu.etter); },
+    flate: function (s, q) { var W = q.bredde, H = q.hoyde, d = Math.min(q.skraa, W), r = rektHj(0, 0, W, H); return { b: W, h: H, foran: r, bak: r, hel: [[[W / 2 + d / 2, 0], [W / 2 - d / 2, H]]].concat(smaaLukketegn(q.lukk, W / 2 + s.details.lukning.side, 13 + s.details.lukning.inn, 0)), stiplet: [],
       til: { foran: function (p) { var x = p[0] - d / 2 + W / 2; return [x > 1.5 * W ? x - 2 * W : x, p[1]]; }, bak: function (p) { return [1.5 * W + d / 2 - p[0], p[1]]; } } }; }
   },
   strimmel: {
     bygg: function (state, q) {
-      var m = strimmelMaal(state), B = q.bredde, varsler = [], r = Math.min(15, B / 3, q.klaff - 5), ny = m.y - m.foran + q.hoyde - m.lukk;
-      if (m.lukk < q.lommer * q.trinn + 9) varsler.push('Klaffen når ikke langt nok ned på forsiden. Gjør klaffen høyere, eller trinnene mindre.');
+      var m = strimmelMaal(state), B = q.bredde, varsler = [], r = Math.min(15, B / 3, q.klaff - 5), nede = m.y - m.foran, lu = smaaLukking(state, q.lukk, { klaff: true, ved: function (t, x) { return [B / 2 - x, t]; }, mot: function (t, x) { return [B / 2 - x, nede + q.hoyde - q.klaff + t]; }, maksX: B / 2 - 14, maksT: q.klaff - 8 });
+      var treff = lu.mot.length ? lu.mot[0].p[1] : m.y, sym = lu.ved.concat(treff < m.y - 6 && treff > nede + 5 ? lu.mot : []);
+      varsler = lu.varsler;
+      if (q.lukk !== 'ingen' && treff >= m.y - 6) varsler.push('Klaffen når ikke langt nok ned på forsiden. Gjør klaffen høyere, eller trinnene mindre.');
       if (m.foran < 35) varsler.push('Den forreste lommen blir lav. Gjør lommeboken høyere, eller velg færre lommer.');
       if (q.klaff > q.hoyde - 8) varsler.push('Klaffen er lengre enn lommeboken. Gjør den kortere.');
-      var sym = [smaaKnapp([B / 2, 13], 'Trykknapp')]; if (ny < m.y - 6 && ny > m.y - m.foran + 5) sym.push(smaaKnapp([B / 2, ny], 'Motstykke'));
-      return { varsler: varsler, par: [], info: [['Ferdig mål', [B, q.hoyde]], ['Hele strimmelen', [B, m.y]], ['Den forreste lommen, høyde', [m.foran]]], deler: [lagDel(state, { id: 'hoveddel', navn: 'Strimmel til trekkspill', ytter: 1, forAnt: 1, hjorner: [[0, 0, r], [B, 0, r], [B, m.y], [0, m.y]], hakkBredde: B, vreng: vrengeMerke([B, m.y], [0, m.y], state.base.vrengeaapning, state.base.soemrom),
-        brett: m.brett.map(function (x) { var l = [[0, x.y], [B, x.y]]; return x.dal ? dal(l) : l; }), symboler: sym, flater: [{ n: 'klaff', r: [0, 0, B, q.klaff], snu: true }, { n: 'bakside', r: [0, q.klaff, B, q.klaff + q.hoyde] }, { n: 'forside', r: [0, m.y - m.foran, B, m.y], snu: true }], tekst: { x: 4, y: q.klaff + 8, w: B - 8, h: q.hoyde - 16 } })] };
+      if (treff <= nede + 5) varsler.push('Det er ikke plass til motstykket nedenfor klaffen. Gjør klaffen kortere.');
+      return { varsler: varsler, par: [], info: [['Ferdig mål', [B, q.hoyde]], ['Hele strimmelen', [B, m.y]], ['Den forreste lommen, høyde', [m.foran]]].concat(lu.info), deler: [lagDel(state, { id: 'hoveddel', navn: 'Strimmel til trekkspill', ytter: 1, forAnt: 1, hjorner: [[0, 0, r], [B, 0, r], [B, m.y], [0, m.y]], hakkBredde: B, vreng: vrengeMerke([B, m.y], [0, m.y], state.base.vrengeaapning, state.base.soemrom),
+        brett: m.brett.map(function (x) { var l = [[0, x.y], [B, x.y]]; return x.dal ? dal(l) : l; }), symboler: sym, flater: [{ n: 'klaff', r: [0, 0, B, q.klaff], snu: true }, { n: 'bakside', r: [0, q.klaff, B, q.klaff + q.hoyde] }, { n: 'forside', r: [0, m.y - m.foran, B, m.y], snu: true }], tekst: { x: 4, y: q.klaff + 8, w: B - 8, h: q.hoyde - 16 } })].concat(lu.deler) };
     },
-    steg: function (s, q) { return [RETT, VEND, 'Stikk langs den korte kanten der vrengeåpningen er. Det blir overkanten på den forreste lommen.', 'Press alle brettelinjene som et trekkspill. Fjellbrett har ytterstoffet ut, og dalbrett har fôret ut.', 'Stikk langs hver av de øverste brettene, 2 mm fra kanten. Da holder lommene fasongen.', 'Legg trekkspillet sammen, så alle brettene i bunnen ligger over hverandre. Sett klemmer på sidene.', 'Sy sidene 3 mm fra kanten gjennom alle lagene, fra bunnen til overkanten. Bruk en jeansnål og lange sting, og dra hjulet for hånd der det er tykkest.', 'Sett i trykknappen på klaffen og på den forreste lommen.']; },
+    steg: function (s, q) { var lu = smaaLukkeSteg(q.lukk, true, 'Sett i trykknappen på klaffen og på den forreste lommen.'); return lu.foer.concat([RETT, VEND, 'Stikk langs den korte kanten der vrengeåpningen er. Det blir overkanten på den forreste lommen.', 'Press alle brettelinjene som et trekkspill. Fjellbrett har ytterstoffet ut, og dalbrett har fôret ut.', 'Stikk langs hver av de øverste brettene, 2 mm fra kanten. Da holder lommene fasongen.', 'Legg trekkspillet sammen, så alle brettene i bunnen ligger over hverandre. Sett klemmer på sidene.', 'Sy sidene 3 mm fra kanten gjennom alle lagene, fra bunnen til overkanten. Bruk en jeansnål og lange sting, og dra hjulet for hånd der det er tykkest.'], lu.etter); },
     flate: function (s, q) { var m = strimmelMaal(s), B = q.bredde, H = q.hoyde, r = Math.min(15, B / 3, q.klaff - 5), hel = []; for (var i = 1; i <= q.lommer; i++) hel.push([[0, i * q.trinn], [B, i * q.trinn]]);
-      return { b: B, h: H, foran: rektHj(0, q.lommer * q.trinn, B, H), bak: rektHj(0, 0, B, H), klaff: lagOmriss([[0, 0], [B, 0], [B, q.klaff, r], [0, q.klaff, r]]).pkt, hel: [sirkelLinje(B / 2, m.lukk, 3.5)], stiplet: hel.map(function (l) { return l; }), tykk: 1.2 * q.lommer, trinn: hel,
-        til: { foran: function (p) { return [p[0], m.y - p[1] + H - m.foran]; }, bak: function (p) { return [B - p[0], p[1] - q.klaff]; }, klaff: function (p) { return [p[0], q.klaff - p[1]]; } } }; }
+      return { b: B, h: H, foran: rektHj(0, q.lommer * q.trinn, B, H), bak: rektHj(0, 0, B, H), klaff: lagOmriss([[0, 0], [B, 0], [B, q.klaff, r], [0, q.klaff, r]]).pkt, hel: smaaLukketegn(q.lukk, B / 2 + s.details.lukning.side, smaaLukkY(s, q.lukk, q.klaff), q.klaff), stiplet: hel.map(function (l) { return l; }), tykk: 1.2 * q.lommer, trinn: hel,
+        til: { foran: function (p) { return [B - p[0], m.y - p[1] + H - m.foran]; }, bak: function (p) { return [B - p[0], p[1] - q.klaff]; }, klaff: function (p) { return [B - p[0], q.klaff - p[1]]; } } }; }
   },
   skaal: {
     bygg: function (state, q) {
-      var W = q.lengde + 2 * q.kant, L = q.bredde + 2 * q.kant, h = q.kant, e = 13, sym = [], kn = q.lukk === 'trykknapp';
-      [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(function (c, i) { [[h, e], [e, h]].forEach(function (p, j) { var x = c[0] ? W - p[0] : p[0], y = c[1] ? L - p[1] : p[1]; if (!kn) { if (j) x = c[0] ? W : 0; else y = c[1] ? L : 0; } sym.push({ type: kn ? 'knapp' : 'kryss', p: [x, y], tekst: i || j ? '' : kn ? 'Trykknapp' : 'Knytebånd' }); }); });
-      return { varsler: [], par: [], info: [['Ferdig mål', [q.lengde, q.bredde, h]], ['Flat', [W, L]], kn ? ['Trykknapper, 4 par', [e]] : ['Knytebånd, 8 stk', [150]]].slice(0, kn ? 2 : 3), deler: [lagDel(state, { id: 'hoveddel', navn: 'Skål', ytter: 1, forAnt: 1, vrengFri: true, hjorner: [[0, 0, 10], [W, 0, 10], [W, L, 10], [0, L, 10]], hakkBredde: W, vreng: vrengeMerke([W - h, L], [h, L], state.base.vrengeaapning, state.base.soemrom),
-        brett: [[[0, h], [W, h]], [[0, L - h], [W, L - h]], [[h, 0], [h, L]], [[W - h, 0], [W - h, L]]], symboler: sym, flater: [{ n: 'forside bakside', r: [h, h, W - h, L - h] }], tekst: { x: h + 6, y: h + 8, w: q.lengde - 12, h: q.bredde - 14 } })] };
+      var m = skaalMaal(state), h = q.kant, W = m.W, L = m.L, s = state.base.soemrom, sym = [], ut = [], n = m.par.length, type = q.lukk, navn = { trykknapp: ['Trykknapp', ''], magnet: ['Magnetlås', ''], knapp: ['Knapphull', 'Knapp'], knyte: ['Knytebånd', ''], borrelaas: ['Borrelås', ''], stoffhempe: ['Hempe', 'Knapp'], snorhempe: ['Hempe', 'Knapp'] }[type], deler = [], varsler = m.varsler;
+      m.par.forEach(function (par, i) { par.forEach(function (x, j) {
+        var hempe = type === 'stoffhempe' || type === 'snorhempe', tekst = i ? '' : navn[j], foer = sym.length;
+        if (type === 'knyte' || (hempe && !j)) sym.push({ type: 'kryss', p: x.kant, tekst: tekst });
+        else if (type === 'borrelaas') sym.push({ type: 'felt', p: x.p, w: 14, h: 14, tekst: tekst });
+        else sym.push({ type: type === 'knapp' && !j ? 'knapphull' : 'knapp', p: x.p, tekst: tekst });
+        sym[foer].teller = navn[j]; /* til handlelisten */
+      }); });
+      if (type === 'stoffhempe') deler.push(remse(state, 'hempe', 'Hempe til knappen', n, HEMPE[0], HEMPE[1] + state.details.lukning.inn));
+      ut.push(type === 'knyte' ? ['Knytebånd, ' + 2 * n + ' stk', [150]] : type === 'snorhempe' ? ['Snor til hempe, ' + n + ' stk', [70 + 2 * s + state.details.lukning.inn]] : null);
+      deler.unshift(lagDel(state, { id: 'hoveddel', navn: 'Skål', ytter: 1, forAnt: 1, vrengFri: q.form !== 'sirkel', omriss: m.om, hakkBredde: W, vreng: vrengeLangs(m.vreng, state.base.vrengeaapning, s), brett: m.brett, symboler: sym,
+        flater: [{ n: 'forside bakside', r: m.bunn }], tekst: q.form === 'rektangel' || q.form === 'kvadrat' ? { x: h + 6, y: h + 8, w: m.l - 12, h: m.b - 14 } : { x: m.bunn[0] + m.l * 0.2, y: m.bunn[1] + m.b * (q.form === 'trekant' ? 0.5 : 0.25), w: m.l * 0.6, h: m.b * 0.45 } }));
+      return { varsler: varsler, par: [], info: [['Ferdig mål', [m.l, m.b, h]], ['Flat', [W, L]]].concat(ut.filter(Boolean)), deler: deler };
     },
-    steg: function (s, q) { var k = q.lukk === 'trykknapp'; return (k ? [] : ['Fest de åtte knytebåndene i sømrommet ved merkene, med båndene inn mot midten.']).concat([RETT, VEND, 'Stikk rundt hele kanten. Det lukker vrengeåpningen.', 'Press sidene opp langs brettelinjene.'], k ? ['Sett inn trykknappene: to deler i hvert hjørne som passer sammen, med fôret mot fôret.', 'Klem sammen hjørnene og lukk knappene, så reiser sidene seg. Åpne dem når skålen skal ligge flat.'] : ['Knyt båndene sammen to og to i hvert hjørne, så reiser sidene seg. Knyt opp når skålen skal ligge flat.']); },
-    kasse: function (s, q) { return { l: q.lengde, b: q.bredde, h: q.kant, oere: q.kant * 0.5, fold: 0 }; }
+    steg: function (s, q) {
+      var t = q.lukk, sted = q.form === 'sirkel' ? 'på hvert sted kanten klemmes sammen' : 'i hvert hjørne', klem = q.form === 'sirkel' ? 'Klem kanten sammen mellom merkene' : 'Klem sammen hjørnene', foer = [], etter;
+      if (t === 'knyte') foer.push('Fest knytebåndene i sømrommet ved merkene, med båndene inn mot midten.');
+      if (t === 'stoffhempe') foer.push(HEMPETEKST[0]);
+      if (t === 'stoffhempe' || t === 'snorhempe') foer.push('Legg hver hempe dobbelt, og fest endene i sømrommet ved kryssene, med løkkene inn mot midten.');
+      if (t === 'borrelaas') foer.push('Sy borrelåsen på fôret ved merkene, to deler som passer sammen ' + sted + '. Gjør det før ytterstoff og fôr sys sammen.');
+      etter = { knyte: ['Knyt båndene sammen to og to ' + sted + ', så reiser sidene seg. Knyt opp når skålen skal ligge flat.'], trykknapp: ['Sett inn trykknappene: to deler som passer sammen ' + sted + ', med fôret mot fôret.'], magnet: ['Sett inn magnetlåsene: to deler som passer sammen ' + sted + ', med fôret mot fôret.'],
+        knapp: ['Sy knapphullene ved merkene gjennom alle lagene, og klipp dem opp. Sy en knapp på fôret ved det andre merket ' + sted + '.'], stoffhempe: ['Sy en knapp på utsiden ved merket ' + sted + '.'], snorhempe: ['Sy en knapp på utsiden ved merket ' + sted + '.'], borrelaas: [] }[t];
+      return foer.concat([RETT, VEND, 'Stikk rundt hele kanten. Det lukker vrengeåpningen.', q.form === 'sirkel' ? 'Brett kanten opp langs sirkelen, og press lett.' : 'Press sidene opp langs brettelinjene.'], etter, t === 'knyte' ? [] : [klem + ' og lukk, så reiser sidene seg. Åpne når skålen skal ligge flat.']);
+    },
+    figur: skaalFigur
   },
   utensoem: {
     bygg: function (state, q) {
@@ -6555,18 +6737,18 @@ var SMAA = {
   },
   baklomme: {
     bygg: function (state, q) {
-      var m = baklommeMaal(state), varsler = [], kn = 2 * m.K - 13, W = m.W, c = [W / 2, m.y + q.side / 2], deler, sym;
+      var m = baklommeMaal(state), W = m.W, lu = smaaLukking(state, q.lukk, { klaff: true, ved: function (t, x) { return [W / 2 - x, t]; }, mot: function (t, x) { return [W / 2 + x, 2 * m.K - t]; }, maksX: W / 2 - 25, maksT: m.K - 8 }), varsler = lu.varsler, kn = lu.mot.length ? lu.mot[0].p[1] : 2 * m.K, c = [W / 2, m.y + q.side / 2], deler, sym;
       if (q.spiss < q.side + 3) varsler.push('Målet til spissen må være større enn målet til siden.');
       if (q.under > q.over + 10) varsler.push('Lommen er bredere nederst enn øverst. Kontroller målene.');
-      if (m.K - 13 > q.side - 15) varsler.push('Klaffen er for lang til lommen. Gjør den kortere.');
-      sym = [{ type: 'strek', p: c, linjer: [m.lomme.concat([m.lomme[0]])] }, smaaKnapp([W / 2, 13], 'Trykknapp'), { type: 'tekst', midt: true, p: [W / 2, m.y + 12], tekst: 'Lommen sys på her' }];
+      if (kn - m.y > q.side - 11) varsler.push('Klaffen er for lang til lommen. Gjør den kortere.');
+      sym = [{ type: 'strek', p: c, linjer: [m.lomme.concat([m.lomme[0]])] }, { type: 'tekst', midt: true, p: [W / 2, m.y + 12], tekst: 'Lommen sys på her' }].concat(lu.ved);
       deler = [lagDel(state, { id: 'hoveddel', navn: 'Bakside med klaff', ytter: 1, forAnt: 1, hjorner: m.hj, hakkBredde: W, brett: [[[0, m.K], [W, m.K]]], vreng: vrengeMerke(m.hj[2], m.hj[3], state.base.vrengeaapning, state.base.soemrom), symboler: sym, flater: [{ n: 'klaff', r: [0, 0, W, m.K], snu: true }], tekst: { x: 25, y: m.y + 20, w: W - 50, h: q.side - 30 } })];
-      if (!q.gammel) deler.push(lagDel(state, { id: 'lomme', navn: 'Baklomme', ytter: 1, forAnt: 1, hjorner: m.lomme, hakkBredde: W, vreng: vrengeMerke(m.lomme[2], m.lomme[3], Math.min(state.base.vrengeaapning, 50), state.base.soemrom), symboler: [smaaKnapp([W / 2, kn], 'Motstykke')], flater: [{ n: 'forside', r: [20, m.y, W - 20, m.y + q.side] }], tekst: { x: 22, y: kn + 10, w: W - 44, h: q.side - (kn - m.y) - 14 } }));
-      return { varsler: varsler, par: [], info: [['Ferdig mål', [W, m.T - m.K]], ['Knappen, fra overkanten av lommen', [kn - m.y]]], deler: deler };
+      if (!q.gammel) deler.push(lagDel(state, { id: 'lomme', navn: 'Baklomme', ytter: 1, forAnt: 1, hjorner: m.lomme, hakkBredde: W, vreng: vrengeMerke(m.lomme[2], m.lomme[3], Math.min(state.base.vrengeaapning, 50), state.base.soemrom), symboler: lu.mot, flater: [{ n: 'forside', r: [20, m.y, W - 20, m.y + q.side] }], tekst: { x: 22, y: kn + 10, w: W - 44, h: q.side - (kn - m.y) - 14 } }));
+      return { varsler: varsler, par: [], info: [['Ferdig mål', [W, m.T - m.K]]].concat(lu.mot.length ? [['Knappen, fra overkanten av lommen', [kn - m.y]]] : [], lu.info), deler: deler.concat(lu.deler) };
     },
-    steg: function (s, q) { return (q.gammel ? ['Sprett av en baklomme fra en gammel bukse, og press den. Mål den som vist i skjemaet.'] : ['Lommen: legg ytterstoff og fôr rett mot rett. Sy rundt, og la vrengeåpningen stå. Vend og press, og stikk langs overkanten.']).concat(['Baksiden: ' + RETT, VEND, 'Stikk rundt hele kanten på baksiden og klaffen. Det lukker vrengeåpningen.', 'Sett i trykknappen på klaffen, og motstykket midt på lommen. Prøv at de treffer hverandre.', 'Legg lommen på ytterstoffet ved merket. Sy sidene og bunnen 2 mm fra kanten' + (q.gammel ? ', gjerne i de gamle stinghullene.' : '.') + ' Fest godt øverst.', 'Brett klaffen ned over lommen.']); },
-    flate: function (s, q) { var m = baklommeMaal(s), W = m.W, ned = function (p) { return [p[0], p[1] - m.K]; }, bak = halvplan(lagOmriss(m.hj).pkt, [0, 1], m.K).map(ned); return { b: W, h: m.T - m.K, bak: bak, foran: m.lomme.map(ned), klaff: lagOmriss([[0, 0], [W, 0], [W, m.K, 15], [0, m.K, 15]]).pkt, hel: [sirkelLinje(W / 2, m.K - 13, 3.5)], stiplet: [m.lomme.map(ned).concat([ned(m.lomme[0])]).slice(1, 5)],
-      delForan: 1, til: { bak: function (p) { return [W - p[0], p[1] - m.K]; }, klaff: function (p) { return [p[0], m.K - p[1]]; }, foran: q.gammel ? null : ned } }; }
+    steg: function (s, q) { var lu = smaaLukkeSteg(q.lukk, true, 'Sett i trykknappen på klaffen, og motstykket midt på lommen. Prøv at de treffer hverandre.'); return (q.gammel ? ['Sprett av en baklomme fra en gammel bukse, og press den. Mål den som vist i skjemaet.'] : ['Lommen: legg ytterstoff og fôr rett mot rett. Sy rundt, og la vrengeåpningen stå. Vend og press, og stikk langs overkanten.']).concat(lu.foer, ['Baksiden: ' + RETT, VEND, 'Stikk rundt hele kanten på baksiden og klaffen. Det lukker vrengeåpningen.'].concat(lu.etter, ['Legg lommen på ytterstoffet ved merket. Sy sidene og bunnen 2 mm fra kanten' + (q.gammel ? ', gjerne i de gamle stinghullene.' : '.') + ' Fest godt øverst.', 'Brett klaffen ned over lommen.'])); },
+    flate: function (s, q) { var m = baklommeMaal(s), W = m.W, ned = function (p) { return [p[0], p[1] - m.K]; }, bak = halvplan(lagOmriss(m.hj).pkt, [0, 1], m.K).map(ned); return { b: W, h: m.T - m.K, bak: bak, foran: m.lomme.map(ned), klaff: lagOmriss([[0, 0], [W, 0], [W, m.K, 15], [0, m.K, 15]]).pkt, hel: smaaLukketegn(q.lukk, W / 2 + s.details.lukning.side, smaaLukkY(s, q.lukk, m.K), m.K), stiplet: [m.lomme.map(ned).concat([ned(m.lomme[0])]).slice(1, 5)],
+      delForan: 1, til: { bak: function (p) { return [W - p[0], p[1] - m.K]; }, klaff: function (p) { return [W - p[0], m.K - p[1]]; }, foran: q.gammel ? null : ned } }; }
   },
   pennebaand: {
     bygg: function (state, q) {
@@ -6582,18 +6764,18 @@ var SMAA = {
   },
   permetui: {
     bygg: function (state, q) {
-      var W = q.bredde, H = q.hoyde, K = q.klaff, T = K + 2 * H, n = +q.hull, Ls = (n - 1) * q.avstand + 30, varsler = [], sym = [smaaKnapp([W / 2, 13], 'Trykknapp'), smaaKnapp([W / 2, T - K + 13], 'Motstykke')], hs = [], i;
+      var W = q.bredde, H = q.hoyde, K = q.klaff, T = K + 2 * H, n = +q.hull, Ls = (n - 1) * q.avstand + 30, lu = smaaLukking(state, q.lukk, { klaff: true, ved: function (t, x) { return [W / 2 - x, t]; }, mot: function (t, x) { return [W / 2 - x, T - K + t]; }, maksX: W / 2 - 14, maksT: K - 8 }), varsler = lu.varsler, sym = lu.ved.concat(lu.mot), hs = [], i;
       if (Ls > H - 4) varsler.push('Etuiet er for lavt til hullene. Gjør det høyere, eller velg to hull.');
       if (K > H - 10) varsler.push('Klaffen er lengre enn lommeboken. Gjør den kortere.');
       sym.push({ type: 'kryss', p: [W, K + (H - Ls) / 2], tekst: '' }, { type: 'kryss', p: [W, K + (H + Ls) / 2], tekst: 'Stripe til permen' });
       for (i = 0; i < n; i++) hs.push({ type: 'hull', p: [13, 15 + i * q.avstand], tekst: i ? '' : 'Malje' });
-      return { varsler: varsler, par: [], info: [['Ferdig mål', [W, H]], ['Stripen til permen', [25, Ls]], ['Avstand mellom hullene', [q.avstand]]], deler: [
+      return { varsler: varsler, par: [], info: [['Ferdig mål', [W, H]], ['Stripen til permen', [25, Ls]], ['Avstand mellom hullene', [q.avstand]]].concat(lu.info), deler: [
         lagDel(state, { id: 'hoveddel', navn: 'Etui til perm', ytter: 1, forAnt: 1, hjorner: [[0, 0, 12], [W, 0, 12], [W, T], [0, T]], hakkBredde: W, brett: [[[0, K], [W, K]], [[0, K + H], [W, K + H]]], vreng: vrengeMerke([W, T], [0, T], state.base.vrengeaapning, state.base.soemrom), symboler: sym, flater: [{ n: 'klaff', r: [0, 0, W, K], snu: true }, { n: 'bakside', r: [0, K, W, K + H] }, { n: 'forside', r: [0, K + H, W, T], snu: true }], tekst: { x: 6, y: K + 10, w: W - 40, h: H - 20 } }),
-        lagDel(state, { id: 'permstripe', navn: 'Stripe med hull til permen', ytter: 1, forAnt: 0, enkel: true, hjorner: [[0, 0], [50, 0], [50, Ls], [0, Ls]], brett: [[[25, 0], [25, Ls]]], symboler: hs, tekst: { x: 28, y: 6, w: 20, h: Ls - 12 } })] };
+        lagDel(state, { id: 'permstripe', navn: 'Stripe med hull til permen', ytter: 1, forAnt: 0, enkel: true, hjorner: [[0, 0], [50, 0], [50, Ls], [0, Ls]], brett: [[[25, 0], [25, Ls]]], symboler: hs, tekst: { x: 28, y: 6, w: 20, h: Ls - 12 } })].concat(lu.deler) };
     },
-    steg: function () { return ['Stryk kraftig stabilisator på stripen. Brett den dobbelt på langs, rett mot rett, og sy de to korte endene. Vend og press.', 'Legg stripen på retten av ytterstoffet mellom merkene på baksiden, med de åpne kantene mot sidekanten og bretten inn mot midten. Tråkle den fast.', RETT, VEND, 'Stikk langs kanten der vrengeåpningen er. Det blir overkanten på forsiden.', 'Brett forsiden opp med ytterstoffet ut. Sy sidene 3 mm fra kanten, og stikk videre rundt klaffen. Hold stripen unna forsiden.', 'Sett inn maljene i stripen og trykknappen i klaffen og forsiden. Prøv i permen før du slår maljene fast.']; },
-    flate: function (s, q) { var W = q.bredde, H = q.hoyde, K = q.klaff, T = K + 2 * H, n = +q.hull, Ls = (n - 1) * q.avstand + 30, y0 = (H - Ls) / 2, r = rektHj(0, 0, W, H), hel = [sirkelLinje(W / 2, K - 13, 3.5), [[0, y0], [-25, y0], [-25, y0 + Ls], [0, y0 + Ls]]]; for (var i = 0; i < n; i++) hel.push(sirkelLinje(-13, y0 + 15 + i * q.avstand, 3)); return { b: W, h: H, foran: r, bak: r, klaff: lagOmriss([[0, 0], [W, 0], [W, K, 12], [0, K, 12]]).pkt, hel: hel, stiplet: [],
-      til: { foran: function (p) { return [p[0], T - p[1]]; }, bak: function (p) { return [W - p[0], p[1] - K]; }, klaff: function (p) { return [p[0], K - p[1]]; } } }; }
+    steg: function (s, q) { var lu = smaaLukkeSteg(q.lukk, true, 'Sett trykknappen i klaffen og forsiden.'); return ['Stryk kraftig stabilisator på stripen. Brett den dobbelt på langs, rett mot rett, og sy de to korte endene. Vend og press.', 'Legg stripen på retten av ytterstoffet mellom merkene på baksiden, med de åpne kantene mot sidekanten og bretten inn mot midten. Tråkle den fast.'].concat(lu.foer, [RETT, VEND, 'Stikk langs kanten der vrengeåpningen er. Det blir overkanten på forsiden.', 'Brett forsiden opp med ytterstoffet ut. Sy sidene 3 mm fra kanten, og stikk videre rundt klaffen. Hold stripen unna forsiden.', 'Sett inn maljene i stripen. Prøv i permen før du slår maljene fast.'], lu.etter); },
+    flate: function (s, q) { var W = q.bredde, H = q.hoyde, K = q.klaff, T = K + 2 * H, n = +q.hull, Ls = (n - 1) * q.avstand + 30, y0 = (H - Ls) / 2, r = rektHj(0, 0, W, H), hel = smaaLukketegn(q.lukk, W / 2 + s.details.lukning.side, smaaLukkY(s, q.lukk, K), K).concat([[[0, y0], [-25, y0], [-25, y0 + Ls], [0, y0 + Ls]]]); for (var i = 0; i < n; i++) hel.push(sirkelLinje(-13, y0 + 15 + i * q.avstand, 3)); return { b: W, h: H, foran: r, bak: r, klaff: lagOmriss([[0, 0], [W, 0], [W, K, 12], [0, K, 12]]).pkt, hel: hel, stiplet: [],
+      til: { foran: function (p) { return [W - p[0], T - p[1]]; }, bak: function (p) { return [W - p[0], p[1] - K]; }, klaff: function (p) { return [W - p[0], K - p[1]]; } } }; }
   },
   organiser: {
     bygg: function (state, q) {
@@ -6915,27 +7097,29 @@ function origamiMaal(s) {
 }
 SMAA.origami = {
   bygg: function (state, q) {
-    var m = origamiMaal(state), S = m.S, D = m.D, p = m.p, a = 18, h = 2 * m.t - D / 2 + a, X = [m.x, 0], Y = [D - m.t, m.t], e = enhetsvektor(minus(Y, X)), v = [D / 2 - X[0], h], k = 2 * prikk(v, e), sp = [X[0] + k * e[0] - v[0], X[1] + k * e[1] - v[1]];
+    var m = origamiMaal(state), S = m.S, D = m.D, p = m.p, X = [m.x, 0], Y = [D - m.t, m.t], e = enhetsvektor(minus(Y, X)), lu = smaaLukking(state, q.lukk, { klaff: true, fast: true, fra: 18, ved: function (t) { return p(D / 2, D / 2 - t, -1); }, mot: function (t) { var v = [D / 2 - X[0], 2 * m.t - D / 2 + t], k = 2 * prikk(v, e); return p(X[0] + k * e[0] - v[0], X[1] + k * e[1] - v[1], -1); }, maksX: 1e3, maksT: m.klaff - 8 });
     var fjell = [[p(0, 0, 1), p(D, 0, 1)], [p(m.t, m.t, -1), p(D - m.t, m.t, -1)], [p(m.x, 0, -1), p(D - m.t, m.t, -1)], [p(D - m.x, 0, -1), p(m.t, m.t, -1)]], dalb = [[p(m.t, m.t, 1), p(D - m.t, m.t, 1)], [p(m.x, 0, 1), p(D - m.t, m.t, 1)], [p(D - m.x, 0, 1), p(m.t, m.t, 1)]];
-    return { varsler: [], par: [], info: [['Ferdig mål', [m.W, m.t]], ['Firkanten, uten sømrom', [S, S]], ['Bredde i bunnen', [2 * m.x - D]]], deler: [lagDel(state, { id: 'hoveddel', navn: 'Origamifirkant', ytter: 1, forAnt: 1, hjorner: [[0, 0], [S, 0], [S, S], [0, S]], hakkBredde: S, brett: fjell.concat(dalb.map(function (l) { return dal(l); })),
-      vreng: vrengeMerke([S, S * 0.68], [S, S], state.base.vrengeaapning, state.base.soemrom), symboler: q.lukk === 'ingen' ? [] : [smaaKnapp(p(D / 2, D / 2 - a, -1), q.lukk === 'magnet' ? 'Magnetlås' : 'Trykknapp'), smaaKnapp(p(sp[0], sp[1], -1), 'Motstykke')], flater: [], tekst: { x: S * 0.36, y: S * 0.36, w: S * 0.28, h: S * 0.22 } })] };
+    return { varsler: lu.varsler, par: [], info: [['Ferdig mål', [m.W, m.t]], ['Firkanten, uten sømrom', [S, S]], ['Bredde i bunnen', [2 * m.x - D]]].concat(lu.info), deler: [lagDel(state, { id: 'hoveddel', navn: 'Origamifirkant', ytter: 1, forAnt: 1, hjorner: [[0, 0], [S, 0], [S, S], [0, S]], hakkBredde: S, brett: fjell.concat(dalb.map(function (l) { return dal(l); })),
+      vreng: vrengeMerke([S, S * 0.68], [S, S], state.base.vrengeaapning, state.base.soemrom), symboler: lu.ved.concat(lu.mot), flater: [], tekst: { x: S * 0.36, y: S * 0.36, w: S * 0.28, h: S * 0.22 } })].concat(lu.deler) };
   },
   steg: function (s, q) {
-    var ut = [RETT, 'Klipp av hjørnene, vend gjennom åpningen og press. Stikk rundt hele kanten, 2–3 mm fra den.'];
-    if (q.lukk !== 'ingen') ut.push(q.lukk === 'magnet' ? 'Sett magnetlåsen på ved merkene. Bruk den tynneste typen, for lommeboken har mange lag.' : 'Sett trykknappen på ved merkene. Bruk den tynneste typen, for lommeboken har mange lag.');
+    var lu = smaaLukkeSteg(q.lukk, true, q.lukk === 'magnet' ? 'Sett magnetlåsen på ved merkene. Bruk den tynneste typen, for lommeboken har mange lag.' : 'Sett trykknappen på ved merkene. Bruk den tynneste typen, for lommeboken har mange lag.'), ut = lu.foer.concat([RETT, 'Klipp av hjørnene, vend gjennom åpningen og press. Stikk rundt hele kanten, 2–3 mm fra den.'], lu.etter);
     return ut.concat(['Brett firkanten på skrå til en trekant langs den lange streken, med fôret inn.', 'Brett det venstre hjørnet over forsiden, så spissen treffer kanten på den andre siden. Overkanten av bretten skal bli vannrett. Brett det høyre hjørnet over på samme måte.', 'Brett den forreste spissen ned, og stikk den inn mellom de to lagene i hjørnet som ligger øverst.', 'Press godt, og sy hjørnene fast til hverandre med små sting for hånd. Ikke sy gjennom baksiden.', 'Den bakerste spissen er klaffen. Brett den ned over forsiden.']);
   },
-  flate: function (s) {
+  flate: function (s, q) {
     var m = origamiMaal(s), W = m.W, t = m.t, d = m.x - m.D / 2, o = [[0, 0], [W, 0], [W / 2 + d, t], [W / 2 - d, t]];
-    return { b: W, h: t, foran: o, bak: o, klaff: [[0, 0], [W, 0], [W / 2, m.klaff]], hel: [[[W / 2, m.klaff], [W / 2 + d, t]]], stiplet: [], til: { klaff: function (p) { var r = Math.SQRT1_2, S = m.S; return [(p[0] + S - p[1]) * r - m.t, (S - p[0] - p[1]) * r - m.t]; } } };
+    return { b: W, h: t, foran: o, bak: o, klaff: [[0, 0], [W, 0], [W / 2, m.klaff]], hel: [[[W / 2, m.klaff], [W / 2 + d, t]]].concat(smaaLukketegn(q.lukk, W / 2, smaaLukkY(s, q.lukk, m.klaff) - (['stoffhempe', 'snorhempe', 'knyte'].indexOf(q.lukk) < 0 ? 5 : 0), m.klaff)), stiplet: [], til: { klaff: function (p) { var r = Math.SQRT1_2, S = m.S; return [(p[0] + S - p[1]) * r - m.t, (S - p[0] - p[1]) * r - m.t]; } } };
   }
 };
 function samme2(p) { return p; }
+/* Høyden lukkingen har på forsiden, når klaffen er K lang */
+function smaaLukkY(s, type, K) { var inn = s.details.lukning.inn; return ['stoffhempe', 'snorhempe', 'knyte'].indexOf(type) >= 0 ? K + 14 + inn : K - 13 - inn; }
 function byggSmaa(state) { return SMAA[state.base.smaa.slag].bygg(state, smaaValg(state)); }
 function smaaSteg(state) { return SMAA[state.base.smaa.slag].steg(state, smaaValg(state)); }
 /* Figuren under «Ferdig». Det som stikker utenfor, som hemper og strikk, får plass på alle sider. */
 function smaaFigur(state) {
   var o = SMAA[state.base.smaa.slag], q = smaaValg(state);
+  if (o.figur) return o.figur(state, q);
   if (o.kasse) {
     var k = o.kasse(state, q), d = k.b * 0.35, u = d * 0.8, y = d, f = Math.min(k.fold, k.h);
     return { b: k.l + u, h: k.h + d, flater: [[[u, 0], [k.l + u, 0], [k.l, y], [0, y]], [[k.l, y], [k.l + u, 0], [k.l + u, k.h], [k.l, y + k.h]], rektHj(0, y, k.l, y + k.h)].concat(f ? [rektHj(-2, y, k.l + 2, y + f)] : []), hel: k.oere ? [[0, y + 13], [k.l, y + 13]].map(function (p) { return sirkelLinje(p[0], p[1], 3.5); }) : [], stiplet: [] };
@@ -7270,7 +7454,7 @@ function visStrykhjelp(state) { return state.nivaa !== 'erfaren' && state.ui.str
 function hovedsteg(state) {
   var bro = (state.details.bro.klippelinje ? ['klippelinje'] : []).concat(state.details.bro.hakk ? ['merker'] : [], broderes(state).filter(function (n) { return n !== 'vattelinjer'; })), broderFoerst = bro.length > 0;
   var hand = state.details.metode.sammen === 'haand', ith = harIth(state) ? (bygg(state).rammer || []).filter(function (r) { return r.gruppe === 'ith'; })[0] : null, i = state.details.ith;
-  var b = state.base, st = state.details.stivhet.type, luk = lukketype(state), ut = [], kn = ['trykknapp', 'knapp', 'borrelaas', 'magnet', 'vridelaas', 'kohaze', 'hekter', 'snoering', 'strikkloekke', 'pinneknapp', 'pinne'].indexOf(luk) >= 0, gml = luk === 'trykknapp' || luk === 'knapp' || luk === 'borrelaas', ls = b.type === 'klaff' || b.type === 'konvolutt' ? lukkeSteg(state) : null;
+  var b = state.base, st = state.details.stivhet.type, luk = lukketype(state), ut = [], kn = ['trykknapp', 'knapp', 'borrelaas', 'magnet', 'vridelaas', 'kohaze', 'hekter', 'snoering', 'strikkloekke', 'stoffhempe', 'snorhempe', 'pinneknapp', 'pinne'].indexOf(luk) >= 0, gml = luk === 'trykknapp' || luk === 'knapp' || luk === 'borrelaas', ls = b.type === 'klaff' || b.type === 'konvolutt' ? lukkeSteg(state) : null;
   if (harBiter(state) && bygg(state).deler.some(function (d) { return d.delt; })) ut.push('Klipp bitene til ytterstoffet. Legg dem ut som på mønsteret: A er øverste rad, og 1 er lengst til venstre.',
     'Sy bitene rett mot rett med ' + maalTekst(state, [state.details.biter.soemrom]) + ' sømrom, først til rader, og så radene sammen. Press.',
     quiltes(state) ? 'Bruk det sammensydde stykket som ytterstoff når du quilter.' : broderFoerst ? 'Legg hele mønsterdelen på det sammensydde stykket, og tegn av klippelinjen.' : 'Legg hele mønsterdelen på det sammensydde stykket, og klipp kantene til så de passer.');
@@ -7740,7 +7924,7 @@ function ithFester(state, del, l) {
   if (plasser.length) l.sy('stroppmerke', stroppstreker(state, plasser));
   if (harFeste(state)) l.si((ring ? 'Tre stroppen rundt den rette siden av ringen, og brett den dobbelt.' : 'Brett stroppen dobbelt.') + imellom + (ring ? 'ringen' : 'bretten') + ' inn mot midten, unna sømmen.');
   if (d.stropp.type === 'haandsoem') l.si('Legg håndremmen dobbelt, og teip endene mot kanten ved merket. Resten skal ligge inn mot midten, unna sømmen.');
-  if (LUKKE.bort[lukketype(state)] && harKlaff(state)) l.si('Teip ' + { knyte: 'det ene knytebåndet', strikkloekke: 'løkken', pinneknapp: 'løkken', spenne: 'den lange stroppen', dring: 'den lange stroppen' }[lukketype(state)] + ' ved merket på klaffens kant. Resten skal ligge inn mot midten, unna sømmen.');
+  if (LUKKE.bort[lukketype(state)] && harKlaff(state)) l.si('Teip ' + { knyte: 'det ene knytebåndet', strikkloekke: 'løkken', stoffhempe: 'løkken', snorhempe: 'løkken', pinneknapp: 'løkken', spenne: 'den lange stroppen', dring: 'den lange stroppen' }[lukketype(state)] + ' ved merket på klaffens kant. Resten skal ligge inn mot midten, unna sømmen.');
   if (lukketype(state) === 'snor' && harKlaff(state)) l.si('Teip snoren midt på klaffens kant. Den skal ligge inn mot midten, unna sømmen.');
   if (harMerke(state)) l.si((d.merke.slag === 'stoff' ? 'Legg merkelappen' : 'Brett merkelappen dobbelt, og legg den') + ' på retten av ytterstoffet ved merket, med de åpne endene mot kanten. Teip den.');
   kantfester(del).forEach(function (f) { /* fra klippekanten og inn mot midten */
@@ -8567,9 +8751,9 @@ function handleliste(state, sting) {
   stoffliste(state, m).forEach(function (r) { var k = r.ytter && state.details.biter.type !== 'ingen' ? 'Ytterstoff' : r.stoff; (grupper[k] = grupper[k] || []).push(r); });
   Object.keys(grupper).forEach(function (k) { ut.push(t(k) + ': ' + maalTekst(state, stoffstykke(grupper[k]))); });
   /* lukkinger som ikke har mål, telles på merkene. Skal delen klippes flere ganger, er ikke antallet sikkert. */
-  [['Trykknapp', /^Trykknapp$/], ['Knapp', /^Knapp$/], ['Borrelås', /^Borrelås$/], ['Hekte og malje', /^Hekte, på fôret$/]].forEach(function (q) {
+  [['Trykknapp', /^Trykknapp$/], ['Knapp', /^Knapp$/], ['Borrelås', /^Borrelås$/], ['Magnetlås', /^Magnetlås$/], ['Hekte og malje', /^Hekte, på fôret$/]].forEach(function (q) {
     var n = 0, usikker = false;
-    m.deler.forEach(function (d) { d.symboler.forEach(function (y) { if (q[1].test(y.tekst || '')) { n++; if (d.antall.ytter > 1 || d.antall.for > 1) usikker = true; } }); });
+    m.deler.forEach(function (d) { d.symboler.forEach(function (y) { if (q[1].test(y.teller || y.tekst || '')) { n++; if (d.antall.ytter > 1 || d.antall.for > 1) usikker = true; } }); });
     if (n) ut.push(t(q[0]) + (usikker ? ', ' + t('én til hvert merke') : ': ' + n + ' ' + t('stk')));
   });
   m.info.forEach(function (i) { if (!IKKEKJOEP.test(i[0])) ut.push(t(i[0]) + ': ' + maalTekst(state, i[1])); });
@@ -8964,7 +9148,28 @@ function figur3D(state, aapen) {
     kanAapnes = true;
   } else if (b.type === 'smaa') {
     var so = SMAA[b.smaa.slag], sq = smaaValg(state);
-    if (so.kasse) {
+    if (b.smaa.slag === 'skaal') {
+      /* den ligger flat når den er åpen, og sidene reiser seg når hjørnene klemmes sammen */
+      var sk = skaalRom(state, lukket), S3 = function (p) { return [p[0], sk.h - p[2], -p[1]]; }, minus3 = function (a, c) { return sum3(a, c, -1); };
+      var flate3 = function (pkt, farge, uten) { var l = pkt.map(S3), n = kryss3(minus3(l[1], l[0]), minus3(l[2], l[0])), d = Math.hypot(n[0], n[1], n[2]) || 1; flater.push({ p: l, n: n.map(function (x) { return x / d; }), farge: farge || 'ytter' }); if (!uten) linjer.push({ p: l.concat([l[0]]), farge: 'kant' }); };
+      flate3(sk.bunn);
+      sk.sider.forEach(function (x) {
+        flate3(x.p, 'ytter', x.glatt);
+        if (x.glatt) { [[0, 1], [3, 2]].forEach(function (e) { linjer.push({ p: [S3(x.p[e[0]]), S3(x.p[e[1]])], farge: 'kant' }); }); return; }
+        var l = x.side.l, O = S3(x.p[0]), U = minus3(S3(x.p[1]), O).map(function (y) { return y / l; }), V = minus3(S3(x.p[3]), O).map(function (y) { return y / sk.h; });
+        pynt({ O: O, U: U, V: V }, Object.assign({}, del, { symboler: [] }), rektHj(0, 0, l, sk.h), function (p) { var u = minus(p, x.side.a); return [prikk(u, x.side.e), prikk(u, x.side.n)]; });
+      });
+      if (lukket < 0.05) linjer.push({ p: sk.m.om.pkt.concat([sk.m.om.pkt[0]]).map(function (p) { return S3([p[0] - sk.h, sk.m.L - sk.h - p[1], 0]); }), farge: 'kant' });
+      sk.loese.forEach(function (x) {
+        var c = Math.cos(sk.vinkel), s = Math.sin(sk.vinkel), R = { O: S3(x.p), U: S3([x.n[1], x.n[0], sk.h]), V: S3([x.n[0] * c, -x.n[1] * c, sk.h + s]) }, n = normal(R);
+        smaaLukketegn(['knyte', 'stoffhempe', 'snorhempe'].indexOf(sq.lukk) >= 0 || (sq.lukk === 'knapp' && x.i) ? 'trykknapp' : sq.lukk, 0, 0, 0).forEach(function (l) { linjer.push({ p: l.map(function (p) { return sum3(iRom(R, p), n, -0.8); }), farge: 'lukking' }); });
+      });
+      sk.oerer.forEach(function (l, i) {
+        flate3(l); var k = sk.knapper[i], ut = k.ut, R = { O: S3(sum3(k.p, [ut[0], ut[1], 0], 5 + sq.flytt)), U: [ut[0], 0, -ut[1]], V: [0, 1, 0] };
+        [-1, 1].forEach(function (e) { var n = normal(R); smaaLukketegn(['knyte', 'stoffhempe', 'snorhempe'].indexOf(sq.lukk) >= 0 ? 'knapp' : sq.lukk, 0, 0, 0).forEach(function (x) { linjer.push({ p: x.map(function (p) { return sum3(iRom(R, p), n, 0.8 * e); }), farge: 'lukking' }); }); });
+      });
+      kanAapnes = true;
+    } else if (so.kasse) {
       /* bunnen, fire vegger og kanten som er brettet ned. Skålen kan legges flat. */
       var sk3 = so.kasse(state, sq), skaal3 = !sk3.fold, vk = PI / 2 * (skaal3 ? lukket : 1), gulv = { O: [0, sk3.h, 0], U: [1, 0, 0], V: [0, 0, 1] };
       var vegg = function (O, langs, ut, l, til) { var V = [ut[0] * Math.cos(vk), -Math.sin(vk), ut[2] * Math.cos(vk)], n = kryss3(langs, V), rett = [ut[0] * Math.sin(vk), Math.cos(vk), ut[2] * Math.sin(vk)], snu = prikk3(n, rett) < 0, R = snu ? { O: sum3(O, langs, l), U: langs.map(function (x) { return -x; }), V: V } : { O: O, U: langs, V: V };
@@ -15388,7 +15593,79 @@ ORDLISTER = {
 "# er øverst eller til venstre på mønsteret, og # er nederst eller til høyre.": "# er øverst eller til venstre på mønsteret, og # er nederst eller til højre.",
 "Vrengeåpningen er flyttet bort fra midten.": "Vendehullet er flyttet væk fra midten.",
 "Nederst": "Nederst",
-"# er midt på. # er øverst eller til venstre på mønsteret, og # er nederst eller til høyre.": "# er midt på. # er øverst eller til venstre på mønstret, og # er nederst eller til højre."
+"# er midt på. # er øverst eller til venstre på mønsteret, og # er nederst eller til høyre.": "# er midt på. # er øverst eller til venstre på mønstret, og # er nederst eller til højre.",
+"Knapp og hempe av stoff": "Knap og strop af stof",
+"Knapp og hempe av snor": "Knap og strop af snor",
+"Formen på bunnen": "Bundens form",
+"Antall steder kanten klemmes sammen": "Antal steder kanten klemmes sammen",
+"Lukkingen, lenger inn fra kanten": "Lukningen, længere ind fra kanten",
+"# er så nær kanten som den kan sitte.": "# er så tæt på kanten, som den kan sidde.",
+"Lukkingen, flytt mot høyre": "Lukningen, flyt mod højre",
+"Minus flytter mot venstre.": "Minus flytter mod venstre.",
+"Sett fra forsiden når den er ferdig.": "Set fra forsiden, når den er færdig.",
+"Avstand mellom lukkingene, i prosent": "Afstand mellem lukningerne, i procent",
+"# er jevnt fordelt over klaffen.": "# er jævnt fordelt over klappen.",
+"Lenger fra hjørnet": "Længere fra hjørnet",
+"Jo lenger fra hjørnet, desto mer samles kanten.": "Jo længere fra hjørnet, desto mere samles kanten.",
+"Sett inn trykknappen ved merket i overkanten, én del på hver halvdel.": "Sæt trykknappen i ved mærket i overkanten, én del på hver halvdel.",
+"Sett inn magnetlåsen ved merket i overkanten, én del på hver halvdel.": "Sæt magnetlåsen i ved mærket i overkanten, én del på hver halvdel.",
+"Sett inn trykknappen ved merkene i overkanten, én del på hver side.": "Sæt trykknappen i ved mærkerne i overkanten, én del på hver side.",
+"Sett inn magnetlåsen ved merkene i overkanten, én del på hver side.": "Sæt magnetlåsen i ved mærkerne i overkanten, én del på hver side.",
+"Sy knapphullet på den ene siden gjennom alle lagene, og klipp det opp.": "Sy knaphullet på den ene side gennem alle lagene, og klip det op.",
+"Sy knapphullet på klaffen gjennom alle lagene, og klipp det opp.": "Sy knaphullet på klappen gennem alle lagene, og klip det op.",
+"Sy knappen på den andre siden ved merket.": "Sy knappen på den anden side ved mærket.",
+"Hempe til knappen": "Strop til knappen",
+"Hempen: brett langsidene inn mot midten på strimmelen, brett den dobbelt på langs, og stikk langs kanten.": "Stroppen: Fold strimlens langsider ind mod midten, fold den dobbelt på langs, og stik langs kanten.",
+"Legg hempen dobbelt, og fest endene i sømrommet ved krysset på den ene siden, med løkken inn mot midten.": "Læg stroppen dobbelt, og fæstn enderne i sømrummet ved krydset på den ene side, med løkken ind mod midten.",
+"Legg snoren dobbelt, og fest endene i sømrommet ved krysset på den ene siden, med løkken inn mot midten.": "Læg snoren dobbelt, og fæstn enderne i sømrummet ved krydset på den ene side, med løkken ind mod midten.",
+"Legg hempen dobbelt, og fest endene i sømrommet ved krysset på klaffen, med løkken inn mot midten.": "Læg stroppen dobbelt, og fæstn enderne i sømrummet ved krydset på klappen, med løkken ind mod midten.",
+"Legg snoren dobbelt, og fest endene i sømrommet ved krysset på klaffen, med løkken inn mot midten.": "Læg snoren dobbelt, og fæstn enderne i sømrummet ved krydset på klappen, med løkken ind mod midten.",
+"Prøv at løkken går over knappen før du syr videre.": "Prøv, om løkken går over knappen, før du syr videre.",
+"Snor til hempe, # stk": "Snor til strop, # stk.",
+"Sy den ene delen av borrelåsen på fôret på den ene siden, og den andre på fôret på den andre siden, ved merkene.": "Sy den ene del af burrebåndet på foret på den ene side og den anden på foret på den anden side, ved mærkerne.",
+"Sy den ene delen av borrelåsen på fôret på klaffen, og den andre på ytterstoffet på forsiden, ved merkene.": "Sy den ene del af burrebåndet på foret på klappen og den anden på yderstoffet på forsiden, ved mærkerne.",
+"Gjør det før ytterstoff og fôr sys sammen.": "Gør det, før yderstof og for sys sammen.",
+"Fest det ene knytebåndet i sømrommet ved krysset på den ene siden, med båndet inn mot midten.": "Fæstn det ene bindebånd i sømrummet ved krydset på den ene side, med båndet ind mod midten.",
+"Fest det ene knytebåndet i sømrommet ved krysset på klaffen, med båndet inn mot midten.": "Fæstn det ene bindebånd i sømrummet ved krydset på klappen, med båndet ind mod midten.",
+"Sy det andre knytebåndet på den andre siden ved krysset.": "Sy det andet bindebånd på den anden side ved krydset.",
+"Sy det andre knytebåndet på forsiden ved krysset.": "Sy det andet bindebånd på forsiden ved krydset.",
+"Sett i magnetlåsen på klaffen og på den forreste lommen.": "Sæt magnetlåsen i klappen og i den forreste lomme.",
+"Sett i magnetlåsen på klaffen, og motstykket midt på lommen.": "Sæt magnetlåsen i klappen og modstykket midt på lommen.",
+"Sett trykknappen i klaffen og forsiden.": "Sæt trykknappen i klappen og forsiden.",
+"Sett magnetlåsen i klaffen og forsiden.": "Sæt magnetlåsen i klappen og forsiden.",
+"Sett inn maljene i stripen.": "Sæt maljerne i strimlen.",
+"Sett inn trykknappene: to deler som passer sammen i hvert hjørne, med fôret mot fôret.": "Sæt trykknapperne i: to dele, der passer sammen, i hvert hjørne, med foret mod foret.",
+"Sett inn trykknappene: to deler som passer sammen på hvert sted kanten klemmes sammen, med fôret mot fôret.": "Sæt trykknapperne i: to dele, der passer sammen, hvert sted kanten klemmes sammen, med foret mod foret.",
+"Sett inn magnetlåsene: to deler som passer sammen i hvert hjørne, med fôret mot fôret.": "Sæt magnetlåsene i: to dele, der passer sammen, i hvert hjørne, med foret mod foret.",
+"Sett inn magnetlåsene: to deler som passer sammen på hvert sted kanten klemmes sammen, med fôret mot fôret.": "Sæt magnetlåsene i: to dele, der passer sammen, hvert sted kanten klemmes sammen, med foret mod foret.",
+"Klem sammen hjørnene og lukk, så reiser sidene seg.": "Klem hjørnerne sammen og luk, så rejser siderne sig.",
+"Klem kanten sammen mellom merkene og lukk, så reiser sidene seg.": "Klem kanten sammen mellem mærkerne og luk, så rejser siderne sig.",
+"Åpne når skålen skal ligge flat.": "Åbn, når skålen skal ligge fladt.",
+"Brett kanten opp langs sirkelen, og press lett.": "Fold kanten op langs cirklen, og pres let.",
+"Sy knapphullene ved merkene gjennom alle lagene, og klipp dem opp.": "Sy knaphullerne ved mærkerne gennem alle lagene, og klip dem op.",
+"Sy en knapp på fôret ved det andre merket i hvert hjørne.": "Sy en knap på foret ved det andet mærke i hvert hjørne.",
+"Sy en knapp på fôret ved det andre merket på hvert sted kanten klemmes sammen.": "Sy en knap på foret ved det andet mærke hvert sted, kanten klemmes sammen.",
+"Legg hver hempe dobbelt, og fest endene i sømrommet ved kryssene, med løkkene inn mot midten.": "Læg hver strop dobbelt, og fæstn enderne i sømrummet ved krydsene, med løkkerne ind mod midten.",
+"Sy en knapp på utsiden ved merket i hvert hjørne.": "Sy en knap på ydersiden ved mærket i hvert hjørne.",
+"Sy en knapp på utsiden ved merket på hvert sted kanten klemmes sammen.": "Sy en knap på ydersiden ved mærket hvert sted, kanten klemmes sammen.",
+"Sy borrelåsen på fôret ved merkene, to deler som passer sammen i hvert hjørne.": "Sy burrebåndet på foret ved mærkerne, to dele, der passer sammen, i hvert hjørne.",
+"Sy borrelåsen på fôret ved merkene, to deler som passer sammen på hvert sted kanten klemmes sammen.": "Sy burrebåndet på foret ved mærkerne, to dele, der passer sammen, hvert sted kanten klemmes sammen.",
+"Fest knytebåndene i sømrommet ved merkene, med båndene inn mot midten.": "Fæstn bindebåndene i sømrummet ved mærkerne, med båndene ind mod midten.",
+"Knyt båndene sammen to og to på hvert sted kanten klemmes sammen, så reiser sidene seg.": "Bind båndene sammen to og to hvert sted, kanten klemmes sammen, så rejser siderne sig.",
+"Lukkingene er for nær hverandre på sidene.": "Lukningerne er for tæt på hinanden på siderne.",
+"Flytt dem nærmere hjørnet.": "Flyt dem tættere på hjørnet.",
+"Lukkingen kommer utenfor kanten.": "Lukningen kommer uden for kanten.",
+"Flytt den nærmere midten.": "Flyt den tættere på midten.",
+"Flytt lukkingen nærmere kanten.": "Flyt lukningen tættere på kanten.",
+"Klaffen er for kort til å ha lukkingen så langt inn.": "Klappen er for kort til at have lukningen så langt inde.",
+"Hempe festes i sømmen her": "Strop fæstnes i sømmen her",
+"Legg hempen dobbelt, og fest endene i sømrommet på klaffens kant ved merket.": "Læg stroppen dobbelt, og fæstn enderne i sømrummet på klappens kant ved mærket.",
+"Sidene er for lave til å ha lukkingen så langt inn.": "Siderne er for lave til at have lukningen så langt inde.",
+"Gjør sidene høyere.": "Gør siderne højere.",
+"Gjør sidene høyere, eller flytt dem lenger fra hjørnet.": "Gør siderne højere, eller flyt dem længere fra hjørnet.",
+"Det er ikke plass til to knapper ved siden av hverandre i hjørnet.": "Der er ikke plads til to knapper ved siden af hinanden i hjørnet.",
+"Lukkingen kommer for nær kanten.": "Lukningen kommer for tæt på kanten.",
+"Gjør avrundingen mindre.": "Gør afrundingen mindre."
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -19723,7 +20000,79 @@ ORDLISTER = {
 "# er øverst eller til venstre på mønsteret, og # er nederst eller til høyre.": "# är överst eller till vänster på mönstret, och # är nederst eller till höger.",
 "Vrengeåpningen er flyttet bort fra midten.": "Vändöppningen är flyttad från mitten.",
 "Nederst": "Längst ner",
-"# er midt på. # er øverst eller til venstre på mønsteret, og # er nederst eller til høyre.": "# är mitt på. # är överst eller till vänster på mönstret, och # är nederst eller till höger."
+"# er midt på. # er øverst eller til venstre på mønsteret, og # er nederst eller til høyre.": "# är mitt på. # är överst eller till vänster på mönstret, och # är nederst eller till höger.",
+"Knapp og hempe av stoff": "Knapp och ögla av tyg",
+"Knapp og hempe av snor": "Knapp och ögla av snöre",
+"Formen på bunnen": "Bottnens form",
+"Antall steder kanten klemmes sammen": "Antal ställen där kanten kläms ihop",
+"Lukkingen, lenger inn fra kanten": "Stängningen, längre in från kanten",
+"# er så nær kanten som den kan sitte.": "# är så nära kanten som den kan sitta.",
+"Lukkingen, flytt mot høyre": "Stängningen, flytta åt höger",
+"Minus flytter mot venstre.": "Minus flyttar åt vänster.",
+"Sett fra forsiden når den er ferdig.": "Sett från framsidan när den är färdig.",
+"Avstand mellom lukkingene, i prosent": "Avstånd mellan stängningarna, i procent",
+"# er jevnt fordelt over klaffen.": "# är jämnt fördelat över klaffen.",
+"Lenger fra hjørnet": "Längre från hörnet",
+"Jo lenger fra hjørnet, desto mer samles kanten.": "Ju längre från hörnet, desto mer samlas kanten.",
+"Sett inn trykknappen ved merket i overkanten, én del på hver halvdel.": "Sätt i tryckknappen vid märket i överkanten, en del på varje halva.",
+"Sett inn magnetlåsen ved merket i overkanten, én del på hver halvdel.": "Sätt i magnetlåset vid märket i överkanten, en del på varje halva.",
+"Sett inn trykknappen ved merkene i overkanten, én del på hver side.": "Sätt i tryckknappen vid märkena i överkanten, en del på varje sida.",
+"Sett inn magnetlåsen ved merkene i overkanten, én del på hver side.": "Sätt i magnetlåset vid märkena i överkanten, en del på varje sida.",
+"Sy knapphullet på den ene siden gjennom alle lagene, og klipp det opp.": "Sy knapphålet på den ena sidan genom alla lager och klipp upp det.",
+"Sy knapphullet på klaffen gjennom alle lagene, og klipp det opp.": "Sy knapphålet på klaffen genom alla lager och klipp upp det.",
+"Sy knappen på den andre siden ved merket.": "Sy knappen på den andra sidan vid märket.",
+"Hempe til knappen": "Ögla till knappen",
+"Hempen: brett langsidene inn mot midten på strimmelen, brett den dobbelt på langs, og stikk langs kanten.": "Öglan: vik remsans långsidor in mot mitten, vik den dubbel på längden och sticka längs kanten.",
+"Legg hempen dobbelt, og fest endene i sømrommet ved krysset på den ene siden, med løkken inn mot midten.": "Lägg öglan dubbel och fäst ändarna i sömsmånen vid krysset på den ena sidan, med öglan in mot mitten.",
+"Legg snoren dobbelt, og fest endene i sømrommet ved krysset på den ene siden, med løkken inn mot midten.": "Lägg snöret dubbelt och fäst ändarna i sömsmånen vid krysset på den ena sidan, med öglan in mot mitten.",
+"Legg hempen dobbelt, og fest endene i sømrommet ved krysset på klaffen, med løkken inn mot midten.": "Lägg öglan dubbel och fäst ändarna i sömsmånen vid krysset på klaffen, med öglan in mot mitten.",
+"Legg snoren dobbelt, og fest endene i sømrommet ved krysset på klaffen, med løkken inn mot midten.": "Lägg snöret dubbelt och fäst ändarna i sömsmånen vid krysset på klaffen, med öglan in mot mitten.",
+"Prøv at løkken går over knappen før du syr videre.": "Prova att öglan går över knappen innan du syr vidare.",
+"Snor til hempe, # stk": "Snöre till ögla, # st",
+"Sy den ene delen av borrelåsen på fôret på den ene siden, og den andre på fôret på den andre siden, ved merkene.": "Sy den ena delen av kardborrebandet på fodret på den ena sidan och den andra på fodret på den andra sidan, vid märkena.",
+"Sy den ene delen av borrelåsen på fôret på klaffen, og den andre på ytterstoffet på forsiden, ved merkene.": "Sy den ena delen av kardborrebandet på klaffens foder och den andra på yttertyget på framsidan, vid märkena.",
+"Gjør det før ytterstoff og fôr sys sammen.": "Gör det innan yttertyg och foder sys ihop.",
+"Fest det ene knytebåndet i sømrommet ved krysset på den ene siden, med båndet inn mot midten.": "Fäst det ena knytbandet i sömsmånen vid krysset på den ena sidan, med bandet in mot mitten.",
+"Fest det ene knytebåndet i sømrommet ved krysset på klaffen, med båndet inn mot midten.": "Fäst det ena knytbandet i sömsmånen vid krysset på klaffen, med bandet in mot mitten.",
+"Sy det andre knytebåndet på den andre siden ved krysset.": "Sy det andra knytbandet på den andra sidan vid krysset.",
+"Sy det andre knytebåndet på forsiden ved krysset.": "Sy det andra knytbandet på framsidan vid krysset.",
+"Sett i magnetlåsen på klaffen og på den forreste lommen.": "Sätt i magnetlåset på klaffen och på den främsta fickan.",
+"Sett i magnetlåsen på klaffen, og motstykket midt på lommen.": "Sätt i magnetlåset på klaffen och motstycket mitt på fickan.",
+"Sett trykknappen i klaffen og forsiden.": "Sätt tryckknappen i klaffen och framsidan.",
+"Sett magnetlåsen i klaffen og forsiden.": "Sätt magnetlåset i klaffen och framsidan.",
+"Sett inn maljene i stripen.": "Sätt i öljetterna i remsan.",
+"Sett inn trykknappene: to deler som passer sammen i hvert hjørne, med fôret mot fôret.": "Sätt i tryckknapparna: två delar som passar ihop i varje hörn, med foder mot foder.",
+"Sett inn trykknappene: to deler som passer sammen på hvert sted kanten klemmes sammen, med fôret mot fôret.": "Sätt i tryckknapparna: två delar som passar ihop på varje ställe där kanten kläms ihop, med foder mot foder.",
+"Sett inn magnetlåsene: to deler som passer sammen i hvert hjørne, med fôret mot fôret.": "Sätt i magnetlåsen: två delar som passar ihop i varje hörn, med foder mot foder.",
+"Sett inn magnetlåsene: to deler som passer sammen på hvert sted kanten klemmes sammen, med fôret mot fôret.": "Sätt i magnetlåsen: två delar som passar ihop på varje ställe där kanten kläms ihop, med foder mot foder.",
+"Klem sammen hjørnene og lukk, så reiser sidene seg.": "Kläm ihop hörnen och stäng, så reser sig sidorna.",
+"Klem kanten sammen mellom merkene og lukk, så reiser sidene seg.": "Kläm ihop kanten mellan märkena och stäng, så reser sig sidorna.",
+"Åpne når skålen skal ligge flat.": "Öppna när skålen ska ligga platt.",
+"Brett kanten opp langs sirkelen, og press lett.": "Vik upp kanten längs cirkeln och pressa lätt.",
+"Sy knapphullene ved merkene gjennom alle lagene, og klipp dem opp.": "Sy knapphålen vid märkena genom alla lager och klipp upp dem.",
+"Sy en knapp på fôret ved det andre merket i hvert hjørne.": "Sy en knapp på fodret vid det andra märket i varje hörn.",
+"Sy en knapp på fôret ved det andre merket på hvert sted kanten klemmes sammen.": "Sy en knapp på fodret vid det andra märket på varje ställe där kanten kläms ihop.",
+"Legg hver hempe dobbelt, og fest endene i sømrommet ved kryssene, med løkkene inn mot midten.": "Lägg varje ögla dubbel och fäst ändarna i sömsmånen vid kryssen, med öglorna in mot mitten.",
+"Sy en knapp på utsiden ved merket i hvert hjørne.": "Sy en knapp på utsidan vid märket i varje hörn.",
+"Sy en knapp på utsiden ved merket på hvert sted kanten klemmes sammen.": "Sy en knapp på utsidan vid märket på varje ställe där kanten kläms ihop.",
+"Sy borrelåsen på fôret ved merkene, to deler som passer sammen i hvert hjørne.": "Sy kardborrebandet på fodret vid märkena, två delar som passar ihop i varje hörn.",
+"Sy borrelåsen på fôret ved merkene, to deler som passer sammen på hvert sted kanten klemmes sammen.": "Sy kardborrebandet på fodret vid märkena, två delar som passar ihop på varje ställe där kanten kläms ihop.",
+"Fest knytebåndene i sømrommet ved merkene, med båndene inn mot midten.": "Fäst knytbanden i sömsmånen vid märkena, med banden in mot mitten.",
+"Knyt båndene sammen to og to på hvert sted kanten klemmes sammen, så reiser sidene seg.": "Knyt ihop banden två och två på varje ställe där kanten kläms ihop, så reser sig sidorna.",
+"Lukkingene er for nær hverandre på sidene.": "Stängningarna sitter för nära varandra på sidorna.",
+"Flytt dem nærmere hjørnet.": "Flytta dem närmare hörnet.",
+"Lukkingen kommer utenfor kanten.": "Stängningen hamnar utanför kanten.",
+"Flytt den nærmere midten.": "Flytta den närmare mitten.",
+"Flytt lukkingen nærmere kanten.": "Flytta stängningen närmare kanten.",
+"Klaffen er for kort til å ha lukkingen så langt inn.": "Klaffen är för kort för att ha stängningen så långt in.",
+"Hempe festes i sømmen her": "Ögla fästs i sömmen här",
+"Legg hempen dobbelt, og fest endene i sømrommet på klaffens kant ved merket.": "Lägg öglan dubbel och fäst ändarna i sömsmånen på klaffens kant vid märket.",
+"Sidene er for lave til å ha lukkingen så langt inn.": "Sidorna är för låga för att ha stängningen så långt in.",
+"Gjør sidene høyere.": "Gör sidorna högre.",
+"Gjør sidene høyere, eller flytt dem lenger fra hjørnet.": "Gör sidorna högre, eller flytta dem längre från hörnet.",
+"Det er ikke plass til to knapper ved siden av hverandre i hjørnet.": "Det får inte plats två knappar bredvid varandra i hörnet.",
+"Lukkingen kommer for nær kanten.": "Stängningen hamnar för nära kanten.",
+"Gjør avrundingen mindre.": "Gör rundningen mindre."
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -24058,7 +24407,79 @@ ORDLISTER = {
 "# er øverst eller til venstre på mønsteret, og # er nederst eller til høyre.": "# ist oben oder links im Schnittmuster, und # ist unten oder rechts.",
 "Vrengeåpningen er flyttet bort fra midten.": "Die Wendeöffnung liegt nicht mehr in der Mitte.",
 "Nederst": "Unten",
-"# er midt på. # er øverst eller til venstre på mønsteret, og # er nederst eller til høyre.": "# ist in der Mitte. # ist oben oder links auf dem Schnitt, und # ist unten oder rechts."
+"# er midt på. # er øverst eller til venstre på mønsteret, og # er nederst eller til høyre.": "# ist in der Mitte. # ist oben oder links auf dem Schnitt, und # ist unten oder rechts.",
+"Knapp og hempe av stoff": "Knopf und Stoffschlaufe",
+"Knapp og hempe av snor": "Knopf und Kordelschlaufe",
+"Formen på bunnen": "Form des Bodens",
+"Antall steder kanten klemmes sammen": "Anzahl der Stellen, an denen der Rand zusammengedrückt wird",
+"Lukkingen, lenger inn fra kanten": "Verschluss, weiter vom Rand weg",
+"# er så nær kanten som den kan sitte.": "# ist so nah am Rand wie möglich.",
+"Lukkingen, flytt mot høyre": "Verschluss nach rechts verschieben",
+"Minus flytter mot venstre.": "Minus verschiebt nach links.",
+"Sett fra forsiden når den er ferdig.": "Von vorne gesehen, wenn alles fertig ist.",
+"Avstand mellom lukkingene, i prosent": "Abstand zwischen den Verschlüssen, in Prozent",
+"# er jevnt fordelt over klaffen.": "# ist gleichmäßig über die Klappe verteilt.",
+"Lenger fra hjørnet": "Weiter von der Ecke weg",
+"Jo lenger fra hjørnet, desto mer samles kanten.": "Je weiter von der Ecke weg, desto mehr wird der Rand zusammengezogen.",
+"Sett inn trykknappen ved merket i overkanten, én del på hver halvdel.": "Bringe den Druckknopf an der Markierung am oberen Rand an, ein Teil auf jeder Hälfte.",
+"Sett inn magnetlåsen ved merket i overkanten, én del på hver halvdel.": "Bringe den Magnetverschluss an der Markierung am oberen Rand an, ein Teil auf jeder Hälfte.",
+"Sett inn trykknappen ved merkene i overkanten, én del på hver side.": "Bringe den Druckknopf an den Markierungen am oberen Rand an, ein Teil auf jeder Seite.",
+"Sett inn magnetlåsen ved merkene i overkanten, én del på hver side.": "Bringe den Magnetverschluss an den Markierungen am oberen Rand an, ein Teil auf jeder Seite.",
+"Sy knapphullet på den ene siden gjennom alle lagene, og klipp det opp.": "Nähe das Knopfloch auf der einen Seite durch alle Lagen und schneide es auf.",
+"Sy knapphullet på klaffen gjennom alle lagene, og klipp det opp.": "Nähe das Knopfloch auf der Klappe durch alle Lagen und schneide es auf.",
+"Sy knappen på den andre siden ved merket.": "Nähe den Knopf auf der anderen Seite an die Markierung.",
+"Hempe til knappen": "Schlaufe für den Knopf",
+"Hempen: brett langsidene inn mot midten på strimmelen, brett den dobbelt på langs, og stikk langs kanten.": "Schlaufe: Falte die Längsseiten des Streifens zur Mitte, falte ihn der Länge nach doppelt und steppe die Kante entlang.",
+"Legg hempen dobbelt, og fest endene i sømrommet ved krysset på den ene siden, med løkken inn mot midten.": "Lege die Schlaufe doppelt und fixiere die Enden in der Nahtzugabe am Kreuz auf der einen Seite, die Schlaufe zeigt zur Mitte.",
+"Legg snoren dobbelt, og fest endene i sømrommet ved krysset på den ene siden, med løkken inn mot midten.": "Lege die Kordel doppelt und fixiere die Enden in der Nahtzugabe am Kreuz auf der einen Seite, die Schlaufe zeigt zur Mitte.",
+"Legg hempen dobbelt, og fest endene i sømrommet ved krysset på klaffen, med løkken inn mot midten.": "Lege die Schlaufe doppelt und fixiere die Enden in der Nahtzugabe am Kreuz auf der Klappe, die Schlaufe zeigt zur Mitte.",
+"Legg snoren dobbelt, og fest endene i sømrommet ved krysset på klaffen, med løkken inn mot midten.": "Lege die Kordel doppelt und fixiere die Enden in der Nahtzugabe am Kreuz auf der Klappe, die Schlaufe zeigt zur Mitte.",
+"Prøv at løkken går over knappen før du syr videre.": "Prüfe, ob die Schlaufe über den Knopf passt, bevor du weiternähst.",
+"Snor til hempe, # stk": "Kordel für Schlaufe, # Stück",
+"Sy den ene delen av borrelåsen på fôret på den ene siden, og den andre på fôret på den andre siden, ved merkene.": "Nähe den einen Teil des Klettverschlusses auf das Futter der einen Seite und den anderen auf das Futter der anderen Seite, an den Markierungen.",
+"Sy den ene delen av borrelåsen på fôret på klaffen, og den andre på ytterstoffet på forsiden, ved merkene.": "Nähe den einen Teil des Klettverschlusses auf das Futter der Klappe und den anderen auf den Außenstoff der Vorderseite, an den Markierungen.",
+"Gjør det før ytterstoff og fôr sys sammen.": "Mach das, bevor Außenstoff und Futter zusammengenäht werden.",
+"Fest det ene knytebåndet i sømrommet ved krysset på den ene siden, med båndet inn mot midten.": "Fixiere das eine Bindeband in der Nahtzugabe am Kreuz auf der einen Seite, das Band zeigt zur Mitte.",
+"Fest det ene knytebåndet i sømrommet ved krysset på klaffen, med båndet inn mot midten.": "Fixiere das eine Bindeband in der Nahtzugabe am Kreuz auf der Klappe, das Band zeigt zur Mitte.",
+"Sy det andre knytebåndet på den andre siden ved krysset.": "Nähe das andere Bindeband auf der anderen Seite am Kreuz an.",
+"Sy det andre knytebåndet på forsiden ved krysset.": "Nähe das andere Bindeband auf der Vorderseite am Kreuz an.",
+"Sett i magnetlåsen på klaffen og på den forreste lommen.": "Bringe den Magnetverschluss an der Klappe und an der vordersten Tasche an.",
+"Sett i magnetlåsen på klaffen, og motstykket midt på lommen.": "Bringe den Magnetverschluss an der Klappe an und das Gegenstück mittig auf der Tasche.",
+"Sett trykknappen i klaffen og forsiden.": "Bringe den Druckknopf an Klappe und Vorderseite an.",
+"Sett magnetlåsen i klaffen og forsiden.": "Bringe den Magnetverschluss an Klappe und Vorderseite an.",
+"Sett inn maljene i stripen.": "Setze die Ösen in den Streifen ein.",
+"Sett inn trykknappene: to deler som passer sammen i hvert hjørne, med fôret mot fôret.": "Bringe die Druckknöpfe an: in jeder Ecke zwei passende Teile, Futter auf Futter.",
+"Sett inn trykknappene: to deler som passer sammen på hvert sted kanten klemmes sammen, med fôret mot fôret.": "Bringe die Druckknöpfe an: zwei passende Teile an jeder Stelle, an der der Rand zusammengedrückt wird, Futter auf Futter.",
+"Sett inn magnetlåsene: to deler som passer sammen i hvert hjørne, med fôret mot fôret.": "Bringe die Magnetverschlüsse an: in jeder Ecke zwei passende Teile, Futter auf Futter.",
+"Sett inn magnetlåsene: to deler som passer sammen på hvert sted kanten klemmes sammen, med fôret mot fôret.": "Bringe die Magnetverschlüsse an: zwei passende Teile an jeder Stelle, an der der Rand zusammengedrückt wird, Futter auf Futter.",
+"Klem sammen hjørnene og lukk, så reiser sidene seg.": "Drücke die Ecken zusammen und schließe sie, dann stellen sich die Seiten auf.",
+"Klem kanten sammen mellom merkene og lukk, så reiser sidene seg.": "Drücke den Rand zwischen den Markierungen zusammen und schließe ihn, dann stellen sich die Seiten auf.",
+"Åpne når skålen skal ligge flat.": "Öffne die Verschlüsse, wenn die Schale flach liegen soll.",
+"Brett kanten opp langs sirkelen, og press lett.": "Falte den Rand entlang des Kreises hoch und bügle ihn leicht.",
+"Sy knapphullene ved merkene gjennom alle lagene, og klipp dem opp.": "Nähe die Knopflöcher an den Markierungen durch alle Lagen und schneide sie auf.",
+"Sy en knapp på fôret ved det andre merket i hvert hjørne.": "Nähe in jeder Ecke einen Knopf auf das Futter an die andere Markierung.",
+"Sy en knapp på fôret ved det andre merket på hvert sted kanten klemmes sammen.": "Nähe an jeder Stelle, an der der Rand zusammengedrückt wird, einen Knopf auf das Futter an die andere Markierung.",
+"Legg hver hempe dobbelt, og fest endene i sømrommet ved kryssene, med løkkene inn mot midten.": "Lege jede Schlaufe doppelt und fixiere die Enden in der Nahtzugabe an den Kreuzen, die Schlaufen zeigen zur Mitte.",
+"Sy en knapp på utsiden ved merket i hvert hjørne.": "Nähe in jeder Ecke einen Knopf außen an die Markierung.",
+"Sy en knapp på utsiden ved merket på hvert sted kanten klemmes sammen.": "Nähe an jeder Stelle, an der der Rand zusammengedrückt wird, einen Knopf außen an die Markierung.",
+"Sy borrelåsen på fôret ved merkene, to deler som passer sammen i hvert hjørne.": "Nähe den Klettverschluss an den Markierungen auf das Futter, in jeder Ecke zwei passende Teile.",
+"Sy borrelåsen på fôret ved merkene, to deler som passer sammen på hvert sted kanten klemmes sammen.": "Nähe den Klettverschluss an den Markierungen auf das Futter, zwei passende Teile an jeder Stelle, an der der Rand zusammengedrückt wird.",
+"Fest knytebåndene i sømrommet ved merkene, med båndene inn mot midten.": "Fixiere die Bindebänder in der Nahtzugabe an den Markierungen, die Bänder zeigen zur Mitte.",
+"Knyt båndene sammen to og to på hvert sted kanten klemmes sammen, så reiser sidene seg.": "Binde die Bänder paarweise an jeder Stelle zusammen, an der der Rand zusammengedrückt wird, dann stellen sich die Seiten auf.",
+"Lukkingene er for nær hverandre på sidene.": "Die Verschlüsse liegen an den Seiten zu dicht beieinander.",
+"Flytt dem nærmere hjørnet.": "Verschiebe sie näher zur Ecke.",
+"Lukkingen kommer utenfor kanten.": "Der Verschluss liegt außerhalb des Randes.",
+"Flytt den nærmere midten.": "Verschiebe ihn näher zur Mitte.",
+"Flytt lukkingen nærmere kanten.": "Verschiebe den Verschluss näher zum Rand.",
+"Klaffen er for kort til å ha lukkingen så langt inn.": "Die Klappe ist zu kurz für einen so weit innen liegenden Verschluss.",
+"Hempe festes i sømmen her": "Schlaufe hier in der Naht befestigen",
+"Legg hempen dobbelt, og fest endene i sømrommet på klaffens kant ved merket.": "Lege die Schlaufe doppelt und fixiere die Enden an der Markierung in der Nahtzugabe der Klappenkante.",
+"Sidene er for lave til å ha lukkingen så langt inn.": "Die Seiten sind zu niedrig für einen so weit innen liegenden Verschluss.",
+"Gjør sidene høyere.": "Mache die Seiten höher.",
+"Gjør sidene høyere, eller flytt dem lenger fra hjørnet.": "Mache die Seiten höher oder verschiebe sie weiter von der Ecke weg.",
+"Det er ikke plass til to knapper ved siden av hverandre i hjørnet.": "In der Ecke ist kein Platz für zwei Knöpfe nebeneinander.",
+"Lukkingen kommer for nær kanten.": "Der Verschluss liegt zu nah am Rand.",
+"Gjør avrundingen mindre.": "Mache die Rundung kleiner."
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -28393,7 +28814,79 @@ ORDLISTER = {
 "# er øverst eller til venstre på mønsteret, og # er nederst eller til høyre.": "# is at the top or left of the pattern, and # is at the bottom or right.",
 "Vrengeåpningen er flyttet bort fra midten.": "The turning opening has been moved away from the middle.",
 "Nederst": "At the bottom",
-"# er midt på. # er øverst eller til venstre på mønsteret, og # er nederst eller til høyre.": "# is in the middle. # is at the top or left of the pattern, and # is at the bottom or right."
+"# er midt på. # er øverst eller til venstre på mønsteret, og # er nederst eller til høyre.": "# is in the middle. # is at the top or left of the pattern, and # is at the bottom or right.",
+"Knapp og hempe av stoff": "Button and fabric loop",
+"Knapp og hempe av snor": "Button and cord loop",
+"Formen på bunnen": "Shape of the bottom",
+"Antall steder kanten klemmes sammen": "Number of places the edge is pinched",
+"Lukkingen, lenger inn fra kanten": "Closure, farther in from the edge",
+"# er så nær kanten som den kan sitte.": "# is as close to the edge as it can sit.",
+"Lukkingen, flytt mot høyre": "Closure, move to the right",
+"Minus flytter mot venstre.": "Minus moves it to the left.",
+"Sett fra forsiden når den er ferdig.": "Seen from the front when finished.",
+"Avstand mellom lukkingene, i prosent": "Distance between the closures, in percent",
+"# er jevnt fordelt over klaffen.": "# is spread evenly across the flap.",
+"Lenger fra hjørnet": "Farther from the corner",
+"Jo lenger fra hjørnet, desto mer samles kanten.": "The farther from the corner, the more the edge is drawn in.",
+"Sett inn trykknappen ved merket i overkanten, én del på hver halvdel.": "Attach the snap at the mark on the top edge, one part on each half.",
+"Sett inn magnetlåsen ved merket i overkanten, én del på hver halvdel.": "Attach the magnetic snap at the mark on the top edge, one part on each half.",
+"Sett inn trykknappen ved merkene i overkanten, én del på hver side.": "Attach the snap at the marks on the top edge, one part on each side.",
+"Sett inn magnetlåsen ved merkene i overkanten, én del på hver side.": "Attach the magnetic snap at the marks on the top edge, one part on each side.",
+"Sy knapphullet på den ene siden gjennom alle lagene, og klipp det opp.": "Sew the buttonhole on one side through all layers and cut it open.",
+"Sy knapphullet på klaffen gjennom alle lagene, og klipp det opp.": "Sew the buttonhole on the flap through all layers and cut it open.",
+"Sy knappen på den andre siden ved merket.": "Sew the button to the other side at the mark.",
+"Hempe til knappen": "Loop for the button",
+"Hempen: brett langsidene inn mot midten på strimmelen, brett den dobbelt på langs, og stikk langs kanten.": "The loop: fold the long sides of the strip in to the middle, fold it in half lengthwise, and stitch along the edge.",
+"Legg hempen dobbelt, og fest endene i sømrommet ved krysset på den ene siden, med løkken inn mot midten.": "Fold the loop double and fasten the ends in the seam allowance at the cross on one side, with the loop toward the middle.",
+"Legg snoren dobbelt, og fest endene i sømrommet ved krysset på den ene siden, med løkken inn mot midten.": "Fold the cord double and fasten the ends in the seam allowance at the cross on one side, with the loop toward the middle.",
+"Legg hempen dobbelt, og fest endene i sømrommet ved krysset på klaffen, med løkken inn mot midten.": "Fold the loop double and fasten the ends in the seam allowance at the cross on the flap, with the loop toward the middle.",
+"Legg snoren dobbelt, og fest endene i sømrommet ved krysset på klaffen, med løkken inn mot midten.": "Fold the cord double and fasten the ends in the seam allowance at the cross on the flap, with the loop toward the middle.",
+"Prøv at løkken går over knappen før du syr videre.": "Check that the loop fits over the button before you sew on.",
+"Snor til hempe, # stk": "Cord for loop, # pcs",
+"Sy den ene delen av borrelåsen på fôret på den ene siden, og den andre på fôret på den andre siden, ved merkene.": "Sew one half of the hook and loop to the lining on one side and the other half to the lining on the other side, at the marks.",
+"Sy den ene delen av borrelåsen på fôret på klaffen, og den andre på ytterstoffet på forsiden, ved merkene.": "Sew one half of the hook and loop to the lining of the flap and the other half to the outer fabric on the front, at the marks.",
+"Gjør det før ytterstoff og fôr sys sammen.": "Do this before the outer fabric and lining are sewn together.",
+"Fest det ene knytebåndet i sømrommet ved krysset på den ene siden, med båndet inn mot midten.": "Fasten one tie in the seam allowance at the cross on one side, with the tie toward the middle.",
+"Fest det ene knytebåndet i sømrommet ved krysset på klaffen, med båndet inn mot midten.": "Fasten one tie in the seam allowance at the cross on the flap, with the tie toward the middle.",
+"Sy det andre knytebåndet på den andre siden ved krysset.": "Sew the other tie to the other side at the cross.",
+"Sy det andre knytebåndet på forsiden ved krysset.": "Sew the other tie to the front at the cross.",
+"Sett i magnetlåsen på klaffen og på den forreste lommen.": "Attach the magnetic snap to the flap and to the front pocket.",
+"Sett i magnetlåsen på klaffen, og motstykket midt på lommen.": "Attach the magnetic snap to the flap and the other half to the middle of the pocket.",
+"Sett trykknappen i klaffen og forsiden.": "Attach the snap to the flap and the front.",
+"Sett magnetlåsen i klaffen og forsiden.": "Attach the magnetic snap to the flap and the front.",
+"Sett inn maljene i stripen.": "Set the eyelets in the strip.",
+"Sett inn trykknappene: to deler som passer sammen i hvert hjørne, med fôret mot fôret.": "Attach the snaps: two matching parts in each corner, lining to lining.",
+"Sett inn trykknappene: to deler som passer sammen på hvert sted kanten klemmes sammen, med fôret mot fôret.": "Attach the snaps: two matching parts at each place the edge is pinched, lining to lining.",
+"Sett inn magnetlåsene: to deler som passer sammen i hvert hjørne, med fôret mot fôret.": "Attach the magnetic snaps: two matching parts in each corner, lining to lining.",
+"Sett inn magnetlåsene: to deler som passer sammen på hvert sted kanten klemmes sammen, med fôret mot fôret.": "Attach the magnetic snaps: two matching parts at each place the edge is pinched, lining to lining.",
+"Klem sammen hjørnene og lukk, så reiser sidene seg.": "Pinch the corners together and close them, and the sides stand up.",
+"Klem kanten sammen mellom merkene og lukk, så reiser sidene seg.": "Pinch the edge together between the marks and close it, and the sides stand up.",
+"Åpne når skålen skal ligge flat.": "Open them when the tray should lie flat.",
+"Brett kanten opp langs sirkelen, og press lett.": "Fold the edge up along the circle and press lightly.",
+"Sy knapphullene ved merkene gjennom alle lagene, og klipp dem opp.": "Sew the buttonholes at the marks through all layers and cut them open.",
+"Sy en knapp på fôret ved det andre merket i hvert hjørne.": "Sew a button to the lining at the other mark in each corner.",
+"Sy en knapp på fôret ved det andre merket på hvert sted kanten klemmes sammen.": "Sew a button to the lining at the other mark at each place the edge is pinched.",
+"Legg hver hempe dobbelt, og fest endene i sømrommet ved kryssene, med løkkene inn mot midten.": "Fold each loop double and fasten the ends in the seam allowance at the crosses, with the loops toward the middle.",
+"Sy en knapp på utsiden ved merket i hvert hjørne.": "Sew a button to the outside at the mark in each corner.",
+"Sy en knapp på utsiden ved merket på hvert sted kanten klemmes sammen.": "Sew a button to the outside at the mark at each place the edge is pinched.",
+"Sy borrelåsen på fôret ved merkene, to deler som passer sammen i hvert hjørne.": "Sew the hook and loop to the lining at the marks, two matching parts in each corner.",
+"Sy borrelåsen på fôret ved merkene, to deler som passer sammen på hvert sted kanten klemmes sammen.": "Sew the hook and loop to the lining at the marks, two matching parts at each place the edge is pinched.",
+"Fest knytebåndene i sømrommet ved merkene, med båndene inn mot midten.": "Fasten the ties in the seam allowance at the marks, with the ties toward the middle.",
+"Knyt båndene sammen to og to på hvert sted kanten klemmes sammen, så reiser sidene seg.": "Tie the ties in pairs at each place the edge is pinched, and the sides stand up.",
+"Lukkingene er for nær hverandre på sidene.": "The closures are too close together on the sides.",
+"Flytt dem nærmere hjørnet.": "Move them closer to the corner.",
+"Lukkingen kommer utenfor kanten.": "The closure falls outside the edge.",
+"Flytt den nærmere midten.": "Move it closer to the middle.",
+"Flytt lukkingen nærmere kanten.": "Move the closure closer to the edge.",
+"Klaffen er for kort til å ha lukkingen så langt inn.": "The flap is too short to have the closure that far in.",
+"Hempe festes i sømmen her": "Attach loop in the seam here",
+"Legg hempen dobbelt, og fest endene i sømrommet på klaffens kant ved merket.": "Fold the loop double and fasten the ends in the seam allowance on the edge of the flap at the mark.",
+"Sidene er for lave til å ha lukkingen så langt inn.": "The sides are too low to have the closure that far in.",
+"Gjør sidene høyere.": "Make the sides higher.",
+"Gjør sidene høyere, eller flytt dem lenger fra hjørnet.": "Make the sides higher, or move them farther from the corner.",
+"Det er ikke plass til to knapper ved siden av hverandre i hjørnet.": "There is no room for two buttons side by side in the corner.",
+"Lukkingen kommer for nær kanten.": "The closure is too close to the edge.",
+"Gjør avrundingen mindre.": "Make the rounding smaller."
 }
 };
 /* KJERNE SLUTT */

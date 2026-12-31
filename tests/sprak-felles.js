@@ -40,8 +40,12 @@ module.exports = (kode) => test('språk: ingen norsk tekst står igjen i skjema,
     for (const enhet of ['cm', 'mm']) for (const type of ['spiral', 'metall']) { L(['enhet', enhet], ['details.laas.type', type], ['details.laas.nr', '8']); L(['enhet', enhet], ['details.laas.meter', true], ['details.laas.type', type], ['base.glidelaas.endestykker', true]); L(['enhet', enhet], ['details.laas.type', type], ['details.laas.egen', true], ['details.laas.egenLengde', 60], ['base.glidelaas.plass', 'to']); }
     for (const type of ['spiral', 'metall']) for (const f of fot) ekstra.push(d(['base.type', 'boks'], ['details.laas.type', type], ['details.laas.fot', f]));
     /* små modeller: ytterpunktene og alle valg, så også varslene er med */
-    for (const f of k.FELT.filter((f) => /^base\.smaa\.\w+\./.test(f.sti))) for (const v of f.type === 'valg' ? Object.keys(f.valg) : f.type === 'ja' ? [true, false] : [f.min, f.maks]) ekstra.push(d(['base.type', 'smaa'], ['base.smaa.slag', f.sti.split('.')[2]], [f.sti, v]));
+    for (const f of k.FELT.filter((f) => /^base\.smaa\.\w+\./.test(f.sti))) for (const v of f.valg ? Object.keys(f.valg) : f.type === 'ja' ? [true, false] : [f.min, f.maks]) ekstra.push(d(['base.type', 'smaa'], ['base.smaa.slag', f.sti.split('.')[2]], [f.sti, v]));
     ekstra.push(d(['details.blonde.paa', true]));
+    /* skålen klemt sammen med hver lukking, i hjørner og rundt en sirkel, og lukkinger som er flyttet for langt */
+    for (const lukk of valg('base.smaa.skaal.lukk')) for (const form of ['rektangel', 'femkant', 'sirkel']) ekstra.push(d(['base.type', 'smaa'], ['base.smaa.slag', 'skaal'], ['base.smaa.skaal.form', form], ['base.smaa.skaal.lukk', lukk]));
+    for (const [a, v] of [['radius', 120], ['kant', 20], ['flytt', 60]]) ekstra.push(d(['base.type', 'smaa'], ['base.smaa.slag', 'skaal'], ['base.smaa.skaal.form', 'tolvkant'], ['base.smaa.skaal.' + a, v], ['details.lukning.inn', a === 'kant' ? 40 : 0]));
+    for (const t of ['klaff', 'konvolutt', 'smaa']) for (const [a, v] of [['inn', 60], ['side', 150], ['side', -150], ['spenn', 150]]) for (const lukk of ['trykknapp', 'knapp', 'stoffhempe']) ekstra.push(d(['base.type', t], ['base.smaa.slag', 'permetui'], ['base.smaa.permetui.lukk', lukk], ['details.lukning.type', lukk], ['details.lukning.antall', 3], ['details.lukning.' + a, v]));
     /* ansikter: hver form på øyne, munn og ører, ullfilt i stedet for isoli, og øyne og munn der de ikke får plass */
     const fig = (...e) => ekstra.push(d(['base.type', 'smaa'], ['base.smaa.slag', 'figur'], ...e)), A = 'base.smaa.figur.ansikt.';
     for (const form of Object.keys(k.FIGURFORM)) fig(['base.smaa.figur.form', form]);

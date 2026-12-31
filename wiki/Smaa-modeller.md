@@ -11,7 +11,7 @@ Alle ligger i Erfaren. Målene og byggemåten er våre egne forslag, og ingen av
 | Lommebok uten søm | To lag isoli med limvev imellom, eller ullfilt, med tunger som stikkes gjennom spalter. Kan klippes på vinylkutter. |
 | Kortholder med vindu | Klar plast bak et vindu, og en ring til bånd rundt halsen. |
 | Lomme rundt håndleddet | Et elastisk rør som brettes dobbelt. Åpningen ligger mot armen. |
-| Skål som kneppes sammen | Ligger flat til du klemmer sammen hjørnene. |
+| Skål som kneppes sammen | Ligger flat til du klemmer sammen hjørnene. Bunnen er rektangel, kvadrat, trekant til tolvkant eller sirkel, og hjørnene kan avrundes. |
 | Kurv med brettet kant | Overkanten brettes ned, så fôret synes. |
 | Figur med glidelås | Ti figurer: hjerte, løvblad, tekopp, ugle, monster, katt, bjørn, kanin, frosk og geometrisk form. Forsiden er delt i to, med glidelåsen imellom. |
 | Lommebok med glidelås rundt hjørnet | Glidelåsen går langs overkanten og ned langs høyre side, så lommeboken åpnes helt. |
