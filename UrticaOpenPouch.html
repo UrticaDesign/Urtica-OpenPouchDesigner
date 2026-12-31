@@ -10644,9 +10644,9 @@ function syOps(blokk, x, y, sideHoyde) {
 /* Så stor skrift og så god plass som det går, uten flere ark enn det må være. Er det mye tekst, blir skriften litt mindre. */
 function syTilpass(sy, bredde, hoyde, foerste) {
   function n(f, l) { return sySider(syBlokk(sy, bredde, f, l), hoyde, foerste).length; }
-  var faerrest = n(0.86, 0.2), f, l, valg = [1.3, 1.22, 1.15, 1.08, 1, 0.95, 0.9, 0.86], rom = [3.2, 2.2, 1.4, 0.7, 0.2];
+  var faerrest = n(0.8, 0.2), f, l, valg = [1.3, 1.22, 1.15, 1.08, 1, 0.95, 0.9, 0.86, 0.83, 0.8], rom = [3.2, 2.2, 1.4, 0.7, 0.2];
   for (f = 0; f < valg.length; f++) for (l = 0; l < rom.length; l++) if ((l < 4 || f > 5) && n(valg[f], rom[l]) <= faerrest) return syBlokk(sy, bredde, valg[f], rom[l]);
-  return syBlokk(sy, bredde, 0.86, 0.2);
+  return syBlokk(sy, bredde, 0.8, 0.2);
 }
 /* Syveiledningen delt på så mange sider den trenger. Et avsnitt deles ikke. */
 function sySider(blokk, hoyde, foerste) { /* foerste: høyden på den første siden, når det står noe over */
