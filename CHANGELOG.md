@@ -1,5 +1,14 @@
 # Endringer
 
+## v0.61.0 (2026-12-31)
+
+- Ny boks under Detaljer: «Plass til merke, applikasjon, broderi eller vinyl». Du velger side, form, størrelse og plassering, og kan ha to plasser. Ruten tegnes på mønsteret og 3D-modellen, og syveiledningen sier når og hvordan pynten festes. Den finnes på alle modeller som har en hel side, både for- og bakstykke.
+- Broderimotivene kan brukes på flere av de små modellene.
+- Flere lukkinger på kryssende klaffer, rund myntlommebok og syskrin: trykknapp, knapp og knapphull, knapp og hempe av stoff eller snor, magnetlås, borrelås, knytebånd eller ingen.
+- Kortlommeboken og bokomslaget kan få lukking, og nåleboken har flere: strikk, knytebånd, hempe eller stropp med trykknapp.
+- Lukkingen kan flyttes på alle disse, og på rulleetuiet.
+- Rettet: hempen blir lang nok når knappen flyttes langt inn.
+
 ## v0.60.1 (2026-12-31)
 
 - Rettet: på bjørn og frosk med glidelås krysset sømlinjen seg selv ved ørene, også med startmålene. Kanin i brede og lave mål hadde samme feil. Har du skrevet ut bjørn eller frosk før, bør du skrive ut mønsteret på nytt.

@@ -798,7 +798,7 @@ html.installert.full main{height:calc(100dvh - max(env(safe-area-inset-top),12px
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.60.1';
+var UOPD_VERSJON = 'v0.61.0';
 var APPNAVN = 'UrticaOpenPouch';
 /* Der den offentlige utgaven ligger. Delingslenker peker hit, så adressen må virke så lenge noen har en slik lenke.
    Til og med v0.54.0 var den /Urtica-OpenPouchDesigner/Urtica_OpenPouchDesigner.html. Den adressen virker ikke lenger. Koden etter #d= gjør det. */
@@ -1543,6 +1543,16 @@ function flaterPaa(s) {
     flatehusk = { for: n, l: l };
   }
   return flatehusk.l;
+}
+/* Startmålet på plassen når brukeren velger hva den er til: så stort som det er plass til, helst der den er satt, ellers på en annen side */
+function passPlass(s, k) {
+  var d = s.details[k], start = [d.flate, d.bredde, d.hoyde], flater = flaterPaa(s), foerst = flatePaa(s, d.flate);
+  flater = [foerst].concat(['forside', 'bakside', 'klaff'].filter(function (f) { return f !== foerst && flater.indexOf(f) >= 0; }));
+  for (var i = 0; i < flater.length; i++) for (var j = 0, m = [[d.bredde, d.hoyde], [50, 35], [40, 30], [30, 25]]; j < m.length; j++) {
+    d.flate = flater[i]; d.bredde = m[j][0]; d.hoyde = m[j][1];
+    if (bygg(s).deler.some(function (x) { return x.symboler.some(function (y) { return y.plass === k; }); })) return;
+  }
+  d.flate = start[0]; d.bredde = start[1]; d.hoyde = start[2];
 }
 function utenFlate(s) { var l = flaterPaa(s); return Object.keys(PLASSFLATE).filter(function (f) { return l.indexOf(f) < 0; }); }
 /* Den valgte flaten, eller den første modellen har */
@@ -2688,7 +2698,7 @@ var FELT = [
 /* Stingene i broderimaskinen, ett sett for hver slags søm. Navn og standardtall følger Ink/Stitch. */
 PLASSER.forEach(function (k, nr) {
   var sti = 'details.' + k + '.', nummer = nr ? ' (nr. 2)' : '', vis = function (s) { return harPlass(s, k) && flaterPaa(s).length > 0; };
-  FELT.push({ gr: 'plass', sti: sti + 'til', navn: nr ? 'Plass til mer pynt' : 'Plass til', type: 'valg', valg: PLASSTIL, vis: function (s) { return !nr || (harPlass(s, 'plass') && flaterPaa(s).length > 0) || harPlass(s, k); },
+  FELT.push({ gr: 'plass', sti: sti + 'til', navn: nr ? 'Plass til mer pynt' : 'Plass til', type: 'valg', valg: PLASSTIL, etter: function (s) { if (harPlass(s, k)) passPlass(s, k); }, vis: function (s) { return !nr || (harPlass(s, 'plass') && flaterPaa(s).length > 0) || harPlass(s, k); },
     skjulValg: function (s) { return flaterPaa(s).length ? [] : Object.keys(PLASSTIL).slice(1); }, varsel: nr ? undefined : function (s) { return flaterPaa(s).length ? '' : 'Denne modellen har ingen hel side å pynte på.'; }, hint: 'Et felt på mønsteret til pynt du lager selv.' },
   { gr: 'plass', sti: sti + 'flate', navn: 'Pynten sitter' + nummer, type: 'valg', valg: PLASSFLATE, skjulValg: utenFlate, vis: vis },
   { gr: 'plass', sti: sti + 'form', navn: 'Formen på plassen' + nummer, type: 'valg', valg: { rekt: 'Firkantet', rund: 'Rund eller oval' }, vis: vis },
@@ -4638,7 +4648,7 @@ function plassSteg(state) {
   if (alt.indexOf('merke') >= 0) ut.push('Merket: legg det midt i ruten, og sy det fast langs kanten. Et strykemerke strykes på som det står på pakken. Sy gjerne rundt det også, så det holder i vask.');
   if (alt.indexOf('applikasjon') >= 0) ut.push('Applikasjonen: stryk limvev på vrangen av stoffbiten, klipp den ut, og stryk den fast i ruten. Sy rundt kanten med tett sikksakk, eller med knapphullssting for hånd.');
   if (alt.indexOf('broderi') >= 0) ut.push('Broderiet: broder i ruten mens stoffet ennå er flatt. I broderimaskin legger du stabilisator under, og setter midten av rammen på krysset.');
-  if (alt.indexOf('htv') >= 0) ut.push('Vinylen: speilvend designet før du skjærer det. Legg det midt i ruten på et stoff som er strøket glatt, og press det fast med den varmen og tiden som står på pakken. Etterpå presser du bare fra vrangen eller med et pressetøy over.');
+  if (alt.indexOf('htv') >= 0) ut.push('Vinylen: speilvend designet før du skjærer det, hvis det står på pakken. Legg det midt i ruten på et stoff som er strøket glatt, og press det fast med den varmen og tiden som står på pakken. Etterpå presser du bare fra vrangen eller med et pressetøy over.');
   if (alt.indexOf('annet') >= 0) ut.push('Pynten: fest den i ruten på ytterstoffet nå, mens du kommer til fra vrangen.');
   return ut;
 }
@@ -7506,11 +7516,11 @@ function kryssMaal(state) {
   var hj = [[0, 0], [w, 0], [w, vend + kort, r2], [0, vend + dyp, Math.min(q.radius, maksR)]], om = lagOmriss(hj).pkt, type = egenLukk(state), klar = Math.max(lukkKlar(type), pyntPlass(state) + 5);
   /* lukkingen ligger på linjen midt i spissen, så nær den som det er plass til */
   var inn = (Math.PI / 2 - v) / 2, t0 = 0, tk = 0, t, paa = function (d) { return [d * Math.sin(inn), vend + dyp - d * Math.cos(inn)]; };
-  for (t = 1; t < dyp && !tk; t += 0.5) { var s = paa(t); if (innenforPoly(om, s[0], s[1])) { t0 = t0 || t; if (avstandTilOmriss(s, om) >= klar) tk = t; } }
+  for (t = 1; t < dyp && !tk; t += 0.5) { var pt = paa(t); if (innenforPoly(om, pt[0], pt[1])) { t0 = t0 || t; if (avstandTilOmriss(pt, om) >= klar) tk = t; } }
   /* hempe og bånd sitter i kanten, ved siden av spissen, og går rett ned */
   var hx = 15, hy = 0; om.forEach(function (a, i) { var c = om[(i + 1) % om.length]; if ((a[0] - hx) * (c[0] - hx) <= 0 && a[0] !== c[0]) hy = Math.max(hy, a[1] + (c[1] - a[1]) * (hx - a[0]) / (c[0] - a[0])); });
   var hempe = erLukkhempe(type), ved = function (d) { return hempe ? [hx, hy - d] : paa(t0 + d); };
-  return { W: W, H: H, luft: luft, vend: vend, w: w, dyp: dyp, hj: hj, om: om, maksR: maksR, type: type, passer: type === 'ingen' || hempe || !!tk, fra: tk ? tk - t0 : 13, ved: ved, hy: hy,
+  return { W: W, H: H, luft: luft, vend: vend, w: w, dyp: dyp, hj: hj, om: om, maksR: maksR, type: type, passer: type === 'ingen' || hempe || !!tk, fra: tk ? tk - t0 : 13, ved: ved, hy: hy, lukk: tk ? paa(tk + state.details.lukning.inn) : null,
     /* klaffene lagt ned over forsiden: venstre og høyre */
     venstre: om.map(function (a) { return [luft + a[0], a[1] - vend]; }), hoyre: om.map(function (a) { return [W - luft - a[0], a[1] - vend]; }) };
 }
@@ -9715,6 +9725,7 @@ function figur3D(state, aapen) {
     if (bk) { var lokk = { O: [0, 0, 0], U: [1, 0, 0], V: [0, 0, 1] }; legg(lokk, rekt(B, dz)); [-bx.v / 2, bx.v / 2].forEach(function (y) { strek(lokk, [[0, dz / 2 + y], [B, dz / 2 + y]], 'laas'); }); }
   } else if (erLiten(state)) {
     /* to flate sider og klaffer som åpnes hver for seg */
+    if (aapen < 0.05) ferdigFigur(state).hel.forEach(function (l) { linjer.push({ p: l.map(function (q) { return [q[0], q[1], 5]; }), farge: 'lukking' }); }); /* lukkingen sett utenpå når den er lukket */
     var runde = b.type === 'rund', mk = runde ? rundMaal(state) : kryssMaal(state), Wk = runde ? mk.D : B, zk = 1.5, forR2 = { O: [0, 0, zk], U: [1, 0, 0], V: [0, 1, 0] }, bakR2 = { O: [Wk, 0, -zk], U: [-1, 0, 0], V: [0, 1, 0] };
     var fKl = function (nr, pk, dd, om2, y) { var o1 = runde ? aapen : Math.max(0, Math.min(1, 2 * aapen - (nr ? 0 : 1))), R = brettRamme({ O: [0, 0, zk + 1.2 + (nr ? 1.6 : 0)], U: [1, 0, 0], V: [0, 1, 0] }, [0, y], [Wk, y], PI * 0.85 * o1); legg(R, pk); pynt(R, dd, pk, om2); };
     var side = function (p) { p.forEach(function (a, i) { var c = p[(i + 1) % p.length]; if (lengde(a, c) > 0.05) flater.push({ p: [[a[0], a[1], zk], [c[0], c[1], zk], [c[0], c[1], -zk], [a[0], a[1], -zk]], n: utover(enhetsvektor(minus(c, a))).concat([0]), farge: 'ytter' }); }); };
@@ -16191,10 +16202,27 @@ ORDLISTER = {
 "Sy rundt kanten med tett sikksakk, eller med knapphullssting for hånd.": "Sy rundt om kanten med tæt zigzag eller med knaphulssting i hånden.",
 "Broderiet: broder i ruten mens stoffet ennå er flatt.": "Broderiet: broder i feltet, mens stoffet stadig er fladt.",
 "I broderimaskin legger du stabilisator under, og setter midten av rammen på krysset.": "På broderimaskine lægger du stabilisator under og sætter midten af rammen på krydset.",
-"Vinylen: speilvend designet før du skjærer det.": "Vinylen: spejlvend designet, før du skærer det.",
+"Vinylen: speilvend designet før du skjærer det, hvis det står på pakken.": "Vinylen: spejlvend designet, før du skærer det, hvis det står på pakken.",
 "Legg det midt i ruten på et stoff som er strøket glatt, og press det fast med den varmen og tiden som står på pakken.": "Læg det midt i feltet på et stof, der er strøget glat, og pres det fast med den varme og tid, der står på pakken.",
 "Etterpå presser du bare fra vrangen eller med et pressetøy over.": "Bagefter presser du kun fra vrangen eller med et presseklæde over.",
-"Pynten: fest den i ruten på ytterstoffet nå, mens du kommer til fra vrangen.": "Pynten: fæst den i feltet på yderstoffet nu, mens du kan komme til fra vrangen."
+"Pynten: fest den i ruten på ytterstoffet nå, mens du kommer til fra vrangen.": "Pynten: fæst den i feltet på yderstoffet nu, mens du kan komme til fra vrangen.",
+"Stropp med trykknapp": "Strop med trykknap",
+"Lukkingen, flytt langs kanten": "Lukningen, flyt langs kanten",
+"Minus flytter opp eller mot venstre på mønsteret.": "Minus flytter op eller mod venstre på mønstret.",
+"Gjør det samme med den andre klaffen.": "Gør det samme med den anden klap.",
+"Knappen kommer for langt ned på forsiden.": "Knappen kommer for langt ned på forsiden.",
+"Gjør klaffene kortere, eller lommeboken høyere.": "Gør klapperne kortere eller pungen højere.",
+"Sett i magnetlåsene, på klaffene og på forsiden.": "Sæt magnetlåsene i, på klapperne og på forsiden.",
+"Sett i magnetlåsene, på klaffen og på forsiden.": "Sæt magnetlåsen i, på klappen og på forsiden.",
+"Sett i magnetlåsen, den ene delen på klaffen og den andre ved merket i den andre enden.": "Sæt magnetlåsen i, den ene del på klappen og den anden ved mærket i den anden ende.",
+"Sy knappen på forsiden ved merket, bare gjennom ytterstoffet.": "Sy knappen på forsiden ved mærket, kun gennem yderstoffet.",
+"Legg hempen dobbelt.": "Læg stroppen dobbelt.",
+"Brett inn den ene kortsiden på stroppen, og sy den sammen.": "Buk den ene kortside på stroppen ind, og sy den sammen.",
+"Fest den andre kortsiden i sømrommet ved merket på baksiden, med stroppen inn mot midten.": "Hæft den anden kortside i sømrummet ved mærket på bagsiden, med stroppen ind mod midten.",
+"Sett den ene delen av trykknappen på forsiden ved merket, bare gjennom ytterstoffet.": "Sæt den ene del af trykknappen på forsiden ved mærket, kun gennem yderstoffet.",
+"Sett den andre delen av trykknappen i enden av stroppen.": "Sæt den anden del af trykknappen i enden af stroppen.",
+"Lukkingen sitter for langt inn.": "Lukningen sidder for langt inde.",
+"Flytt den nærmere kanten.": "Flyt den tættere på kanten."
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -20727,10 +20755,27 @@ ORDLISTER = {
 "Sy rundt kanten med tett sikksakk, eller med knapphullssting for hånd.": "Sy runt kanten med tät sicksack eller med knapphålsstygn för hand.",
 "Broderiet: broder i ruten mens stoffet ennå er flatt.": "Broderiet: brodera i rutan medan tyget fortfarande är platt.",
 "I broderimaskin legger du stabilisator under, og setter midten av rammen på krysset.": "I broderimaskin lägger du stabilisering under och sätter ramens mitt på krysset.",
-"Vinylen: speilvend designet før du skjærer det.": "Vinylen: spegelvänd designen innan du skär den.",
+"Vinylen: speilvend designet før du skjærer det, hvis det står på pakken.": "Vinylen: spegelvänd designen innan du skär den, om det står på förpackningen.",
 "Legg det midt i ruten på et stoff som er strøket glatt, og press det fast med den varmen og tiden som står på pakken.": "Lägg den mitt i rutan på ett slätstruket tyg och pressa fast den med den värme och tid som står på förpackningen.",
 "Etterpå presser du bare fra vrangen eller med et pressetøy over.": "Efteråt pressar du bara från avigsidan eller med en pressduk över.",
-"Pynten: fest den i ruten på ytterstoffet nå, mens du kommer til fra vrangen.": "Dekoren: fäst den i rutan på yttertyget nu, medan du kommer åt från avigsidan."
+"Pynten: fest den i ruten på ytterstoffet nå, mens du kommer til fra vrangen.": "Dekoren: fäst den i rutan på yttertyget nu, medan du kommer åt från avigsidan.",
+"Stropp med trykknapp": "Rem med tryckknapp",
+"Lukkingen, flytt langs kanten": "Stängningen, flytta längs kanten",
+"Minus flytter opp eller mot venstre på mønsteret.": "Minus flyttar uppåt eller åt vänster på mönstret.",
+"Gjør det samme med den andre klaffen.": "Gör likadant med den andra klaffen.",
+"Knappen kommer for langt ned på forsiden.": "Knappen hamnar för långt ner på framsidan.",
+"Gjør klaffene kortere, eller lommeboken høyere.": "Gör klaffarna kortare eller plånboken högre.",
+"Sett i magnetlåsene, på klaffene og på forsiden.": "Sätt i magnetlåsen, på klaffarna och på framsidan.",
+"Sett i magnetlåsene, på klaffen og på forsiden.": "Sätt i magnetlåset, på klaffen och på framsidan.",
+"Sett i magnetlåsen, den ene delen på klaffen og den andre ved merket i den andre enden.": "Sätt i magnetlåset, den ena delen på klaffen och den andra vid märket i den andra änden.",
+"Sy knappen på forsiden ved merket, bare gjennom ytterstoffet.": "Sy fast knappen på framsidan vid märket, bara genom yttertyget.",
+"Legg hempen dobbelt.": "Lägg öglan dubbel.",
+"Brett inn den ene kortsiden på stroppen, og sy den sammen.": "Vik in remmens ena kortsida och sy ihop den.",
+"Fest den andre kortsiden i sømrommet ved merket på baksiden, med stroppen inn mot midten.": "Fäst den andra kortsidan i sömsmånen vid märket på baksidan, med remmen in mot mitten.",
+"Sett den ene delen av trykknappen på forsiden ved merket, bare gjennom ytterstoffet.": "Sätt den ena delen av tryckknappen på framsidan vid märket, bara genom yttertyget.",
+"Sett den andre delen av trykknappen i enden av stroppen.": "Sätt den andra delen av tryckknappen i änden av remmen.",
+"Lukkingen sitter for langt inn.": "Stängningen sitter för långt in.",
+"Flytt den nærmere kanten.": "Flytta den närmare kanten."
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -25263,10 +25308,27 @@ ORDLISTER = {
 "Sy rundt kanten med tett sikksakk, eller med knapphullssting for hånd.": "Nähe um den Rand mit dichtem Zickzack oder von Hand mit Knopflochstich.",
 "Broderiet: broder i ruten mens stoffet ennå er flatt.": "Stickerei: im Feld sticken, solange der Stoff noch flach ist.",
 "I broderimaskin legger du stabilisator under, og setter midten av rammen på krysset.": "Mit der Stickmaschine Stickvlies unterlegen und die Mitte des Rahmens auf das Kreuz setzen.",
-"Vinylen: speilvend designet før du skjærer det.": "Folie: Motiv vor dem Schneiden spiegeln.",
+"Vinylen: speilvend designet før du skjærer det, hvis det står på pakken.": "Die Folie: Spiegle das Motiv vor dem Schneiden, wenn es auf der Packung steht.",
 "Legg det midt i ruten på et stoff som er strøket glatt, og press det fast med den varmen og tiden som står på pakken.": "Lege es in die Mitte des Feldes auf glatt gebügelten Stoff und presse es mit der auf der Packung angegebenen Temperatur und Zeit auf.",
 "Etterpå presser du bare fra vrangen eller med et pressetøy over.": "Danach nur noch von links oder mit einem Bügeltuch bügeln.",
-"Pynten: fest den i ruten på ytterstoffet nå, mens du kommer til fra vrangen.": "Verzierung: jetzt im Feld auf dem Außenstoff befestigen, solange du von links herankommst."
+"Pynten: fest den i ruten på ytterstoffet nå, mens du kommer til fra vrangen.": "Verzierung: jetzt im Feld auf dem Außenstoff befestigen, solange du von links herankommst.",
+"Stropp med trykknapp": "Riegel mit Druckknopf",
+"Lukkingen, flytt langs kanten": "Verschluss, entlang der Kante verschieben",
+"Minus flytter opp eller mot venstre på mønsteret.": "Minus verschiebt nach oben oder nach links auf dem Schnittmuster.",
+"Gjør det samme med den andre klaffen.": "Mache dasselbe mit der anderen Klappe.",
+"Knappen kommer for langt ned på forsiden.": "Der Knopf sitzt zu weit unten auf der Vorderseite.",
+"Gjør klaffene kortere, eller lommeboken høyere.": "Mache die Klappen kürzer oder die Geldbörse höher.",
+"Sett i magnetlåsene, på klaffene og på forsiden.": "Bringe die Magnetverschlüsse an den Klappen und an der Vorderseite an.",
+"Sett i magnetlåsene, på klaffen og på forsiden.": "Bringe den Magnetverschluss an der Klappe und an der Vorderseite an.",
+"Sett i magnetlåsen, den ene delen på klaffen og den andre ved merket i den andre enden.": "Bringe den Magnetverschluss an, einen Teil an der Klappe und den anderen an der Markierung am anderen Ende.",
+"Sy knappen på forsiden ved merket, bare gjennom ytterstoffet.": "Nähe den Knopf an der Markierung auf die Vorderseite, nur durch den Außenstoff.",
+"Legg hempen dobbelt.": "Lege die Schlaufe doppelt.",
+"Brett inn den ene kortsiden på stroppen, og sy den sammen.": "Schlage eine kurze Seite des Riegels ein und nähe ihn zusammen.",
+"Fest den andre kortsiden i sømrommet ved merket på baksiden, med stroppen inn mot midten.": "Befestige die andere kurze Seite in der Nahtzugabe an der Markierung auf der Rückseite, mit dem Riegel zur Mitte hin.",
+"Sett den ene delen av trykknappen på forsiden ved merket, bare gjennom ytterstoffet.": "Bringe einen Teil des Druckknopfs an der Markierung auf der Vorderseite an, nur durch den Außenstoff.",
+"Sett den andre delen av trykknappen i enden av stroppen.": "Bringe den anderen Teil des Druckknopfs am Ende des Riegels an.",
+"Lukkingen sitter for langt inn.": "Der Verschluss sitzt zu weit innen.",
+"Flytt den nærmere kanten.": "Verschiebe ihn näher zur Kante."
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -29799,10 +29861,27 @@ ORDLISTER = {
 "Sy rundt kanten med tett sikksakk, eller med knapphullssting for hånd.": "Sew around the edge with a dense zigzag, or with blanket stitch by hand.",
 "Broderiet: broder i ruten mens stoffet ennå er flatt.": "The embroidery: embroider inside the box while the fabric is still flat.",
 "I broderimaskin legger du stabilisator under, og setter midten av rammen på krysset.": "On an embroidery machine, put stabilizer underneath and set the center of the hoop on the cross.",
-"Vinylen: speilvend designet før du skjærer det.": "The vinyl: mirror the design before cutting it.",
+"Vinylen: speilvend designet før du skjærer det, hvis det står på pakken.": "The vinyl: mirror the design before you cut it if the package says so.",
 "Legg det midt i ruten på et stoff som er strøket glatt, og press det fast med den varmen og tiden som står på pakken.": "Place it in the middle of the box on smoothly ironed fabric, and press it on with the heat and time given on the package.",
 "Etterpå presser du bare fra vrangen eller med et pressetøy over.": "Afterwards, press only from the wrong side or with a pressing cloth on top.",
-"Pynten: fest den i ruten på ytterstoffet nå, mens du kommer til fra vrangen.": "The decoration: attach it inside the box on the outer fabric now, while you can reach the wrong side."
+"Pynten: fest den i ruten på ytterstoffet nå, mens du kommer til fra vrangen.": "The decoration: attach it inside the box on the outer fabric now, while you can reach the wrong side.",
+"Stropp med trykknapp": "Strap with snap",
+"Lukkingen, flytt langs kanten": "Closure, move along the edge",
+"Minus flytter opp eller mot venstre på mønsteret.": "Minus moves it up or left on the pattern.",
+"Gjør det samme med den andre klaffen.": "Do the same with the other flap.",
+"Knappen kommer for langt ned på forsiden.": "The button ends up too far down on the front.",
+"Gjør klaffene kortere, eller lommeboken høyere.": "Make the flaps shorter or the pouch taller.",
+"Sett i magnetlåsene, på klaffene og på forsiden.": "Attach the magnetic snaps to the flaps and the front.",
+"Sett i magnetlåsene, på klaffen og på forsiden.": "Attach the magnetic snap to the flap and the front.",
+"Sett i magnetlåsen, den ene delen på klaffen og den andre ved merket i den andre enden.": "Attach the magnetic snap, one part on the flap and the other at the mark at the other end.",
+"Sy knappen på forsiden ved merket, bare gjennom ytterstoffet.": "Sew the button to the front at the mark, through the outer fabric only.",
+"Legg hempen dobbelt.": "Fold the loop in half.",
+"Brett inn den ene kortsiden på stroppen, og sy den sammen.": "Turn in one short end of the strap, and sew the strap together.",
+"Fest den andre kortsiden i sømrommet ved merket på baksiden, med stroppen inn mot midten.": "Attach the other short end in the seam allowance at the mark on the back, with the strap pointing towards the middle.",
+"Sett den ene delen av trykknappen på forsiden ved merket, bare gjennom ytterstoffet.": "Attach one part of the snap to the front at the mark, through the outer fabric only.",
+"Sett den andre delen av trykknappen i enden av stroppen.": "Attach the other part of the snap to the end of the strap.",
+"Lukkingen sitter for langt inn.": "The closure is too far in.",
+"Flytt den nærmere kanten.": "Move it closer to the edge."
 }
 };
 /* KJERNE SLUTT */

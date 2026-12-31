@@ -32,3 +32,10 @@ test('plass til pynt: to plasser på samme side dekker ikke hverandre, og for st
 test('broderimotivet får plass på en side som finnes, på alle modeller med en hel side', () => {
   for (const m of modeller) if (!UTEN.includes(m.at(-1)[1])) for (const flate of k.flaterPaa(lag(m))) { const s = lag(m, ['details.motiv.type', 'hjerte'], ['details.motiv.stoerrelse', 15], ['details.motiv.flate', flate]); assert.ok(k.bygg(s).deler.some((d) => d.motiv.length), navn(m) + ' ' + flate); }
 });
+test('plassen starter der den får plass, på alle modeller i avdelingene', () => {
+  const f = k.FELT.find((x) => x.sti === 'details.plass.til');
+  for (const m of ['klaff', 'konvolutt', 'glidelaas', 'snorepose', 'kryss', 'rund', 'kort', 'boks', 'kome', 'boeyle']) {
+    const s = k.lag(['nivaa', 'erfaren'], ['base.type', m]); s.details.plass.til = 'merke'; f.etter(s);
+    assert.ok(k.bygg(s).deler.some((d) => d.symboler.some((y) => y.plass === 'plass')), m);
+  }
+});

@@ -8,6 +8,12 @@ I boksen for lukking kan du sette den lenger inn fra kanten, flytte den til side
 
 De små modellene, som skål, permetui og baklomme, har trykknapp, knapp og knapphull, knapp og hempe, magnetlås, borrelås og knytebånd.
 
+Kryssende klaffer, rund myntlommebok og syskrin har de samme lukkingene. På kryssende klaffer sitter det én på hver klaff.
+
+Nålebok, bokomslag og kortlommebok lukkes fra baksiden, rundt den åpne kanten og over på forsiden: med strikk, knytebånd, hempe eller en stropp med trykknapp. Den kan flyttes langs kanten. Det kan også lukkingen på rulleetuiet.
+
+Modellene med glidelås, løpegang eller bøyle lukkes med den, og har derfor ikke dette valget.
+
 ## Enkle
 
 - **Trykknapp, knapp, borrelås og snor** er som før.
