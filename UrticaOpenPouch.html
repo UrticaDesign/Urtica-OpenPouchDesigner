@@ -6556,7 +6556,7 @@ function idMaal(s) { var q = s.base.smaa.idlomme, st = q.vei === 'staa', kb = st
 /* Skålen: bunnen er en geometrisk form, og sidene er like høye hele veien rundt. par er de to punktene som møtes der kanten klemmes sammen,
    i hvert hjørne eller jevnt rundt en sirkel. Hvert punkt har plassen p og punktet rett ut på kanten. */
 function skaalMaal(state, radius) {
-  var q = state.base.smaa.skaal, h = q.kant, e = 13 + state.details.lukning.inn, a = q.flytt, r = radius === undefined ? q.radius : radius, varsler = [], par = [], brett = [], sider = [], om, vreng, W, L, i, n, bunn, knapper = ['knyte', 'stoffhempe', 'snorhempe'].indexOf(q.lukk) < 0;
+  var q = state.base.smaa.skaal, h = q.kant, e = 13 + state.details.lukning.inn, a = q.flytt, r = radius === undefined ? q.radius : radius, varsler = [], par = [], brett = [], sider = [], maksR = 120, om, vreng, W, L, i, n, bunn, knapper = ['knyte', 'stoffhempe', 'snorhempe'].indexOf(q.lukk) < 0;
   if (q.form === 'sirkel') {
     var R = q.lengde / 2, Y = R + h, c = [Y, Y]; n = q.klem; W = L = 2 * Y; bunn = [h, h, W - h, L - h]; om = lagOmriss([[0, 0, Y], [W, 0, Y], [W, W, Y], [0, W, Y]]);
     var paa = function (ra, v) { return [c[0] + ra * Math.cos(v), c[1] + ra * Math.sin(v)]; }, dv = function (u) { return (Math.PI * u / n + a) / (R + u); };
@@ -6570,6 +6570,7 @@ function skaalMaal(state, radius) {
     ytre = Q.map(function (p, j) { var u = N[(j + n - 1) % n], w = N[j]; return pluss(p, pluss(u, w, 1), h / (1 + prikk(u, w))); });
     var b = polyRamme(ytre), fl = function (p) { return [p[0] - b[0], p[1] - b[1]]; };
     Q = Q.map(fl); ytre = ytre.map(fl); W = b[2] - b[0]; L = b[3] - b[1];
+    maksR = 0.499 * minstAv(ytre.map(function (p, j) { return lengde(p, ytre[(j + 1) % n]); })) / Math.tan(Math.PI / n); r = Math.min(r, maksR); /* to buer møtes midt på siden */
     om = lagOmriss(ytre.map(function (p) { return [p[0], p[1], r]; }));
     var ut = function (p, nn) { var t = 0; while (t < h && innenforPoly(om.pkt, p[0] + nn[0] * (t + 0.25), p[1] + nn[1] * (t + 0.25))) t += 0.25; return pluss(p, nn, Math.min(h, t + 0.125 > h - 0.3 ? h : t)); };
     Q.forEach(function (p, j) {
@@ -6590,12 +6591,12 @@ function skaalMaal(state, radius) {
   if (h - e < 6) varsler.push('Sidene er for lave til å ha lukkingen så langt inn. Gjør sidene høyere.');
   else if (knapper && mellom < 13) varsler.push('Det er ikke plass til to knapper ved siden av hverandre i hjørnet. Gjør sidene høyere, eller flytt dem lenger fra hjørnet.');
   if (par.length && a * 2 + 14 > (sider[0].l || Infinity)) varsler.push('Lukkingene er for nær hverandre på sidene. Flytt dem nærmere hjørnet.');
-  return { om: om, W: W, L: L, par: par, brett: brett, sider: sider, vreng: vreng, varsler: varsler, fri: fri, e: e, bunn: bunn, l: bunn[2] - bunn[0], b: bunn[3] - bunn[1] };
+  return { om: om, W: W, L: L, par: par, brett: brett, sider: sider, vreng: vreng, varsler: varsler, fri: fri, maksR: maksR, e: e, bunn: bunn, l: bunn[2] - bunn[0], b: bunn[3] - bunn[1] };
 }
 /* Største avrunding som lar lukkingen sitte på stoffet */
 function skaalMaksRadius(s) {
   if (s.base.smaa.skaal.form === 'sirkel') return 120;
-  for (var r = 120; r > 10; r -= 2) if (skaalMaal(s, r).fri >= 9) return r;
+  for (var r = Math.min(120, Math.floor(skaalMaal(s).maksR)); r > 10; r -= 2) if (skaalMaal(s, r).fri >= 9) return r;
   return 10;
 }
 /* Skålen i rommet når den er klemt sammen: sidene står rett opp, og stoffet i hjørnene danner ører. reist er 1 når den er ferdig og 0 når den ligger flat.
