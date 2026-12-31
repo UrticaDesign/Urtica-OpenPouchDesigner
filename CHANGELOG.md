@@ -1,5 +1,10 @@
 # Endringer
 
+## v0.57.0 (2026-12-31)
+
+- Vrengeåpningen kan flyttes langs kanten, og lengden kan være opptil 200 mm. Merket på mønsteret og sømmene i broderirammen følger med. Den holder seg unna hjørner, løpeganger og bretter.
+- På lommeboken med klaff kan den ligge på hver av sidene av forsiden eller øverst. På skålen velger du hvilken av de fire kantene den ligger på.
+
 ## v0.56.0 (2026-12-31)
 
 - Figur med glidelås er én modell med ti figurer: hjerte, løvblad, tekopp, ugle, monster, katt, bjørn, kanin, frosk og geometrisk form. Egne modeller for monster og ugle er borte fra listen, men gamle design åpnes som før.
