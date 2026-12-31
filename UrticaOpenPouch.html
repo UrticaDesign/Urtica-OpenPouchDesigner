@@ -2832,8 +2832,9 @@ function delingsdata(s) {
   delete o.ui; delete o.enhet; /* visning og enhet er mottakerens egne valg */
   if (!harTegning(s)) delete o.details.tegning;
   /* bare målene til den lille modellen som er i bruk, så koden blir kort. De andre får standardmålene når koden åpnes. */
-  if (o.base.type !== 'smaa') delete o.base.smaa;
-  else Object.keys(o.base.smaa).forEach(function (k) { if (k !== 'slag' && k !== o.base.smaa.slag) delete o.base.smaa[k]; });
+  /* det samme gjelder målene til de andre basene med egne mål */
+  ['kryss', 'rund', 'skrin', 'omslag', 'kome', 'azuma', 'hakoseko', 'rull', 'boeyle', 'smaa'].forEach(function (k) { if (o.base.type !== k) delete o.base[k]; });
+  if (o.base.smaa) Object.keys(o.base.smaa).forEach(function (k) { if (k !== 'slag' && k !== o.base.smaa.slag) delete o.base.smaa[k]; });
   if (o.base.smaa && o.base.smaa.figur && !o.base.smaa.figur.ansikt.egen) delete o.base.smaa.figur.ansikt; /* uendret ansikt lages på nytt fra figuren */
   return o;
 }
