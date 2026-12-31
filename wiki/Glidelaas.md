@@ -32,11 +32,30 @@ Merkene er med på skjermen, i PDF-en og i filen til penplotteren. Glidelåslomm
 | Spiral (nylon) | Alt, også runde hjørner | Tåler lite varme |
 | Støpt plast | Rette kanter | Stiv, så den kan ikke velges rundt hjørner |
 | Metall | Når den skal være sterk | Nålen må aldri treffe tennene |
+| Gjenbrukt bukseglidelås | Når du vil bruke en lås fra en gammel bukse | Ofte kort, så den kan trenge stoffender |
 | Usynlig | Glidelås midt på eller i overkanten | Trenger egen trykkfot, og fôret sys på etterpå |
 
 Tallet på glidelåsen er omtrent bredden på tennene i millimeter. Nr. 3 er standard i appen.
 
 Delbare glidelåser, som på jakker, passer ikke til disse modellene. Der må enden holdes sammen.
+
+## Glidelås fra en gammel bukse
+
+Velg typen «Gjenbrukt bukseglidelås», og skriv inn målene. Tegningene i appen viser hva du måler:
+
+- **Lengden:** lukk låsen, og mål fra toppen av glideren til enden av den nederste stopperen.
+- **Bredden på hele glidelåsen:** tvers over, fra den ene ytterkanten av båndet til den andre.
+- **Bredden på tennene:** tvers over tennene når låsen er lukket.
+
+Appen sier om den passer, hvor mye den skal kortes, eller hvor lange stoffendene må være.
+
+1. Sprett låsen forsiktig av. Ta med hele båndet i begge ender.
+2. Fjern trådrestene, og press båndet flatt på vrangen med svak varme.
+3. Åpne og lukk den noen ganger, og se at tennene griper.
+4. Er stopperen øverst borte, syr du 5–10 sting over tennene der. Ellers kan glideren gli av.
+5. Velg om tennene er av metall eller spiral. Det avgjør hvordan låsen kortes.
+
+Rådene her er egne forslag, og ikke prøvesydd.
 
 ## Mål lengden
 
@@ -80,8 +99,12 @@ Skal enden inn i et stoffende, klipper du rett utenfor stingene.
 
 Har du en glidelås som er for kort, velger du «Jeg har en glidelås fra før», skriver lengden og slår på stoffender. Appen regner ut hvor lange stoffendene må være.
 
-- **Én bit, brettet over enden:** den raskeste.
-- **To biter, sydd på og vendt:** penere på innsiden.
+- **Én bit, brettet over enden:** den letteste, med én søm i hver ende. Den er standard.
+- **Bånd, brettet over enden:** samme måte, men med et ferdig bånd i stedet for stoff.
+- **Én bit, foldet rundt enden:** enden av låsen ligger skjult mellom lagene, så den er pen på begge sider.
+- **To biter, sydd på og vendt:** penest, men flest sømmer.
+
+Hvilken som er lettest, er vår egen vurdering. [Sew Guide](https://sewguide.com/how-to-finish-zipper-ends-5-ways/) viser flere måter å gjøre endene ferdige på.
 
 Stoffendene holder også den tykke enden av låsen ute av sidesømmen.
 

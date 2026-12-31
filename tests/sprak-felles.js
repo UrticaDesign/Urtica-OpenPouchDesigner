@@ -92,6 +92,11 @@ module.exports = (kode) => test('språk: ingen norsk tekst står igjen i skjema,
     for (const e of [['base.type', 'klaff'], ['base.type', 'kome'], ['base.type', 'snorepose']]) k.grepPunkter(d(e)).forEach((g) => k.t(g.navn));
     for (const slag of ['figur', 'skaal']) k.grepPunkter(d(['base.type', 'smaa'], ['base.smaa.slag', slag])).forEach((g) => k.t(g.navn));
     for (const x of ['Dra for å endre målet', 'Appen regner ut', 'Endre målene her eller i verktøyboksene. Mønsteret og 3D-modellen følger med.', 'Du kan også dra i de grønne punktene på mønsteret.']) k.t(x);
+    /* bukseglidelås: passer, for kort og forlenget */
+    for (const tenner of ['metall', 'spiral']) for (const [L, ende] of [[600, false], [600, true], [120, false], [120, true]]) { const s = d(['base.type', 'glidelaas'], ['details.laas.type', 'bukse'], ['details.laas.tenner', tenner], ['details.laas.egenLengde', L], ['base.glidelaas.endestykker', ende]); k.syrekkefolge(s).forEach((x) => k.t(x)); k.t(k.laasRaad(s)); k.t(k.laasRegning(s)); k.bygg(s).info.forEach((v) => k.t(v[0])); }
+    k.t(k.LAASFORKLARING.bukse); Object.values(k.ENDEFORKLARING).forEach((x) => k.t(x)); k.FELT.forEach((f) => f.forklar && k.t(f.forklar));
+    for (const form of Object.keys(k.ENDEFORM)) { const s = d(['base.type', 'glidelaas'], ['details.laas.type', 'bukse'], ['details.laas.egenLengde', 90], ['base.glidelaas.endestykker', true], ['details.laas.endeform', form]); k.syrekkefolge(s).forEach((x) => k.t(x)); k.bygg(s).info.forEach((v) => k.t(v[0])); }
+    for (const enhet of ['cm', 'mm']) for (const [b, tann] of [[18, 3], [14, 10]]) k.t(k.laasSmalTekst(d(['enhet', enhet], ['base.type', 'glidelaas'], ['details.laas.type', 'bukse'], ['details.laas.baandbredde', b], ['details.laas.tannbredde', tann])));
     const mangler = Object.keys(k.MANGLER);
     k.settSpraak('nb');
     assert.deepEqual(mangler, [], kode);

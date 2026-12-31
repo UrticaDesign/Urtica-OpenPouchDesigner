@@ -3,7 +3,7 @@ const E = ['nivaa', 'erfaren'], laas = (...l) => k.lag(E, ['base.type', 'glidela
 const modeller = { ett: [], todelt: [['base.glidelaas.ettStykke', false]], skraa: [['base.hoyde', 200], ['base.glidelaas.skraa', 60]], rundet: [['base.hoyde', 140], ['base.glidelaas.form', 'rundet']], kant: [['base.glidelaas.plass', 'kant']], dekk: [['base.glidelaas.plass', 'kant'], ['base.glidelaas.dekkbredde', 14]], brett: [['base.glidelaas.plass', 'kant'], ['base.glidelaas.brettIBunn', true]], to: [['base.glidelaas.plass', 'to']], tre: [['base.glidelaas.plass', 'tre']], boks: [['base.type', 'boks'], ['base.hoyde', 60]] };
 test('glidelås: hver kant låsen sys på har merker, like langt på begge sider, innenfor sømrommet', () => {
   for (const [navn, m] of Object.entries(modeller)) for (const type of Object.keys(k.LAASTYPE)) for (const ender of [false, true]) {
-    const s = laas(...m, ['details.laas.type', type], ['base.glidelaas.endestykker', ender]), b = k.bygg(s), l = b.deler.flatMap((d) => (d.laas || []).map((x) => ({ x, d }))), hva = [navn, type, ender].join(' ');
+    const s = laas(...m, ['details.laas.type', type], ['details.laas.egenLengde', 1000], ['base.glidelaas.endestykker', ender]), b = k.bygg(s), l = b.deler.flatMap((d) => (d.laas || []).map((x) => ({ x, d }))), hva = [navn, type, ender].join(' ');
     assert.equal(b.varsler.length, 0, hva + b.varsler);
     assert.equal(l.reduce((n, q) => n + (q.d.antall.ytter > 1 ? 2 : 1), 0), 2, hva);
     const langt = l.map((q) => k.linjeLengde(q.x.linjer[0])); assert.ok(Math.abs(Math.max(...langt) - Math.min(...langt)) < 6, hva);

@@ -62,6 +62,7 @@ main{display:grid;grid-template-columns:auto minmax(0,1fr);height:calc(100vh - v
 input[type=checkbox]{width:18px;height:18px;margin:2px 0 0;accent-color:var(--blaa);flex:none}
 input[type=range]{width:100%;margin:4px 0 0;accent-color:var(--blaa)}
 input[aria-invalid=true]{border-color:#c0392b;background:#fdecec}
+.maaltegning{display:grid;grid-template-columns:minmax(110px,2fr) 3fr;gap:10px;align-items:center;font-size:.8rem;margin:4px 0}.maaltegning svg{width:100%;height:auto}.maaltegning p{margin:0}
 .hint{font-size:.78rem;color:var(--myk);margin:2px 0 0}
 body.erfaren .hint{display:none}
 .hurtig{display:flex;gap:6px;margin-top:4px}
@@ -796,7 +797,7 @@ html.installert.full main{height:calc(100dvh - max(env(safe-area-inset-top),12px
    Hver base er én funksjon: innstillinger inn, mønsterdeler ut.
    Alle mål er i mm. y peker nedover, og omriss går med klokken.
    ============================================================ */
-var UOPD_VERSJON = 'v0.59.0';
+var UOPD_VERSJON = 'v0.60.0';
 var APPNAVN = 'UrticaOpenPouch';
 /* Der den offentlige utgaven ligger. Delingslenker peker hit, så adressen må virke så lenge noen har en slik lenke.
    Til og med v0.54.0 var den /Urtica-OpenPouchDesigner/Urtica_OpenPouchDesigner.html. Den adressen virker ikke lenger. Koden etter #d= gjør det. */
@@ -970,7 +971,7 @@ function standardState() {
       merke: { side: 'ingen', slag: 'stoff', bredde: 20, ut: 15, fra: 40 }, nokkel: { side: 'ingen', bredde: 10, lengde: 50, fra: 15 },
       hemmelig: { type: 'ingen', side: 'hoyre', aapning: 90, dybde: 80, lukking: 'ingen' },
       blonde: { paa: false, bredde: 15 },
-      laas: { type: 'spiral', nr: '3', meter: false, egen: false, egenLengde: 200, endeform: 'brett', ende: 10, lukk: 'hoyre', drag: 'ingen', draglengde: 40, fot: 'auto', maskin: 'annet' },
+      laas: { type: 'spiral', tenner: 'metall', tannbredde: 5, baandbredde: 32, nr: '3', meter: false, egen: false, egenLengde: 200, endeform: 'brett', ende: 10, lukk: 'hoyre', drag: 'ingen', draglengde: 40, fot: 'auto', maskin: 'annet' },
       dekor: { linjer: 'ingen', avstand: 25, naar: 'del', krympAuto: true, krymp: 3, monn: 25, felt: 'ingen' },
       sashiko: { motiv: 'ingen', flate: 'alt', paa: { klaff: 'samme', bakside: 'samme', forside: 'samme', begge: 'samme', side: 'samme', bunn: 'samme', annet: 'samme' }, skjoet: false, skjoetbredde: 25, lomme: 'ingen', stoerrelse: 30, tilpass: true, drei: 0, flyttX: 0, flyttY: 0, traad: 1,
         linjer: { retning: 0, avstand: 10, gruppe: 1, tett: 4, form: 'boelge', hoyde: 12, lengde: 40, speil: false, fordeling: 'jevn', froe: 1, kryss: 1, vinkel: 90, forskyv: false },
@@ -985,7 +986,7 @@ function standardState() {
       biter: { type: 'ingen', kolonner: 2, rader: 2, maksBredde: 120, maksHoyde: 120, oppsett: 'ruter', stoffer: 1, soemrom: 6, moenster: true },
       hakk: { auto: true, avstand: 10, vev: 'tett', hjorner: true }
     },
-    ui: { ting: { form: 'flat', lengde: 150, bredde: 75, tykkelse: 10, diameter: 30, rom: 10, vei: 'lang' }, utskrift: 'skriver', papir: 'a4', plotterArk: 'a3', kuttMarg: 6.5, bareKlipp: true, projFarge: 'lys', projStrek: 2, projRuter: true, settTrinn: 25, syveiledning: true, medSashiko: true, medBroderi: true, oversiktskart: true, syhandle: true, syklipp: true, systeg: true, sytegning: true, strykhjelp: true, kontrollrute: true, maalSjekk: true, snuDeler: true, broderiFormat: 'dst', brovalg: 'sashiko', sashSpeil: false, sashBare: false,
+    ui: { ting: { form: 'flat', lengde: 150, bredde: 75, tykkelse: 10, diameter: 30, rom: 10, vei: 'lang' }, utskrift: 'skriver', papir: 'a4', plotterArk: 'a3', kuttMarg: 6.5, bareKlipp: true, projFarge: 'lys', projStrek: 2, projRuter: true, settTrinn: 25, laasMaal: false, syveiledning: true, medSashiko: true, medBroderi: true, oversiktskart: true, syhandle: true, syklipp: true, systeg: true, sytegning: true, strykhjelp: true, kontrollrute: true, maalSjekk: true, snuDeler: true, broderiFormat: 'dst', brovalg: 'sashiko', sashSpeil: false, sashBare: false,
       rutenett: true, ruteTall: true, ruteStrek: 'vanlig', linjemaal: false, linjestyrke: 'vanlig',
       vislag: { soem: true, hakk: true, brett: true, dekor: true, broderi: true, tekst: true, maal: true, ark: false, punkter: true },
       stil: { klipp: 'hel', soem: 'stiplet', fjell: 'strekprikk', dal: 'lange', loep: 'prikket', hakk: 'hel', dekor: 'korte', sashiko: 'hel', broderi: 'hel' } }
@@ -1177,8 +1178,8 @@ function friForm(s) { return s.base.type === 'glidelaas' && !laasRundt(s) && gli
 function rettKropp(s) { var g = s.base.glidelaas; return g.sider === 'rett' && g.bunn === 'rett' && g.form !== 'rundet'; }
 /* ---------- Alt om glidelåsen ---------- */
 /* Tallet på glidelåsen er omtrent bredden på tennene i mm. Typene som kan velges, er de som lar seg sy der låsen sitter. */
-var LAASTYPE = { spiral: 'Spiral (nylon)', plast: 'Støpt plast', metall: 'Metall', usynlig: 'Usynlig' };
-var LAASFORKLARING = { spiral: 'Myk og lett å korte av. Den passer overalt, også rundt hjørner.', plast: 'Stive tenner. Den er best på rette kanter.', metall: 'Den sterkeste. Tennene må fjernes med tang når den kortes av.', usynlig: 'Bare en søm er synlig. Den krever egen trykkfot, og fôret sys på etterpå.' };
+var LAASTYPE = { spiral: 'Spiral (nylon)', plast: 'Støpt plast', metall: 'Metall', bukse: 'Gjenbrukt bukseglidelås', usynlig: 'Usynlig' };
+var LAASFORKLARING = { spiral: 'Myk og lett å korte av. Den passer overalt, også rundt hjørner.', plast: 'Stive tenner. Den er best på rette kanter.', metall: 'Den sterkeste. Tennene må fjernes med tang når den kortes av.', bukse: 'Sprettet av en gammel bukse. Du måler lengden selv.', usynlig: 'Bare en søm er synlig. Den krever egen trykkfot, og fôret sys på etterpå.' };
 var LAASDRAG = { ingen: 'Ingen', stoff: 'Stoffstropp', baand: 'Bånd', snor: 'Snor med knute', dusk: 'Dusk', perler: 'Perler på snor', anheng: 'Lite anheng' };
 var LAASFOT = { vanlig: 'Vanlig glidelåsfot', smal: 'Smal, justerbar glidelåsfot', usynlig: 'Fot til usynlig glidelås', standard: 'Bare standardfoten' };
 var FOTFORKLARING = { vanlig: 'Festes til høyre eller venstre for nålen, så foten går ved siden av tennene.', smal: 'Skyves sidelengs og skrus fast. Den kommer nærmest tennene, og er god til tykke lag.', usynlig: 'Har spor under foten som tennene går i. Den brukes bare til usynlig glidelås.', standard: 'Flytt nålen helt til venstre, og la tennene følge venstre side av foten.' };
@@ -1187,16 +1188,19 @@ function visLaas(s) { return s.nivaa === 'erfaren' && harLaas(s); }
 function visFot(s) { return visLaas(s) && s.details.metode.sammen !== 'haand'; }
 function harHovedlaas(s) { return s.base.type === 'glidelaas' || s.base.type === 'boks' || !!smaaLaas(s); }
 function harLaas(s) { return harHovedlaas(s) || FLATELOMMER.some(function (k) { return lommelukking(s, k) === 'glidelaas'; }) || hemtype(s) === 'glidelaas'; }
-function laasUtelukket(s) { return !harHovedlaas(s) ? ['usynlig'] : ithMedLaas(s) ? ['plast', 'metall', 'usynlig'] : smaaLaas(s) ? (SMAA[s.base.smaa.slag].buet ? ['plast', 'usynlig'] : ['usynlig']) : laasRundt(s) ? ['plast', 'usynlig'] : s.base.type === 'boks' || (!laasMidt(s) && s.base.glidelaas.dekkbredde > 0) ? ['usynlig'] : []; }
-function laastype(s) { var v = s.details.laas.type; return laasUtelukket(s).indexOf(v) >= 0 ? 'spiral' : v; }
+function laasUtelukket(s) { return !harHovedlaas(s) ? ['usynlig', 'bukse'] : ithMedLaas(s) ? ['plast', 'metall', 'usynlig', 'bukse'] : smaaLaas(s) ? (SMAA[s.base.smaa.slag].buet ? ['plast', 'usynlig'] : ['usynlig']) : laasRundt(s) ? ['plast', 'usynlig'] : s.base.type === 'boks' || (!laasMidt(s) && s.base.glidelaas.dekkbredde > 0) ? ['usynlig'] : []; }
+function laasvalg(s) { var v = s.details.laas.type; return laasUtelukket(s).indexOf(v) >= 0 ? 'spiral' : v; }
+/* En lås av en gammel bukse har tenner av metall eller spiral, og sys som en slik. Lengden er alltid den brukeren har målt. */
+function laasBukse(s) { return laasvalg(s) === 'bukse'; }
+function laastype(s) { return laasBukse(s) ? s.details.laas.tenner : laasvalg(s); }
 function laasUsynlig(s) { return laastype(s) === 'usynlig'; }
 function laasStiv(s) { return ['plast', 'metall'].indexOf(laastype(s)) >= 0; }
 /* Så mye av glidelåsen som synes mellom sømmene. En usynlig glidelås viser bare en søm. */
 function laasBredde(s) { return laasUsynlig(s) ? 0 : s.base.glidelaas.synligBredde; }
 function kanEnder(s) { return s.base.type === 'glidelaas' && !laasRundt(s) && !laasUsynlig(s) && !ithMedLaas(s); }
 function harEnder(s) { return kanEnder(s) && s.base.glidelaas.endestykker; }
-function laasMeter(s) { return s.details.laas.meter && laastype(s) === 'spiral'; }
-function laasEgen(s) { return s.details.laas.egen && !laasMeter(s) && harHovedlaas(s); }
+function laasMeter(s) { return s.details.laas.meter && laasvalg(s) === 'spiral'; }
+function laasEgen(s) { return (s.details.laas.egen || laasBukse(s)) && !laasMeter(s) && harHovedlaas(s); }
 /* Åpningen glidelåsen sys i, målt langs sømlinjen */
 function laasAapning(s) {
   if (s.base.type === 'boks') return boksMaal(s).X;
@@ -1217,6 +1221,7 @@ function laasTall(s) {
 }
 function laasInfo(s) {
   var m = laasTall(s);
+  if (laasEgen(s) && !laasForKort(s)) return m.slag === 'minst' ? ['Din glidelås', [s.details.laas.egenLengde]] : [m.slag === 'klipp' ? 'Din glidelås, klippes til' : 'Din glidelås, lengde på tennene', [m.maal]];
   if (laasMeter(s)) return ['Glidelås på metervare, klippes til', [m.maal + 25]];
   return [{ klipp: 'Glidelås, klippes til', tenner: 'Glidelås, lengde på tennene', minst: 'Glidelås, minst' }[m.slag], [m.maal]];
 }
@@ -1240,9 +1245,14 @@ function laasRaad(s) {
   return 'Glidelåsen din skal kortes med ' + f(E - m.maal) + '.';
 }
 /* Avstanden fra sømmen til tennene. 2 til 3 mm er målet i håndboken fra Janome. */
-function laasLuft(s) { return (laasBredde(s) - Number(s.details.laas.nr)) / 2; }
+function laasTannbredde(s) { return laasBukse(s) ? s.details.laas.tannbredde : Number(s.details.laas.nr); }
+/* Hele båndet. 32 mm er vårt eget forslag når brukeren ikke har målt sin egen. Båndet må nå 5 mm inn i sømrommet på hver side. */
+function laasBaand(s) { return laasEgen(s) ? s.details.laas.baandbredde : 32; }
+function laasSmal(s) { return laasEgen(s) && !laasUsynlig(s) && laasBaand(s) < laasBredde(s) + 10; }
+function laasSmalTekst(s) { var m = laasBaand(s) - 10; return !laasSmal(s) ? '' : 'Båndet på glidelåsen er for smalt til så mye synlig glidelås. ' + (m >= laasTannbredde(s) + 4 ? 'Sett det synlige til høyst ' + maalTekst(s, [m]) + '.' : 'Bruk en bredere glidelås.'); }
+function laasLuft(s) { return (laasBredde(s) - laasTannbredde(s)) / 2; }
 function laasTrang(s) { return harHovedlaas(s) && !laasUsynlig(s) && laasLuft(s) < 2; }
-function laasTrangTekst(s) { return laasTrang(s) ? 'Sømmen kommer nærmere tennene enn 2 mm. Øk synlig glidelås til minst ' + maalTekst(s, [Number(s.details.laas.nr) + 4]) + ', eller velg en smalere glidelås.' : ''; }
+function laasTrangTekst(s) { return laasTrang(s) ? 'Sømmen kommer nærmere tennene enn 2 mm. Øk synlig glidelås til minst ' + maalTekst(s, [laasTannbredde(s) + 4]) + ', eller velg en smalere glidelås.' : ''; }
 function laasDrag(s) { return harHovedlaas(s) ? s.details.laas.drag : 'ingen'; }
 function laasFot(s) { var f = s.details.laas.fot; return f === 'auto' || !eier(LAASFOT, f) || (f === 'usynlig' && !laasUsynlig(s)) ? (laasUsynlig(s) ? 'usynlig' : 'vanlig') : f; }
 /* Føttene som nevnes i teksten: «med glidelåsfot». Med navn når merket er kjent. */
@@ -1262,10 +1272,34 @@ function fotIkon(type) {
   f.hel.push(zz(tenner, 2, 43)); f.hel.push(sirkelPunkter(x + (type === 'usynlig' ? 0.5 : -1), 24, 1.4, 10));
   return f;
 }
+/* Måtene å lage stoffendene på. Den første er lettest, etter vår egen vurdering: ett stykke og én søm. */
+var ENDEFORM = { brett: 'Én bit, brettet over enden', baand: 'Bånd, brettet over enden', rundt: 'Én bit, foldet rundt enden', sydd: 'To biter, sydd på og vendt' };
+var ENDEFORKLARING = { brett: 'Lettest. Én bit og én søm i hver ende.', baand: 'Som den letteste, men med et ferdig bånd. Du slipper å klippe og presse stoff.', rundt: 'Enden av låsen ligger skjult mellom lagene. Pen på begge sider.', sydd: 'Enden av låsen sys inn mellom to biter. Penest, men flest sømmer.' };
+/* Stoffenden sett fra siden: låsen kommer fra venstre, og stoffet ligger mot høyre */
+function endeIkon(n) {
+  var f = { b: 60, h: 40, flater: [[[2, 18], [34, 18], [34, 22], [2, 22]]], hel: [], stiplet: [] };
+  if (n === 'brett') f.hel.push([[58, 9], [28, 9], [25, 11.5], [28, 14], [58, 14]]);
+  if (n === 'baand') { f.flater.push([[25, 9], [58, 9], [58, 14], [25, 14]]); f.hel.push([[29, 9], [29, 14]], [[33, 9], [33, 14]], [[54, 9], [54, 14]]); }
+  if (n === 'rundt') f.hel.push([[32, 15], [25, 15], [25, 12], [54, 12], [58, 20], [54, 28], [25, 28], [25, 25], [32, 25]]);
+  if (n === 'sydd') f.hel.push([[34, 15], [28, 15], [28, 11], [58, 11]], [[34, 25], [28, 25], [28, 29], [58, 29]]);
+  f.stiplet.push([[30, 5], [30, 35]]);
+  return f;
+}
+/* Glidelåsen sett ovenfra, med pil over det som skal måles */
+function laasMaaltegning(hva) {
+  var f = { b: 150, h: 58, flater: [[[8, 14], [142, 14], [142, 44], [8, 44]]], hel: [[[121, 23], [131, 25], [131, 33], [121, 35], [121, 23]], [[131, 29], [140, 29]], [[21, 24], [21, 34]]], stiplet: [], tynn: true }, x;
+  for (x = 25; x < 120; x += 4) f.hel.push([[x, 25], [x, 33]]);
+  function pil(a, b) { var e = enhetsvektor(minus(b, a)), n = utover(e); f.hel.push([a, b]); [[a, 1], [b, -1]].forEach(function (q) { f.hel.push([pluss(pluss(q[0], e, 4 * q[1]), n, 2.5), q[0], pluss(pluss(q[0], e, 4 * q[1]), n, -2.5)]); }); }
+  if (hva === 'lengde') { pil([20, 6], [131, 6]); f.stiplet.push([[20, 3], [20, 34]], [[131, 3], [131, 25]]); }
+  if (hva === 'baand') { pil([4, 14], [4, 44]); f.stiplet.push([[0, 14], [8, 14]], [[0, 44], [8, 44]]); }
+  if (hva === 'tenner') { pil([72, 6], [72, 25]); pil([72, 52], [72, 33]); f.hel = f.hel.filter(function (l) { return !(l.length === 3 && (Math.abs(l[1][1] - 6) < 0.1 || Math.abs(l[1][1] - 52) < 0.1)); }); f.stiplet.push([[60, 25], [84, 25]], [[60, 33], [84, 33]]); }
+  return f;
+}
 function laasIkon(type) {
   var f = { b: 60, h: 44, flater: [[[4, 4], [56, 4], [56, 18], [4, 18]], [[4, 26], [56, 26], [56, 40], [4, 40]]], hel: [], stiplet: [] }, x, l = [];
   if (type === 'usynlig') { f.flater = [[[4, 4], [56, 4], [56, 22], [4, 22]], [[4, 22], [56, 22], [56, 40], [4, 40]]]; f.hel.push([[50, 22], [54, 18], [58, 22], [54, 26], [50, 22]]); return f; }
-  if (type === 'spiral') { for (x = 6; x <= 44; x += 2.5) l.push([x, l.length % 2 ? 24 : 20]); f.hel.push(l); }
+  if (type === 'bukse') { for (x = 6; x <= 44; x += 4) f.hel.push([[x, 19.5], [x, 24.5]]); f.stiplet.push([[4, 15], [56, 15]], [[4, 29], [40, 29], [48, 33], [56, 40]]); }
+  else if (type === 'spiral') { for (x = 6; x <= 44; x += 2.5) l.push([x, l.length % 2 ? 24 : 20]); f.hel.push(l); }
   else for (x = 6; x <= 44; x += type === 'plast' ? 6 : 4) f.hel.push(type === 'plast' ? [[x, 20], [x + 3, 20], [x + 3, 24], [x, 24], [x, 20]] : [[x, 19.5], [x, 24.5]]);
   f.hel.push([[46, 19], [53, 20], [53, 24], [46, 25], [46, 19]]);
   return f;
@@ -1283,7 +1317,7 @@ function dragIkon(type) {
 /* Merkene for glidelåsen på en del: tennene, enden på tennene, midten, passmerker og glideren.
    vei er sømlinjen med klokken, slutt sier at låsen er lukket i enden av den. */
 function laasmerke(s, vei, slutt, tekst) {
-  var T = linjeLengde(vei), rundt = laasRundt(s), m = laasTall(s), sr = s.base.soemrom, a = rundt ? 0 : m.ende || (laasStiv(s) ? 5 : 0), usynlig = laasUsynlig(s), c = usynlig ? 2 : laasBredde(s) / 2, amp = Math.max(0.8, Math.min(Number(s.details.laas.nr) / 2, c - 0.5)), ut = { linjer: [], tekst: null };
+  var T = linjeLengde(vei), rundt = laasRundt(s), m = laasTall(s), sr = s.base.soemrom, a = rundt ? 0 : m.ende || (laasStiv(s) ? 5 : 0), usynlig = laasUsynlig(s), c = usynlig ? 2 : laasBredde(s) / 2, amp = Math.max(0.8, Math.min(laasTannbredde(s) / 2, c - 0.5)), ut = { linjer: [], tekst: null };
   function ved(l) { l = Math.max(0, Math.min(T, l)); var b = linjeBit(vei, Math.max(0, l - 0.5), Math.min(T, l + 0.5)), e = enhetsvektor(minus(b[b.length - 1], b[0])); return { p: naermestVed(vei, l), e: e, n: utover(e) }; }
   function pkt(l, ute) { var q = ved(l); return pluss(q.p, q.n, ute); }
   var synlig = c + 0.4 <= sr;
@@ -1343,6 +1377,7 @@ function leggTilLaasdeler(s, ut) {
   if (d === 'anheng') ut.info.push(['Anheng til glideren, høyst', [l]]);
   if (laasForKort(s)) ut.varsler.push(laasRaad(s));
   if (laasTrang(s)) ut.varsler.push(laasTrangTekst(s));
+  if (laasSmal(s)) ut.varsler.push(laasSmalTekst(s));
 }
 /* Å gjøre glidelåsen klar: mål, forkort, sett på glider, stoffender og trykkfot */
 var LAASMETODE = {
@@ -1353,10 +1388,11 @@ LAASMETODE.usynlig = LAASMETODE.spiral;
 function laasSteg(s) {
   var m = laasTall(s), type = laastype(s), ut = [], f = function (v) { return maalTekst(s, [v]); }, hand = s.details.metode.sammen === 'haand', fot = laasFot(s), n = fotNavn(s, fot);
   ut.push('Se på merkene for glidelåsen på mønsteret. Sikksakken er tennene, strekene i endene viser hvor de stopper, og den lange streken er midten. De korte strekene skal møtes på begge sider av låsen.');
+  if (laasBukse(s)) ut.push('Sprett glidelåsen forsiktig av buksen. Ta med hele båndet i begge ender, og ikke klipp i tennene. Fjern trådrestene, og press båndet flatt på vrangen med svak varme.', 'Åpne og lukk låsen noen ganger. Er stopperen øverst borte, syr du 5–10 sting over tennene der, så glideren ikke glir av. Har glideren sperre, må draget løftes når du flytter den.');
   if (laasMeter(s)) ut.push('Klipp ' + f(m.maal + 25) + ' av metervaren. Dra tennene litt fra hverandre i den ene enden, og klipp av 3–5 tenner på den ene siden.', 'Skyv den lengste siden inn i glideren først, og så den korte, med den runde enden av glideren mot tennene. Dra glideren et stykke inn, og sy noen sting over tennene i begge ender, så den ikke glir av.');
   if (!(laasEgen(s) && Math.abs(s.details.laas.egenLengde - m.maal) < 1)) ut.push(m.slag === 'klipp' && !laasMeter(s) ? 'Mål glidelåsen lukket og flat, fra glideren. Merk av ' + f(m.maal) + ', og kort den: ' + LAASMETODE[type].charAt(0).toLowerCase() + LAASMETODE[type].slice(1).replace('Klipp 2,5 cm utenfor stingene, men ikke med stoffsaksen.', 'Klipp rett utenfor stingene, men ikke med stoffsaksen.').replace('klipp båndet 2,5 cm utenfor.', 'klipp båndet rett utenfor.').replace('Klipp båndet 2,5 cm utenfor.', 'Klipp båndet rett utenfor.')
     : m.slag === 'tenner' ? 'Mål tennene med låsen lukket og flat. De skal være ' + f(m.maal) + '. Er de lengre, må låsen kortes. ' + LAASMETODE[type] : '');
-  if (m.ende) ut.push((laasStiv(s) ? 'Ta også bort de ytterste 5 mm av tennene i hver ende, så nålen ikke treffer dem. ' : '') + (s.details.laas.endeform === 'sydd' ? 'Legg en stoffbit på retten og en på vrangen av hver ende, rett mot rett og kant i kant med enden av låsen. Sy 5 mm fra enden. Brett begge bitene utover, press, og stikk 2 mm fra bretten.' : 'Brett hvert endestykke dobbelt, legg bretten 5 mm inn over enden av låsen, og sy langs bretten.'));
+  if (m.ende) ut.push((laasStiv(s) ? 'Ta også bort de ytterste 5 mm av tennene i hver ende, så nålen ikke treffer dem. ' : '') + ({ baand: 'Bruk et bånd som er minst like bredt som glidelåsen. Brett hvert bånd dobbelt, legg bretten 5 mm inn over enden av låsen, og sy langs bretten.', rundt: 'Press 5 mm inn mot vrangen på begge kortsidene av hvert endestykke. Brett stykket dobbelt med vrangen inn. Skyv enden av låsen 5 mm inn mellom lagene, og sy gjennom alt 2 mm fra kanten.', sydd: 'Legg en stoffbit på retten og en på vrangen av hver ende, rett mot rett og kant i kant med enden av låsen. Sy 5 mm fra enden. Brett begge bitene utover, press, og stikk 2 mm fra bretten.', brett: 'Brett hvert endestykke dobbelt, legg bretten 5 mm inn over enden av låsen, og sy langs bretten.' }[s.details.laas.endeform]));
   if (!hand) {
     if (fot !== 'usynlig') ut.push((n ? 'Sett på foten ' + n + '. ' : '') + { vanlig: 'Fest glidelåsfoten slik at den går på stoffet og ikke på tennene, og flytt nålen til siden mot tennene.', smal: 'Skyv den justerbare foten til siden, så nålen går tett ved kanten av den, og skru den fast.', standard: 'Flytt nålen helt til venstre, og la tennene følge venstre side av standardfoten.' }[fot] + ' Drei håndhjulet én runde for hånd, og se at nålen verken treffer foten eller tennene.');
     if (!laasUsynlig(s)) ut.push('Stopp 5 cm før foten når glideren, med nålen nede i stoffet. Løft foten, skyv glideren forbi, senk foten og sy videre.');
@@ -2068,9 +2104,11 @@ function geoOmriss(form, B, H, runding, likt) {
   hj = hj.map(function (p) { return [p[0] - ra[0], p[1] - ra[1], p[2]]; }); om = lagOmriss(hj); ra = polyRamme(om.pkt);
   return { om: om, hj: hj, n: n, B: ra[2], H: ra[3], rund: linjeLengde(om.pkt.concat([om.pkt[0]])) };
 }
+var LAASHINT = 'Endrer du det ene målet, følger det andre med, så formen beholdes.';
 var FELT = [
   { gr: 'maal', sti: 'base.bredde', navn: 'Bredde', type: 'mm', min: 40, maks: 400, vis: ikkeRull, hint: 'Bredden når alt er sydd.' },
   { gr: 'maal', sti: 'base.hoyde', navn: 'Høyde, lukket', type: 'mm', min: 40, maks: 350, vis: ikkeRull, hint: 'Høyden når den er lukket.' },
+  { gr: 'maal', sti: 'ui.laasMaal', navn: 'Lås bredde og høyde til hverandre', type: 'ja', vis: function (s) { return ikkeRull(s) && laasPar(s).length > 1; }, hint: LAASHINT },
   { gr: 'maal', sti: 'base.dybde', navn: 'Dybde', type: 'mm', min: 0, maks: 150, avansert: true, vis: function (s) { return s.base.type === 'klaff'; }, hint: 'Hvor tykk lommeboken blir. 0 gir en flat lommebok.' },
 
   { gr: 'form', sti: 'base.klaff.hoyde', navn: 'Klaffens lengde på forsiden', type: 'mm', min: 0, maks: 350, vis: function (s) { return s.base.type === 'klaff' && (!erSkraa(s) || skraaForm(s) === 'spiss'); }, hint: 'Hvor langt klaffen går ned på forsiden. 0 gir en lommebok uten klaff.' },
@@ -2208,6 +2246,9 @@ var FELT = [
   { gr: 'form', sti: 'base.rund.radius', navn: 'Avrunding på klaffen', type: 'mm', min: 0, maks: 75, dynMaks: function (s) { return Math.floor(s.base.rund.bredde / 2); }, vis: erBase('rund') },
   { gr: 'form', sti: 'base.rund.lukking', navn: 'Lukking', type: 'valg', valg: { trykknapp: 'Trykknapp', knapp: 'Knapp og knapphull' }, vis: erBase('rund') },
   { gr: 'form', sti: 'base.smaa.slag', navn: 'Modell', type: 'valg', valg: SMAANAVN, vis: erBase('smaa') },
+  { gr: 'form', sti: 'laasvalg.form', navn: 'Lås bredde og høyde til hverandre', type: 'ja', vis: function (s) { return !ikkeRull(s) && !erSmaa('skaal')(s) && !erSmaa('mandel')(s) && laasPar(s).length > 1; }, les: function (s) { return s.ui.laasMaal; }, skriv: function (s, v) { s.ui.laasMaal = v; }, hint: LAASHINT },
+  { gr: 'form', sti: 'laasvalg.lengde', navn: 'Lås lengde og bredde til hverandre', type: 'ja', vis: function (s) { return erSmaa('skaal')(s) && laasPar(s).length > 1; }, les: function (s) { return s.ui.laasMaal; }, skriv: function (s, v) { s.ui.laasMaal = v; }, hint: LAASHINT },
+  { gr: 'form', sti: 'laasvalg.spiss', navn: 'Lås lengde og høyde til hverandre', type: 'ja', vis: erSmaa('mandel'), les: function (s) { return s.ui.laasMaal; }, skriv: function (s, v) { s.ui.laasMaal = v; }, hint: LAASHINT },
   { gr: 'form', sti: 'base.smaa.mandel.lengde', navn: 'Lengde fra spiss til spiss', type: 'mm', min: 80, maks: 260, vis: erSmaa('mandel') },
   { gr: 'form', sti: 'base.smaa.mandel.ned', navn: 'Høyde under spissene', type: 'mm', min: 25, maks: 130, vis: erSmaa('mandel') },
   { gr: 'form', sti: 'base.smaa.mandel.opp', navn: 'Høyde over spissene', type: 'mm', min: 10, maks: 80, hint: 'Den øverste buen er åpningen.', vis: erSmaa('mandel') },
@@ -2425,12 +2466,15 @@ var FELT = [
   { gr: 'stropp', sti: 'details.stropp.lengde', navn: 'Ferdig lengde', type: 'mm', min: 100, maks: 1500, vis: harStropp, hint: 'For en håndrem er dette hele remsen før den legges dobbel.' },
 
   { gr: 'laas', sti: 'details.laas.type', navn: 'Type glidelås', type: 'valg', kort: true, ikon: laasIkon, forklaring: LAASFORKLARING, bytt: 'Bytt type glidelås', valg: LAASTYPE, skjulValg: laasUtelukket, vis: visLaas, varsel: laasRegning },
-  { gr: 'laas', sti: 'details.laas.nr', navn: 'Nummer på glidelåsen', type: 'valg', valg: { 3: 'Nr. 3, til små lommebøker', 4: 'Nr. 4', 5: 'Nr. 5, til vesker og store poser', 8: 'Nr. 8, svært kraftig' }, vis: function (s) { return visLaas(s) && !laasUsynlig(s); }, hint: 'Nummeret er omtrent bredden på tennene i mm.' },
-  { gr: 'laas', sti: 'details.laas.meter', navn: 'Glidelås på metervare', type: 'ja', vis: function (s) { return visLaas(s) && harHovedlaas(s) && laastype(s) === 'spiral'; }, hint: 'Du klipper lengden selv, og setter på glideren.' },
-  { gr: 'laas', sti: 'details.laas.egen', navn: 'Jeg har en glidelås fra før', type: 'ja', vis: function (s) { return visLaas(s) && harHovedlaas(s) && !laasMeter(s); }, hint: 'Skriv lengden, så får du vite om den skal kortes eller forlenges.' },
-  { gr: 'laas', sti: 'details.laas.egenLengde', navn: 'Lengden på glidelåsen', type: 'mm', min: 50, maks: 1000, vis: function (s) { return visLaas(s) && laasEgen(s); }, varsel: laasRaad },
-  { gr: 'laas', sti: 'base.glidelaas.endestykker', navn: 'Stoffender på glidelåsen', type: 'ja', vis: function (s) { return visLaas(s) && kanEnder(s); }, hint: 'Små stoffbiter i hver ende. De holder glidelåsen ute av sidesømmen, og gjør en kort glidelås lengre.' },
-  { gr: 'laas', sti: 'details.laas.endeform', navn: 'Slik lages stoffendene', type: 'valg', valg: { brett: 'Én bit, brettet over enden', sydd: 'To biter, sydd på og vendt' }, vis: function (s) { return visLaas(s) && harEnder(s); } },
+  { gr: 'laas', sti: 'details.laas.tenner', navn: 'Tennene på glidelåsen', type: 'valg', valg: { metall: 'Metall', spiral: 'Spiral (nylon)' }, vis: function (s) { return visLaas(s) && laasBukse(s); }, hint: 'Jeans har ofte metall. Tynnere bukser har ofte spiral.' },
+  { gr: 'laas', sti: 'details.laas.nr', navn: 'Nummer på glidelåsen', type: 'valg', valg: { 3: 'Nr. 3, til små lommebøker', 4: 'Nr. 4', 5: 'Nr. 5, til vesker og store poser', 8: 'Nr. 8, svært kraftig' }, vis: function (s) { return visLaas(s) && !laasUsynlig(s) && !laasBukse(s); }, hint: 'Nummeret er omtrent bredden på tennene i mm.' },
+  { gr: 'laas', sti: 'details.laas.meter', navn: 'Glidelås på metervare', type: 'ja', vis: function (s) { return visLaas(s) && harHovedlaas(s) && laasvalg(s) === 'spiral'; }, hint: 'Du klipper lengden selv, og setter på glideren.' },
+  { gr: 'laas', sti: 'details.laas.egen', navn: 'Jeg har en glidelås fra før', type: 'ja', vis: function (s) { return visLaas(s) && harHovedlaas(s) && !laasMeter(s) && !laasBukse(s); }, hint: 'Skriv lengden, så får du vite om den skal kortes eller forlenges.' },
+  { gr: 'laas', sti: 'details.laas.egenLengde', navn: 'Lengden på glidelåsen', type: 'mm', min: 50, maks: 1000, tegning: function () { return laasMaaltegning('lengde'); }, forklar: 'Lukk låsen, og legg den flatt. Mål fra toppen av glideren til enden av den nederste stopperen. Ta ikke med båndet utenfor tennene.', vis: function (s) { return visLaas(s) && laasEgen(s); }, varsel: laasRaad },
+  { gr: 'laas', sti: 'details.laas.baandbredde', navn: 'Bredde på hele glidelåsen', type: 'mm', min: 14, maks: 60, tegning: function () { return laasMaaltegning('baand'); }, forklar: 'Mål tvers over, fra den ene ytterkanten av båndet til den andre. Er båndet klippet smalere noe sted, måler du der.', vis: function (s) { return visLaas(s) && laasEgen(s); }, varsel: laasSmalTekst },
+  { gr: 'laas', sti: 'details.laas.tannbredde', navn: 'Bredde på tennene', type: 'mm', min: 2, maks: 12, trinn: 0.5, tegning: function () { return laasMaaltegning('tenner'); }, forklar: 'Mål tvers over tennene når låsen er lukket. Ta ikke med båndet.', vis: function (s) { return visLaas(s) && laasBukse(s); }, varsel: laasTrangTekst },
+  { gr: 'laas', sti: 'base.glidelaas.endestykker', navn: 'Stoffender (tapper) på glidelåsen', type: 'ja', vis: function (s) { return visLaas(s) && kanEnder(s); }, hint: 'Små stoffbiter i hver ende. De holder glidelåsen ute av sidesømmen, og gjør en kort glidelås lengre.' },
+  { gr: 'laas', sti: 'details.laas.endeform', navn: 'Slik lages stoffendene', type: 'valg', kort: true, ikon: endeIkon, forklaring: ENDEFORKLARING, bytt: 'Bytt måte', valg: ENDEFORM, vis: function (s) { return visLaas(s) && harEnder(s); } },
   { gr: 'laas', sti: 'details.laas.ende', navn: 'Synlig lengde på hver stoffende', type: 'mm', min: 10, maks: 150, dynMaks: function (s) { return Math.max(10, Math.floor((laasAapning(s) - 60) / 2)); }, vis: function (s) { return visLaas(s) && harEnder(s) && !laasEgen(s); }, hint: 'Målt fra sidesømmen til tennene.' },
   { gr: 'laas', sti: 'details.laas.lukk', navn: 'Glideren er lukket', type: 'valg', valg: { hoyre: 'Til høyre', venstre: 'Til venstre' }, vis: function (s) { return visLaas(s) && harHovedlaas(s); }, hint: 'Sett forfra. Mønsteret viser hvor glideren står når låsen er lukket.' },
   { gr: 'laas', sti: 'details.laas.drag', navn: 'Drag på glideren', type: 'valg', valg: LAASDRAG, velger: true, gruppe: function () { return ''; }, bilde: dragIkon, vis: function (s) { return visLaas(s) && harHovedlaas(s); } },
@@ -5495,9 +5539,11 @@ function byggGlidelaas(state) {
   var info = [['Ferdig mål', D ? [m.til - m.fra, b.hoyde - c, D] : [m.til - m.fra, b.hoyde]], laasInfo(state)];
   if (m.midt) info.push([m.fall ? 'Fra overkanten til glidelåsen, der den er høyest' : 'Fra overkanten til glidelåsen', [m.ovre - Math.abs(m.fall) / 2]]);
   /* endestykket går fra sidesømmen og e inn, og dekker 5 mm av låsen */
-  var e = laasEnde(state);
-  if (e && state.details.laas.endeform === 'sydd') deler.push(lagDel(state, { id: 'endestykke', navn: 'Endestykke', ytter: 4, forAnt: 0, enkel: true, hjorner: [[0, 0], [32, 0], [32, e], [0, e]], klipp: [[0, -s], [32, -s], [32, e + LAASDEKK], [0, e + LAASDEKK]] }));
-  else if (e) deler.push(lagDel(state, { id: 'endestykke', navn: 'Endestykke', ytter: 2, forAnt: 0, enkel: true, hjorner: [[0, 0], [32, 0], [32, 2 * e], [0, 2 * e]], klipp: [[0, -s], [32, -s], [32, 2 * e + s], [0, 2 * e + s]], brett: [[[0, e], [32, e]]] }));
+  var e = laasEnde(state), lb = laasBaand(state);
+  if (e && state.details.laas.endeform === 'sydd') deler.push(lagDel(state, { id: 'endestykke', navn: 'Endestykke', ytter: 4, forAnt: 0, enkel: true, hjorner: [[0, 0], [lb, 0], [lb, e], [0, e]], klipp: [[0, -s], [lb, -s], [lb, e + LAASDEKK], [0, e + LAASDEKK]] }));
+  else if (e && state.details.laas.endeform === 'rundt') deler.push(lagDel(state, { id: 'endestykke', navn: 'Endestykke', ytter: 2, forAnt: 0, enkel: true, hjorner: [[0, 0], [lb, 0], [lb, 2 * (e + s)], [0, 2 * (e + s)]], klipp: [[0, -LAASDEKK], [lb, -LAASDEKK], [lb, 2 * (e + s) + LAASDEKK], [0, 2 * (e + s) + LAASDEKK]], brett: [[[0, e + s], [lb, e + s]]] }));
+  else if (e && state.details.laas.endeform === 'baand') info.push(['Bånd til endene av glidelåsen, to stykker på', [2 * (e + s)]]);
+  else if (e) deler.push(lagDel(state, { id: 'endestykke', navn: 'Endestykke', ytter: 2, forAnt: 0, enkel: true, hjorner: [[0, 0], [lb, 0], [lb, 2 * e], [0, 2 * e]], klipp: [[0, -s], [lb, -s], [lb, 2 * e + s], [0, 2 * e + s]], brett: [[[0, e], [lb, e]]] }));
   if (D) info.push(['Bunnen', [Math.round(10 * linjeLengde(k.kanter[2])) / 10, D]]);
   return { deler: deler, par: par, varsler: varsler, info: info, utklipp: c && m.o.klipp ? c : 0 };
 }
@@ -5569,7 +5615,7 @@ function byttBase(s, type) {
   if (bygg(s).varsler.length) { if (eier(b, type)) b[type] = standardState().base[type]; standardBunn(s); }
   /* lommer fra den forrige modellen kan kreve mer plass, og får de det ikke, går de ut */
   var r = bygg(s).varsler.length ? rettForslag(s) : null;
-  if (r) { settSti(s, r.sti, r.verdi); byttet = true; }
+  if (r) { skrivMaal(s, r.sti, r.verdi); byttet = true; }
   else if (bygg(s).varsler.length) { FLATELOMMER.concat('vegglomme').concat('hemmelig').forEach(function (k) { s.details[k].type = 'ingen'; }); s.details.sidelomme.paa = false; byttet = true; }
   nyttDesign(s, 'base', forrige);
   return byttet;
@@ -5579,9 +5625,9 @@ function rettForslag(state, ms) {
   if (!ikkeRull(state)) return null;
   var slutt = Date.now() + (ms || 1e9), svar = null, proev = (hemtype(state) === 'side' ? [['base.dybde', 'Dybde']] : hemtype(state) === 'klaffinn' ? [['base.klaff.hoyde', 'Klaffens lengde']] : []).concat([['base.hoyde', 'Høyde'], ['base.bredde', 'Bredde']], state.base.type === 'boks' ? [['base.boks.dybde', 'Dybde']] : []);
   proev.some(function (p) {
-    var s = JSON.parse(JSON.stringify(state)), fra = hentSti(s, p[0]), maks = FELT.filter(function (f) { return f.sti === p[0]; })[0].maks;
+    var s = JSON.parse(JSON.stringify(state)), fra = hentSti(s, p[0]), maks = feltMaks(s, FELT.filter(function (f) { return f.sti === p[0]; })[0]);
     for (var v = Math.floor(fra / 5) * 5 + 5; v <= Math.min(maks, fra + 200) && Date.now() < slutt; v += 5) {
-      settSti(s, p[0], v);
+      skrivMaal(s, p[0], v);
       if (!bygg(s).varsler.length) { svar = { sti: p[0], navn: p[1], verdi: v }; return true; }
     }
     return false;
@@ -6208,14 +6254,39 @@ function boksSteg(state, hand) {
 /* ---------- Punkter å dra i ---------- */
 /* Hvert punkt sitter på en del av mønsteret og endrer ett eller to felt i FELT. Hvor mye feltet skal endres når punktet flyttes, prøves ut
    ved å endre feltet litt og bygge på nytt, så punktene virker på alle modeller uten egen regning. */
-function feltMaks(s, f) { return f.dynMaks ? Math.max(f.min, Math.min(f.maks, f.dynMaks(s))) : f.maks; }
+/* Bredde og høyde kan låses til hverandre (ui.laasMaal). Endres ett av målene, følger de andre med i samme forhold.
+   Målene rundes ikke av, for da ville forholdet gli litt for hver endring. */
+var LAASMAAL = {
+  omslag: ['bredde', 'hoyde', 'pbredde', 'phoyde', 'nbredde', 'nhoyde'], hakoseko: ['bredde', 'hoyde'],
+  smaa: { mandel: ['lengde', 'ned', 'opp'], skaal: ['lengde', 'bredde'], baklomme: ['over', 'under', 'side', 'spiss'], tulipan: ['bunn', 'blad'], alle: ['bredde', 'hoyde'] }
+};
+function laasPar(s) {
+  var b = s.base.type, slag = s.base.smaa.slag, l;
+  if (b === 'smaa') l = (LAASMAAL.smaa[slag] || LAASMAAL.smaa.alle).map(function (n) { return 'base.smaa.' + slag + '.' + n; });
+  else if (LAASMAAL[b]) l = LAASMAAL[b].map(function (n) { return 'base.' + b + '.' + n; });
+  else l = ['base.bredde', 'base.hoyde'];
+  return FELT.filter(function (f) { return l.indexOf(f.sti) >= 0 && feltSynes(s, f); });
+}
+function laastTil(s, f) { if (!s.ui.laasMaal || f.type !== 'mm') return []; var l = laasPar(s); return l.indexOf(f) < 0 ? [] : l.filter(function (x) { return x !== f; }); }
+/* Grensene for et mål. Er det låst til andre mål, gjelder grensene for dem også. */
+function feltMin(s, f) { var v = feltLes(s, f); return laastTil(s, f).reduce(function (m, x) { return Math.max(m, Math.min(v, Math.ceil(x.min * v / feltLes(s, x)))); }, f.min); }
+function feltMaks(s, f) {
+  var v = feltLes(s, f), m = f.dynMaks ? Math.max(f.min, Math.min(f.maks, f.dynMaks(s))) : f.maks;
+  return laastTil(s, f).reduce(function (m, x) { return Math.min(m, Math.max(v, Math.floor(x.maks * v / feltLes(s, x)))); }, m);
+}
 function feltLes(s, f) { return f.les ? f.les(s) : hentSti(s, f.sti); }
-function feltSkriv(s, f, v) { if (f.skriv) f.skriv(s, v); else settSti(s, f.sti, v); }
+function feltSkriv(s, f, v) {
+  var fra = feltLes(s, f), med = fra > 0 && v > 0 ? laastTil(s, f) : [];
+  if (f.skriv) f.skriv(s, v); else settSti(s, f.sti, v);
+  med.forEach(function (x) { settSti(s, x.sti, Math.max(x.min, Math.min(x.maks, feltLes(s, x) * v / fra))); });
+}
+/* Et mål etter stien, med låsen */
+function skrivMaal(s, sti, v) { feltSkriv(s, FELT.filter(function (f) { return f.sti === sti; })[0], v); }
 function feltSynes(s, f) { return !(f.vis && !f.vis(s)) && !(f.avansert && s.nivaa !== 'erfaren'); }
 /* Feltene som er et mål eller et tall, og som derfor kan endres i tabellen under mønsteret */
 var MAALGRUPPER = [['maal', 'Mål'], ['form', 'Form'], ['soem', 'Sømrom og vrengeåpning'], ['lukking', 'Lukking'], ['laas', 'Glidelås'], ['ansikt', 'Øyne, munn og ører']];
 function maalfelter(s) {
-  return MAALGRUPPER.map(function (g) { return { navn: g[1], l: FELT.filter(function (f) { return f.gr === g[0] && (f.type === 'mm' || f.type === 'tall') && feltSynes(s, f); }) }; }).filter(function (g) { return g.l.length; });
+  return MAALGRUPPER.map(function (g) { return { gr: g[0], navn: g[1], l: FELT.filter(function (f) { return f.gr === g[0] && (f.type === 'mm' || f.type === 'tall') && feltSynes(s, f); }) }; }).filter(function (g) { return g.l.length; });
 }
 function harHandtak(s) { return !harBrettet(s) && !harBiter(s) && !s.details.halve; }
 /* Stedene det kan dras i, uten at feltene er valgt. p er målt fra delens øverste, venstre hjørne. */
@@ -6256,7 +6327,7 @@ function grepPunkter(s, m) {
   function flytt(f) {
     if (proevd[f.sti]) return proevd[f.sti];
     var q = JSON.parse(JSON.stringify(s)), v = feltLes(s, f), steg = f.type === 'tall' ? 5 : 3, ny, ut = {};
-    if (v + steg > feltMaks(s, f)) steg = -steg; if (v + steg < f.min) return proevd[f.sti] = ut;
+    if (v + steg > feltMaks(s, f)) steg = -steg; if (v + steg < feltMin(s, f)) return proevd[f.sti] = ut;
     feltSkriv(q, f, v + steg); ny = grepSteder(q, bygg(q));
     ny.forEach(function (x) { var a = steder.filter(function (y) { return y.id === x.id && y.del === x.del; })[0]; if (a) ut[x.id] = [(x.p[0] - a.p[0]) / steg, (x.p[1] - a.p[1]) / steg]; });
     return proevd[f.sti] = ut;
@@ -6277,7 +6348,7 @@ function draGrep(s, g, foer, D) {
   if (b && Math.abs(det) > 0.02) dv = [(D[0] * b[1] - D[1] * b[0]) / det, (a[0] * D[1] - a[1] * D[0]) / det]; else dv = [prikk(D, a) / prikk(a, a)];
   dv.forEach(function (v, i) {
     var f = g.felt[i].f, grid = f.type === 'tall' ? 1 : 0.5, ny = Math.round((feltLes(foer, f) + v) / grid) * grid;
-    feltSkriv(s, f, Math.max(f.min, Math.min(feltMaks(s, f), ny))); if (f.etter) f.etter(s);
+    feltSkriv(s, f, Math.max(feltMin(s, f), Math.min(feltMaks(s, f), ny))); if (f.etter) f.etter(s);
   });
   if (grepSteder(s, bygg(s)).some(function (x) { return x.id === g.id; })) return true;
   sist = JSON.parse(sist); s.base = sist[0]; s.details = sist[1]; return false;
@@ -8899,7 +8970,7 @@ function utskriftRaad(state) {
 }
 /* Det som må kjøpes eller finnes fram. Mål som bare beskriver lommeboken, er ikke med. */
 function medSy(s) { return s.ui.syveiledning; }
-var IKKEKJOEP = /^(Ferdig|Utbrettet|Fra overkanten|Bunnen|Lukket|Åp|Rullet|Krysset|Kurven|Firkanten|Bredde|Sirkelen|Den |Kanten|Kant som|Hull langs|Høyde|Søm langs|De skrå|Hele strimmelen|Knappen,|Spalte|Vindu|Rundt|Lommen,|Flat|Dybde|Hver|Stripen|Avstand|Strimmelen|Største|Båndet, rundt|Fold i bunnen|Nålepute|Merkelapp|Glidelås, lengde på tennene|Forsterkning)/;
+var IKKEKJOEP = /^(Din glidelås|Ferdig|Utbrettet|Fra overkanten|Bunnen|Lukket|Åp|Rullet|Krysset|Kurven|Firkanten|Bredde|Sirkelen|Den |Kanten|Kant som|Hull langs|Høyde|Søm langs|De skrå|Hele strimmelen|Knappen,|Spalte|Vindu|Rundt|Lommen,|Flat|Dybde|Hver|Stripen|Avstand|Strimmelen|Største|Båndet, rundt|Fold i bunnen|Nålepute|Merkelapp|Glidelås, lengde på tennene|Forsterkning)/;
 /* Ett stykke stoff som alle delene får plass på: delene legges i rader, de høyeste først */
 function stoffstykke(rader) {
   var l = [], W = 0;
@@ -15872,7 +15943,58 @@ ORDLISTER = {
 "Appen regner ut": "Appen regner ud",
 "Sømrom og vrengeåpning": "Sømrum og vendeåbning",
 "Dra for å endre målet": "Træk for at ændre målet",
-"Du kan også dra i de grønne punktene på mønsteret.": "Du kan også trække i de grønne punkter på mønstret."
+"Du kan også dra i de grønne punktene på mønsteret.": "Du kan også trække i de grønne punkter på mønstret.",
+"Lås bredde og høyde til hverandre": "Lås bredde og højde til hinanden",
+"Lås lengde og bredde til hverandre": "Lås længde og bredde til hinanden",
+"Lås lengde og høyde til hverandre": "Lås længde og højde til hinanden",
+"Endrer du det ene målet, følger det andre med, så formen beholdes.": "Ændrer du det ene mål, følger det andet med, så formen bevares.",
+"Gjenbrukt bukseglidelås": "Genbrugt bukselynlås",
+"Sprettet av en gammel bukse.": "Sprættet af et par gamle bukser.",
+"Du måler lengden selv.": "Du måler selv længden.",
+"Tennene på glidelåsen": "Tænderne på lynlåsen",
+"Jeans har ofte metall.": "Jeans har ofte metal.",
+"Tynnere bukser har ofte spiral.": "Tyndere bukser har ofte spiral.",
+"Din glidelås": "Din lynlås",
+"Din glidelås, klippes til": "Din lynlås, klippes til",
+"Din glidelås, lengde på tennene": "Din lynlås, længde på tænderne",
+"Sprett glidelåsen forsiktig av buksen.": "Spræt forsigtigt lynlåsen af bukserne.",
+"Ta med hele båndet i begge ender, og ikke klipp i tennene.": "Tag hele båndet med i begge ender, og klip ikke i tænderne.",
+"Fjern trådrestene, og press båndet flatt på vrangen med svak varme.": "Fjern trådresterne, og pres båndet fladt på vrangen med svag varme.",
+"Åpne og lukk låsen noen ganger.": "Åbn og luk lynlåsen nogle gange.",
+"Er stopperen øverst borte, syr du 5–10 sting over tennene der, så glideren ikke glir av.": "Er stopperen øverst væk, syr du 5–10 sting over tænderne der, så skyderen ikke glider af.",
+"Har glideren sperre, må draget løftes når du flytter den.": "Har skyderen lås, skal trækket løftes, når du flytter den.",
+"Båndet på glidelåsen er for smalt til så mye synlig glidelås.": "Båndet på lynlåsen er for smalt til så meget synlig lynlås.",
+"Sett det synlige til høyst {}.": "Sæt det synlige til højst {}.",
+"Sett det synlige til høyst # cm.": "Sæt det synlige til højst # cm.",
+"Sett det synlige til høyst # mm.": "Sæt det synlige til højst # mm.",
+"Bruk en bredere glidelås.": "Brug en bredere lynlås.",
+"Lukk låsen, og legg den flatt.": "Luk lynlåsen, og læg den fladt.",
+"Mål fra toppen av glideren til enden av den nederste stopperen.": "Mål fra toppen af skyderen til enden af den nederste stopper.",
+"Ta ikke med båndet utenfor tennene.": "Tag ikke båndet uden for tænderne med.",
+"Bredde på hele glidelåsen": "Bredde på hele lynlåsen",
+"Mål tvers over, fra den ene ytterkanten av båndet til den andre.": "Mål på tværs, fra den ene yderkant af båndet til den anden.",
+"Er båndet klippet smalere noe sted, måler du der.": "Er båndet klippet smallere et sted, måler du der.",
+"Bredde på tennene": "Bredde på tænderne",
+"Mål tvers over tennene når låsen er lukket.": "Mål på tværs af tænderne, når lynlåsen er lukket.",
+"Ta ikke med båndet.": "Tag ikke båndet med.",
+"Stoffender (tapper) på glidelåsen": "Stofender (flige) på lynlåsen",
+"Bytt måte": "Skift metode",
+"Bånd, brettet over enden": "Bånd, foldet over enden",
+"Én bit, foldet rundt enden": "Ét stykke, foldet rundt om enden",
+"Lettest.": "Lettest.",
+"Én bit og én søm i hver ende.": "Ét stykke og én søm i hver ende.",
+"Som den letteste, men med et ferdig bånd.": "Som den letteste, men med et færdigt bånd.",
+"Du slipper å klippe og presse stoff.": "Du slipper for at klippe og presse stof.",
+"Enden av låsen ligger skjult mellom lagene.": "Enden af lynlåsen ligger skjult mellem lagene.",
+"Pen på begge sider.": "Pæn på begge sider.",
+"Enden av låsen sys inn mellom to biter.": "Enden af lynlåsen sys ind mellem to stykker.",
+"Penest, men flest sømmer.": "Pænest, men flest sømme.",
+"Bånd til endene av glidelåsen, to stykker på": "Bånd til enderne af lynlåsen, to stykker på",
+"Bruk et bånd som er minst like bredt som glidelåsen.": "Brug et bånd, der er mindst lige så bredt som lynlåsen.",
+"Brett hvert bånd dobbelt, legg bretten 5 mm inn over enden av låsen, og sy langs bretten.": "Fold hvert bånd dobbelt, læg folden 5 mm ind over enden af lynlåsen, og sy langs folden.",
+"Press 5 mm inn mot vrangen på begge kortsidene av hvert endestykke.": "Pres 5 mm ind mod vrangen på begge kortsider af hvert endestykke.",
+"Brett stykket dobbelt med vrangen inn.": "Fold stykket dobbelt med vrangen indad.",
+"Skyv enden av låsen 5 mm inn mellom lagene, og sy gjennom alt 2 mm fra kanten.": "Skub enden af lynlåsen 5 mm ind mellem lagene, og sy gennem alt 2 mm fra kanten."
 },
 "sv": {
 "Fil # av #": "Fil # av #",
@@ -20303,7 +20425,58 @@ ORDLISTER = {
 "Appen regner ut": "Appen räknar ut",
 "Sømrom og vrengeåpning": "Sömsmån och vändöppning",
 "Dra for å endre målet": "Dra för att ändra måttet",
-"Du kan også dra i de grønne punktene på mønsteret.": "Du kan också dra i de gröna punkterna på mönstret."
+"Du kan også dra i de grønne punktene på mønsteret.": "Du kan också dra i de gröna punkterna på mönstret.",
+"Lås bredde og høyde til hverandre": "Lås bredd och höjd till varandra",
+"Lås lengde og bredde til hverandre": "Lås längd och bredd till varandra",
+"Lås lengde og høyde til hverandre": "Lås längd och höjd till varandra",
+"Endrer du det ene målet, følger det andre med, så formen beholdes.": "Ändrar du det ena måttet följer det andra med, så formen behålls.",
+"Gjenbrukt bukseglidelås": "Återbrukad byxdragkedja",
+"Sprettet av en gammel bukse.": "Sprättad från ett par gamla byxor.",
+"Du måler lengden selv.": "Du mäter längden själv.",
+"Tennene på glidelåsen": "Tänderna på dragkedjan",
+"Jeans har ofte metall.": "Jeans har ofta metall.",
+"Tynnere bukser har ofte spiral.": "Tunnare byxor har ofta spiral.",
+"Din glidelås": "Din dragkedja",
+"Din glidelås, klippes til": "Din dragkedja, klipps till",
+"Din glidelås, lengde på tennene": "Din dragkedja, längd på tänderna",
+"Sprett glidelåsen forsiktig av buksen.": "Sprätta försiktigt bort dragkedjan från byxorna.",
+"Ta med hele båndet i begge ender, og ikke klipp i tennene.": "Ta med hela bandet i båda ändarna och klipp inte i tänderna.",
+"Fjern trådrestene, og press båndet flatt på vrangen med svak varme.": "Ta bort trådresterna och pressa bandet platt på avigsidan med svag värme.",
+"Åpne og lukk låsen noen ganger.": "Öppna och stäng dragkedjan några gånger.",
+"Er stopperen øverst borte, syr du 5–10 sting over tennene der, så glideren ikke glir av.": "Är stoppet upptill borta syr du 5–10 stygn över tänderna där, så att löparen inte glider av.",
+"Har glideren sperre, må draget løftes når du flytter den.": "Har löparen spärr måste dragaren lyftas när du flyttar den.",
+"Båndet på glidelåsen er for smalt til så mye synlig glidelås.": "Bandet på dragkedjan är för smalt för så mycket synlig dragkedja.",
+"Sett det synlige til høyst {}.": "Sätt det synliga till högst {}.",
+"Sett det synlige til høyst # cm.": "Sätt det synliga till högst # cm.",
+"Sett det synlige til høyst # mm.": "Sätt det synliga till högst # mm.",
+"Bruk en bredere glidelås.": "Använd en bredare dragkedja.",
+"Lukk låsen, og legg den flatt.": "Stäng dragkedjan och lägg den platt.",
+"Mål fra toppen av glideren til enden av den nederste stopperen.": "Mät från löparens topp till slutet av det nedersta stoppet.",
+"Ta ikke med båndet utenfor tennene.": "Ta inte med bandet utanför tänderna.",
+"Bredde på hele glidelåsen": "Bredd på hela dragkedjan",
+"Mål tvers over, fra den ene ytterkanten av båndet til den andre.": "Mät tvärs över, från bandets ena ytterkant till den andra.",
+"Er båndet klippet smalere noe sted, måler du der.": "Är bandet klippt smalare någonstans mäter du där.",
+"Bredde på tennene": "Bredd på tänderna",
+"Mål tvers over tennene når låsen er lukket.": "Mät tvärs över tänderna när dragkedjan är stängd.",
+"Ta ikke med båndet.": "Ta inte med bandet.",
+"Stoffender (tapper) på glidelåsen": "Tygändar (flikar) på dragkedjan",
+"Bytt måte": "Byt sätt",
+"Bånd, brettet over enden": "Band, vikt över änden",
+"Én bit, foldet rundt enden": "En bit, vikt runt änden",
+"Lettest.": "Lättast.",
+"Én bit og én søm i hver ende.": "En bit och en söm i varje ände.",
+"Som den letteste, men med et ferdig bånd.": "Som den lättaste, men med ett färdigt band.",
+"Du slipper å klippe og presse stoff.": "Du slipper klippa och pressa tyg.",
+"Enden av låsen ligger skjult mellom lagene.": "Dragkedjans ände ligger dold mellan lagren.",
+"Pen på begge sider.": "Fin på båda sidor.",
+"Enden av låsen sys inn mellom to biter.": "Dragkedjans ände sys in mellan två bitar.",
+"Penest, men flest sømmer.": "Finast, men flest sömmar.",
+"Bånd til endene av glidelåsen, to stykker på": "Band till dragkedjans ändar, två bitar på",
+"Bruk et bånd som er minst like bredt som glidelåsen.": "Använd ett band som är minst lika brett som dragkedjan.",
+"Brett hvert bånd dobbelt, legg bretten 5 mm inn over enden av låsen, og sy langs bretten.": "Vik varje band dubbelt, lägg vecket 5 mm in över dragkedjans ände och sy längs vecket.",
+"Press 5 mm inn mot vrangen på begge kortsidene av hvert endestykke.": "Pressa in 5 mm mot avigsidan på båda kortsidorna av varje ändstycke.",
+"Brett stykket dobbelt med vrangen inn.": "Vik biten dubbelt med avigsidan inåt.",
+"Skyv enden av låsen 5 mm inn mellom lagene, og sy gjennom alt 2 mm fra kanten.": "Skjut in dragkedjans ände 5 mm mellan lagren och sy genom allt 2 mm från kanten."
 },
 "de": {
 "Fil # av #": "Datei # von #",
@@ -24734,7 +24907,58 @@ ORDLISTER = {
 "Appen regner ut": "Die App berechnet",
 "Sømrom og vrengeåpning": "Nahtzugabe und Wendeöffnung",
 "Dra for å endre målet": "Ziehen, um das Maß zu ändern",
-"Du kan også dra i de grønne punktene på mønsteret.": "Du kannst auch an den grünen Punkten auf dem Schnittmuster ziehen."
+"Du kan også dra i de grønne punktene på mønsteret.": "Du kannst auch an den grünen Punkten auf dem Schnittmuster ziehen.",
+"Lås bredde og høyde til hverandre": "Breite und Höhe koppeln",
+"Lås lengde og bredde til hverandre": "Länge und Breite koppeln",
+"Lås lengde og høyde til hverandre": "Länge und Höhe koppeln",
+"Endrer du det ene målet, følger det andre med, så formen beholdes.": "Änderst du das eine Maß, ändert sich das andere mit, sodass die Form erhalten bleibt.",
+"Gjenbrukt bukseglidelås": "Wiederverwendeter Hosenreißverschluss",
+"Sprettet av en gammel bukse.": "Aus einer alten Hose herausgetrennt.",
+"Du måler lengden selv.": "Du misst die Länge selbst.",
+"Tennene på glidelåsen": "Zähne des Reißverschlusses",
+"Jeans har ofte metall.": "Jeans haben oft Metall.",
+"Tynnere bukser har ofte spiral.": "Dünnere Hosen haben oft eine Spirale.",
+"Din glidelås": "Dein Reißverschluss",
+"Din glidelås, klippes til": "Dein Reißverschluss, zuschneiden auf",
+"Din glidelås, lengde på tennene": "Dein Reißverschluss, Länge der Zähne",
+"Sprett glidelåsen forsiktig av buksen.": "Trenne den Reißverschluss vorsichtig aus der Hose.",
+"Ta med hele båndet i begge ender, og ikke klipp i tennene.": "Nimm das ganze Band an beiden Enden mit und schneide nicht in die Zähne.",
+"Fjern trådrestene, og press båndet flatt på vrangen med svak varme.": "Entferne die Fadenreste und bügle das Band von links bei schwacher Hitze flach.",
+"Åpne og lukk låsen noen ganger.": "Öffne und schließe den Reißverschluss einige Male.",
+"Er stopperen øverst borte, syr du 5–10 sting over tennene der, så glideren ikke glir av.": "Fehlt der obere Stopper, nähe dort 5–10 Stiche über die Zähne, damit der Schieber nicht abrutscht.",
+"Har glideren sperre, må draget løftes når du flytter den.": "Hat der Schieber eine Sperre, musst du den Anhänger anheben, wenn du ihn bewegst.",
+"Båndet på glidelåsen er for smalt til så mye synlig glidelås.": "Das Band des Reißverschlusses ist zu schmal für so viel sichtbaren Reißverschluss.",
+"Sett det synlige til høyst {}.": "Stelle das Sichtbare auf höchstens {}.",
+"Sett det synlige til høyst # cm.": "Stelle das Sichtbare auf höchstens # cm.",
+"Sett det synlige til høyst # mm.": "Stelle das Sichtbare auf höchstens # mm.",
+"Bruk en bredere glidelås.": "Verwende einen breiteren Reißverschluss.",
+"Lukk låsen, og legg den flatt.": "Schließe den Reißverschluss und lege ihn flach hin.",
+"Mål fra toppen av glideren til enden av den nederste stopperen.": "Miss von der Oberkante des Schiebers bis zum Ende des unteren Stoppers.",
+"Ta ikke med båndet utenfor tennene.": "Miss das Band außerhalb der Zähne nicht mit.",
+"Bredde på hele glidelåsen": "Breite des ganzen Reißverschlusses",
+"Mål tvers over, fra den ene ytterkanten av båndet til den andre.": "Miss quer, von einer Außenkante des Bandes zur anderen.",
+"Er båndet klippet smalere noe sted, måler du der.": "Ist das Band irgendwo schmaler geschnitten, miss dort.",
+"Bredde på tennene": "Breite der Zähne",
+"Mål tvers over tennene når låsen er lukket.": "Miss quer über die Zähne, wenn der Reißverschluss geschlossen ist.",
+"Ta ikke med båndet.": "Miss das Band nicht mit.",
+"Stoffender (tapper) på glidelåsen": "Stoffenden (Laschen) am Reißverschluss",
+"Bytt måte": "Methode wechseln",
+"Bånd, brettet over enden": "Band, über das Ende gefaltet",
+"Én bit, foldet rundt enden": "Ein Stück, um das Ende gefaltet",
+"Lettest.": "Am einfachsten.",
+"Én bit og én søm i hver ende.": "Ein Stück und eine Naht an jedem Ende.",
+"Som den letteste, men med et ferdig bånd.": "Wie die einfachste Methode, aber mit einem fertigen Band.",
+"Du slipper å klippe og presse stoff.": "Du musst keinen Stoff zuschneiden und bügeln.",
+"Enden av låsen ligger skjult mellom lagene.": "Das Ende des Reißverschlusses liegt verdeckt zwischen den Lagen.",
+"Pen på begge sider.": "Sauber auf beiden Seiten.",
+"Enden av låsen sys inn mellom to biter.": "Das Ende des Reißverschlusses wird zwischen zwei Stücken eingenäht.",
+"Penest, men flest sømmer.": "Am schönsten, aber mit den meisten Nähten.",
+"Bånd til endene av glidelåsen, to stykker på": "Band für die Enden des Reißverschlusses, zwei Stücke zu",
+"Bruk et bånd som er minst like bredt som glidelåsen.": "Verwende ein Band, das mindestens so breit ist wie der Reißverschluss.",
+"Brett hvert bånd dobbelt, legg bretten 5 mm inn over enden av låsen, og sy langs bretten.": "Falte jedes Band doppelt, lege den Bruch 5 mm über das Ende des Reißverschlusses und nähe am Bruch entlang.",
+"Press 5 mm inn mot vrangen på begge kortsidene av hvert endestykke.": "Bügle an beiden Schmalseiten jedes Endstücks 5 mm nach links um.",
+"Brett stykket dobbelt med vrangen inn.": "Falte das Stück links auf links doppelt.",
+"Skyv enden av låsen 5 mm inn mellom lagene, og sy gjennom alt 2 mm fra kanten.": "Schiebe das Ende des Reißverschlusses 5 mm zwischen die Lagen und nähe 2 mm von der Kante durch alle Lagen."
 },
 "en": {
 "Fil # av #": "File # of #",
@@ -29165,7 +29389,58 @@ ORDLISTER = {
 "Appen regner ut": "Calculated by the app",
 "Sømrom og vrengeåpning": "Seam allowance and turning opening",
 "Dra for å endre målet": "Drag to change the measurement",
-"Du kan også dra i de grønne punktene på mønsteret.": "You can also drag the green points on the pattern."
+"Du kan også dra i de grønne punktene på mønsteret.": "You can also drag the green points on the pattern.",
+"Lås bredde og høyde til hverandre": "Lock width and height together",
+"Lås lengde og bredde til hverandre": "Lock length and width together",
+"Lås lengde og høyde til hverandre": "Lock length and height together",
+"Endrer du det ene målet, følger det andre med, så formen beholdes.": "If you change one measurement, the other follows, so the shape stays the same.",
+"Gjenbrukt bukseglidelås": "Reused trouser zipper",
+"Sprettet av en gammel bukse.": "Unpicked from old trousers.",
+"Du måler lengden selv.": "You measure the length yourself.",
+"Tennene på glidelåsen": "Teeth on the zipper",
+"Jeans har ofte metall.": "Jeans often have metal.",
+"Tynnere bukser har ofte spiral.": "Thinner trousers often have a coil.",
+"Din glidelås": "Your zipper",
+"Din glidelås, klippes til": "Your zipper, cut to",
+"Din glidelås, lengde på tennene": "Your zipper, length of the teeth",
+"Sprett glidelåsen forsiktig av buksen.": "Carefully unpick the zipper from the trousers.",
+"Ta med hele båndet i begge ender, og ikke klipp i tennene.": "Keep all of the tape at both ends, and do not cut into the teeth.",
+"Fjern trådrestene, og press båndet flatt på vrangen med svak varme.": "Remove the loose threads, and press the tape flat on the wrong side with low heat.",
+"Åpne og lukk låsen noen ganger.": "Open and close the zipper a few times.",
+"Er stopperen øverst borte, syr du 5–10 sting over tennene der, så glideren ikke glir av.": "If the top stop is missing, sew 5–10 stitches over the teeth there, so the slider does not come off.",
+"Har glideren sperre, må draget løftes når du flytter den.": "If the slider locks, lift the pull when you move it.",
+"Båndet på glidelåsen er for smalt til så mye synlig glidelås.": "The zipper tape is too narrow for this much visible zipper.",
+"Sett det synlige til høyst {}.": "Set the visible part to {} at most.",
+"Sett det synlige til høyst # cm.": "Set the visible part to # cm at most.",
+"Sett det synlige til høyst # mm.": "Set the visible part to # mm at most.",
+"Bruk en bredere glidelås.": "Use a wider zipper.",
+"Lukk låsen, og legg den flatt.": "Close the zipper, and lay it flat.",
+"Mål fra toppen av glideren til enden av den nederste stopperen.": "Measure from the top of the slider to the end of the bottom stop.",
+"Ta ikke med båndet utenfor tennene.": "Do not include the tape beyond the teeth.",
+"Bredde på hele glidelåsen": "Width of the whole zipper",
+"Mål tvers over, fra den ene ytterkanten av båndet til den andre.": "Measure across, from one outer edge of the tape to the other.",
+"Er båndet klippet smalere noe sted, måler du der.": "If the tape has been cut narrower somewhere, measure there.",
+"Bredde på tennene": "Width of the teeth",
+"Mål tvers over tennene når låsen er lukket.": "Measure across the teeth when the zipper is closed.",
+"Ta ikke med båndet.": "Do not include the tape.",
+"Stoffender (tapper) på glidelåsen": "Fabric tabs on the zipper",
+"Bytt måte": "Change method",
+"Bånd, brettet over enden": "Ribbon, folded over the end",
+"Én bit, foldet rundt enden": "One piece, folded around the end",
+"Lettest.": "Easiest.",
+"Én bit og én søm i hver ende.": "One piece and one seam at each end.",
+"Som den letteste, men med et ferdig bånd.": "Like the easiest, but with a ready-made ribbon.",
+"Du slipper å klippe og presse stoff.": "No fabric to cut and press.",
+"Enden av låsen ligger skjult mellom lagene.": "The end of the zipper is hidden between the layers.",
+"Pen på begge sider.": "Neat on both sides.",
+"Enden av låsen sys inn mellom to biter.": "The end of the zipper is sewn in between two pieces.",
+"Penest, men flest sømmer.": "Neatest, but the most seams.",
+"Bånd til endene av glidelåsen, to stykker på": "Ribbon for the zipper ends, two pieces of",
+"Bruk et bånd som er minst like bredt som glidelåsen.": "Use a ribbon at least as wide as the zipper.",
+"Brett hvert bånd dobbelt, legg bretten 5 mm inn over enden av låsen, og sy langs bretten.": "Fold each ribbon in half, place the fold 5 mm over the end of the zipper, and sew along the fold.",
+"Press 5 mm inn mot vrangen på begge kortsidene av hvert endestykke.": "Press 5 mm to the wrong side on both short edges of each end tab.",
+"Brett stykket dobbelt med vrangen inn.": "Fold the piece in half with wrong sides together.",
+"Skyv enden av låsen 5 mm inn mellom lagene, og sy gjennom alt 2 mm fra kanten.": "Slide the end of the zipper 5 mm between the layers, and sew through everything 2 mm from the edge."
 }
 };
 /* KJERNE SLUTT */
@@ -29204,13 +29479,14 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     if (!/^-?(\d*\.?\d+|\d+\.)$/.test(ren)) return NaN;
     return f.type === 'tall' ? Number(ren) : enhetTilMm(Number(ren), state.enhet);
   }
-  function maksFor(f) { return f.dynMaks ? Math.max(f.min, Math.min(f.maks, f.dynMaks(state))) : f.maks; }
+  function maksFor(f) { return feltMaks(state, f); }
+  function minFor(f) { return feltMin(state, f); }
   function maalTxt(liste) { return liste.map(function (v) { return visTall({ type: 'mm' }, v); }).join(' × ') + ' ' + state.enhet; }
 
   /* ---------- Skjemaet ---------- */
   /* noen felt viser et mål som er regnet ut, og har egne funksjoner for å lese og skrive */
   function lesFelt(f) { return f.les ? f.les(state) : hentSti(state, f.sti); }
-  function skrivFelt(f, v) { if (f.skriv) f.skriv(state, v); else settSti(state, f.sti, v); }
+  function skrivFelt(f, v) { feltSkriv(state, f, v); }
   /* Valg delen ikke er stor nok til, blir grå og får en beskjed om målet som må til. Det regnes ut litt om gangen, bare for det som er åpent. */
   var plass = {}, plassKlokke = 0;
   function plassNokkel() { return utenUi(state); }
@@ -29253,16 +29529,16 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   function tallInn(f, id, endre) {
     var inn = el('input', { type: 'text', inputmode: 'decimal', id: id, autocomplete: 'off' }), enhet = el('span');
     inn.addEventListener('input', function () {
-      var v = lesTall(f, inn.value), ok = v >= f.min - 0.01 && v <= maksFor(f) + 0.01;
+      var v = lesTall(f, inn.value), ok = v >= minFor(f) - 0.01 && v <= maksFor(f) + 0.01;
       inn.setAttribute('aria-invalid', String(!ok));
       if (ok) endre(v);
     });
     inn.addEventListener('change', function () {
-      var v = lesTall(f, inn.value), maks = maksFor(f);
+      var v = lesTall(f, inn.value), maks = maksFor(f), min = minFor(f);
       if (isNaN(v)) melding(t('Skriv et tall.'));
-      else if (v < f.min - 0.01 || v > maks + 0.01) {
-        melding(t(f.navn) + ': ' + t('velg mellom') + ' ' + visTall(f, f.min) + ' ' + t('og') + ' ' + visTall(f, maks) + '.');
-        skrivFelt(f, Math.max(f.min, Math.min(maks, v)));
+      else if (v < min - 0.01 || v > maks + 0.01) {
+        melding(t(f.navn) + ': ' + t('velg mellom') + ' ' + visTall(f, min) + ' ' + t('og') + ' ' + visTall(f, maks) + '.');
+        skrivFelt(f, Math.max(min, Math.min(maks, v)));
       }
       inn.blur(); tegnAlt();
     });
@@ -29270,7 +29546,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
       e.preventDefault();
       var v = lesFelt(f) + (e.key === 'ArrowUp' ? 1 : -1) * (f.trinn || 1);
-      endre(Math.max(f.min, Math.min(maksFor(f), v))); inn.value = visTall(f, lesFelt(f));
+      endre(Math.max(minFor(f), Math.min(maksFor(f), v))); inn.value = visTall(f, lesFelt(f));
     });
     return { inn: inn, enhet: enhet, oppdater: function () {
       if (document.activeElement !== inn) { inn.value = visTall(f, Math.min(lesFelt(f), maksFor(f))); inn.removeAttribute('aria-invalid'); }
@@ -29282,16 +29558,22 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   function tegnMaaltabell() {
     var g = maalfelter(state), nokkel = g.map(function (x) { return x.l.map(function (f) { return f.sti; }).join(); }).join('|') + SPRAAK;
     if (maaltabell.for !== nokkel) {
-      maaltabell.for = nokkel; maaltabell.l = [];
+      maaltabell.for = nokkel; maaltabell.l = []; maaltabell.laas = null;
       $('maalfelt').replaceChildren.apply($('maalfelt'), g.map(function (x) {
         var d = el('details', {}, [el('summary', { tekst: t(x.navn) })].concat([el('div', { class: 'maalrader' }, x.l.map(function (f) {
           var id = 'm-' + f.sti.replace(/\./g, '-'), q = tallInn(f, id, function (v) { skrivFelt(f, v); if (f.etter) f.etter(state); tegnAlt(); }), navn = el('label', { for: id, tekst: t(f.navn) });
           maaltabell.l.push({ f: f, q: q, navn: navn }); return el('div', { class: 'maalrad' }, [navn, el('span', { class: 'maal' }, [q.inn, q.enhet])]);
         }))]));
+        var laas = FELT.filter(function (f) { return f.gr === x.gr && /^(ui\.laasMaal|laasvalg\.)/.test(f.sti) && feltSynes(state, f); })[0];
+        if (laas) {
+          var hake = el('input', { type: 'checkbox', id: 'm-laas' }); hake.addEventListener('change', function () { skrivFelt(laas, hake.checked); tegnAlt(); });
+          d.append(el('div', { class: 'sjekk' }, [hake, el('label', { for: 'm-laas', tekst: t(laas.navn) })])); maaltabell.laas = hake;
+        }
         d.open = !!maaltabell.aapen[x.navn]; d.addEventListener('toggle', function () { maaltabell.aapen[x.navn] = d.open; });
         return d;
       }));
     }
+    if (maaltabell.laas) maaltabell.laas.checked = state.ui.laasMaal;
     maaltabell.l.forEach(function (x) { x.q.oppdater(); if (x.f.navnTo) x.navn.textContent = t(state.base.klaff.symmetrisk ? x.f.navn : x.f.navnTo); });
   }
   function byggFelt(f) {
@@ -29315,7 +29597,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
       oppdater = function () {
         var v = lesFelt(f), maks = maksFor(f);
         felles.oppdater();
-        dra.min = f.min; dra.max = maks; dra.step = f.trinn || (maks - f.min < 40 ? 0.5 : 1); dra.value = Math.min(v, maks);
+        dra.min = minFor(f); dra.max = maks; dra.step = f.trinn || (maks - f.min < 40 ? 0.5 : 1); dra.value = Math.min(v, maks);
         dra.setAttribute('aria-valuetext', visTall(f, Math.min(v, maks)) + ' ' + enhet.textContent);
         hurtig.forEach(function (h) { h.b.textContent = f.type === 'tall' ? h.v + (f.enhet || '%') : maalTxt([h.v]); });
         if (f.navnTo) label.textContent = t(state.base.klaff.symmetrisk ? f.navn : f.navnTo);
@@ -29421,6 +29703,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
         velg.value = skjul.indexOf(v) < 0 ? v : Object.keys(f.valg).filter(function (k) { return skjul.indexOf(k) < 0; })[0];
       };
     }
+    if (f.tegning) rot.append(el('div', { class: 'maaltegning' }, [tegnFigur(f.tegning(), 70), el('p', { tekst: t(f.forklar) })]));
     if (f.hint) rot.append(el('p', { class: 'hint', tekst: t(f.hint) }));
     if (f.varsel) {
       var raad = el('p', { class: 'alltid raadlinje' }), foerst = oppdater;
@@ -29783,7 +30066,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
     var r = rettForslag(state, 400);
     if (!r || $('varsler').querySelectorAll('button').length > (mindre ? 1 : 0)) return;
     var b = el('button', { type: 'button', class: 'knapp', tekst: t('Rett det') + ': ' + t(r.navn) + ' ' + maalTekst(state, [r.verdi]) });
-    b.addEventListener('click', function () { settSti(state, r.sti, r.verdi); vis.tilpasset = true; tegnAlt(); });
+    b.addEventListener('click', function () { skrivMaal(state, r.sti, r.verdi); vis.tilpasset = true; tegnAlt(); });
     $('varsler').append(b);
   }
   function tegnAlt() {
@@ -29898,7 +30181,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
   function klaffbrett(d) { return paaSkjerm(d, [0, klaffMaal(state).K]); }
   /* Punktene på mål, lukking, øyne, vrengeåpning og hjørner. Hvilke som virker, regnes ut én gang for hver modell, litt etter tegningen. */
   var grep = { for: '', l: {}, klokke: 0, modell: null };
-  function grepNokkel() { return JSON.stringify([state.nivaa, state.base, state.details.lukning, state.details.biter, state.details.halve], function (k, v) { return typeof v === 'number' ? 0 : v; }); }
+  function grepNokkel() { return JSON.stringify([state.nivaa, state.ui.laasMaal, state.base, state.details.lukning, state.details.biter, state.details.halve], function (k, v) { return typeof v === 'number' ? 0 : v; }); }
   function greppunkter() {
     if (!grep.modell || !harHandtak(state)) return [];
     var nokkel = grepNokkel();
@@ -29974,7 +30257,7 @@ var FAGORDBOK = [["Typer"], ["Lommebok", "Pung / lommebog", "Plånbok", "Geldbö
         /* ett trinn på det feltet som flytter punktet mest i pilens retning */
         var g = grepPunkter(state).filter(function (x) { return x.id === id; })[0], del = g && tegning.deler.filter(function (x) { return x.id === g.del; })[0]; if (!del) return;
         var r = del.snudd ? [-v[0], v[1]] : [-v[1], -v[0]], best = g.felt.slice().sort(function (a, c) { return Math.abs(prikk(c.d, r)) - Math.abs(prikk(a.d, r)); })[0], n = prikk(best.d, r); if (Math.abs(n) < 0.05) return;
-        skrivFelt(best.f, Math.max(best.f.min, Math.min(maksFor(best.f), lesFelt(best.f) + (n > 0 ? 1 : -1)))); if (best.f.etter) best.f.etter(state); tegnAlt(); return;
+        skrivFelt(best.f, Math.max(minFor(best.f), Math.min(maksFor(best.f), lesFelt(best.f) + (n > 0 ? 1 : -1)))); if (best.f.etter) best.f.etter(state); tegnAlt(); return;
       }
       if (/^M/.test(id)) {
         var f = motivFoer(motivdel()), m = state.details.motiv, sist = Object.assign({}, m);
