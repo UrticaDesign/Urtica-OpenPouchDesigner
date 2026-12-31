@@ -33,6 +33,8 @@
 
 Under Sømrom og hakk kan du velge kantbånd på den flate lommeboken med klaff og på den runde myntlommeboken. Da klippes delene uten sømrom, og du trenger ingen vrengeåpning. Appen viser hvor langt og bredt båndet må være.
 
+Vrengeåpningen kan være 3 til 20 cm lang, og du kan flytte den langs kanten: 50 er midt på, 0 er øverst eller til venstre på mønsteret, og 100 er nederst eller til høyre. På lommeboken med klaff kan den ligge på hver av sidene eller øverst på forsiden.
+
 Under Detaljer finner du Merkelapp og nøkkelstropp. Merkelappen sys inn i sidesømmen, og stroppen til nøkler sys fast inne i fôret.
 
 ## Kryssende klaffer og rund myntlommebok
