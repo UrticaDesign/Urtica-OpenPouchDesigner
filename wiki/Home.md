@@ -42,8 +42,8 @@ Lag ditt eget mønster til en lommebok i full størrelse. Appen er gratis, treng
 
 1. Last ned generatoren med knappen over. Du får alltid den nyeste versjonen.
 2. Åpne filen i nettleseren, for eksempel Firefox, Chrome, Edge eller Safari.
-3. **Base:** velg type lommebok og mål, eller start med en mal.
-4. **Detaljer:** velg lukking, lomme, stropp og dekor.
+3. **Base:** velg type lommebok og mål, eller start med en mal. Her er bare det som må til for en ferdig modell.
+4. **Detaljer:** velg det du vil ha i tillegg, som avrundede hjørner, annen lukking, lommer, innredning, stropp og dekor. Lar du alt stå, får du likevel en ferdig modell.
 5. **Eksport:** trykk «Last ned», og velg printer, projektor, penplotter eller vinylkutter.
 
 Tegningen endrer seg mens du jobber, og appen sier fra hvis noe ikke får plass. Appen starter alltid med et rent design. Trykk «Fortsett på forrige design» øverst i Base for å hente fram det du jobbet med sist. Under «Mine design» ligger de 50 siste designene med bilde. De ligger bare i nettleseren på enheten din. De forsvinner hvis du sletter nettleserdata, og [Safari kan slette dem etter sju dager uten bruk](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/). Bruk «Lagre designet som fil» hvis du vil ta vare på et design.

@@ -1,5 +1,15 @@
 # Endringer
 
+## v0.62.0 (2026-12-31)
+
+- Base har bare det som må velges for å få en ferdig modell. Alt som kan velges bort, ligger i Detaljer.
+- Flyttet til den nye boksen «Finjuster formen»: avrunding av hjørner, smalere klaff, skrå glidelås, skrå overkant på lommer, formen på sidene og bunnen med glidelås, og spissene på konvolutten.
+- Flyttet til den nye boksen «Innredning og tillegg»: seddelrom, lommer rundt innsiden, vindu, kurv, oppheng, hemper, nåleblad og nålepute.
+- Flyttet til den nye boksen «Blader, ører og pynt i sidene»: pynten på snoreposene.
+- Flyttet til boksen «Lukking»: høyden på løpegangen, antall snorer og endene på snoren. Hva slags lukking posen har, velges fortsatt i Base.
+- Flyttet til boksen «Glidelås»: hvor bred glidelåsen er, og dekkanten over den. Pynten på Måneposen ligger under «Quilting og dekor».
+- Gamle design og delingslenker åpnes som før.
+
 ## v0.61.0 (2026-12-31)
 
 - Ny boks under Detaljer: «Plass til merke, applikasjon, broderi eller vinyl». Du velger side, form, størrelse og plassering, og kan ha to plasser. Ruten tegnes på mønsteret og 3D-modellen, og syveiledningen sier når og hvordan pynten festes. Den finnes på alle modeller som har en hel side, både for- og bakstykke.
