@@ -216,7 +216,7 @@ test('avdelingene har alle modellene, og hver mal finnes', () => {
 test('nålebok: arkene ligger innenfor omslaget, og vrengeåpningen står på baksiden', () => {
   for (const ark of [1, 2, 3]) for (const nlukk of ['ingen', 'loekke', 'knyte']) {
     const s = k.brukMal(k.standardState(), 'naalebok'); s.base.omslag.ark = ark; s.base.omslag.nlukk = nlukk;
-    const m = k.bygg(s), d = m.deler[0], i = m.info.find((x) => /ullfilt/.test(x[0]))[1];
+    const m = k.bygg(s), d = m.deler[0], i = m.info.find((x) => /^Ark av/.test(x[0]))[1];
     assert.equal(d.soem.w, 160 + 2 + 2 * ark); assert.equal(d.soem.h, 100); assert.equal(i[0], d.soem.w - 20); assert.equal(i[1], 80);
     assert.equal(k.syrekkefolge(s).some((x) => /knappen/.test(x)), nlukk === 'loekke');
   }

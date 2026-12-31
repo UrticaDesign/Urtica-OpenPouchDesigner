@@ -1,5 +1,16 @@
 # Endringer
 
+## v0.56.0 (2026-12-31)
+
+- Figur med glidelås er én modell med ti figurer: hjerte, løvblad, tekopp, ugle, monster, katt, bjørn, kanin, frosk og geometrisk form. Egne modeller for monster og ugle er borte fra listen, men gamle design åpnes som før.
+- Ny boks «Øyne, munn og ører» under Detaljer. Venstre øye, høyre øye og munnen har hver sin form, størrelse og plassering. Ørene kan endres i form, høyde, bredde, plass og helling.
+- Glidelåsens bredde, det som synes, kan være opptil 60 mm.
+- Isoli er forslaget til øyne, nåleblad og modeller uten søm, og til mellomlegget i maler med tykt mellomlegg. Ullfilt er et valg.
+- Syveiledningen begynner med å stryke stoffet, og sier når sømmene presses. I Nybegynner kan en forklaring av hvordan du stryker og presser være med.
+- Syveiledningen i PDF-en er ryddigere og bruker hele arket: tegning, det du trenger, klippeliste med ruter og nummererte steg. Hver del kan slås av og på når du laster ned.
+- Nytt app-ikon: lommeboken med en stor U på gul bunn. For å få det på Hjem-skjermen må appen legges til på nytt. Lagre designene som fil først, for de følger ikke med.
+- «Linjestil på mønsteret» har fått egen boks under Eksport.
+
 ## v0.55.0 (2026-12-28)
 
 - Appen heter nå UrticaOpenPouch. Navnet er byttet i appen, PDF-ene, eksportfilene, veiledningene og wikien, på alle språk. Før het den Urtica OpenPouchDesigner.

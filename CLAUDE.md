@@ -6,7 +6,7 @@ Mønstergenerator for lommebøker. `UrticaOpenPouch.html` er både kildekode og 
 
 - Én selvstendig HTML-fil som virker via `file://`. Ingen biblioteker, nettkall, `eval` eller `innerHTML`.
 - Skriv norsk til brukeren. Bruk «lommebok», aldri «pung».
-- All synlig tekst går gjennom `t()` med norsk tekst som nøkkel. Oversettelsene (da, sv, de, en) ligger i `ORDLISTER`: tall i nøkkelen er `#`, og ord som byttes inn, er `{}`. En ny tekst må inn i alle fire, ellers feiler `tests/sprak.test.js`. Komma er desimaltegn på alle språk.
+- All synlig tekst går gjennom `t()` med norsk tekst som nøkkel. Oversettelsene (da, sv, de, en) ligger i `ORDLISTER`: tall i nøkkelen er `#`, og ord som byttes inn, er `{}`. En ny tekst må inn i alle fire, ellers feiler språktestene (`tests/sprak-felles.js`, én fil per språk). Komma er desimaltegn på alle språk.
 - Appen heter «UrticaOpenPouch» overalt, skrevet i ett ord. Navnet oversettes ikke. Det står i `APPNAVN`, og adressen i `APPADRESSE`.
 - Appen het Urtica OpenPouchDesigner til og med v0.54.0. `APP_ID` og nøklene i localStorage har fortsatt det gamle navnet og må ikke endres, ellers åpnes ikke gamle design. `Urtica_OpenPouchDesigner.html` sender til `UrticaOpenPouch.html` i samme mappe. Den gamle nettadressen sendes ikke videre (brukerens valg). Lag aldri et repo med det gamle navnet, for da slutter GitHubs videresending.
 - En D-ring sitter alltid i en stropp på lommeboken, aldri på hanken eller remmen.
@@ -56,6 +56,10 @@ Mønstergenerator for lommebøker. `UrticaOpenPouch.html` er både kildekode og 
 - `bindes` i `broderiOrdre` binder parallelle sashikolinjer sammen med sting i sømrommet, aldri på selve lommeboken.
 - ITH: `ithLag` gir sømmene i rekkefølge med `beskjed` og `stopp`, `sluttsoem` er sømlinjen uten vrengeåpningen, og `ithSteg` er teksten brukeren følger. Alt må få plass i én ramme (`ithRamme`), ellers settes `ithFeil`.
 - ITH med glidelås midt på (`ithMedLaas`): `ithLaasLag` gir lagene, i mål fra baksiden speilvendt (`ithLaasdel`). Da er `ettStykke`, stoffender og andre låser enn spiral satt til side uten at valgene endres, og vrengeåpningen finnes bare når `ithPasser` sier nei.
+- Figurer med glidelås: `FIGURFORM` er formene, `ANSIKT` startansiktet i prosent av bredde og høyde, og `ansiktAv` ansiktet som brukes (brukerens når `egen` er satt). Feltene i mm (`ansiktFelter`) er virtuelle. `figurPynt` lager øyne og munn og tar bort det som treffer glidelås eller kant. `geoOmriss` gir mangekanter med avrunding.
+- Isoli er standard for deler med rå kant. Skriv teksten med ullfilt, så bytter `medFilt` ordene (`FILTBYTTE`) når `details.filt` er isoli.
+- Stryking: `medPress` legger strykingen først og pressingen til sømmene, så nye steg trenger ikke nevne det. `STRYKHJELP` er forklaringen i Nybegynner. Delene av veiledningen er `ui.sytegning`, `syhandle`, `syklipp`, `strykhjelp` og `systeg`.
+- Syveiledningen i PDF: `syBlokk` lager innholdet, og `syTilpass` finner største skrift som ikke gir flere ark.
 - Lukkinger: `lukketype` gir lukkingen som brukes (basen kan avvise valget), `LUKKE` sier hva som passer hvor, `lukkemerker` setter merkene på klaffen og forsiden, `lukkedeler` strimler og beslag, `lukkeSteg` teksten.
 - Boks: `boksMaal` (to like stykker, lengde + høyde ganger dybde + høyde minus halve den synlige låsen, og firkanter på halve høyden). Komebukuro: `byggKome`, og `byggKomeRund` når bunnen er rund (shingen-bukuro). Hakoseko: `hakosekoMaal`, en stripe der pappen skyves inn fra den åpne enden. Pass, bok og lommetørklær: `omslagMaal`, med slag `bok` eller `lommetoerkle`. Baser med dybde står i `ERFARENBASER`.
 - Rulleetui: `rullMaal` regner kanaler, lommehøyde, klaff og bånd av `base.rull.t1` til `t6`. Fôret ses fra den andre siden, så alt er speilvendt på hoveddelen.

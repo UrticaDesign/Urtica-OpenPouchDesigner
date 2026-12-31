@@ -8,12 +8,12 @@ Alle ligger i Erfaren. Målene og byggemåten er våre egne forslag, og ingen av
 | Etui med skrå søm | Ett parallellogram sys til et rør, så sømmen går på skrå over forsiden. |
 | Trekkspill av én strimmel | Én lang strimmel brettes fram og tilbake. Du velger to til fire lommer. |
 | Lommebok av en baklomme | Bruk baklommen fra en gammel bukse, eller få mønster til en ny lomme. |
-| Lommebok uten søm | Ullfilt med tunger som stikkes gjennom spalter. Kan klippes på vinylkutter. |
+| Lommebok uten søm | To lag isoli med limvev imellom, eller ullfilt, med tunger som stikkes gjennom spalter. Kan klippes på vinylkutter. |
 | Kortholder med vindu | Klar plast bak et vindu, og en ring til bånd rundt halsen. |
 | Lomme rundt håndleddet | Et elastisk rør som brettes dobbelt. Åpningen ligger mot armen. |
 | Skål som kneppes sammen | Ligger flat til du klemmer sammen hjørnene. |
 | Kurv med brettet kant | Overkanten brettes ned, så fôret synes. |
-| Figur med glidelås | Hjerte, løvblad, tekopp, ugle eller monster. Forsiden er delt i to, med glidelåsen imellom. |
+| Figur med glidelås | Ti figurer: hjerte, løvblad, tekopp, ugle, monster, katt, bjørn, kanin, frosk og geometrisk form. Forsiden er delt i to, med glidelåsen imellom. |
 | Lommebok med glidelås rundt hjørnet | Glidelåsen går langs overkanten og ned langs høyre side, så lommeboken åpnes helt. |
 | Pose av glidelås i spiral | Én lang strimmel med glidelås langs begge sidene. Når den dras igjen, blir strimmelen til en pose. |
 | Halvkule med glidelås | Fire kiler og en rund bunn, med glidelåsen over toppen. |
@@ -23,6 +23,14 @@ Alle ligger i Erfaren. Målene og byggemåten er våre egne forslag, og ingen av
 | Pennebånd til bok | Et stykke med hemper på et bredt strikk rundt permen. |
 | Etui til ringperm | Stripe med to eller fire maljer. |
 | Lommer til å henge opp | En til fem rader med lommer. Den kan også brettes sammen til en mappe, for eksempel til toalettsaker. |
+
+## Øyne, munn og ører
+
+Velg «Figur med glidelås», og åpne «Øyne, munn og ører» under Detaljer. Hvert øye og munnen har sin egen form, størrelse og plassering, målt fra venstre kant og fra toppen. Ørene kan endres i form, høyde, bredde, plass og helling. «Gjør høyre øye likt det venstre» kopierer det venstre, og «Tilbake til ansiktet figuren startet med» angrer alt.
+
+Kommer et øye eller munnen for nær glidelåsen eller kanten, sier appen fra og tar det bort til du flytter det.
+
+Øyne og munn er i isoli hvis du ikke velger ullfilt. [Isoli](https://snl.no/isoli) er et mykt, strikket stoff som i en collegegenser.
 
 ## Godt å vite
 
