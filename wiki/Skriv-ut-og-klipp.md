@@ -32,6 +32,8 @@ Trykk **Last ned** øverst, eller under **Eksport**. Velg printer, projektor, pe
 
 Sashikoarket følger med når du syr sashiko for hånd, og broderifilene når noe sys i broderimaskin. Øverst i syveiledningen er det et lite kart over arkene og en handleliste. Syplanen til sashiko står til slutt. Alt kan slås av hver for seg. Er det mer enn én fil, kommer de i en ZIP-fil. Trykk på den for å pakke den ut.
 
+Syveiledningen begynner med å stryke stoffet, og sier når du skal presse sømmene. Under «Syveiledning» velger du om den skal ha tegning, det du trenger, klippeliste og stegene. I Nybegynner kan du også få med hvordan du stryker og presser. Kilder: [GINETEX om strykemerkene](https://www.norskindustri.no/siteassets/dokumenter/annet/ginetex-kort-oversikt-over-symbolene.pdf) og [University of Florida om å stryke og presse](https://ask.ifas.ufl.edu/publication/4H415).
+
 Trenger du bare én av filene, eller DXF, åpner du «Enkeltfiler og andre formater» under Eksport.
 
 ## Halve deler mot stoffbretten
@@ -97,7 +99,7 @@ Delene ligger samlet så store som vinduet tillater. Trykk **A4** eller **A3** f
 
 - **Større tegning:** dra i kanten mellom tegningen og valgene, eller trykk «Fullskjerm».
 - **Trykk på en del:** delen vises stor, med mål, antall og merker under tegningen. Trykk en gang til for å se alle.
-- **Visning:** rutenett med tynne og tykke linjer, hva som vises, mål på linjene, tykkelse og linjeformat. «Tilbakestill til standard» setter alt tilbake.
+- **Visning:** rutenett med tynne og tykke linjer, hva som vises, og en snarvei til linjestilen. «Tilbakestill til standard» setter alt tilbake.
 - **Tilpass til:** hele arket eller én del.
 - **Målebånd:** trykk på to punkter.
 - **Grå valg:** et valg som trenger mer plass enn delen har, er grått. Det står hvilket mål som må til.
@@ -106,7 +108,7 @@ Delene ligger samlet så store som vinduet tillater. Trykk **A4** eller **A3** f
 
 ## Linjene
 
-Fargene er faste. Linjeformatet kan du endre, og dette er standarden.
+Fargene er faste. Tykkelse og format endrer du i «Linjestil på mønsteret» under Eksport. Dette er standarden.
 
 | Farge | Betyr |
 |---|---|
