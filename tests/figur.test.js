@@ -43,3 +43,20 @@ test('veiledning: hver del kan slås av, og strykhjelp finnes bare i Nybegynner'
   for (const n of ['sytegning', 'syhandle', 'syklipp', 'strykhjelp', 'systeg']) u.ui[n] = false;
   assert.ok(sider(u) <= alt);
 });
+/* antall steder en lukket linje krysser seg selv */
+function kryssinger(p) {
+  const o = (u, v, w) => (v[0] - u[0]) * (w[1] - u[1]) - (v[1] - u[1]) * (w[0] - u[0]); let n = 0;
+  for (let i = 0; i < p.length; i++) for (let j = i + 2; j < p.length; j++) { if (!i && j === p.length - 1) continue; const a = p[i], b = p[i + 1], c = p[j], d = p[(j + 1) % p.length]; if (o(a, b, c) * o(a, b, d) < -1e-9 && o(c, d, a) * o(c, d, b) < -1e-9) n++; }
+  return n;
+}
+test('omrisset av figurene er én ren linje i det målet appen sier, ved alle bredder og høyder', () => {
+  for (const form of Object.keys(k.FIGURFORM)) for (let B = 100; B <= 300; B += 20) for (let H = 90; H <= 300; H += 30) {
+    const s = fig(['base.smaa.figur.form', form], ['base.smaa.figur.bredde', B], ['base.smaa.figur.hoyde', H]), p = k.figurMaal(s).om.pkt, navn = form + ' ' + B + ' x ' + H, q = k.figurValg(s.base.smaa.figur);
+    assert.equal(kryssinger(p), 0, navn);
+    [q.bredde, q.hoyde].forEach((maal, i) => { const v = p.map((x) => x[i]); assert.ok(Math.abs(Math.max(...v) - Math.min(...v) - maal) < 0.6, navn); });
+  }
+});
+test('bjørn og frosk: søm- og klippelinjen krysser ikke seg selv, og hjertet sier fra når det er for lavt', () => {
+  for (const form of ['bjoern', 'frosk']) for (const d of k.bygg(fig(['base.smaa.figur.form', form])).deler) { assert.equal(kryssinger(d.soemPoly), 0, form); assert.equal(kryssinger(d.poly), 0, form); }
+  assert.match(k.bygg(fig(['base.smaa.figur.form', 'hjerte'], ['base.smaa.figur.bredde', 260], ['base.smaa.figur.hoyde', 90])).varsler.join(), /kan ikke ha de målene/);
+});
