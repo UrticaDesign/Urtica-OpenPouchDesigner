@@ -5,13 +5,13 @@ function sjekk(s, sti) { const j = k.plassSjekk(s, felt(sti)); let n = 0; while 
 
 test('valg det ikke er plass til: får beskjed med et mål, og passer når målet følges', () => {
   const s = erf(['base.bredde', 80], ['base.hoyde', 60], ['base.dybde', 30], ['base.klaff.hoyde', 40], ['base.klaff.radiusV', 10]), h = sjekk(s, 'details.hemmelig.type').svar;
-  assert.equal(h.klaffinn, 'Klaffen må være minst 6 cm lang.'); assert.equal(h.side, 'Dybden må være minst 4 cm.'); assert.equal(h.bak, undefined); assert.equal(h.ingen, undefined);
+  assert.equal(h.klaffinn, 'Klaffen må være minst 6 cm lang.'); assert.equal(h.side, 'Dybden må være minst 4 cm.'); assert.match(h.bak, /påsatt lomme først/); assert.equal(h.ingen, undefined);
   for (const [sti, v, type] of [['base.klaff.hoyde', 60, 'klaffinn'], ['base.dybde', 40, 'side']]) { const q = JSON.parse(JSON.stringify(s)); k.settSti(q, sti, v); assert.equal(sjekk(q, 'details.hemmelig.type').svar[type], undefined, type); }
   assert.match(sjekk(s, 'details.lukning.type').svar.innstikk, /minst 4,5 cm lang/);
   assert.match(sjekk(s, 'details.lomme.type').svar.kortlommer, /^Bredde og høyde må være minst/);
 });
 test('valg det ikke er plass til: et stort design har ingen grå lommer eller lukkinger, og designet endres ikke av sjekken', () => {
-  const s = erf(['base.bredde', 220], ['base.hoyde', 180], ['base.klaff.hoyde', 90], ['base.dybde', 70]), foer = JSON.stringify(s);
+  const s = erf(['base.bredde', 220], ['base.hoyde', 180], ['base.klaff.hoyde', 90], ['base.dybde', 70], ['details.lomme.type', 'innerlomme']), foer = JSON.stringify(s);
   for (const sti of ['details.lomme.type', 'details.utelomme.type', 'details.hemmelig.type', 'details.motiv.type']) assert.deepEqual(Object.keys(sjekk(s, sti).svar), [], sti);
   assert.equal(JSON.stringify(s), foer);
 });
