@@ -42,6 +42,8 @@ module.exports = (kode) => test('språk: ingen norsk tekst står igjen i skjema,
     /* små modeller: ytterpunktene og alle valg, så også varslene er med */
     for (const f of k.FELT.filter((f) => /^base\.smaa\.\w+\./.test(f.sti))) for (const v of f.valg ? Object.keys(f.valg) : f.type === 'ja' ? [true, false] : [f.min, f.maks]) ekstra.push(d(['base.type', 'smaa'], ['base.smaa.slag', f.sti.split('.')[2]], [f.sti, v]));
     ekstra.push(d(['details.blonde.paa', true]));
+    /* komebukuro i alle former, i to deler og i ett stykke */
+    for (const form of Object.keys(k.GEOFORM)) for (const [bunn, topp] of [['firkant', 'hemper'], ['kryss', 'loep']]) ekstra.push(d(['base.type', 'kome'], ['base.kome.form', form], ['base.kome.bunn', bunn], ['base.kome.topp', topp], ['base.kome.runding', form === 'femkant' ? 50 : 0], ['base.bredde', form === 'tolvkant' ? 60 : 150]));
     /* skålen klemt sammen med hver lukking, i hjørner og rundt en sirkel, og lukkinger som er flyttet for langt */
     for (const lukk of valg('base.smaa.skaal.lukk')) for (const form of ['rektangel', 'femkant', 'sirkel']) ekstra.push(d(['base.type', 'smaa'], ['base.smaa.slag', 'skaal'], ['base.smaa.skaal.form', form], ['base.smaa.skaal.lukk', lukk]));
     for (const [a, v] of [['radius', 120], ['kant', 20], ['flytt', 60]]) ekstra.push(d(['base.type', 'smaa'], ['base.smaa.slag', 'skaal'], ['base.smaa.skaal.form', 'tolvkant'], ['base.smaa.skaal.' + a, v], ['details.lukning.inn', a === 'kant' ? 40 : 0]));
@@ -85,6 +87,11 @@ module.exports = (kode) => test('språk: ingen norsk tekst står igjen i skjema,
     for (const v of Object.keys(k.LUKKENAVN)) k.handleliste(d(['details.lukning.type', v]), true);
     k.handleliste(d(['details.sashiko.motiv', 'asanoha'], ['details.metode.dekor', 'broderi']));
     Object.values(k.VARIANTER).forEach((v) => { k.t(v.navn); v.l.forEach((g) => k.t(g[0])); }); k.AVDELINGER.forEach((a) => k.t(a.navn));
+    /* tabellen med målene og punktene å dra i */
+    k.MAALGRUPPER.forEach((g) => k.t(g[1]));
+    for (const e of [['base.type', 'klaff'], ['base.type', 'kome'], ['base.type', 'snorepose']]) k.grepPunkter(d(e)).forEach((g) => k.t(g.navn));
+    for (const slag of ['figur', 'skaal']) k.grepPunkter(d(['base.type', 'smaa'], ['base.smaa.slag', slag])).forEach((g) => k.t(g.navn));
+    for (const x of ['Dra for å endre målet', 'Appen regner ut', 'Endre målene her eller i verktøyboksene.', 'Mønsteret og 3D-modellen følger med.', 'Du kan også dra i de grønne punktene på mønsteret.']) k.t(x);
     const mangler = Object.keys(k.MANGLER);
     k.settSpraak('nb');
     assert.deepEqual(mangler, [], kode);

@@ -1,5 +1,11 @@
 # Endringer
 
+## v0.59.0 (2026-12-31)
+
+- Komebukuroen har fått geometriske former: kvadrat (standard), rektangel, trekant til tolvkant og sirkel. Hjørnene på bunnen kan avrundes, fra skarp mangekant til sirkel. Formen gjelder både posen med egen bunn og posen i ett stykke. Listen som før het «Bunn», heter nå «Slags pose».
+- Målene i tabellen under mønsteret kan endres der. Tabellen, verktøyboksene, mønsteret og 3D-modellen bruker de samme tallene, så en endring ett sted vises alle steder. Det appen regner ut, står for seg.
+- På mønsteret er det grønne punkter å dra i: bredde, høyde, avrunding, lukking, glidelås, øyne, munn og vrengeåpning, alt etter modellen. Punktene kan også flyttes med piltastene.
+
 ## v0.58.0 (2026-12-31)
 
 - Skålen som kneppes sammen kan ha bunn som rektangel, kvadrat, trekant til tolvkant eller sirkel. Avrundingen av hjørnene kan endres, og på en sirkel velger du hvor mange steder kanten klemmes sammen.
