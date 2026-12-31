@@ -37,3 +37,10 @@ test('alle designene kan lagres i én fil og hentes igjen, og et enkelt design e
   assert.equal(k.lesSamling(JSON.stringify(a)), null);
   const oedelagt = JSON.parse(fil); oedelagt.design[0].design = { app: 'noe annet' }; assert.equal(k.lesSamling(JSON.stringify(oedelagt)).length, 1);
 });
+test('Base har bare det som må velges, og det som kan velges bort, ligger i Detaljer', () => {
+  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'UrticaOpenPouch.html'), 'utf8'), side1 = html.slice(html.indexOf('id="side1"'), html.indexOf('id="fane2"')), side2 = html.slice(html.indexOf('id="side2"'), html.indexOf('id="fane3"'));
+  for (const g of ['finform', 'lukking', 'tillegg', 'posepynt', 'plass', 'laas', 'dekor']) { assert.ok(side2.includes('id="gr-' + g + '"'), g); assert.ok(!side1.includes('id="gr-' + g + '"'), g); }
+  const base = k.FELT.filter((f) => ['maal', 'form', 'maane', 'innhold'].includes(f.gr)).map((f) => f.sti);
+  assert.equal(base.filter((s) => /pynt|lukking$|lukk$|naaleblad|naalepute|vindu|kurv(hoyde)?$|oppheng|seddelrom|toppform|strikk$/i.test(s) && !/pennebaand/.test(s)).join(), '');
+  for (const f of k.FELT) assert.ok(html.includes('id="gr-' + f.gr + '"') || ['topp'].includes(f.gr), f.gr + ' ' + f.sti);
+});
