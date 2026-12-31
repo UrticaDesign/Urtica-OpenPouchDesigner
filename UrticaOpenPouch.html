@@ -3070,7 +3070,7 @@ function tilfeldigDesign(state, tall) {
       var f = FELT.filter(function (x) { return x.sti === 'base.' + sti; })[0];
       if (tall() < 0.4 || (f.avansert && !erfaren) || (f.vis && !f.vis(s))) return;
       if (f.type === 'ja') settSti(s, f.sti, tall() < 0.5);
-      else if (f.type === 'valg') { var skjul = f.skjulValg ? f.skjulValg(s) : [], v = velg(Object.keys(f.valg).filter(function (k) { return skjul.indexOf(k) < 0; })); settSti(s, f.sti, f.tall ? Number(v) : v); }
+      else if (f.valg) { var skjul = f.skjulValg ? f.skjulValg(s) : [], v = velg(Object.keys(f.valg).filter(function (k) { return skjul.indexOf(k) < 0; })); settSti(s, f.sti, f.tall ? Number(v) : v); }
       else { var maks = Math.min(f.maks, f.dynMaks ? f.dynMaks(s) : f.maks); settSti(s, f.sti, Math.max(f.min, Math.round((f.min + (maks - f.min) * (0.15 + 0.6 * tall())) / 5) * 5)); }
       if (f.etter) f.etter(s);
     });
