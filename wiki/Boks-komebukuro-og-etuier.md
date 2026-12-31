@@ -18,6 +18,8 @@ Finnes i nivået Erfaren. Du velger bredde, høyde og dybde. To like stykker mø
 ## Komebukuro
 En japansk rispose med firkantet bunn og hemper som snoren går gjennom. Velg fire hemper, midt på hver side, eller åtte, også i hjørnene. Med to snorer drar du fra hver sin side. Sidene er fine til sashiko eller lappeteknikk.
 
+«Slags pose» sier hvordan posen er bygget, for eksempel med egen bunn eller klippet i ett stykke. For de to slagene velger du også **form på bunnen**: kvadrat, rektangel, trekant til tolvkant eller sirkel. Kvadrat er standard. Med «avrunding» går hjørnene fra skarpe til helt runde. Appen regner ut sidene så de er like lange som kanten rundt bunnen.
+
 ## Etui til pass og notatbok
 Skriv inn målene på boken når den er lukket. Appen legger til 5 mm luft og plass til ryggen. Omslaget på boken stikkes inn i en lomme i hver ende.
 

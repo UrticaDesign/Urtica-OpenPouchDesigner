@@ -2,7 +2,7 @@
 
 Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker uten nett, uten konto og uten eksterne biblioteker.
 
-**Versjon v0.58.0, testversjon.** Mønstrene er regnet ut og kontrollert på skjerm, men ikke prøvesydd. Broderifilene er ikke prøvd i maskin. Sy en prøve i rimelig stoff først, og kontroller målene på utskriften. Prøv broderifiler på en stoffrest, og følg med på maskinen mens den syr.
+**Versjon v0.59.0, testversjon.** Mønstrene er regnet ut og kontrollert på skjerm, men ikke prøvesydd. Broderifilene er ikke prøvd i maskin. Sy en prøve i rimelig stoff først, og kontroller målene på utskriften. Prøv broderifiler på en stoffrest, og følg med på maskinen mens den syr.
 
 ## Kom i gang
 
@@ -19,7 +19,7 @@ Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker ut
 - **Snorepose:** flat eller med bunn, med én eller to snorer.
 - **Bøylelommebok:** tilpasset målene på bøylen din.
 - **Boks med glidelås:** til pennal, toalettsaker eller sysaker, med fri lengde, høyde og dybde (Erfaren).
-- **Komebukuro og shingen-bukuro:** japanske poser med firkantet eller rund bunn, hemper og snor (Erfaren).
+- **Komebukuro og shingen-bukuro:** japanske poser med hemper eller løpegang. Bunnen er kvadrat, rektangel, trekant til tolvkant eller sirkel, og hjørnene kan avrundes (Erfaren).
 - **Kryssende klaffer:** flat lommebok med to skrå klaffer, hver med sin lukking (Erfaren).
 - **Rund myntlommebok:** sirkel med smal klaff, og stropp med ring om du vil (Erfaren).
 - **Hakoseko:** papirlommebok med papp i tre felt og et bånd rundt (Erfaren). Sukiyabukuro og tabako-ire er maler på lommeboken med klaff.
@@ -27,6 +27,8 @@ Gratis mønstergenerator for lommebøker, som én enkelt HTML-fil. Den virker ut
 - **Rulleetui:** til verktøy, strikkepinner, blyanter, pensler, heklenåler og sysaker (hussif), med lommer, bånd eller begge deler.
 - **Måneposen:** lommebok med klaff til bind og tamponger. Målene regnes ut av det som skal oppi (Erfaren).
 - **Brettet kortlommebok:** én til fire kortlommer på hver side, med eller uten seddelrom.
+
+Målene endres i verktøyboksene, i tabellen under mønsteret eller ved å dra i punktene på mønsteret, og 3D-modellen følger med.
 
 Du kan også måle en gjenstand og få forslag til et etui som passer.
 

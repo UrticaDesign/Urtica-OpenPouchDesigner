@@ -115,6 +115,8 @@ Mønstergenerator for lommebøker. `UrticaOpenPouch.html` er både kildekode og 
 - Venstre og høyre i skjemaet gjelder den ferdige lommeboken sett forfra. Klaffen er speilvendt på mønsteret.
 - Skål: `skaalMaal` gir omriss, brett og `par` (de to punktene som møtes) for alle formene, `skaalMaksRadius` største avrunding, `skaalRom` skålen i rommet, brukt av både figuren (`skaalFigur`) og 3D.
 - Lukkinger på små modeller: `SMAALUKK`, `smaaLukking` (merker, deler og info), `smaaLukkeSteg` (teksten) og `smaaLukketegn` (figur og 3D). `details.lukning.inn`, `.side` og `.spenn` flytter lukkingen på alle baser (`kanFlytteLukking`). `teller` på et merke er det handlelisten teller.
+- Komebukuroens geometriske former: `base.kome.form`, `dyp` og `runding`. `erKomeGeo` sier når de brukes (kvadrat uten avrunding går den gamle veien), `komeGeoMaal` gir målene, `byggKomeGeo` delene.
+- Mål kan endres tre steder, og alle går gjennom `feltLes` og `feltSkriv` på samme felt i `FELT`: verktøyboksene, tabellen (`maalfelter`, `MAALGRUPPER`, `tegnMaaltabell`) og punktene på mønsteret. `grepSteder` finner punktene ut fra delene og `grep` på merkene, `GREPFELT` sier hvilke felt hvert punkt kan endre, `grepPunkter` måler hvor langt punktet flytter seg per mm, og `draGrep` regner den veien tilbake. En ny modell trenger bare å stå i `grepSteder` når den har noe eget (`tests/grep.test.js`).
 - En base melder kanter som sys sammen i `par`. Er de mer enn 0,5 mm ulike, får brukeren et varsel.
 
 ## Tester
