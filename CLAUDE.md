@@ -123,6 +123,7 @@ Mønstergenerator for lommebøker. `UrticaOpenPouch.html` er både kildekode og 
 - Mål kan endres tre steder, og alle går gjennom `feltLes` og `feltSkriv` på samme felt i `FELT`: verktøyboksene, tabellen (`maalfelter`, `MAALGRUPPER`, `tegnMaaltabell`) og punktene på mønsteret. `grepSteder` finner punktene ut fra delene og `grep` på merkene, `GREPFELT` sier hvilke felt hvert punkt kan endre, `grepPunkter` måler hvor langt punktet flytter seg per mm, og `draGrep` regner den veien tilbake. En ny modell trenger bare å stå i `grepSteder` når den har noe eget (`tests/grep.test.js`).
 - Lås mellom bredde og høyde: `ui.laasMaal`. `laasPar` gir målene som hører sammen på modellen (`LAASMAAL` for baser med egne mål), og `feltSkriv`, `feltMin` og `feltMaks` holder forholdet og grensene. Skriv derfor aldri bredde eller høyde fra skjermen med `settSti`, men med `skrivFelt` eller `skrivMaal`.
 - Bukseglidelås: `laasvalg` er typen brukeren har valgt, `laasBukse` sier om den er fra en bukse, og `laastype` gir tennene (metall eller spiral), så resten av koden virker som for andre låser. `ENDEFORM` er måtene å lage stoffendene på, og `laasBaand` er bredden på dem. Felt med `tegning` og `forklar` viser en tegning av hva som skal måles.
+- `harVreng` sier om modellen vendes gjennom en åpning. `klaffLukketegn` tegner lukkingen på figuren ut fra merkene på mønsteret, og `fester.fraRem` sier at stroppen kom med remmen (`tests/sammenheng.test.js`).
 - En base melder kanter som sys sammen i `par`. Er de mer enn 0,5 mm ulike, får brukeren et varsel.
 
 ## Tester

@@ -1,5 +1,16 @@
 # Endringer
 
+## v0.62.1 (2026-12-31)
+
+- Figur med glidelås: alle munnene får plass når du velger dem. Munnen flyttes til nærmeste ledige plass når den ellers ville truffet glidelåsen eller kanten.
+- Motstykket til magnetlås, hempe, spenne og de andre nyere lukkingene sitter riktig også når forsiden er lavere enn baksiden. Før ble det tegnet for langt ned.
+- Figuren viser lukkingen på lommebok med klaff, konvolutt, syskrin og rulleetui, endene på snoren, hempen til oppheng og hempene på boksen. 3D viser hempene på boksen og båndet på rulleetuiet.
+- Sømrom, vrengeåpning, lommer rundt innsiden, glideren og deling i biter vises bare på modeller der de gjør noe.
+- Stropper som kom med en rem eller hank, forsvinner når du velger «Ingen». Stropper du har valgt selv, blir stående.
+- Uten fôr på lommebok med glidelås følger ikke lenger med til andre modeller.
+- Hemmelig lomme bak en påsatt lomme er grå til du har valgt en påsatt lomme.
+- Tingene i rullen kan også endres i tabellen under mønsteret.
+
 ## v0.62.0 (2026-12-31)
 
 - Base har bare det som må velges for å få en ferdig modell. Alt som kan velges bort, ligger i Detaljer.
